@@ -1,0 +1,58 @@
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\long\def\Lang#1#2{\ifChinese#2\else#1\fi}
+\newtheorem{theorem}{\Lang{Theorem}{定理}}
+\newtheorem{lemma}{\Lang{Lemma}{引理}}
+\ifChinese\renewcommand{\proofname}{证明}\fi
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\vp}{\varpi}
+\newcommand{\SSer}{\mathfrak S}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\RRom}{\mathcal R}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\meas}{meas}
+\title{\Lang{Explicit Linnik--Goldbach bounds in imaginary quadratic fields}
+{虚二次域 Linnik--Goldbach 问题的显式上界}}
+\author{ZHE WEI}
+\date{}
+\hypersetup{pdfauthor={ZHE WEI}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\Lang{Every multiple of \(1+i\) in \(\Z[i]\) is a sum of two Gaussian primes and
+at most seven positive powers of \(1+i\), assuming the Riemann hypothesis for
+Dirichlet \(L\)-functions. Under Hecke GRH, including angular characters, six
+powers suffice. The seven-power argument combines a square mean of explicit-formula
+waves with a directional bound for the complex sum of powers. The six-power
+argument uses a prime-shift sieve and a major-arc subtraction that retains the
+diagonal term. Integer certificates verify the exponential moments and local
+convolutions. We also give an explicit bound for each fixed imaginary quadratic
+field under Hecke GRH.}
+{假设狄利克雷 \(L\) 函数满足黎曼假设，每个能被 \(1+i\) 整除的高斯整数
+都是两个高斯素元与至多七个 \(1+i\) 的正整数次幂之和。若假设包括角度型
+特征在内的 Hecke GRH，则六幂足够。七幂证明结合显式公式零点项的平方平均
+与复值幂和的定向估计；六幂证明使用素元平移的一维筛，并在减去主弧矩时
+保留对角项。指数矩及局部卷积由整数证书核验。文末还给出任意固定虚二次
+域在 Hecke GRH 下的显式界。}
+\end{abstract}
+
+\input{setup}
+\input{hecke}
+\input{dirichlet}
+\input{deviations}
+\input{quadratic}
+\appendix
+\input{density}
+\input{certificates}
+\input{references}
+\end{document}

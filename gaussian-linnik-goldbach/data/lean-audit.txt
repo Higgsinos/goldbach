@@ -1,0 +1,28 @@
+Lean 4.36.0 (Windows x86_64, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Checked serially with the existing Windows pagefile and working-set limits of 640–896 MiB.
+
+GaussianLinnik/Audit.lean output:
+'GaussianLinnik.exists_varpi_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.fixed_val_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.count_power_hits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.triangular_period_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.integral_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.fourierCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.norm_sq_smul_sum_le_of_unit_height_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.norm_sq_smul_sum_eq_sum_angular_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.finite_fourier_induced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.integral_abs_sq_norm_sub_le_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.logMoment_at_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.exponential_projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.MomentConstants.finite_moment_lt_of_rounded_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.MomentConstants.six_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.MomentConstants.seven_grid_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.region_polynomial_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.directional_polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.LocalCertificate.six_local_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.LocalCertificate.seven_romanovExact' depends on axioms: [propext]
+'GaussianLinnik.LocalCertificate.seven_signedExact' depends on axioms: [propext, GaussianLinnik.LocalCertificate.seven_native._native.native_decide.ax_1_1✝]
+'GaussianLinnik.LocalCertificate.seven_tail_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.six_of_arc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLinnik.seven_of_arc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

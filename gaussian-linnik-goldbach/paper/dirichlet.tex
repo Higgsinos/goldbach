@@ -1,0 +1,830 @@
+\section{\Lang{Enlarged arcs under Dirichlet RH}{Dirichlet RH 下的扩张主弧}}
+\label{sec:dirichlet}
+
+\subsection{\Lang{Gaussian rational approximation and bilinear sums}{高斯有理逼近与双线性和}}
+
+\Lang{Use \(\eta=199/500\), \(P=X^\eta\) and major disks of radius
+\(X^{399/2000}/(R\sqrt Q)\) for \(Q\le P\). The sum of two radii,
+multiplied by \(\sqrt{Q_1Q_2}\), is at most
+\(2X^{399/2000+\eta/2-1/2}=o(1)\). Thus the disks are disjoint.
+Apply \eqref{eq:lattice-dirichlet} with \(H=X^{(1-\eta)/2}\).
+If the reduced approximation has \(Q\le P\), its distance to \(\alpha\)
+is \(O(X^{-(1-\eta)/2}/\sqrt Q)\), smaller than the corresponding
+major radius. On the minor arcs, therefore, this approximation has}
+{取 \(\eta=199/500\)、\(P=X^\eta\)，对 \(Q\le P\) 取半径
+\(X^{399/2000}/(R\sqrt Q)\) 的主弧圆盘。两个半径的和乘以
+\(\sqrt{Q_1Q_2}\) 至多为 \(2X^{399/2000+\eta/2-1/2}=o(1)\)，
+故各盘不交。以 \(H=X^{(1-\eta)/2}\) 使用 \eqref{eq:lattice-dirichlet}。
+若既约逼近的 \(Q\le P\)，它到 \(\alpha\) 的距离为
+\(O(X^{-(1-\eta)/2}/\sqrt Q)\)，小于对应的主弧半径。故在小弧上，
+所取逼近满足}
+\[
+ X^\eta<Q\ll X^{1-\eta},\qquad |\alpha-a/q|\ll 1/Q .
+\]
+\begin{lemma}\label{lem:vaughan}
+\Lang{For the minor arcs just defined and any fixed \(\varepsilon>0\),}
+{对上述小弧及任意固定 \(\varepsilon>0\)，有}
+\begin{equation}\label{eq:vaughan}
+ |S(\alpha)|\ll_\varepsilon X^{1-\eta/2+\varepsilon}\qquad(\alpha\in\m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\Lang{Here \(\|x\|\) denotes the distance to \(O\). First partition
+\(|n|\ll\sqrt N\) into boxes of side \(c|q|\), for small fixed \(c\).
+If \(d\) is a nonzero difference in a box, then \(|d|<|q|\).
+The fraction \(ad/q\) has nonzero residue, with distance at least
+\(1/|q|\) to \(O\), and the perturbation
+\(|(\alpha-a/q)d|\) is at most \(1/(2|q|)\) if \(c\) is small enough.
+Thus in a box the images \(\alpha n\bmod O\) are separated by
+\(\gg Q^{-1/2}\). At radius \(r\), a disk contains at most
+\(O(1+Qr^2)\) such points, by packing smaller disjoint disks.
+Summing over dyadic rings about the origin, and then the
+\(O(1+N/Q)\) boxes, gives for \(A>2\)}
+{记 \(\|x\|\) 为 \(x\) 到 \(O\) 的距离。先将
+\(|n|\ll\sqrt N\) 按固定的充分小边长 \(c|q|\) 分箱。
+若 \(d\) 是一箱内的非零差，则 \(|d|<|q|\)，从而既约分数的
+\(ad/q\) 模 \(O\) 非零，且距离至少为 \(1/|q|\)。
+当 \(c\) 充分小时，扰动 \(|(\alpha-a/q)d|\) 至多为 \(1/(2|q|)\)。
+故同一箱的像 \(\alpha n\bmod O\) 相隔 \(\gg Q^{-1/2}\)。
+用互不相交的小圆盘作填充，半径 \(r\) 内至多有
+\(O(1+Qr^2)\) 个这样的点。对原点周围的二进环带求和，
+再对 \(O(1+N/Q)\) 个箱求和，得到 \(A>2\) 时}
+\begin{equation}\label{eq:box-bound}
+ \sum_{|n|\ll\sqrt N}(1+H\|\alpha n\|)^{-A}
+   \ll_A (1+N/Q)(1+Q/H^2).
+\end{equation}
+\Lang{When \(N\le c'Q\) and the origin \(n=0\) is excluded, we can
+include that origin in the separation argument. This improves the
+bound to \(O_A(Q/H^2)\). If \(H\le\sqrt Q\) this already follows
+from \eqref{eq:box-bound}; for \(H>\sqrt Q\), rings of thickness
+\(Q^{-1/2}\) contain \(O(j+1)\) points at radius
+\(\asymp jQ^{-1/2}\), \(j\ge1\). Their weighted sum is
+\(O_A((\sqrt Q/H)^A)\), which is \(O_A(Q/H^2)\).}
+{当 \(N\le c'Q\) 且排除 \(n=0\) 时，可把原点也计入间隔比较，
+从而把上界改成 \(O_A(Q/H^2)\)。若 \(H\le\sqrt Q\)，
+这一点已由 \eqref{eq:box-bound} 得到；若 \(H>\sqrt Q\)，
+以 \(Q^{-1/2}\) 为厚度划分圆环，半径
+\(\asymp jQ^{-1/2}\) 的第 \(j\) 环含 \(O(j+1)\) 个点，\(j\ge1\)。
+带权和为 \(O_A((\sqrt Q/H)^A)=O_A(Q/H^2)\)。}
+
+\Lang{On the ideals of \(O\), let the subscripts on \(\mu\) and \(\Lambda\)
+denote norm restrictions. The form of Vaughan's identity used here is}
+{在 \(O\) 的理想上，\(\mu,\Lambda\) 的下标表示范数限制。
+这里使用如下形式的 Vaughan 恒等式：}
+\[
+ \Lambda=\Lambda_{\le V_1}+\mu_{\le U}*\log
+ -\mu_{\le U}*1*\Lambda_{\le V_1}
+ +\mu_{>U}*1*\Lambda_{>V_1},
+ \qquad U=V_1=X^\eta .
+\]
+\Lang{It follows by writing \(\log=1*\Lambda\) and
+\(\mu*1\) as the identity of convolution. The first term is zero
+on the annulus. The next two give type I sums with outer ideal
+norm at most \(UV_1\), and inner weight \(1\) or \(\log Nn\).
+The final term has one factor with coefficients \(\mu_{>U}*1\)
+and one with \(\Lambda_{>V_1}\), giving type II sums.
+Choose one generator for each outer ideal and let the inner
+sum run over all four generators. This counts each generator
+of the product ideal once for every given factorization. After
+dyadic subdivision, all divisor and logarithmic coefficients
+can be absorbed in \(X^\varepsilon\).}
+{该式由 \(\log=1*\Lambda\) 与 \(\mu*1\) 为卷积单位元得到。
+第一项在环带上为零。第二、三项给出 I 型和，外理想的范数
+至多为 \(UV_1\)，内权为 \(1\) 或 \(\log Nn\)。
+末项的两个因子分别带权 \(\mu_{>U}*1\) 与 \(\Lambda_{>V_1}\)，
+给出 II 型和。对每个外理想固定一个生成元，内和取四个
+生成元；在固定的理想分解下，这样恰好遍历乘积理想的全部生成元。
+作二进分块后，除数权及对数权都可吸收到 \(X^\varepsilon\) 中。}
+
+\Lang{For type I let the outer norm be \(\asymp D\), and put
+\(T=(X/D)^{1/2}\). For each outer generator \(m\), the inner weight
+is smooth at scale \(T\) on the lattice, since \(W(mn/R)\) fixes
+the inner \(n\) to a compact annulus at that scale. The logarithmic
+weight, when present, has derivatives of the same order up to a
+factor \(\log X\). Poisson summation in \(n\) bounds the inner
+sum by \(O_A(T^2(1+T\|\alpha m\|)^{-A})\), up to this
+logarithm. If \(D\ge c'Q\), summing by \eqref{eq:box-bound} gives}
+{对 I 型，设外范数为 \(\asymp D\)，记 \(T=(X/D)^{1/2}\)。
+对每个外生成元 \(m\)，\(W(mn/R)\) 将内变量 \(n\) 限制在尺度
+\(T\) 的紧环带，故内权在该尺度光滑。若含有对数权，
+除一个 \(\log X\) 因子外，导数满足相同的界。
+对 \(n\) 作 Poisson 求和，除去该对数因子后，内和至多为
+\(O_A(T^2(1+T\|\alpha m\|)^{-A})\)。
+当 \(D\ge c'Q\) 时，由 \eqref{eq:box-bound} 求和得}
+\[
+ X^\varepsilon\frac XD (1+D/Q)(1+QD/X)
+     \ll X^\varepsilon(X/Q+Q+D).
+\]
+\Lang{For \(D<c'Q\), the separated-origin estimate gives the smaller
+bound \(O(X^\varepsilon Q)\). The maximum \(D=UV_1=X^{2\eta}\)
+is still admissible because \(2\eta\le1-\eta/2\).}
+{若 \(D<c'Q\)，用原点分离版本，得更小的界
+\(O(X^\varepsilon Q)\)。即使 \(D=UV_1=X^{2\eta}\)，
+由于 \(2\eta\le1-\eta/2\)，仍满足所需的幂次。}
+
+\Lang{For type II let \(D,N\) denote the outer and inner dyadic
+norms, respectively. Both are \(\gg X^\eta\) and \(DN\asymp X\).
+Apply Cauchy--Schwarz in \(m\), obtaining a factor \(O(DX^\varepsilon)\)
+times the sum of the squares of the inner sums. Majorize the outer
+support by a smooth cutoff at scale \(\sqrt D\) and expand the square.
+For each \(n,n'\), the resulting \(m\)-weight is a product of the
+cutoff and \(W(mn/R)\overline{W(mn'/R)}\); its normalized derivatives
+are uniformly bounded since \(DN\asymp X\).
+Poisson summation in \(m\) gives a bound
+\(O_A(D(1+\sqrt D\|\alpha(n-n')\|)^{-A})\).
+There are \(O(N)\) pairs for a given difference and all differences
+have modulus \(O(\sqrt N)\).
+Thus \eqref{eq:box-bound} bounds the square of the type II sum by}
+{对 II 型，设外、内二进范数分别为 \(D,N\)。
+两者都 \(\gg X^\eta\)，且 \(DN\asymp X\)。
+对 \(m\) 用 Cauchy--Schwarz，得到 \(O(DX^\varepsilon)\) 乘以内和平方和。
+以尺度 \(\sqrt D\) 的光滑权上估外支撑并展开平方。
+对每个 \(n,n'\)，所得 \(m\) 权是该光滑截断与
+\(W(mn/R)\overline{W(mn'/R)}\) 的乘积；因 \(DN\asymp X\)，
+其归一化导数一致有界。对 \(m\) 作 Poisson 求和，得到
+\(O_A(D(1+\sqrt D\|\alpha(n-n')\|)^{-A})\)。
+每个差值对应 \(O(N)\) 对内变量，且差值的模长为 \(O(\sqrt N)\)。
+因此由 \eqref{eq:box-bound}，II 型和的平方至多为}
+\[
+ X^\varepsilon D^2N(1+N/Q)(1+Q/D)
+ \ll X^{2+\varepsilon}
+    \left(\frac1N+\frac1Q+\frac QX+\frac1D\right).
+\]
+\Lang{The terms in parentheses are \(O(X^{-\eta})\).
+Together with the type I estimate this proves \eqref{eq:vaughan}
+for the ideal von Mangoldt sum over the generators.
+Removing prime powers changes it by \(O(\sqrt X\log^2 X)\),
+which is smaller.}
+{括号内各项均为 \(O(X^{-\eta})\)。结合 I 型估计，得到对
+理想 von Mangoldt 权生成元和的 \eqref{eq:vaughan}。
+去掉素幂只产生 \(O(\sqrt X\log^2 X)\) 的较小误差。}
+\end{proof}
+
+\subsection{\Lang{Zero density and exclusion of an exceptional zero}{零密度与例外零点的排除}}
+\Lang{For a dyadic modulus block \(D\le Q<2D\) put
+\(B_D=X^{399/2000}/\sqrt D\), \(M_D=X^{1/5}/\sqrt D\).
+The zero-density bound of \cite[Lemma 3.3]{KOP}, for primitive finite
+conductors of norm \(\le2D\), angular indices \(|\ell|\le M_D\), and
+zero heights \(|\gamma|\le M_D\), is}
+{在二进导子块 \(D\le Q<2D\) 上，令
+\(B_D=X^{399/2000}/\sqrt D\)、\(M_D=X^{1/5}/\sqrt D\)。
+对本原有限导子范数 \(\le2D\)、角度阶 \(|\ell|\le M_D\)、
+高度 \(|\gamma|\le M_D\) 的零点，\cite[引理 3.3]{KOP} 的
+零密度界为}
+\begin{equation}\label{eq:density}
+ \mathcal N(\sigma)\ll (D^2M_D^2)^{(5/2)(1-\sigma)}(\log X)^C
+ \qquad (1/2\le\sigma<1).
+\end{equation}
+\Lang{The exponent \(5/2\) is the maximum of
+\(\min(3/(2-\sigma),2/\sigma)\).
+Appendix~\ref{app:density} derives the bound in the form used here
+from the mean values for Coleman--Swallow's
+\(C^*(\ell,\mathfrak f)\) family \cite[Section 3]{CS}.
+In particular, the sum includes every unit-compatible \((\chi,\ell)\)
+with primitive finite component, not just the unramified angular
+characters times finite-order ray characters.}
+{指数 \(5/2\) 是 \(\min(3/(2-\sigma),2/\sigma)\) 的最大值。
+附录~\ref{app:density} 从 Coleman--Swallow 的
+\(C^*(\ell,\mathfrak f)\) 族 \cite[第 3 节]{CS} 的均值定理
+推出本文所用的形式。特别地，求和包括所有单位相容且有限部分
+本原的 \((\chi,\ell)\)，不只包括无有限分歧的角度型特征与有限阶
+射线类特征的乘积。}
+
+\Lang{Coleman's zero-free region \cite{Coleman,KOP} gives
+\(1-\Re\varrho\gg\mathcal B^{-1}\), with}
+{Coleman 的零点自由区 \cite{Coleman,KOP} 给出
+\(1-\Re\varrho\gg\mathcal B^{-1}\)，其中}
+\[
+ \mathcal B=\max\left\{\log(2+N\mathfrak f),
+  \bigl(\log(3+M_D)\bigr)^{2/3}
+        \bigl(\log\log(3+M_D)\bigr)^{1/3}\right\},
+\]
+\Lang{apart from a possible real zero of a real character of finite
+order. At bounded height and angular index, the usual logarithmic
+zero-free region suffices as well. We explain why the exceptional
+case can be discarded under the hypothesis of Theorem~\ref{thm:seven}.
+If a real primitive character of \(\Q(i)\) has such a zero, its
+character obtained by conjugating ideals has the same real zero and
+the same conductor norm. Landau--Page uniqueness at that conductor
+norm \cite[Lemma 3.2]{KOP} forces the two characters to be equal.
+Under class field theory, the nontrivial quadratic character
+corresponds to a quadratic extension \(E/\Q(i)\).
+Invariance of the character means its kernel is invariant under the
+nontrivial automorphism of \(\Q(i)/\Q\); thus the conjugate quadratic
+extension is \(E\) itself. It follows that \(E/\Q\) is Galois of
+degree four, hence abelian. Now}
+{例外仅可能为实有限阶特征的实零点。在有界的高度与角度阶处，
+通常的对数型零点自由区也已足够。以下说明定理~\ref{thm:seven}
+的假设如何排除例外。若 \(\Q(i)\) 的实本原特征有这样的零点，
+把它作用的理想取复共轭所得的特征具有同一个实零点和同范数导子。
+在该导子范数处应用 Landau--Page 唯一性
+\cite[引理 3.2]{KOP}，可知两个特征相等。
+由类域论，非平凡二次特征对应 \(\Q(i)\) 的二次扩张 \(E\)。
+特征不变意味着其核对 \(\Q(i)/\Q\) 的非平凡自同构不变，
+所以共轭二次扩张仍为 \(E\)。于是 \(E/\Q\) 是四次 Galois 扩张，
+因而为阿贝尔扩张。现在}
+\[
+ \zeta_E(s)=\zeta_{\Q(i)}(s)L(s,\chi_0)
+\]
+\Lang{for the quadratic character \(\chi_0\), whereas the same zeta
+function over \(\Q\) is a product of Dirichlet \(L\)-functions.
+There are no poles that could cancel a zero of \(L(s,\chi_0)\) at
+a real point \(1/2<s<1\). Dirichlet RH therefore excludes the
+exceptional zero. In particular, when \(N\mathfrak f\le Y_0^2\),
+the first term of \(\mathcal B\) is \(O((\log X)^{3/4})\),
+and so is the second. All such zeros satisfy
+\(1-\Re\varrho\gg(\log X)^{-3/4}\).}
+{其中 \(\chi_0\) 为该二次特征；另一方面，同一个 \(\zeta_E\)
+在 \(\Q\) 上分解成 Dirichlet \(L\) 函数的乘积。
+在实点 \(1/2<s<1\)，没有极点可以抵消 \(L(s,\chi_0)\) 的零点，
+故 Dirichlet RH 排除例外零点。特别地，若 \(N\mathfrak f\le Y_0^2\)，
+\(\mathcal B\) 的两项均为 \(O((\log X)^{3/4})\)；
+于是这些零点都满足 \(1-\Re\varrho\gg(\log X)^{-3/4}\)。}
+
+\subsection{\Lang{The explicit formula with an angular cutoff}{带角度截断的显式公式}}
+\Lang{Use ideal von Mangoldt weights temporarily. For a primitive finite
+character \(\chi\bmod\mathfrak f\), define}
+{暂用理想 von Mangoldt 权。对本原有限特征 \(\chi\bmod\mathfrak f\)，定义}
+\[
+ D^\Lambda_\chi(\beta)=\sum_{x\ne0}\Lambda((x))\chi(x)
+ W(x/R)\ee(\Re(\beta x)).
+\]
+\Lang{This time we retain individual zero waves. Write \(y=|x|^2/X\)
+and for each \(\ell\) take the angular coefficient
+\[
+ f_{\ell,\beta}(y)=\frac1{2\pi}\int_0^{2\pi}
+     W(\sqrt y\,e^{i\theta})
+     \ee\bigl(\Re(\beta R\sqrt y\,e^{i\theta})\bigr)
+     e^{-i\ell\theta}\dd\theta .
+\]
+An ideal of norm \(Xy\) contributes four times the compatible
+angular terms, as in Lemma~\ref{lem:hecke-primes}. The corresponding
+Mellin integral is}
+{这一次保留各个零点项。令 \(y=|x|^2/X\)，对每个 \(\ell\)
+取角度系数
+\[
+ f_{\ell,\beta}(y)=\frac1{2\pi}\int_0^{2\pi}
+     W(\sqrt y\,e^{i\theta})
+     \ee\bigl(\Re(\beta R\sqrt y\,e^{i\theta})\bigr)
+     e^{-i\ell\theta}\dd\theta .
+\]
+范数为 \(Xy\) 的理想与引理~\ref{lem:hecke-primes} 中一样，
+给出相容角度项的四倍。相应的 Mellin 积分为}
+\[
+ \frac{4}{2\pi i}\int_{(2)}-\frac{L'}{L}(s,\chi_\ell)
+                 X^s\widehat f_{\ell,\beta}(s)\dd s .
+\]
+\Lang{On shifting to \(\Re s=-1/4\), a zero \(\varrho\) contributes
+\(-4X^\varrho\widehat f_{\ell,\beta}(\varrho)\).
+Changing back to \(x\), with \(\dd^2x=\tfrac X2\dd y\dd\theta\),
+shows that this term is \(-Z_{\ell,\varrho}(\beta)\), where}
+{移线至 \(\Re s=-1/4\) 后，零点 \(\varrho\)
+贡献 \(-4X^\varrho\widehat f_{\ell,\beta}(\varrho)\)。
+以 \(\dd^2x=\tfrac X2\dd y\dd\theta\) 换回 \(x\)，该项等于
+\(-Z_{\ell,\varrho}(\beta)\)，其中}
+\[
+ Z_{\ell,\varrho}(\beta)=\rho^{-1}X^{\varrho-1}
+  \int_\C W(x/R)(|x|/R)^{2\varrho-2}\ee^{-i\ell\arg x}
+         \ee(\Re(\beta x))\dd^2x .
+\]
+\Lang{The pole is present only when \(\chi=1,\ell=0\); as before it
+equals \(\mathbf 1_{\chi=1}\rho^{-1}V(\beta)\) after the angular sum.
+We now justify both cutoffs on \(|\beta|\le B_D/R\).
+Angular derivatives of order \(k\) give
+\(\|f_{\ell,\beta}\|_\infty\ll_k
+((1+B_D)/|\ell|)^k\) for \(\ell\ne0\), uniformly on the support.
+Using the total ideal weight \(O(X\log X)\) there,
+the error of restricting to \(|\ell|\le M_D\) is bounded by}
+{极点只在 \(\chi=1,\ell=0\) 时出现；完成角度求和后，
+其值仍为 \(\mathbf 1_{\chi=1}\rho^{-1}V(\beta)\)。
+以下说明 \(|\beta|\le B_D/R\) 上所用的两种截断。
+\(k\) 阶角度导数给出
+\(\|f_{\ell,\beta}\|_\infty\ll_k((1+B_D)/|\ell|)^k\)
+（\(\ell\ne0\)），在支撑上一致成立。支撑内理想的总权为
+\(O(X\log X)\)，因而限制到 \(|\ell|\le M_D\) 的误差至多为}
+\[
+ O_k\!\left(X\log X\,M_D\Bigl(\frac{1+B_D}{M_D}\Bigr)^k\right).
+\]
+\Lang{For the height cutoff and the shifted line, integration by
+parts in \(\log y\) gives, on any fixed vertical strip,}
+{对高度截断与新积分线，在 \(\log y\) 上作分部积分，得任意固定
+竖条内的界}
+\[
+ |\widehat f_{\ell,\beta}(\sigma+it)|
+ \ll_k \min\left\{1,\left(\frac{1+B_D}{1+|t|}\right)^k\right\}.
+\]
+\Lang{Since \(M_D/(1+B_D)\gg X^{1/2000}\), for large fixed \(k\)
+the angular error above is \(O_A(X^{-A})\), and the same is true of
+the sum over zeros with \(|\Im\varrho|>M_D\). In the latter case
+use \(X^{\Re\varrho}\le X\), the unit-window zero count, and at most
+\(O(M_D)\) angular indices. On the shifted line the logarithmic
+derivative is \(O(\log(2+N\mathfrak f+|\ell|+|t|))\) by the
+functional equation and Stirling's formula. The bound for the
+Mellin transform gives an effective integral of length \(O(1+B_D)\).
+The total line integral is therefore
+\(O(X^{-1/4}M_D(1+B_D)(\log X)^C)\).
+The trivial term at \(s=0\), which can occur only when \(\ell=0\),
+is \(O(1)\). Combining these estimates gives}
+{由于 \(M_D/(1+B_D)\gg X^{1/2000}\)，取充分大的固定 \(k\)，
+前面的角度误差即为 \(O_A(X^{-A})\)，高度
+\(|\Im\varrho|>M_D\) 的零点和也是如此。
+后一估计用到 \(X^{\Re\varrho}\le X\)、单位窗零点计数，以及至多
+\(O(M_D)\) 个角度阶。在新积分线上，函数方程与 Stirling 公式给
+对数导数 \(O(\log(2+N\mathfrak f+|\ell|+|t|))\)。
+Mellin 变换的估计使有效积分范围为 \(O(1+B_D)\)，
+因而所有角度阶的竖线积分总共为
+\(O(X^{-1/4}M_D(1+B_D)(\log X)^C)\)。
+只可能在 \(\ell=0\) 时出现的 \(s=0\) 平凡项为 \(O(1)\)。
+合并这些估计，得到}
+\begin{equation}\label{eq:truncated-wave}
+ D_\chi^\Lambda(\beta)=
+   \mathbf 1_{\chi=1}\rho^{-1}V(\beta)
+     -\sum_{\substack{|\ell|\le M_D,\,|\Im\varrho|\le M_D\\
+                       L(\varrho,\chi_\ell)=0}}
+         Z_{\ell,\varrho}(\beta)+ O(X^{0.15}(\log X)^C),
+\end{equation}
+\Lang{where the sum is over the nontrivial, compatible zeros.
+Indeed \(X^{-1/4}M_D(1+B_D)\ll X^{0.1495}\).
+For fixed \(H>0\), retain in \(U_\chi\) the pole term and all the
+waves with \((1-\Re\varrho)\log X\le H\log\log X\); call the
+other waves far.}
+{其中仅对相容的非平凡零点求和。事实上
+\(X^{-1/4}M_D(1+B_D)\ll X^{0.1495}\)。
+固定 \(H>0\)，在 \(U_\chi\) 中保留极点项及所有满足
+\((1-\Re\varrho)\log X\le H\log\log X\) 的零点项，
+称其余为远零点项。}
+
+\subsection{\Lang{The square mean of the far zero terms}{远零点项的平方平均}}
+\label{sec:far-waves}
+\Lang{For one primitive \(\chi\), let \(F_\chi\) be the sum of
+the far terms, with the sign in \eqref{eq:truncated-wave}. Write
+\(\|\cdot\|_D\) for the \(L^2\) norm on \(|\beta|\le B_D/R\).
+Extend the squared norm of this finite sum to the whole plane
+and use Plancherel. Omitting the factors
+\(\rho^{-1}X^{\varrho-1}\), the functions before transformation
+are \(W(x/R)(|x|/R)^{2\varrho-2}e^{-i\ell\arg x}\).
+Their inner product is zero for distinct angular indices by
+integration in the angle. At a fixed \(\ell\), for
+\(\varrho=\sigma+i\gamma\), \(\varrho'=\sigma'+i\gamma'\),
+it is the kernel}
+{对一个本原 \(\chi\)，令 \(F_\chi\) 为
+\eqref{eq:truncated-wave} 中带有相应符号的远零点项之和。
+以 \(\|\cdot\|_D\) 表示 \(|\beta|\le B_D/R\) 上的 \(L^2\)
+范数。将该有限和的平方范数扩至全平面并用 Plancherel。
+去掉因子 \(\rho^{-1}X^{\varrho-1}\) 后，变换前的函数是
+\(W(x/R)(|x|/R)^{2\varrho-2}e^{-i\ell\arg x}\)。
+若角度阶不同，对角度积分使内积为零。
+固定 \(\ell\)，设 \(\varrho=\sigma+i\gamma\)、
+\(\varrho'=\sigma'+i\gamma'\)，其内积核为}
+\[
+ K(\varrho,\varrho')
+   =\pi X\int_{\mathbf R}
+       W(e^{u/2})^2e^{(\sigma+\sigma'-1)u}
+                         e^{i(\gamma-\gamma')u}\dd u .
+\]
+\Lang{Here \(u=\log(|x|^2/X)\), and \(W(e^{u/2})\) denotes the
+radial value of \(W\). The derivative bounds on the nonoscillating
+factor are uniform for \(0\le\sigma,\sigma'\le1\), since its support
+in \(u\) is fixed. Two integrations by parts for
+\(|\gamma-\gamma'|\ge1\), and the trivial bound otherwise, give
+\(|K(\varrho,\varrho')|\ll_W X(1+|\gamma-\gamma'|)^{-2}\).
+For each zero, use the unit-window count on the other ordinates:
+each window contains \(O(\log X)\) zeros and
+\(\sum_{j\ge0}(1+j)^{-2}<\infty\). The row sum of the absolute
+kernel is therefore \(O_W(X\log X)\).
+If \(a_\varrho=X^{\varrho-1}\), symmetry of the kernel and
+\(2|a_\varrho a_{\varrho'}|\le |a_\varrho|^2+|a_{\varrho'}|^2\)
+imply}
+{这里 \(u=\log(|x|^2/X)\)，\(W(e^{u/2})\) 表示 \(W\) 的径向值。
+由于 \(u\) 的支撑固定，非振荡因子的导数对
+\(0\le\sigma,\sigma'\le1\) 一致有界。当 \(|\gamma-\gamma'|\ge1\)
+时作两次分部积分，否则用平凡界，得到
+\(|K(\varrho,\varrho')|\ll_W X(1+|\gamma-\gamma'|)^{-2}\)。
+对每个零点，其他纵坐标的每个单位窗内有 \(O(\log X)\) 个零点，
+而 \(\sum_{j\ge0}(1+j)^{-2}<\infty\)，故核的绝对值行和为
+\(O_W(X\log X)\)。令 \(a_\varrho=X^{\varrho-1}\)，利用核的对称性及
+\(2|a_\varrho a_{\varrho'}|\le |a_\varrho|^2+|a_{\varrho'}|^2\)，得}
+\begin{equation}\label{eq:far-square}
+ \|F_\chi\|_D^2
+     \ll X\log X\sum_{\substack{\ell,\varrho\\\mathrm{far}}}
+                               X^{2(\Re\varrho-1)} .
+\end{equation}
+\Lang{The squared power of \(X^{\Re\varrho-1}\) in this bound is
+what allows the larger denominator range. For \(D\le P\) we have
+\(D^2M_D^2=DX^{2/5}\le X^{0.798}\), so that
+\((D^2M_D^2)^{5/2}\le X^{1.995}\).
+For \(\Re\varrho\ge1/2\) put
+\(j=\lfloor(1-\Re\varrho)\log X\rfloor\); the number in such a strip is
+\(\ll(\log X)^C e^{1.995(j+1)}\) by \eqref{eq:density}.
+An individual squared weight is at most \(e^{-2j}\). In the far
+range, \(j\ge H\log\log X-1\), hence summation over the strips
+gives \(O((\log X)^{C-0.005H})\).
+If \(\Re\varrho<1/2\), the total number is
+\(O(D^2M_D^2\log X)\) and the squared weight at most \(X^{-1}\);
+this contributes \(O(X^{-0.202}\log X)\).
+Thus the sum of \eqref{eq:far-square} over primitive finite
+characters has arbitrary logarithmic saving when \(H\) is large enough.}
+{这个界中出现 \(X^{\Re\varrho-1}\) 的平方，使扩大分母范围成为可能。
+对 \(D\le P\)，有 \(D^2M_D^2=DX^{2/5}\le X^{0.798}\)，
+从而 \((D^2M_D^2)^{5/2}\le X^{1.995}\)。
+对 \(\Re\varrho\ge1/2\)，令
+\(j=\lfloor(1-\Re\varrho)\log X\rfloor\)；
+由 \eqref{eq:density}，该条带内的零点数
+\(\ll(\log X)^C e^{1.995(j+1)}\)。
+单个零点的平方权至多为 \(e^{-2j}\)。
+在远零点范围内 \(j\ge H\log\log X-1\)，故对条带求和得到
+\(O((\log X)^{C-0.005H})\)。
+若 \(\Re\varrho<1/2\)，零点总数
+\(O(D^2M_D^2\log X)\)，平方权至多为 \(X^{-1}\)，
+贡献为 \(O(X^{-0.202}\log X)\)。
+因此 \(H\) 足够大时，对本原有限特征求和后的
+\eqref{eq:far-square} 具有任意次的对数节省。}
+
+\Lang{The number of near zeros is \(O_H((\log X)^{C_H})\) by
+\eqref{eq:density}. By the individual Plancherel bound each
+near wave has norm \(O(\sqrt X)\), as does the pole term.
+There are no near zeros when \(N\mathfrak f\le Y_0^2\), by the
+zero-free estimate.
+Finally, the error \(O(X^{0.15}(\log X)^C)\) in
+\eqref{eq:truncated-wave} contributes to the sum of squares by at most}
+{由 \eqref{eq:density}，近零点总数为 \(O_H((\log X)^{C_H})\)。
+每个近零点项的范数由单项 Plancherel 上估为 \(O(\sqrt X)\)，
+极点项也满足此界。由零点自由区，当 \(N\mathfrak f\le Y_0^2\)
+时没有近零点。最后，\eqref{eq:truncated-wave} 中的误差
+\(O(X^{0.15}(\log X)^C)\) 对平方和的贡献至多为}
+\[
+ O\!\left(D^2\,\frac{B_D^2}{R^2}\,X^{0.30}(\log X)^C\right)
+      \ll X^{0.097}(\log X)^C .
+\]
+\Lang{Here \(O(D^2)\) bounds the number of finite characters, and
+\(B_D^2/R^2=X^{-0.601}/D\).
+We have proved that, for every fixed \(A>0\) and sufficiently large
+fixed \(H\),}
+{这里 \(O(D^2)\) 是有限特征的个数界，而 \(B_D^2/R^2=X^{-0.601}/D\)。
+综上，对任意固定 \(A>0\)，取充分大的固定 \(H\)，有}
+\begin{equation}\label{eq:two-norms}
+ \sum_{\chi}^{*}\|D^\Lambda_\chi-U_\chi\|_D^2\ll_A X(\log X)^{-A},
+ \qquad
+ \sum_{\chi}^{*}\|U_\chi\|_D\ll_H \sqrt X(\log X)^{C_H}.
+\end{equation}
+
+\subsection{\Lang{Induced characters and a square-integrable major-arc model}
+                {诱导特征与主弧的平方可积近似}}
+
+\Lang{We pass from the sums for primitive finite characters in
+\eqref{eq:two-norms} to all the reduced centers. For \((q)=\mathfrak q\)
+write \(e_{\mathfrak q}(x)=\ee(\Re(x/q))\). On the unit group,
+define the Gauss sum and expand \(e_{\mathfrak q}(ax)\) as follows:}
+{下面把 \eqref{eq:two-norms} 的本原有限特征和转回所有既约中心。
+对 \((q)=\mathfrak q\)，记 \(e_{\mathfrak q}(x)=\ee(\Re(x/q))\)。
+在单位群上定义 Gauss 和，并将 \(e_{\mathfrak q}(ax)\) 展开为}
+\begin{align*}
+ \tau_{\mathfrak q}(\xi)
+   &=\sum_{x\in(O/\mathfrak q)^\times}\xi(x)e_{\mathfrak q}(x),\\
+ e_{\mathfrak q}(ax)
+   &=\Phi(\mathfrak q)^{-1}\sum_\xi\tau_{\mathfrak q}(\bar\xi)
+                                                 \xi(a)\xi(x).
+\end{align*}
+\Lang{If \(\xi^*\) is the primitive character inducing \(\xi\),
+define the expansion for a family \(A_\chi\) of functions by}
+{令 \(\xi^*\) 为诱导 \(\xi\) 的本原特征；对一族函数 \(A_\chi\)，
+定义变换}
+\begin{equation}\label{eq:induced-expansion}
+ \mathcal T_{\mathfrak q}A(a,\beta)=
+ \Phi(\mathfrak q)^{-1}\sum_{\xi\bmod\mathfrak q}
+       \tau_{\mathfrak q}(\bar\xi)\xi(a) A_{\xi^*}(\beta).
+\end{equation}
+\Lang{Multiplicative Parseval over \(a\) is an exact equality:}
+{对 \(a\) 作乘法 Parseval，得到等式}
+\begin{equation}\label{eq:induced-parseval}
+ \sum_{(a,q)=1}|\mathcal T_{\mathfrak q}A(a,\beta)|^2
+ =\frac1{\Phi(\mathfrak q)}\sum_{\xi\bmod\mathfrak q}
+           |\tau_{\mathfrak q}(\bar\xi)|^2|A_{\xi^*}(\beta)|^2 .
+\end{equation}
+\Lang{We recall the bound \(|\tau_{\mathfrak q}(\xi)|^2\le
+N\mathfrak f\), where \(\mathfrak f\) is the conductor of \(\xi^*\).
+It can be proved locally. For a modulus \(\mathfrak p^k\) and a conductor
+of positive exponent \(j<k\), sum first over lifts of each unit class
+modulo \(\mathfrak p^j\); the primitive additive phase on the lifts
+has sum zero. If the character has conductor exponent \(k\), then the
+Gauss sum with a nonunit additive numerator has sum zero by
+multiplicative primitivity, whereas all with unit numerator have
+the same modulus. Additive Parseval then gives squared modulus
+\(N\mathfrak p^k\). For the principal character the Gauss sum is
+\(-1\) when \(k=1\) and zero otherwise, by subtracting the
+nonunit residues from the complete additive sum. The Chinese
+remainder theorem multiplies the local absolute values and proves
+the bound for arbitrary \(\mathfrak q\).}
+{回顾 Gauss 和界 \(|\tau_{\mathfrak q}(\xi)|^2\le N\mathfrak f\)，
+其中 \(\mathfrak f\) 为 \(\xi^*\) 的导子。可逐素理想证明：
+对模 \(\mathfrak p^k\)，若导子的指数 \(j\) 满足 \(0<j<k\)，
+先对模 \(\mathfrak p^j\) 的每个单位类的提升求和，提升上的
+原始加法相位之和为零。若导子的指数为 \(k\)，加法分子非单位时，
+Gauss 和因乘法特征本原而消失；加法分子为单位时，各和模长相同。
+于是加法 Parseval 给出模平方 \(N\mathfrak p^k\)。
+对平凡特征，从完整加法和减去非单位类可知：\(k=1\) 时
+Gauss 和为 \(-1\)，否则为零。由中国剩余定理，各局部绝对值
+相乘，得到任意 \(\mathfrak q\) 的结论。}
+
+\Lang{For fixed \(\mathfrak f\mid\mathfrak q\), a given primitive
+character modulo \(\mathfrak f\) induces exactly one character modulo
+\(\mathfrak q\). Therefore the total weight of an individual squared
+norm in \eqref{eq:induced-parseval}, after integration in
+\(|\beta|\le B_D/R\) and summation over a dyadic block of \(\mathfrak q\),
+is bounded by}
+{给定 \(\mathfrak f\mid\mathfrak q\)，模 \(\mathfrak f\) 的一个本原
+特征在模 \(\mathfrak q\) 上恰诱导一个特征。因此将
+\eqref{eq:induced-parseval} 在 \(|\beta|\le B_D/R\) 上积分，
+再对一个导子块的 \(\mathfrak q\) 求和后，单项平方范数的总权
+至多为}
+\[
+ \sum_{\substack{Q\le P\\ \mathfrak f\mid\mathfrak q}}
+        \frac{N\mathfrak f}{\Phi(\mathfrak q)}
+ \ll (\log X)^C\sum_{N\mathfrak r\le P/N\mathfrak f}\frac1{N\mathfrak r}
+ \ll(\log X)^{C+1}.
+\]
+\Lang{We used \(\mathfrak q=\mathfrak f\mathfrak r\) and the bound for
+\(Q/\Phi(\mathfrak q)\). In applying this to
+\(A_\chi=D_\chi^\Lambda-U_\chi\) the entire dyadic block uses the same
+cutoff \(M_D\), so the norm of a primitive error can be factored
+out of the sum over inducing moduli. There are \(O(\log X)\) dyadic
+blocks. This proves the required saving when the sums at the
+reduced centers are expressed in primitive von Mangoldt sums.}
+{这里用 \(\mathfrak q=\mathfrak f\mathfrak r\) 及
+\(Q/\Phi(\mathfrak q)\) 的上界。将此用于
+\(A_\chi=D_\chi^\Lambda-U_\chi\) 时，同一导子块使用同一个
+\(M_D\)，故可以把本原误差的范数从诱导模求和中提出。
+总计有 \(O(\log X)\) 个导子块。这就把所需的节省从本原
+von Mangoldt 和传到既约中心。}
+
+\Lang{We next pass to prime elements. On the whole torus, replace the
+prime sum by the ideal von Mangoldt sum over its generators.
+By torus Parseval the square norm of the difference is bounded by
+the total weight of squares of the prime-power coefficients, hence by
+\(O(X^{1/2}(\log X)^C)\). On a fixed arc family of modulus \(\mathfrak q\)
+we may first remove the terms for which \((x,q)\ne1\).
+There are \(O(1)\) powers of each \(\mathfrak p\mid\mathfrak q\)
+on the annulus \(X/16<|x|^2<X\), so the removal is pointwise
+\(O(\sum_{\mathfrak p\mid\mathfrak q}\log N\mathfrak p)
+=O(\log(2Q))\).
+The remaining sum can be expanded by \eqref{eq:induced-expansion}
+with the imprimitive von Mangoldt coefficients as initially given.
+Restoring their primitive versions can reintroduce only powers
+of these same primes, at most \(O(\log(2Q))\) per character.
+By \eqref{eq:induced-parseval} the square error over the reduced
+numerators for this restoration is at most \(O(Q\log^2(2Q))\).
+Integrating over disks of area \(O(X^{399/1000-1}/Q)\)
+and summing over \(Q\le P\) bounds this last error by
+\(O(X^{-0.203}\log^2 X)\). The earlier removal of nonunit terms
+costs at most a power of \(\log X\) after integration over
+the disjoint disks. These errors are all smaller than the desired
+square-norm bound.}
+{再转到素元。先在全环面将素元和换成对生成元求和的理想
+von Mangoldt 和。由环面 Parseval，两者之差的平方范数至多为
+素幂系数的平方权之和，因而为 \(O(X^{1/2}(\log X)^C)\)。
+对固定模 \(\mathfrak q\) 的弧族，先去掉 \((x,q)\ne1\) 的项。
+环带 \(X/16<|x|^2<X\) 中，每个 \(\mathfrak p\mid\mathfrak q\)
+仅有 \(O(1)\) 个幂次，故删去的量逐点为
+\(O(\sum_{\mathfrak p\mid\mathfrak q}\log N\mathfrak p)
+=O(\log(2Q))\)。
+剩余和可按 \eqref{eq:induced-expansion} 展开，最初使用非本原的
+von Mangoldt 系数。将其还原成本原版本，只可能重新加入这些素理想
+的幂，每个特征的代价至多 \(O(\log(2Q))\)。
+由 \eqref{eq:induced-parseval}，还原在既约分子上的平方误差至多为
+\(O(Q\log^2(2Q))\)。对面积为 \(O(X^{399/1000-1}/Q)\) 的圆盘
+积分并对 \(Q\le P\) 求和，该误差总计为 \(O(X^{-0.203}\log^2 X)\)。
+此前删去非单位项的误差在不交圆盘上积分后至多是对数幂。
+这些误差均小于所需的平方范数上界。}
+
+\Lang{In summary, for \(\gamma=a/q\) in the block of size \(D\) define
+\(S_U(\gamma+\beta)=\mathcal T_{\mathfrak q}U(a,\beta)\).
+The preceding estimates give
+\(\int_\M|S-S_U|^2\ll_A X(\log X)^{-A}\) for any given \(A\),
+after the choice of \(H\). Globally \(\int_{\T_O}|S|^2\ll X\log^2 X\)
+by torus Parseval and the lattice bound, so
+\(\|S_U\|_{L^2(\M)}\ll \sqrt X\log X\) as well. Cauchy--Schwarz
+now gives}
+{综上，对大小为 \(D\) 的导子块中的 \(\gamma=a/q\)，定义
+\(S_U(\gamma+\beta)=\mathcal T_{\mathfrak q}U(a,\beta)\)。
+对任意给定 \(A\)，选好 \(H\) 后，上述估计给
+\(\int_\M|S-S_U|^2\ll_A X(\log X)^{-A}\)。
+由环面 Parseval 与格点界，全局上
+\(\int_{\T_O}|S|^2\ll X\log^2 X\)，故
+\(\|S_U\|_{L^2(\M)}\ll\sqrt X\log X\) 也成立。再用
+Cauchy--Schwarz 得}
+\begin{equation}\label{eq:replacement}
+ \int_\M\bigl|\,|S|^2-|S_U|^2\,\bigr|\dd\alpha=o(X).
+\end{equation}
+\Lang{In particular this replacement is valid against every weight
+of bounded modulus, with the same error.}
+{因此对任何模长有界的权作积分时，这一替换均成立，误差相同。}
+
+\subsection{\Lang{Three ranges of conductors}{三类导子}}
+\Lang{Write \(\mathfrak q=(\vp)^e\mathfrak q_o\), \(\mathfrak q_o\) odd,
+and split the arcs according to the following conditions:}
+{写 \(\mathfrak q=(\vp)^e\mathfrak q_o\)，其中 \(\mathfrak q_o\) 为奇理想，
+并按以下条件将主弧分成三部分：}
+\[
+ \M_0:\ 2^e,N\mathfrak q_o\le Y_0,\qquad
+ \M_2:\ 2^e>Y_0,\qquad
+ \M_o:\ 2^e\le Y_0<N\mathfrak q_o .
+\]
+\Lang{On \(\M_0\), \(Q\le Y_0^2\), so every inducing primitive character
+has conductor norm at most \(Y_0^2\). There are no near zeros for
+these characters. The retained term is the pole alone, hence
+\(S_U=S^*\). Also \(\M_0\) contains all reduced arcs with \(Q\le Y_0\).
+The smallest scaled disk radius tends to infinity by a power of \(X\);
+indeed \(X^{399/2000}/\sqrt{P}\ge X^{1/2000}\).
+The Ramanujan expansion of Section~\ref{sec:six} and
+\eqref{eq:ss-tail} therefore prove \eqref{eq:major-h} with
+\(\M_0\) in place of \(\M\). In the quadratic moment we only
+use the off-diagonal part of this major coefficient. The
+diagonal part \(\int_{\M_0}|S|^2/L\) is nonnegative and can be
+discarded on subtraction. Expanding the full-torus moment as
+in Section~\ref{sec:six}, and using Lemma~\ref{lem:sieve} and
+\eqref{eq:romanov}, thus gives}
+{在 \(\M_0\) 上，\(Q\le Y_0^2\)，故所有诱导本原特征的导子范数
+至多为 \(Y_0^2\)，没有近零点。只保留极点项，因而 \(S_U=S^*\)。
+另一方面，\(\M_0\) 包含全部 \(Q\le Y_0\) 的既约弧；
+最小的尺度化半径也以 \(X\) 的正幂增长，因为
+\(X^{399/2000}/\sqrt{P}\ge X^{1/2000}\)。
+所以由第~\ref{sec:six} 节的 Ramanujan 展开及
+\eqref{eq:ss-tail}，以 \(\M_0\) 取代 \(\M\) 后
+\eqref{eq:major-h} 仍成立。在二阶矩中只需该主弧系数的
+非对角部分；对角部分 \(\int_{\M_0}|S|^2/L\) 非负，
+在扣减时可略去。按第~\ref{sec:six} 节展开全环面二阶矩，
+再用引理~\ref{lem:sieve} 和 \eqref{eq:romanov}，得到}
+\begin{equation}\label{eq:moment7}
+ \int_{\T_O\setminus\M_0}|S|^2|w|^2\dd\alpha
+ \le 2C_0 I\left(3\RRom+\frac{\rho\log2}{2C_0}+o(1)\right).
+\end{equation}
+
+\Lang{For the other ranges expand \(|S_U|^2\) into pairs of induced
+characters using \eqref{eq:induced-expansion}. If their primitive
+conductors are \(\mathfrak f_1,\mathfrak f_2\), their coefficient
+for a single numerator is bounded by
+\(\sqrt{N\mathfrak f_1N\mathfrak f_2}/\Phi(\mathfrak q)^2\).
+Taking Cauchy--Schwarz in \(\beta\) leaves the product
+\(\|U_{\chi_1}\|_D\|U_{\chi_2}\|_D\) for a given pair.
+The unrestricted coefficient sum for that pair is at most}
+{对其他两块，用 \eqref{eq:induced-expansion} 将 \(|S_U|^2\)
+展开成诱导特征对。若它们的本原导子为 \(\mathfrak f_1,\mathfrak f_2\)，
+则单个分子的系数至多为
+\(\sqrt{N\mathfrak f_1N\mathfrak f_2}/\Phi(\mathfrak q)^2\)。
+对 \(\beta\) 作 Cauchy--Schwarz，每个固定的特征对留下
+\(\|U_{\chi_1}\|_D\|U_{\chi_2}\|_D\)。对该特征对，
+不加额外权的系数和至多为}
+\begin{equation}\label{eq:pair-coefficients}
+ \sum_{[\mathfrak f_1,\mathfrak f_2]\mid\mathfrak q,\ Q\le P}
+  \frac{Q\sqrt{N\mathfrak f_1N\mathfrak f_2}}{\Phi(\mathfrak q)^2}
+   \ll(\log X)^C .
+\end{equation}
+\Lang{Indeed \(N[\mathfrak f_1,\mathfrak f_2]\ge
+\sqrt{N\mathfrak f_1N\mathfrak f_2}\); after using the
+totient bound the remaining sum is harmonic in
+\(\mathfrak q/[\mathfrak f_1,\mathfrak f_2]\).
+By \eqref{eq:two-norms}, without an additional saving
+the square-integral estimates from \eqref{eq:pair-coefficients}
+would still have a logarithmic loss. The two ranges are handled
+by different cancellations, described below.}
+{事实上，
+\(N[\mathfrak f_1,\mathfrak f_2]\ge\sqrt{N\mathfrak f_1N\mathfrak f_2}\)；
+使用欧拉函数下界后，余下的和是对
+\(\mathfrak q/[\mathfrak f_1,\mathfrak f_2]\) 的理想倒数和。
+由 \eqref{eq:two-norms} 可知，若不进一步节省，单用
+\eqref{eq:pair-coefficients} 仍有对数损失。下面分别处理
+大二素因子弧与大奇导子弧。}
+
+\paragraph{\Lang{Large powers of the ramified prime.}{含高次分歧素理想的导子。}}
+\Lang{On \(\M_2\) expand \(w^k\), \(k=5,7\), before summing the
+centers in the representation coefficient. For every tuple let
+\(h=z-\sum_i\vp^{j_i}\). The local factor of the center sum at \(\vp\)
+has the form}
+{在 \(\M_2\) 上，对表示系数先展开 \(w^k\)（\(k=5,7\)），
+然后对中心求和。对每个指数元组令 \(h=z-\sum_i\vp^{j_i}\)。
+中心和在 \(\vp\) 处的局部因子形如}
+\[
+ \sum_{a_2\in(O/(\vp)^e)^\times}
+   (\xi_2\overline{\xi'_2})(a_2)\,
+   \ee\left(-\Re\frac{u a_2 h}{\vp^e}\right),
+   \qquad (u,\vp)=1.
+\]
+\Lang{The unit \(u\) comes from the Chinese remainder decomposition of
+the additive character. Since \(b=v_\vp(h)\) is fixed, for large \(X\)
+the additive phase has exact conductor \((\vp)^{e-b}\).
+The kernel of reduction from the unit group of \((\vp)^e\) to that
+of \((\vp)^{e-b}\) has size \(2^b\). If the product character
+is nontrivial on it, its sum over each fiber vanishes. Otherwise the
+local sum is \(2^b\) times a Gauss sum with primitive additive phase
+modulo \((\vp)^{e-b}\); its modulus is at most \(2^{(e-b)/2}\).
+Thus the combined local bound is \(O_z(2^{e/2})\), rather than \(2^e\).
+On the odd part sum trivially. In \eqref{eq:pair-coefficients}
+this gives a factor \(O_z(2^{-e/2})\le O_z(Y_0^{-1/2})\).
+The weight \(L^{-k}\) in the expansion cancels the number of tuples,
+since the bound is uniform in the tuple.
+The exponential factor \(Y_0^{-1/2}\) beats the logarithmic factors
+in \eqref{eq:two-norms} and the number of blocks. It follows that
+the signed integral over the entire \(\M_2\), for each power
+\(k=5,7\), is \(o(X)\). This estimate concerns the integral with
+its target phase; no restriction to an exceptional set is made here.}
+{单位 \(u\) 来自加法特征的中国剩余分解。由于 \(b=v_\vp(h)\) 固定，
+在充分大的 \(X\) 下，加法相位的导子恰为 \((\vp)^{e-b}\)。
+模 \((\vp)^e\) 的单位群约化到模 \((\vp)^{e-b}\) 时，核的大小为 \(2^b\)。
+若乘积特征在核上非平凡，则每个纤维的和为零。
+否则局部和是 \(2^b\) 乘模 \((\vp)^{e-b}\) 的原始加法相位 Gauss 和，
+后者模长至多为 \(2^{(e-b)/2}\)。
+因此局部界为 \(O_z(2^{e/2})\)，代替平凡的 \(2^e\)。
+奇数部分取平凡界。由此在 \eqref{eq:pair-coefficients} 中
+节省因子 \(O_z(2^{-e/2})\le O_z(Y_0^{-1/2})\)。
+由于估计对指数元组一致，展开时的权 \(L^{-k}\) 恰抵消元组数。
+\(Y_0^{-1/2}\) 的节省压过 \eqref{eq:two-norms} 与导子分块的
+对数因子，故 \(k=5,7\) 在整个 \(\M_2\) 上带目标相位的
+积分均为 \(o(X)\)。这里估计的是整个弧族的积分。}
+
+\paragraph{\Lang{Large odd parts of the conductor.}{奇部分较大的导子。}}
+
+\Lang{On \(\M_o\), for any fixed \(r\ge1\) and \(\beta\),}
+{对 \(\M_o\) 上任意固定的 \(r\ge1\) 及 \(\beta\)，有}
+\begin{equation}\label{eq:mod-moment}
+ \frac1Q\sum_{\gamma\bmod\mathfrak q}|w(\gamma+\beta)|^{2r}
+      \ll_r\min(L,1+\log N\mathfrak q_o)^{-r}.
+\end{equation}
+\Lang{In \eqref{eq:mod-moment} the average is over all numerators.
+To prove it, divide the exponents into blocks of length \(J_1\)
+comparable to \(\min(L,1+\log N\mathfrak q_o)\), choosing
+\(J_1\le\log_2 N\mathfrak q_o-O_r(1)\).
+The last block may be shorter, and for bounded \(N\mathfrak q_o\)
+the estimate follows directly from \(|w|\le1\).
+For one block, expand the \(2r\)-th moment and use additive
+orthogonality modulo \(\mathfrak q\). Only tuples for which
+the difference of the two \(r\)-term sums is divisible by
+\(\mathfrak q\) survive. We may keep just the congruence modulo
+\(\mathfrak q_o\) and bound the factor from \(\beta\) by \(1\).
+After cancelling the initial power in the block, which is a unit
+modulo \(\mathfrak q_o\), the difference has modulus at most
+\(2r\,2^{J_1/2}<\sqrt{N\mathfrak q_o}\). A nonzero multiple
+of \(\mathfrak q_o\) cannot be that small, so the congruence is an
+equality.}
+{\eqref{eq:mod-moment} 对所有分子取平均。为证明该式，
+将指数分为长度 \(J_1\) 与 \(\min(L,1+\log N\mathfrak q_o)\)
+同阶的块，且取 \(J_1\le\log_2 N\mathfrak q_o-O_r(1)\)。
+最后一块可更短，而 \(N\mathfrak q_o\) 有界时直接用 \(|w|\le1\)。
+展开一个块的 \(2r\) 阶矩，再用模 \(\mathfrak q\) 的
+加法正交性，只留下两个 \(r\) 项和之差能被 \(\mathfrak q\)
+整除的元组。可只保留模 \(\mathfrak q_o\) 的同余，并将来自
+\(\beta\) 的因子按 \(1\) 上估。约去块内初始幂（它模
+\(\mathfrak q_o\) 可逆）后，差值的模长至多为
+\(2r\,2^{J_1/2}<\sqrt{N\mathfrak q_o}\)。
+非零的 \(\mathfrak q_o\) 倍数不可能如此小，故同余变为等式。}
+
+\Lang{Here is the required count of equalities. For any fixed nonzero
+coefficients \(a_1,\ldots,a_s\), in a solution of
+\(\sum_\nu a_\nu\vp^{j_\nu}=0\) the term of largest modulus is
+at most \(s-1\) times the second largest. The possibilities
+for the difference of their exponents thus lie in a bounded set
+depending only on the coefficients and \(s\). There are finitely many
+choices of the two indices and their difference. Combining them
+now either gives one term with a fixed new coefficient, or gives
+zero and removes both terms. In the first case induction on \(s\)
+gives \(O(J_1^{\lfloor(s-1)/2\rfloor})\) choices; in the second,
+an extra free exponent gives
+\(O(J_1\cdot J_1^{\lfloor(s-2)/2\rfloor})\).
+The zero- and one-term cases start the induction. Taking \(s=2r\)
+gives \(O_r(J_1^r)\) equalities for each block. Its unnormalized
+\(L^{2r}\) norm is therefore \(O_r(J_1^{1/2})\). Summing these norms
+over the \(O(1+L/J_1)\) blocks by the triangle inequality and
+dividing by \(L\) proves \eqref{eq:mod-moment}.}
+{等式的计数如下。对固定的非零系数 \(a_1,\ldots,a_s\)，
+在 \(\sum_\nu a_\nu\vp^{j_\nu}=0\) 的任意解中，模长最大的一项
+不超过次大项的 \(s-1\) 倍。故这两项的指数差落在仅依赖于
+系数及 \(s\) 的有界集合中。两项的指标及指数差只有有限种选法。
+合并后或得到一个具有固定新系数的项，或两项相消。
+前者由对 \(s\) 的归纳给出 \(O(J_1^{\lfloor(s-1)/2\rfloor})\)
+种选法；后者多一个自由指数，给出
+\(O(J_1\cdot J_1^{\lfloor(s-2)/2\rfloor})\) 种。零项和一项的
+情形给出归纳起点。取 \(s=2r\)，每块的等式数为 \(O_r(J_1^r)\)，
+故其未归一化的 \(L^{2r}\) 范数为 \(O_r(J_1^{1/2})\)。
+用三角不等式对 \(O(1+L/J_1)\) 个块的范数求和，再除以 \(L\)，
+得到 \eqref{eq:mod-moment}。}
+
+\Lang{Now let \(E\subseteq\{|w|>1/2\}\).
+Use \(\mathbf1_E\le(2|w|)^{2r}\) in the sum over centers
+of \eqref{eq:pair-coefficients}. The extra average in
+\eqref{eq:mod-moment} saves \((\log X)^{-3r/4}\) since
+\(N\mathfrak q_o>Y_0\). The bound is uniform in \(\beta\);
+we can consequently use the same Cauchy--Schwarz estimate for the
+remaining \(\beta\)-integrals. The near-character norm sums in
+\eqref{eq:two-norms} and the number of blocks cost only fixed powers
+of \(\log X\), so a sufficiently large fixed \(r\) gives
+\(\int_{\M_o\cap E}|S_U|^2=o(X)\).
+By \eqref{eq:replacement} the same holds for \(S\).}
+{现在令 \(E\subseteq\{|w|>1/2\}\)。在
+\eqref{eq:pair-coefficients} 的中心求和中用
+\(\mathbf1_E\le(2|w|)^{2r}\)。因 \(N\mathfrak q_o>Y_0\)，
+\eqref{eq:mod-moment} 多给出 \((\log X)^{-3r/4}\) 的节省。
+该界关于 \(\beta\) 一致，因此余下的 \(\beta\) 积分仍用同一
+Cauchy--Schwarz 估计。\eqref{eq:two-norms} 中近零点特征的
+范数和以及分块数只带固定次对数幂，故取足够大的固定 \(r\)，
+得到 \(\int_{\M_o\cap E}|S_U|^2=o(X)\)。
+再用 \eqref{eq:replacement}，对 \(S\) 也成立。}

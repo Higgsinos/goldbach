@@ -1,0 +1,649 @@
+\section{\Lang{Introduction}{引言}}
+
+\Lang{Let \(\vp=1+i\). We call \(z\in\Z[i]\) even when \(\vp\mid z\).
+Prime elements are taken with all their unit associates, and repeated
+exponents are allowed.}
+{记 \(\vp=1+i\)。若 \(\vp\mid z\)，则称 \(z\in\Z[i]\) 为偶元。
+素元取全部单位伴随元，幂指数允许重复。}
+
+\begin{theorem}\label{thm:seven}
+\Lang{Assume the Riemann hypothesis for the Dirichlet \(L\)-functions
+over \(\Q\). Every even Gaussian integer is a sum of two Gaussian prime
+elements and at most seven positive powers of \(\vp\).}
+{假设 \(\Q\) 上的 Dirichlet \(L\) 函数满足黎曼假设。
+每个偶高斯整数都是两个高斯素元与至多七个 \(\vp\) 的正整数次幂之和。}
+\end{theorem}
+
+\begin{theorem}\label{thm:six}
+\Lang{Assume GRH for the unitary Hecke \(L\)-functions of \(\Q(i)\),
+including those of nonzero angular type. Every even Gaussian integer
+is a sum of two Gaussian prime elements and exactly six positive
+powers of \(\vp\).}
+{假设 \(\Q(i)\) 的酉 Hecke \(L\) 函数满足 GRH，包括非零角度型。
+每个偶高斯整数都是两个高斯素元与恰好六个 \(\vp\) 的正整数次幂之和。}
+\end{theorem}
+
+\Lang{The third result, Theorem~\ref{thm:quadratic}, concerns a fixed
+imaginary quadratic field \(F=\Q(\sqrt{-d})\). Under Hecke GRH we give
+an explicit \(K_F\) for the base \(2\sqrt{-d}\) and for every target lying
+in all prime ideals of norm two. Its proof in Section~\ref{sec:quadratic}
+uses two lacunary sequences whose torus coordinates are independent.
+It does not use the six- or seven-power estimates.}
+{第三项结果（定理~\ref{thm:quadratic}）适用于任意固定虚二次域
+\(F=\Q(\sqrt{-d})\)。在 Hecke GRH 下，以 \(2\sqrt{-d}\) 为底，
+对落在所有范数为二的素理想中的目标给出显式 \(K_F\)。
+第~\ref{sec:quadratic} 节用环面坐标相互独立的两列幂证明这一结论，
+不依赖高斯域的六幂或七幂估计。}
+
+\Lang{In Linnik's rational-integer problem the sparse summands are powers of
+\(2\). The natural analogue in \(\Z[i]\) uses powers of the ramified prime
+\(\vp=1+i\): every such power is even, and the sum of two primes coprime
+to \(\vp\) is even. The Romanov problem for one prime and one power has
+been studied in number fields by Madritsch--Planitzer \cite{MP}.
+For two primes, the second moment of the power sum brings in a different
+local weight, namely \((N\mathfrak p-2)^{-1}\) at each odd prime ideal.
+To retain that weight with its constant, we sieve the translate of one
+prime, rather than sieve both primes in the lattice at once.
+This is the Gaussian counterpart of the prime-pair estimates used in
+the rational problem \cite{HBP,PR}.}
+{在有理整数上的 Linnik 问题中，稀疏加数是 \(2\) 的正整数次幂。
+在 \(\Z[i]\) 中，自然的底数是分歧素元 \(\vp=1+i\)：它的正次幂都是
+偶元，两个与 \(\vp\) 互素的素元之和也必为偶元。
+Madritsch--Planitzer \cite{MP} 研究了数域中由一个素元与一个幂构成
+的 Romanov 问题。对于两个素元，幂和的二阶矩引入不同的局部权：
+每个奇素理想处的因子为 \((N\mathfrak p-2)^{-1}\)。
+为保留这一局部权及相应常数，我们在已确定一个素元的序列上筛其平移，
+从而使用有理整数版素数对估计 \cite{HBP,PR} 在这里的相应形式。}
+
+\Lang{The proof with six powers uses the angular Hecke hypothesis to
+approximate the prime sum on the whole set of major arcs and to
+subtract its diagonal contribution from the second moment. Under
+Dirichlet RH we proceed differently. An explicit formula is needed for
+Hecke characters, but its zero waves can be averaged in square norm:
+planar Plancherel separates angular modes, the Mellin oscillations give
+a summable kernel in the difference of the zero heights, and
+multiplicative Parseval controls the multiplicity with which a
+primitive character is induced to larger moduli. The resulting major
+arcs reach conductor norm \(X^{199/500}\). Dirichlet RH is used to
+exclude a possible exceptional real zero, not to put angular zeros
+on the critical line.}
+{六幂证明借助角度型 Hecke 假设，在整组主弧上逼近素元和，并从
+二阶矩中扣除主弧的对角贡献。仅假设 Dirichlet RH 时，处理方式有所不同。
+显式公式仍涉及 Hecke 特征，但可以对其零点项取平方平均：
+平面 Plancherel 将不同角度阶分离，Mellin 振荡使内积核随零点高度差
+可和，乘法 Parseval 则控制同一个本原特征在较大模上的诱导重数。
+由此，主弧的导子范数可取到 \(X^{199/500}\)。
+Dirichlet RH 用于排除可能的例外实零点；对角度型零点使用的是零密度估计。}
+
+\Lang{The last step of the seven-power proof keeps the complex phase of
+the normalized sum \(w\). Instead of estimating \(|w|^7\) alone, we
+compare the representation coefficients with seven and five powers,
+using \(w^7-(7/25)w^5\). The use of a signed count is suggested by
+Li--Liu \cite{LL}. The directional bounds for this particular
+base, and the local convolutions for the signed main term, give
+a strictly positive gap. The finite certificates are described in
+Appendix~\ref{app:certificates}. Appendix~\ref{app:density} proves
+the version of the density estimate for the family of Hecke characters
+used here.}
+{七幂证明的最后一步保留归一化幂和 \(w\) 的复相位。我们比较七幂与
+五幂表示系数，以 \(w^7-(7/25)w^5\) 取代只估计 \(|w|^7\)。
+有符号计数的做法来自 Li--Liu \cite{LL} 的启发。底数 \(1+i\) 的定向界
+和有符号主项的局部卷积共同给出严格的正余量。
+附录~\ref{app:certificates} 说明有限核验，
+附录~\ref{app:density} 推导适用于本文 Hecke 特征族的零密度界。}
+
+\section{\Lang{Fourier reduction and common arithmetic}{傅里叶归约与公共算术估计}}
+\label{sec:arithmetic}
+
+\subsection{\Lang{Fourier conventions and local factors}{傅里叶记号与局部因子}}
+\Lang{Write \(O=\Z[i]\), \(N(x)=|x|^2\), \(X=R^2\), and
+\(\rho=\operatorname*{Res}_{s=1}\zeta_{\Q(i)}(s)=\pi/4\).
+Use probability Haar measure on \(\T_O=\C/O\) with pairing
+\(\ee(\Re(\alpha x))\), where \(\ee(t)=\exp(2\pi it)\).
+Fix a radial smooth weight \(0\le W\le1\), supported on \(1/4<|x|<1\)
+and equal to 1 on \(1/2\le|x|\le3/4\). Set}
+{令 \(O=\Z[i]\)、\(N(x)=|x|^2\)、\(X=R^2\)，并记
+\(\rho=\operatorname*{Res}_{s=1}\zeta_{\Q(i)}(s)=\pi/4\)。
+在 \(\T_O=\C/O\) 上取概率 Haar 测度，配对为
+\(\ee(\Re(\alpha x))\)，其中 \(\ee(t)=\exp(2\pi it)\)。
+固定径向光滑权 \(0\le W\le1\)，支撑于 \(1/4<|x|<1\)，
+在 \(1/2\le|x|\le3/4\) 上为 1。设}
+\begin{align*}
+  S(\alpha)&=\sum_{\pi} a_R(\pi)\ee(\Re(\alpha\pi)),
+    & a_R(\pi)&=\log N(\pi)W(\pi/R),\\
+  V(\beta)&=\int_\C W(x/R)\ee(\Re(\beta x))\dd^2x,
+    & J(y)&=\int_\C W(x)W(x-y)\dd^2x,\\
+  L&=\left\lfloor\log_2 X-\sqrt{\log X}\right\rfloor,
+    & I&=\rho^{-2}XJ(0),\\
+  G(\alpha)&=\sum_{b<j\le b+L}\ee(\Re(\alpha\vp^j)),
+    & w(\alpha)&=G(\alpha)/L .
+\end{align*}
+\Lang{Here \(b\ge0\) is fixed as \(X\to\infty\). In the seven-power proof take
+\(b=v_\vp(z)\) for \(z\ne0\); then every shift
+\(h=z-\sum_i\vp^{j_i}\) has \(v_\vp(h)=b\). In the six-power proof take \(b=0\).
+Indeed, dividing \(h\) by \(\vp^b\) leaves the nonzero class of
+\(z/\vp^b\) modulo \(\vp\). Moreover, for fixed \(k,b,z\),}
+{这里 \(b\ge0\) 在 \(X\to\infty\) 时固定。七幂证明对 \(z\ne0\)
+取 \(b=v_\vp(z)\)；于是每个平移 \(h=z-\sum_i\vp^{j_i}\) 都满足
+\(v_\vp(h)=b\)。六幂证明取 \(b=0\)。
+事实上，除以 \(\vp^b\) 后，各幂项都模 \(\vp\) 消失，而
+\(z/\vp^b\) 的剩余类非零。此外，当 \(k,b,z\) 固定时，}
+\[
+ \left|\sum_{i=1}^k\vp^{j_i}\right|
+   \le k2^{(b+L)/2}
+   \ll_{k,b} R\exp\left(-\frac{\log 2}{2}\sqrt{\log X}\right).
+\]
+\Lang{The shifts are therefore \(o(R)\), uniformly in the exponents.
+Whenever a shift vanishes, one can use two opposite prime elements.
+If \(\alpha=u+iv\) and \(x=m+in\in O\), then
+\(\Re(\alpha x)=um-vn\), so that integration in \(u\) and \(v\) over
+\([0,1)^2\) gives}
+{因此平移关于所选指数一致为 \(o(R)\)。若某个平移为零，
+可取两个互为相反数的素元。设 \(\alpha=u+iv\)、\(x=m+in\in O\)，
+则 \(\Re(\alpha x)=um-vn\)，故在 \([0,1)^2\) 上逐坐标积分得到}
+\[
+ \int_{\T_O}\ee(\Re(\alpha x))\dd\alpha=\mathbf 1_{x=0}.
+\]
+\Lang{Expanding \(|S|^2\), the prime contribution has phase
+\(\ee(\Re(\alpha(\pi-\pi')))\). Since \(-\pi'\) is also a Gaussian prime
+with the same weight, the integral}
+{展开 \(|S|^2\)，素元对贡献的相位为
+\(\ee(\Re(\alpha(\pi-\pi')))\)。由于 \(-\pi'\) 也是高斯素元，
+且权值相同，积分}
+\begin{equation}\label{eq:count}
+   C_k(z)=\int_{\T_O}|S(\alpha)|^2 w(\alpha)^k
+             \ee(-\Re(\alpha z))\dd\alpha
+\end{equation}
+\Lang{is exactly \(L^{-k}\) times the weighted number of representations.
+In particular \(C_5(z)\ge0\), a fact needed when a signed count is used.}
+{恰等于加权表示数乘 \(L^{-k}\)。特别地，\(C_5(z)\ge0\)，
+这一点将在有符号计数中用到。}
+
+\Lang{Write \(\Phi(\mathfrak q)=|(O/\mathfrak q)^\times|\) and \(Q=N\mathfrak q\).
+The ideal \(O\) itself has norm and totient \(1\). A reduced fraction
+\(\gamma=a/q\bmod O\) defines an additive character of exact conductor
+\((q)=\mathfrak q\), and its \(\Phi(\mathfrak q)\) possible numerators are
+the units modulo \(\mathfrak q\). To see the exactness, the character
+\(\ee(\Re(ar/q))\) is trivial for all \(r\in(d)\) if and only if \(ad/q\in O\),
+by pairing with \(1,i\); since \((a,q)=1\), this is equivalent to \(q\mid d\).
+The associated Ramanujan sum is therefore}
+{记 \(\Phi(\mathfrak q)=|(O/\mathfrak q)^\times|\)、\(Q=N\mathfrak q\)，
+单位理想的范数与欧拉函数均取 \(1\)。既约分数 \(\gamma=a/q\bmod O\)
+的加法导子恰为 \((q)=\mathfrak q\)，其分子可取模 \(\mathfrak q\) 的
+全部 \(\Phi(\mathfrak q)\) 个单位类。事实上，
+\(\ee(\Re(ar/q))\) 在 \((d)\) 的所有 \(r\) 上为平凡特征，
+等价于 \(ad/q\in O\)（分别与 \(1,i\) 配对）；
+由于 \((a,q)=1\)，这又等价于 \(q\mid d\)。
+对应的 Ramanujan 和为}
+\begin{equation}\label{eq:ramanujan-definition}
+ c_{\mathfrak q}(h)
+   =\sum_{a\in(O/\mathfrak q)^\times}\ee\bigl(-\Re(ah/q)\bigr).
+\end{equation}
+\Lang{For a prime ideal \(\mathfrak p\), summing over the whole residue
+field and removing the zero class gives \(c_{\mathfrak p}(h)=Q-1\)
+if \(\mathfrak p\mid h\) and \(-1\) otherwise. In a squarefree modulus,
+the Chinese remainder theorem splits the phase into such local sums.
+The multiplier in each local phase is a unit and can be absorbed by
+permuting the numerators. Consequently the local factor in the singular
+series is}
+{对素理想 \(\mathfrak p\)，先对整个剩余域求加法和，再减去零类，
+得到 \(c_{\mathfrak p}(h)=Q-1\)（\(\mathfrak p\mid h\)）或
+\(-1\)（\(\mathfrak p\nmid h\)）。对平方自由模，中国剩余定理把相位分
+为局部和；每个局部相位的额外因子是单位，可通过置换分子消去。
+因此奇异级数的局部因子为}
+\begin{equation}\label{eq:singular-local}
+ 1+\frac{c_{\mathfrak p}(h)}{(Q-1)^2}
+   =\frac{Q\bigl(Q-\#\{0,h\bmod\mathfrak p\}\bigr)}{(Q-1)^2}.
+\end{equation}
+\Lang{The right-hand side is the density for two local units summing to
+\(h\), normalized by the product of their individual unit densities.
+For \((\vp)\) it is \(2\mathbf 1_{\vp\mid h}\). For odd primes, changing
+from a nondivisor to a divisor of \(h\) multiplies the factor by
+\((Q-1)/(Q-2)=1+1/(Q-2)\). Thus for nonzero even \(h\),}
+{右端是两个局部单位之和等于 \(h\) 的密度，以两个单位密度的乘积归一化。
+在 \((\vp)\) 处，它等于 \(2\mathbf 1_{\vp\mid h}\)；
+奇素理想从不整除 \(h\) 变为整除 \(h\) 时，局部因子的比值为
+\((Q-1)/(Q-2)=1+1/(Q-2)\)。由此，对非零偶元 \(h\) 有}
+\begin{gather}
+ \SSer(h)=\sum_{\mathfrak q}
+   \frac{\mu(\mathfrak q)^2 c_{\mathfrak q}(h)}{\Phi(\mathfrak q)^2}
+ =2C_0\sum_{\mathfrak d\mid(h)}g(\mathfrak d),\label{eq:ss}\\
+ C_0=\prod_{\mathfrak p\ne(\vp)}
+      \left(1-\frac1{(N\mathfrak p-1)^2}\right)>\frac45,\qquad
+ g(\mathfrak d)=\prod_{\mathfrak p\mid\mathfrak d}(N\mathfrak p-2)^{-1}
+ \quad(\mathfrak d\ \text{\Lang{odd squarefree}{奇平方自由}}).
+\end{gather}
+\Lang{Elsewhere \(g=0\). For the bound on \(C_0\), keep
+the norms \(5,5,9\); the remaining split-prime deficits total at most
+\(\frac18\sum_{m\ge3}m^{-2}\le1/18\), and the inert deficits at most
+\(2\sum_{n\ge7}n^{-4}\le1/324\). The inequality for products
+\(\prod(1-a_j)\ge1-\sum a_j\), followed by multiplication by
+\((15/16)^2(63/64)\), gives \(C_0>4/5\).}
+{其他理想的 \(g\) 取零。为验证 \(C_0\) 的下界，先取出范数
+\(5,5,9\) 的因子；其余分裂素理想的缺额和至多
+\(\frac18\sum_{m\ge3}m^{-2}\le1/18\)，惰性素理想的缺额和至多
+\(2\sum_{n\ge7}n^{-4}\le1/324\)。应用
+\(\prod(1-a_j)\ge1-\sum a_j\)，再乘上
+\((15/16)^2(63/64)\)，即得 \(C_0>4/5\)。}
+
+\subsection{\Lang{Truncation of the singular series}{奇异级数的截断}}
+\label{sec:ss-tail}
+\Lang{The two proofs use major arcs of different sizes, but need the
+same uniform tail bound. For \(0<|h|\le R\) let
+\(Y_0=\exp((\log X)^{3/4})\). In the sum of absolute values in
+\eqref{eq:ss} insert \(Q^{1/4}\), and use multiplicativity to expand
+the weighted sum into an Euler product. The logarithm of the product
+is bounded by}
+{两种证明使用不同宽度的主弧，却都需要同一个一致的尾项估计。
+设 \(0<|h|\le R\)，并取 \(Y_0=\exp((\log X)^{3/4})\)。
+在 \eqref{eq:ss} 的绝对和中插入 \(Q^{1/4}\)，利用乘法性写成
+Euler 乘积。该乘积的对数不超过}
+\[
+ O\!\left(1+\sum_{\mathfrak p\nmid h}(N\mathfrak p)^{-7/4}
+            +\sum_{\mathfrak p\mid h}(N\mathfrak p)^{-3/4}\right).
+\]
+\Lang{The first prime sum converges. At most two Gaussian prime ideals
+have any given integral norm. With \(Z=\log X\), the small divisors in
+the second sum contribute at most \(2\sum_{n\le Z} n^{-3/4}\ll Z^{1/4}\).
+The large ones contribute at most
+\(Z^{-3/4}(\log Z)^{-1}\sum_{\mathfrak p\mid h}\log N\mathfrak p\).
+Since \(N(h)\le X\), this is \(O(Z^{1/4})\).
+For any \(P\ge Y_0\) we therefore have the uniform tail estimate}
+{第一个素理想和收敛。每个整数范数至多对应两个高斯素理想。
+取 \(Z=\log X\)，第二个和中较小的因子贡献至多
+\(2\sum_{n\le Z}n^{-3/4}\ll Z^{1/4}\)。较大的因子贡献至多
+\(Z^{-3/4}(\log Z)^{-1}\sum_{\mathfrak p\mid h}\log N\mathfrak p\)；
+因 \(N(h)\le X\)，同样为 \(O(Z^{1/4})\)。
+因此对任意 \(P\ge Y_0\)，以下尾项界一致成立：}
+\begin{equation}\label{eq:ss-tail}
+ \sum_{Q>P}\frac{\mu(\mathfrak q)^2|c_{\mathfrak q}(h)|}{\Phi(\mathfrak q)^2}
+ \ll P^{-1/4}\exp\bigl(O((\log X)^{1/4})\bigr)=o(1).
+\end{equation}
+
+\Lang{For later use, lattice counting gives
+\(\#\{\mathfrak a:N\mathfrak a\le u\}=\rho u+O(\sqrt u+1)\):
+divide the count of nonzero Gaussian integers in the disk of radius
+\(\sqrt u\) by four. Partial summation yields}
+{后面还将使用格点计数
+\(\#\{\mathfrak a:N\mathfrak a\le u\}=\rho u+O(\sqrt u+1)\)：
+将半径 \(\sqrt u\) 的圆盘中非零高斯整数的个数除以四即可。
+分部求和得}
+\begin{equation}\label{eq:harmonic-ideals}
+ \sum_{N\mathfrak a\le u}\frac1{N\mathfrak a}=\rho\log u+O(1)
+ \qquad (u\ge1).
+\end{equation}
+\Lang{Moreover, for any fixed \(r\ge0\) the sum
+\(\sum_{N\mathfrak a\le u}\tau(\mathfrak a)^r/N\mathfrak a\)
+is \(O_r((\log(2u))^{C_r})\), by multiplying the local geometric
+series with polynomial coefficients \((j+1)^r\).
+The same bound holds with \(\Phi(\mathfrak a)\) in place of
+\(N\mathfrak a\), since \(N\mathfrak a/\Phi(\mathfrak a)
+\le\prod_{N\mathfrak p\le u}(1-1/N\mathfrak p)^{-1}
+\ll(\log(2u))^C\). The last estimate follows by comparing with
+the square of the rational-prime Mertens product.}
+{此外，对任意固定 \(r\ge 0\)，
+\(\sum_{N\mathfrak a\le u}\tau(\mathfrak a)^r/N\mathfrak a
+=O_r((\log(2u))^{C_r})\)，因为局部级数的系数
+\((j+1)^r\) 仅为多项式增长，可逐素理想相乘。
+分母换成 \(\Phi(\mathfrak a)\) 仍有对数幂上界：当
+\(N\mathfrak a\le u\) 时，
+\(N\mathfrak a/\Phi(\mathfrak a)\le
+\prod_{N\mathfrak p\le u}(1-1/N\mathfrak p)^{-1}
+\ll(\log(2u))^C\)，此处将乘积与有理素数的 Mertens 乘积的
+平方比较即可。}
+
+\subsection{\Lang{A sieve on primes and the Romanov average}{在素元上筛与 Romanov 平均}}
+\begin{lemma}\label{lem:sieve}
+\Lang{Uniformly for nonzero even \(h=o(R)\),}
+{对所用非零偶平移 \(h=o(R)\)，一致有}
+\[
+ U(h):=\sum_{\pi-\pi'=h}a_R(\pi)a_R(\pi')
+      \le(4+o(1))I\SSer(h).
+\]
+\end{lemma}
+\begin{proof}
+\Lang{We first specify the sequence to be sifted. Write
+\(\epsilon_h=\|\nabla W\|_\infty |h|/R=o(1)\) and give a prime element
+\(\pi\) the weight
+\(\log N(\pi)\{W(\pi/R)^2+\epsilon_hW(\pi/R)\}\).
+This majorizes the weight \(\log N(\pi)W(\pi/R)W((\pi-h)/R)\).
+When both original weights are nonzero and \(\pi-h\) is prime, its
+norm exceeds \(X/16\). It therefore survives removal of the classes
+\(\pi\equiv h\pmod{\mathfrak p}\) for \(\mathfrak p\nmid h\),
+\(N\mathfrak p\le Y\), with}
+{先明确待筛序列。记
+\(\epsilon_h=\|\nabla W\|_\infty |h|/R=o(1)\)，赋予素元 \(\pi\) 权重
+\(\log N(\pi)\{W(\pi/R)^2+\epsilon_hW(\pi/R)\}\)。
+它上估 \(\log N(\pi)W(\pi/R)W((\pi-h)/R)\)。
+当原有的两个平滑权均非零且 \(\pi-h\) 为素元时，后者的范数超过
+\(X/16\)，因而在剔除
+\(\pi\equiv h\pmod{\mathfrak p}\)（\(\mathfrak p\nmid h\)、
+\(N\mathfrak p\le Y\)）后仍保留，这里取}
+\[
+ Y=X^{1/4}(\log X)^{-A_0}.
+\]
+\Lang{At a prime not dividing \(h\) the class \(h\) is invertible, so its
+density among the prime elements is \(1/(N\mathfrak p-1)\).
+For a squarefree admissible ideal \(\mathfrak d\) coprime to \(h\), the
+product density is \(f(\mathfrak d)=1/\Phi(\mathfrak d)\).
+In Huxley's ray-class Bombieri--Vinogradov theorem
+\cite[Theorem 4]{Wong}, a ray class of prime ideals gives
+\(|\ker(O^\times\to(O/\mathfrak q)^\times)|\) generators in each of
+its corresponding invertible element classes. Because the class
+number is \(1\), the ray-class number is the totient divided by
+the size of the image of the units. Therefore the main term for
+one given invertible element class is \(1/\Phi(\mathfrak q)\)
+times the sum over all prime elements. The Gaussian element version
+of Coleman--Swallow \cite[Theorem 1]{CS} gives the same conclusion.}
+{在不整除 \(h\) 的素理想处，类 \(h\) 可逆，因而它在素元中的密度为
+\(1/(N\mathfrak p-1)\)。对与 \(h\) 互素的平方自由合格理想 \(\mathfrak d\)，
+乘积密度为 \(f(\mathfrak d)=1/\Phi(\mathfrak d)\)。
+Huxley 的射线类 Bombieri--Vinogradov 定理
+\cite[定理 4]{Wong} 按素理想计数。给定射线类的一个素理想，
+在它所对应的每个可逆元类中给出
+\(|\ker(O^\times\to(O/\mathfrak q)^\times)|\) 个生成元。
+由于类数为一，射线类数为欧拉函数除以单位群的像的大小。
+因此指定可逆元类的主项是所有素元主项的 \(1/\Phi(\mathfrak q)\)。
+也可直接使用 Coleman--Swallow 的高斯素元版本 \cite[定理 1]{CS}。}
+
+\Lang{By radial partial summation the total main mass is
+\(\mathcal A_h=(1+o(1))\rho^{-1}XJ(0)=(1+o(1))\rho I\).
+Write the restricted sum as \(\mathcal A_h f(\mathfrak d)+r_h(\mathfrak d)\).
+Partial summation costs at most a fixed power of \(\log X\), so the ray-class
+theorem gives, for every chosen \(A_1\),}
+{对径向权分部求和，序列总主项为
+\(\mathcal A_h=(1+o(1))\rho^{-1}XJ(0)=(1+o(1))\rho I\)。
+将类和写成 \(\mathcal A_h f(\mathfrak d)+r_h(\mathfrak d)\)。
+分部求和至多带来固定次的对数代价，因而对任意给定 \(A_1\)，
+射线类定理给出}
+\[
+ \sum_{Q\le Y^2}E(\mathfrak q)\ll_{A_1}X(\log X)^{-A_1},
+ \qquad
+ |r_h(\mathfrak q)|\le E(\mathfrak q)\ll
+       X\log X/\Phi(\mathfrak q)
+\]
+\Lang{on taking \(A_0\) sufficiently large. Here \(E(\mathfrak q)\)
+bounds the maximum over invertible residue classes and the radial
+weights under consideration. The last inequality follows by counting
+all lattice points in a class, which is a translate of \(qO\);
+for \(Q\le Y^2\) their number is \(O(X/Q)\).
+Consequently a factor \(\tau(\mathfrak q)^B\) is harmless in the
+error sum: Cauchy--Schwarz gives}
+{只需将 \(A_0\) 取到足够大。这里 \(E(\mathfrak q)\) 同时上估可逆元类
+及所用径向权的误差。右侧的平凡估计来自类中的所有格点：
+该类是 \(qO\) 的平移，且 \(Q\le Y^2\) 时支撑内只有 \(O(X/Q)\)
+个这样的点。因此在余项和中加入 \(\tau(\mathfrak q)^B\)
+不会造成困难。由 Cauchy--Schwarz，}
+\[
+ \sum_{Q\le Y^2}\tau(\mathfrak q)^B E(\mathfrak q)
+ \le \left(\sum_{Q\le Y^2}E(\mathfrak q)\right)^{1/2}
+     \left(\sum_{Q\le Y^2}\tau(\mathfrak q)^{2B}E(\mathfrak q)\right)^{1/2}
+ \ll X(\log X)^{-A_2}
+\]
+\Lang{for any fixed \(A_2\), using the divisor moments following
+\eqref{eq:harmonic-ideals}. We may use this estimate uniformly in \(h\).}
+{对任何固定 \(A_2\) 成立，其中使用了 \eqref{eq:harmonic-ideals} 后的
+除数函数矩。该估计关于 \(h\) 一致。}
+
+\Lang{For completeness, take real Selberg coefficients
+\(\lambda_{\mathfrak d}\) supported on squarefree ideals of norm at most
+\(Y\), coprime to \(h\), with \(\lambda_O=1\). On a surviving term
+\((\sum_{\mathfrak d\mid(\pi-h)}\lambda_{\mathfrak d})^2=1\).
+Summing this nonnegative majorant gives main coefficient}
+{以下给出 Selberg 权的选取。取实系数 \(\lambda_{\mathfrak d}\)，
+支撑在范数至多 \(Y\)、与 \(h\) 互素的平方自由理想上，并令
+\(\lambda_O=1\)。对筛后保留的项，
+\((\sum_{\mathfrak d\mid(\pi-h)}\lambda_{\mathfrak d})^2=1\)。
+对这个非负上界求和，主项系数为}
+\[
+ \sum_{\mathfrak d,\mathfrak e}
+  \lambda_{\mathfrak d}\lambda_{\mathfrak e}f([\mathfrak d,\mathfrak e])
+ =\sum_{\mathfrak r}\frac{y_{\mathfrak r}^2}{g(\mathfrak r)},\qquad
+ y_{\mathfrak r}=\sum_{\mathfrak r\mid\mathfrak d}
+                   \lambda_{\mathfrak d}f(\mathfrak d).
+\]
+\Lang{In this identity
+\(f([\mathfrak d,\mathfrak e])=f(\mathfrak d)f(\mathfrak e)
+\sum_{\mathfrak r\mid(\mathfrak d,\mathfrak e)}1/g(\mathfrak r)\);
+at a common prime it follows from \(1+1/g(\mathfrak p)=1/f(\mathfrak p)\).
+All the \(y_{\mathfrak r}\) are supported on the same cutoff. Inversion
+of the upper-divisor sum gives
+\(\lambda_O=\sum_{\mathfrak r}\mu(\mathfrak r)y_{\mathfrak r}=1\).
+The minimum by Cauchy--Schwarz is \(1/H_h(Y)\), attained at
+\(y_{\mathfrak r}=\mu(\mathfrak r)g(\mathfrak r)/H_h(Y)\), where}
+{此恒等式使用
+\(f([\mathfrak d,\mathfrak e])=f(\mathfrak d)f(\mathfrak e)
+\sum_{\mathfrak r\mid(\mathfrak d,\mathfrak e)}1/g(\mathfrak r)\)；
+在共同素因子处，依据是 \(1+1/g(\mathfrak p)=1/f(\mathfrak p)\)。
+\(y_{\mathfrak r}\) 的支撑满足同一个截断。
+对倍数和反演，得 \(\lambda_O=\sum_{\mathfrak r}\mu(\mathfrak r)y_{\mathfrak r}=1\)。
+由 Cauchy--Schwarz，最小值为 \(1/H_h(Y)\)，当
+\(y_{\mathfrak r}=\mu(\mathfrak r)g(\mathfrak r)/H_h(Y)\) 时达到，其中}
+\[
+ H_h(Y)=\sum_{\substack{N\mathfrak d\le Y\\(\mathfrak d,(h))=1}}g(\mathfrak d).
+\]
+\Lang{Möbius inversion and positivity of \(g\) show
+\(|\lambda_{\mathfrak d}| f(\mathfrak d)\le g(\mathfrak d)\), because
+the remaining truncated \(g\)-sum is at most \(H_h(Y)\).
+Thus \(|\lambda_{\mathfrak d}|\le\prod_{\mathfrak p\mid\mathfrak d}
+(1-f(\mathfrak p))^{-1}\le \tau(\mathfrak d)\).
+For each l.c.m.\ \(\mathfrak q\) there are at most
+\(\tau(\mathfrak q)^2\) pairs \((\mathfrak d,\mathfrak e)\), and their
+coefficients have absolute value at most \(\tau(\mathfrak q)^2\).
+Since \(N[\mathfrak d,\mathfrak e]\le Y^2\), the weighted error estimate
+above bounds the total sieve error by \(O(X(\log X)^{-A_2})\).}
+{由 Möbius 反演及 \(g\) 的非负性，
+\(|\lambda_{\mathfrak d}| f(\mathfrak d)\le g(\mathfrak d)\)，因为反演后
+剩余的截断 \(g\)-和至多为 \(H_h(Y)\)。
+因此 \(|\lambda_{\mathfrak d}|\le\prod_{\mathfrak p\mid\mathfrak d}
+(1-f(\mathfrak p))^{-1}\le \tau(\mathfrak d)\)。
+每个最小公倍理想 \(\mathfrak q\) 至多由
+\(\tau(\mathfrak q)^2\) 对 \((\mathfrak d,\mathfrak e)\) 产生，
+这些对的系数绝对值至多为 \(\tau(\mathfrak q)^2\)。
+因 \(N[\mathfrak d,\mathfrak e]\le Y^2\)，由前面的带权余项估计，
+总筛误差为 \(O(X(\log X)^{-A_2})\)。}
+
+\Lang{It remains to estimate the denominator uniformly. Divide its
+untruncated Dirichlet series by \(\zeta_{\Q(i)}(1+s)\).
+The factor at an odd prime not dividing \(h\) is
+\((1+Q^{-s}/(Q-2))(1-Q^{-1-s})\). If \(\mathfrak p\mid h\), the
+first factor is omitted. At \((\vp)\) the factor is \(1-2^{-1-s}\).
+Evaluating at \(s=0\) and using \eqref{eq:singular-local} gives exactly
+\(\SSer(h)^{-1}\). When only \((\vp)\) is excluded, the Euler
+product has absolutely summable coefficients and an absolutely
+summable first logarithmic moment. Indeed, for \(Q>2\) the remaining
+coefficients at \(\mathfrak p\) and \(\mathfrak p^2\) are
+\(O(Q^{-2})\). The factor used to remove an extra prime has expansion}
+{还需一致地估计分母。将未截断的 Dirichlet 级数除以
+\(\zeta_{\Q(i)}(1+s)\)。在不整除 \(h\) 的奇素理想处，所得因子为
+\((1+Q^{-s}/(Q-2))(1-Q^{-1-s})\)；若 \(\mathfrak p\mid h\)，
+则省去第一个因子；在 \((\vp)\) 处，因子为 \(1-2^{-1-s}\)。
+代入 \(s=0\) 并用 \eqref{eq:singular-local}，其值恰为
+\(\SSer(h)^{-1}\)。只排除 \((\vp)\) 时，Euler 乘积的系数及其一阶
+对数矩均绝对可和，因为对 \(Q>2\)，在 \(\mathfrak p\) 与
+\(\mathfrak p^2\) 的剩余系数均为 \(O(Q^{-2})\)。
+额外去掉一个奇素理想时，乘入的因子展开为}
+\[
+ \left(1+\frac{Q^{-s}}{Q-2}\right)^{-1}
+   =\sum_{j\ge0}\frac{(-1)^jQ^{-js}}{(Q-2)^j}.
+\]
+\Lang{For the product of these expansions the absolute sum is at most
+\(\exp(O(\sum_{\mathfrak p\mid h,\ Q>2}Q^{-1}))\), and its first log
+moment costs an additional factor at most
+\(1+O(\sum_{\mathfrak p\mid h,\ Q>2}Q^{-1}\log Q)\).
+Split the two sums at \(Q=(\log X)^2\).
+For the smaller primes use the rational prime reciprocal bound for the
+first sum and the integer bound
+\(\sum_{n\le (\log X)^2}(\log n)/n=O((\log\log X)^2)\)
+for the second. For the larger primes use
+\(\sum_{\mathfrak p\mid h}\log Q\le\log X\).
+The resulting absolute coefficient sums and first log moments are
+\((\log\log X)^{O(1)}\). The same argument bounds \(\SSer(h)\) by a
+power of \(\log\log X\).}
+{这些展开的乘积的系数绝对和至多为
+\(\exp(O(\sum_{\mathfrak p\mid h,\ Q>2}Q^{-1}))\)，
+一阶对数矩额外至多乘
+\(1+O(\sum_{\mathfrak p\mid h,\ Q>2}Q^{-1}\log Q)\)。
+在 \(Q=(\log X)^2\) 处分割。对较小的素理想，第一个和用有理素数
+倒数和上估，第二个和用
+\(\sum_{n\le(\log X)^2}(\log n)/n=O((\log\log X)^2)\)。
+对较大的素理想，使用 \(\sum_{\mathfrak p\mid h}\log Q\le\log X\)。
+所得系数绝对和及其一阶对数矩均为 \((\log\log X)^{O(1)}\)。
+同样的估计给出 \(\SSer(h)\) 的 \(\log\log X\) 幂上界。}
+
+\Lang{Convolving the coefficients with \eqref{eq:harmonic-ideals}
+now gives
+\(H_h(Y)=\rho\log Y/\SSer(h)+O((\log\log X)^{O(1)})\).
+In extending the main coefficient from \(N\mathfrak d\le Y\) to all
+ideals, \(\log Y\) times the absolute tail is bounded by the first log
+moment just estimated. Thus the relative error tends to zero uniformly.
+The logarithmic weight of the second prime is at most \(\log X\); therefore}
+{将系数与 \eqref{eq:harmonic-ideals} 作卷积，得到
+\(H_h(Y)=\rho\log Y/\SSer(h)+O((\log\log X)^{O(1)})\)。
+主项系数由 \(N\mathfrak d\le Y\) 延拓至所有理想时，
+绝对尾项乘 \(\log Y\) 已由上述一阶对数矩控制。
+因此相对误差一致趋于零。第二个素元的对数权至多为 \(\log X\)，故}
+\[
+ U(h)
+ \le (\log X)\left(\frac{\mathcal A_h}{H_h(Y)}
+          +O(X(\log X)^{-A_2})\right)
+ =(4+o(1))I\SSer(h).
+\]
+\end{proof}
+
+\subsection{\Lang{The order-weighted series and the off-diagonal average}{带乘法阶的级数与非对角平均}}
+\label{sec:romanov}
+
+\begin{lemma}\label{lem:romanov}
+\Lang{Let \(o(\mathfrak d)=\ord_{\mathfrak d}\vp\) for odd \(\mathfrak d\),
+with \(o(O)=1\). Then}
+{对奇理想 \(\mathfrak d\)，记 \(o(\mathfrak d)=\ord_{\mathfrak d}\vp\)，
+并令 \(o(O)=1\)。则}
+\begin{equation}\label{eq:romanov}
+ \RRom=\sum_{\mathfrak d}\frac{g(\mathfrak d)}{o(\mathfrak d)}<1.468,
+ \qquad
+ L^{-2}\sum_{j\ne j'}\SSer(\vp^j-\vp^{j'})=2C_0\RRom+o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\Lang{For a positive integer \(m\), set
+\(u_m=\sum_{o(\mathfrak d)=m}g(\mathfrak d)\). Since a squarefree odd
+ideal of order dividing \(m\) is a divisor of \((\vp^m-1)\),}
+{对正整数 \(m\)，令 \(u_m=\sum_{o(\mathfrak d)=m}g(\mathfrak d)\)。
+奇平方自由理想的阶整除 \(m\) 当且仅当它整除 \((\vp^m-1)\)，所以}
+\[
+ A(m):=\prod_{\mathfrak p\mid(\vp^m-1)}
+       \left(1+\frac1{N\mathfrak p-2}\right)=\sum_{d\mid m}u_d.
+\]
+\Lang{Let \(T=20000\) and \(M=10^6\). If the prime ideal factors are
+restricted to norm at most \(M\), denote the resulting quantities
+by \(A_M,u_{m,M}\). The computation in Appendix~\ref{app:certificates}
+gives}
+{取 \(T=20000\)、\(M=10^6\)。将素因子限制为范数不超过 \(M\)，
+所得量记为 \(A_M,u_{m,M}\)。附录~\ref{app:certificates} 的计算给出}
+\begin{equation}\label{eq:romanov-computed}
+ \max_{m\le T} A_M(m)<4.1,\qquad
+ \sum_{m\le T}\frac{u_{m,M}}{m}<1.434.
+\end{equation}
+\Lang{For the error of the prime-ideal cutoff use
+\(\log N(\vp^m-1)\le m\). This is immediate for \(m=1,2\);
+for \(m\ge3\) it follows from
+\(m\log2+2\log(1+2^{-m/2})\le m\).
+Thus the number of prime ideal divisors of norm \(>M\) is at most
+\(m/\log M\), and}
+{为控制素理想范数截断的误差，使用 \(\log N(\vp^m-1)\le m\)。
+当 \(m=1,2\) 时直接计算；当 \(m\ge3\) 时用
+\(m\log2+2\log(1+2^{-m/2})\le m\)。
+所以范数 \(>M\) 的素因子数至多为 \(m/\log M\)，并且}
+\[
+ 0\le \log\frac{A(m)}{A_M(m)}\le \frac{m}{(M-2)\log M}.
+\]
+\Lang{The right-hand side is \(<0.002\) for \(m\le T\).
+All the omitted weights are nonnegative, and the omitted weights
+with exact order \(m\) are included in \(A(m)-A_M(m)\).
+Using \(e^t-1\le1.01t\) on \(0\le t\le0.002\) gives}
+{当 \(m\le T\) 时，右端 \(<0.002\)。
+所有遗漏权重均非负，遗漏的恰阶 \(m\) 的权重包含在
+\(A(m)-A_M(m)\) 中。用 \(0\le t\le0.002\) 时的
+\(e^t-1\le1.01t\)，得}
+\[
+ \sum_{m\le T}\frac{u_m-u_{m,M}}{m}
+ \le \frac{1.01\cdot4.1T}{(M-2)\log M}<0.0061 .
+\]
+
+\Lang{For the part of the series with larger orders let
+\(E(y)=\sum_{m\le y}u_m\).
+Every squarefree ideal counted in \(E(y)\) divides
+\(P_y=\prod_{m\le y}(\vp^m-1)\). The bound
+\[
+ \log N(P_y)\le \tfrac12y(y+1)\log 2+
+        2\sum_{m\ge1}2^{-m/2}\le y^2/2\quad(y\ge T)
+\]
+therefore gives a product majorant for \(E(y)\).
+For prime divisors of norm \(Q>y^2\), the logarithm of the product
+of \(1+1/(Q-2)\) is at most
+\(y^2/[2(y^2-2)\log(y^2)]<0.03\).
+For \(Q\le y^2\) use}
+{对较大阶数的部分，令 \(E(y)=\sum_{m\le y}u_m\)。
+\(E(y)\) 所计的每个平方自由理想都整除
+\(P_y=\prod_{m\le y}(\vp^m-1)\)。由
+\[
+ \log N(P_y)\le \tfrac12y(y+1)\log 2+
+        2\sum_{m\ge1}2^{-m/2}\le y^2/2\quad(y\ge T)
+\]
+可以用素因子乘积上估 \(E(y)\)。对范数 \(Q>y^2\) 的素因子，
+\(1+1/(Q-2)\) 之积的对数至多为
+\(y^2/[2(y^2-2)\log(y^2)]<0.03\)。
+对 \(Q\le y^2\) 使用}
+\[
+ \left(1+\frac1{Q-2}\right)(1-1/Q)=1+\frac1{Q(Q-2)}.
+\]
+\Lang{The sum of the correction terms \(1/[Q(Q-2)]\) over odd Gaussian
+prime ideals is \(<1/4\). Indeed the split terms are bounded by
+\(2\sum_{n\ge1}(16n^2-1)^{-1}=1-\pi/4\), by partial fractions;
+the inert terms are at most \(1/63+2\sum_{n\ge7}n^{-4}\).
+The remaining inverse Euler factors are bounded by the square of the
+odd rational-prime Mertens product at \(y^2\). The bound of Chen--Sun
+\cite[Lemma 3]{ChenSun} for that product is \(0.923\log(y^2)\). Hence}
+{所有奇高斯素理想的修正项之和小于 \(1/4\)。
+其中分裂部分至多为
+\(2\sum_{n\ge1}(16n^2-1)^{-1}=1-\pi/4\)，等号由部分分式得到；
+惰性部分至多为 \(1/63+2\sum_{n\ge7}n^{-4}\)。
+余下的逆 Euler 因子可用截至 \(y^2\) 的奇有理素数 Mertens 乘积
+的平方控制。Chen--Sun \cite[引理 3]{ChenSun} 给出该乘积上界
+\(0.923\log(y^2)\)，因而}
+\[
+ E(y)\le 4e^{0.28}(0.923)^2(\log y)^2<4.52(\log y)^2 .
+\]
+\Lang{Partial summation then yields
+\(\sum_{m>T}u_m/m\le
+4.52\,T^{-1}\{(\log T)^2+2\log T+2\}<0.0276\).
+Together with \eqref{eq:romanov-computed} and the cutoff error this proves
+the series bound in \eqref{eq:romanov}.}
+{分部求和得到
+\(\sum_{m>T}u_m/m\le
+4.52\,T^{-1}\{(\log T)^2+2\log T+2\}<0.0276\)。
+合并 \eqref{eq:romanov-computed} 与范数截断误差，即得
+\eqref{eq:romanov} 中的级数上界。}
+
+\Lang{To evaluate the average, note that on odd ideals
+\(\mathfrak d\mid\vp^j-\vp^{j'}\) is equivalent to
+\(o(\mathfrak d)\mid j-j'\), since the smaller power is a unit.
+For \(d=o(\mathfrak d)\) and \(m=\lfloor(L-1)/d\rfloor\) the number of
+ordered distinct pairs is \(2\sum_{r=1}^m(L-dr)\). Its product by \(d\)
+is \(L^2-(L-dm)^2-d^2m\le L^2\), and for fixed \(d\) the difference
+from \(L^2\) is \(O_d(L)\). This gives a pointwise limit \(1/d\)
+after division by \(L^2\) and a dominating factor \(1/d\).
+Inserting \eqref{eq:ss} and applying dominated convergence with the
+finite series just established proves the average.
+The initial exponent \(b\) has no effect on this calculation.}
+{为计算平均值，注意到较小的幂模奇理想可逆，故
+\(\mathfrak d\mid\vp^j-\vp^{j'}\) 等价于 \(o(\mathfrak d)\mid j-j'\)。
+设 \(d=o(\mathfrak d)\)、\(m=\lfloor(L-1)/d\rfloor\)，有序不同指数对
+的数目为 \(2\sum_{r=1}^m(L-dr)\)。将其乘以 \(d\)，得到
+\(L^2-(L-dm)^2-d^2m\le L^2\)，而 \(d\) 固定时与 \(L^2\)
+的差为 \(O_d(L)\)。因此除以 \(L^2\) 后，极限为 \(1/d\)，且始终
+受 \(1/d\) 控制。代入 \eqref{eq:ss}，并以刚证明收敛的级数应用
+支配收敛定理，即得所需平均；初始指数 \(b\) 不影响这一计算。}
+\end{proof}

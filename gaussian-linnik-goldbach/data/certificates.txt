@@ -1,0 +1,16 @@
+$ node verify-six.mjs
+20-step exponential moment at t = 22/25: < 213
+Truncated Romanov sum: < 1.434; maximum product: < 4.1
+
+$ node verify-dirichlet.mjs
+24-step exponential moment at t = 19/20: < 2010
+10-step exponential moment at t = 11/10, direction 1π/8 on 32×32 grid: < 62
+10-step exponential moment at t = 8/5, direction 2π/8 on 32×32 grid: < 601
+10-step exponential moment at t = 2/1, direction 3π/8 on 32×32 grid: < 2475
+10-step exponential moment at t = 23/10, direction 4π/8 on 32×32 grid: < 9750
+10-step exponential moment at t = 2/1, direction 5π/8 on 32×32 grid: < 3490
+10-step exponential moment at t = 9/5, direction 6π/8 on 32×32 grid: < 1510
+10-step exponential moment at t = 7/5, direction 8π/8 on 32×32 grid: < 195
+Truncated Romanov sum: < 1.434; maximum product: < 4.1
+Small-value polynomial < 0.165; normalized error < 0.784
+Signed major factor > 0.814 after the Romanov tail

@@ -1,0 +1,784 @@
+\section{\Lang{An explicit bound for a fixed imaginary quadratic field}
+              {固定虚二次域上的显式上界}}
+\label{sec:quadratic}
+
+\Lang{Let \(F=\Q(\sqrt{-d})\), with \(d>0\) squarefree, and let \(O_F\)
+be its ring of integers. Denote the discriminant, class number and
+number of units by \(D_F,h_F,w_F\). Put
+\(c_F=\sqrt{|D_F|}/2\) and
+\(\rho_F=\operatorname*{Res}_{s=1}\zeta_F(s)\).
+We regard \(F\) as embedded in \(\C\); the element norm is \(N(x)=|x|^2\).
+The parity ideal is
+\(\mathfrak e_F=\bigcap_{N\mathfrak p=2}\mathfrak p\),
+with an empty intersection equal to \(O_F\).
+Indeed, in a residue field of size \(2\) the two unit summands must
+sum to zero. When \(2\) splits this gives \(\mathfrak e_F=(2)\);
+when it ramifies it gives the unique prime ideal above \(2\);
+when it is inert there is no condition.}
+{设 \(F=\Q(\sqrt{-d})\)，其中 \(d>0\) 无平方因子，\(O_F\) 为其整数环。
+记判别式、类数、单位数为 \(D_F,h_F,w_F\)，并置
+\(c_F=\sqrt{|D_F|}/2\)、\(\rho_F=\operatorname*{Res}_{s=1}\zeta_F(s)\)。
+将 \(F\) 嵌入 \(\C\)，元的范数取 \(N(x)=|x|^2\)。
+定义偶性理想 \(\mathfrak e_F=\bigcap_{N\mathfrak p=2}\mathfrak p\)，
+空交为 \(O_F\)。其理由是，在二元剩余域中两个单位的和只能为零。
+当 \(2\) 分裂时，\(\mathfrak e_F=(2)\)；
+当 \(2\) 分歧时，\(\mathfrak e_F\) 为 \(2\) 上方唯一的素理想；
+当 \(2\) 惰性时，不加偶性条件。}
+
+\Lang{Choose \(u\in O_F\setminus\mathbf R\) and
+\(a\in\Z\cap\mathfrak e_F\) with \(b_F=|a|\ge4\).
+The bound will use the two sequences \(a^j\) and \(ua^j\), \(j\ge1\).
+Define}
+{取 \(u\in O_F\setminus\mathbf R\) 与 \(a\in\Z\cap\mathfrak e_F\)，
+其中 \(b_F=|a|\ge4\)。以下使用两列 \(a^j\) 与 \(ua^j\)，\(j\ge1\)。
+定义}
+\begin{align}
+ C_F&=10^7\bigl(1+(c_F\rho_F^2)^{-1}\bigr),&
+ D_{b_F,u}&=2\!\!\prod_{\substack{p\mid b_F N(u)\\p\ge3}}(1-2/p)^{-2},
+      \label{eq:quadratic-c}\\
+ B_{b_F}&=81e^{14}[4+\log(1+\log b_F)]^{12}\,12!\,2^{14},&
+ M_F&=100(1+\log b_F)+2C_FD_{b_F,u}B_{b_F},
+      \label{eq:quadratic-m}\\
+ k_F&=2+\left\lceil40b_F\log\bigl(3200M_F(1+c_F\rho_F^2)\bigr)\right\rceil .
+      \label{eq:quadratic-k}
+\end{align}
+\Lang{Here and below in the rational-prime products, \(p\) is a
+positive rational prime.}
+{这里以及下文的有理素数乘积中，\(p\) 表示正的有理素数。}
+
+\begin{theorem}\label{thm:quadratic}
+\Lang{Assume GRH for the unitary Hecke \(L\)-functions over \(F\),
+including all angular types. Every \(z\in\mathfrak e_F\) can be
+written as the sum of two prime elements of \(O_F\), \(k_F\) terms
+from \(a^j\), and \(k_F\) terms from \(ua^j\), with \(k_F\) as in
+\eqref{eq:quadratic-k}. In particular for \(u=2\sqrt{-d}\) and
+\(a=u^2=-4d\), this gives \(K_F=2k_F\) positive powers of \(u\),
+with \(k_F\) exponents of each parity.}
+{假设 \(F\) 上的酉 Hecke \(L\) 函数满足 GRH，包括所有角度型。
+每个 \(z\in\mathfrak e_F\) 都可写为两个 \(O_F\) 的素元、
+\(k_F\) 个 \(a^j\) 与 \(k_F\) 个 \(ua^j\) 之和，其中
+\(k_F\) 如 \eqref{eq:quadratic-k}。特别地，取 \(u=2\sqrt{-d}\)、
+\(a=u^2=-4d\)，便得到 \(K_F=2k_F\) 个 \(u\) 的正整数次幂，
+两种指数奇偶性各 \(k_F\) 项。}
+\end{theorem}
+
+\Lang{We prove this theorem independently of the numerical estimates
+in the Gaussian case. The product of two power sums permits a
+minor-arc estimate from the independence of their torus coordinates.
+The accompanying second moment can then be obtained by a
+dimension-two lattice sieve, which is uniform for a fixed field
+regardless of its class number.}
+{该定理的证明不使用高斯域情形的数值估计。将两列幂和相乘后，
+可由其环面坐标的独立性控制小弧上的同时大值。
+所需二阶矩可用二维格点筛取得；对固定域，该筛法不要求类数为一。}
+
+\subsection{\Lang{Prime elements on the dual torus}{对偶环面上的素元和}}
+
+\Lang{The dual of \(O_F\) for the pairing \(\Re(\alpha x)\) is
+\(\Lambda^*=2\mathfrak d_F^{-1}\), where \(\mathfrak d_F\) is the
+different of \(F\). This follows from \(\operatorname{Tr}(\alpha x)
+=2\Re(\alpha x)\). On \(\C/\Lambda^*\) probability Haar measure
+is \(c_F\dd^2\alpha\). Use \(X=R^2\) and a fixed radial smooth
+weight \(0\le W\le1\) supported in \(1/4<|x|<1\) and equal to \(1\)
+on \(1/2\le|x|\le3/4\). For this subsection write}
+{对配对 \(\Re(\alpha x)\)，\(O_F\) 的对偶格为
+\(\Lambda^*=2\mathfrak d_F^{-1}\)，其中 \(\mathfrak d_F\) 为不同理想；
+这是因为 \(\operatorname{Tr}(\alpha x)=2\Re(\alpha x)\)。
+在 \(\C/\Lambda^*\) 上，概率 Haar 测度为 \(c_F\dd^2\alpha\)。
+取 \(X=R^2\) 及固定径向光滑权 \(0\le W\le1\)，其支撑在
+\(1/4<|x|<1\) 内，在 \(1/2\le|x|\le3/4\) 上为 \(1\)。
+本节记}
+\begin{align*}
+ S_F(\alpha)&=\sum_{\pi\ \mathrm{prime}}
+      \log N(\pi)W(\pi/R)\ee(\Re(\alpha\pi)),\\
+ V_F(\beta)&=\int_\C W(x/R)\ee(\Re(\beta x))\dd^2x,
+ & J_F(t)&=\int_\C W(x)W(x-t)\dd^2x.
+\end{align*}
+
+\Lang{We will use a lattice estimate for ideals in two forms. The ideal
+lattices have finitely many shapes up to similarity, by choosing one
+ideal in each class. For a fixed modulus \(\mathfrak q\) of norm \(Q\),
+counting the points of a translate of its lattice in a disk of radius \(R\)
+gives}
+{下面用到理想格点估计的两种形式。由于每个理想类可固定一个代表，
+理想格在相似意义下只有有限种形状。对固定的模 \(\mathfrak q\)，
+设范数为 \(Q\)，其格的一个平移在半径 \(R\) 的圆盘中的点数为}
+\begin{equation}\label{eq:quadratic-lattice}
+ \frac{\pi R^2}{c_F Q}+O_F(R/\sqrt Q+1).
+\end{equation}
+\Lang{Indeed a fundamental tile has diameter \(O_F(\sqrt Q)\);
+only tiles within that distance of the boundary can cause a discrepancy.
+To count integral ideals in one ideal class, fix an integral ideal
+\(\mathfrak a_0\) in the inverse class. Such ideals are
+\((x)\mathfrak a_0^{-1}\) with \(x\in\mathfrak a_0\setminus\{0\}\),
+up to the \(w_F\) units. The bound \(N((x)\mathfrak a_0^{-1})\le T\)
+is \(|x|^2\le T N\mathfrak a_0\). Applying \eqref{eq:quadratic-lattice}
+and summing over classes gives
+\(\#\{N\mathfrak a\le T\}=\rho_F T+O_F(\sqrt T+1)\), with
+\(\rho_F=\pi h_F/(c_Fw_F)\). In particular,}
+{事实上，基本格胞的直径为 \(O_F(\sqrt Q)\)，只有与圆盘边界的距离
+至多为该尺度的格胞可能产生误差。要数一个理想类中的整理想，
+固定逆类中的一个整理想 \(\mathfrak a_0\)。
+这些理想形如 \((x)\mathfrak a_0^{-1}\)，
+其中 \(x\in\mathfrak a_0\setminus\{0\}\)，并按 \(w_F\) 个单位取商。
+\(N((x)\mathfrak a_0^{-1})\le T\) 等价于
+\(|x|^2\le T N\mathfrak a_0\)。
+应用 \eqref{eq:quadratic-lattice} 并对各类求和，得到
+\(\#\{N\mathfrak a\le T\}=\rho_F T+O_F(\sqrt T+1)\)，其中
+\(\rho_F=\pi h_F/(c_Fw_F)\)。特别地，}
+\begin{equation}\label{eq:quadratic-harmonic}
+ \sum_{N\mathfrak a\le T}\frac1{N\mathfrak a}
+      =\rho_F\log T+O_F(1).
+\end{equation}
+
+\Lang{For a rational torus point \(\gamma\), its exact additive
+conductor \(\mathfrak q\) is the annihilator of its character
+on \(O_F\). Points with conductor dividing \(\mathfrak q\) form the
+dual of \(O_F/\mathfrak q\); there are \(Q\) such points. Factoring
+into prime powers shows that \(\Phi(\mathfrak q)\) of them have exact
+conductor \(\mathfrak q\). In the local module, the dual of the
+quotient by \(\mathfrak p^j\) has \(N\mathfrak p^j\) elements and the
+subgroup with conductor dividing \(\mathfrak p^{j-1}\) has
+\(N\mathfrak p^{j-1}\), so the difference is the local totient.}
+{对环面上的有理点 \(\gamma\)，其精确加法导子
+\(\mathfrak q\) 是该点在 \(O_F\) 上所定义特征的零化理想。
+导子整除 \(\mathfrak q\) 的点形成 \(O_F/\mathfrak q\) 的对偶群，
+共有 \(Q\) 个。逐素理想幂分解可知，其中
+\(\Phi(\mathfrak q)\) 个点的导子恰为 \(\mathfrak q\)：
+局部模 \(\mathfrak p^j\) 的商的对偶群有 \(N\mathfrak p^j\) 个元素，
+导子整除 \(\mathfrak p^{j-1}\) 的子群有 \(N\mathfrak p^{j-1}\)
+个元素，二者之差即局部欧拉函数。}
+
+\begin{lemma}\label{lem:quadratic-prime-est}
+\Lang{Under the hypothesis of Theorem~\ref{thm:quadratic}, uniformly
+for a point \(\gamma\) of exact conductor \(\mathfrak q\) and
+\(Q,B=R|\beta|\ll X^{1/2}\),}
+{在定理~\ref{thm:quadratic} 的假设下，对精确导子为
+\(\mathfrak q\) 的点 \(\gamma\)，当 \(Q,B=R|\beta|\ll X^{1/2}\)
+时，一致有}
+\begin{equation}\label{eq:quadratic-prime-est}
+ S_F(\gamma+\beta)=
+ \frac{\mu(\mathfrak q)}{c_F\rho_F\Phi(\mathfrak q)}V_F(\beta)
+    +O_F\bigl(\sqrt X\sqrt Q(1+B)\log^2 X\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\Lang{On the unit group modulo \(\mathfrak q\), expand
+\(\ee(\Re(\gamma x))\) in multiplicative characters. Parseval
+and Cauchy--Schwarz bound the \(\ell^1\) norm of its coefficients by
+\(\sqrt{\Phi(\mathfrak q)}\). The trivial coefficient is
+\(\mu(\mathfrak q)/\Phi(\mathfrak q)\), by including and excluding
+the nonunit classes in the primitive additive sum. No prime element
+on the support can divide \(\mathfrak q\), since its norm exceeds
+\(X/16\). It remains to estimate the resulting twisted sums
+at \(\beta\).}
+{在模 \(\mathfrak q\) 的单位群上，将
+\(\ee(\Re(\gamma x))\) 展成乘法特征之和。
+Parseval 与 Cauchy--Schwarz 给出系数 \(\ell^1\) 范数上界
+\(\sqrt{\Phi(\mathfrak q)}\)。在原始加法和中对非单位类作容斥，
+得平凡特征的系数 \(\mu(\mathfrak q)/\Phi(\mathfrak q)\)。
+支撑内的素元范数超过 \(X/16\)，因而不可能整除
+\(\mathfrak q\)。剩下的是估计在 \(\beta\) 处的特征扭和。}
+
+\Lang{Expand the smooth weight in angle \(\theta\) and log norm
+\(u_0=\log(|x|^2/X)\):}
+{在角度 \(\theta\) 与对数范数 \(u_0=\log(|x|^2/X)\) 上展开光滑权：}
+\[
+ W(x/R)\ee(\Re(\beta x))=\sum_\ell
+      \int_{\mathbf R}a_\ell(t)e^{i\ell\theta+itu_0}\dd t.
+\]
+\Lang{Each summand may be multiplied by a fixed radial cutoff
+\(H(e^{u_0})\) that equals \(1\) on the support.
+The sum over units keeps just the modes for which
+\(\chi(\varepsilon)\varepsilon^\ell=1\).
+In such a mode the function \(\chi(x)(x/|x|)^\ell\) defines a
+unitary character on the subgroup of principal fractional ideals
+prime to \(\mathfrak q\). It extends to all ideals prime to
+\(\mathfrak q\): choose compatible roots along a cyclic decomposition
+of the finite class-group quotient. Any two extensions differ by
+an ideal class character. Averaging over the \(h_F\) extensions
+therefore kills nonprincipal ideals and agrees with the given
+character on principal ideals. The \(w_F\) generators are restored
+by multiplying by \(w_F\).}
+{每项均可乘以一个在支撑上为 \(1\) 的固定径向截断 \(H(e^{u_0})\)。
+对单位求和只留下 \(\chi(\varepsilon)\varepsilon^\ell=1\) 的模式。
+在这样的模式中，\(\chi(x)(x/|x|)^\ell\) 在与 \(\mathfrak q\)
+互素的主分式理想子群上定义酉特征。它可以延拓到所有与
+\(\mathfrak q\) 互素的理想：按有限类群商的循环分解逐一选取
+相容的根。任意两个延拓相差一个理想类特征，因此对 \(h_F\)
+个延拓平均后，非主理想项消失，而主理想上的值保持不变。
+再乘以 \(w_F\)，恢复全部生成元。}
+
+\Lang{For each extension \(\psi\) the smoothed von Mangoldt sum is
+obtained by integrating
+\(-(L'/L)(s,\psi)X^s\widehat H(s+it)\) on \(\Re s=2\).
+On shifting to \(-1/4\), GRH and the unit-window zero count give
+an error \(O_F(\sqrt X\log^2(2+Q+|\ell|+|t|))\), since the
+Mellin kernel is rapidly decreasing in \(\Im s+t\).
+The same bound absorbs the new line, trivial zeros and Euler factors
+at the conductor. Only the trivial extension gives a pole:
+if an extension is a pure norm twist, evaluate it at positive
+rational integers \(x\equiv1\bmod\mathfrak q\). The ratios of
+consecutive such integers tend to \(1\) without being \(1\);
+this forces the norm-twist parameter to be \(0\).
+The angular and finite types must then both be trivial, by testing
+the arguments in the class \(1\bmod\mathfrak q\) and all invertible
+residue classes. Among class characters only the trivial one remains.}
+{对每个延拓 \(\psi\)，在 \(\Re s=2\) 上积分
+\(-(L'/L)(s,\psi)X^s\widehat H(s+it)\)，得到平滑的 von Mangoldt 和。
+将积分线移至 \(-1/4\)，由 GRH 及单位窗零点计数得误差
+\(O_F(\sqrt X\log^2(2+Q+|\ell|+|t|))\)，原因是 Mellin 核关于
+\(\Im s+t\) 快速衰减。新积分线、平凡零点与导子处的
+Euler 因子也吸收到同一界中。只有平凡延拓有极点：
+若某个延拓是纯范数扭曲，在满足 \(x\equiv1\bmod\mathfrak q\)
+的正有理整数上考察它。相邻这类整数的比趋于 \(1\) 而不等于 \(1\)，
+迫使范数扭曲参数为零。再在 \(1\bmod\mathfrak q\) 类上考察角度，
+并考察全部可逆剩余类，可知角度型、有限型均须平凡。
+最后，理想类特征中仅平凡特征给出极点。}
+
+\Lang{The pole term, after projection to principal ideals, has
+radial mass \(w_F X\dd y/h_F\) with \(y=|x|^2/X\), and the
+zero angular mode gives \(\dd\theta/(2\pi)\). Relative to planar
+area its density is \(w_F/(\pi h_F)=(c_F\rho_F)^{-1}\).
+The coefficient estimate used in summing the errors is}
+{投影到主理想后，极点的径向主项为 \(w_F X\dd y/h_F\)，
+其中 \(y=|x|^2/X\)；零角度模式给出 \(\dd\theta/(2\pi)\)。
+相对于平面面积，其密度为
+\(w_F/(\pi h_F)=(c_F\rho_F)^{-1}\)。
+求和所需的系数界为}
+\[
+ \sum_\ell\int |a_\ell(t)|
+             \log^2(2+XQ+|\ell|+|t|)\dd t
+       \ll_F (1+B)\log^2 X .
+\]
+\Lang{For this, derivatives of order \(j\le2\) of the weight on the
+compact angle--log-norm cylinder cost \(O((1+B)^j)\). Plancherel
+bounds the \(L^2\) coefficient norm after multiplication by
+\(1+(\ell^2+t^2)/(1+B)^2\). The inverse weight multiplied by the
+logarithm has \(L^2\) norm \(O((1+B)\log^2 X)\), by summing
+annuli in \((\ell,t)\), and Cauchy--Schwarz gives the estimate.
+Ideal prime powers can be removed at cost \(O_F(\sqrt X\log^2 X)\),
+by the bound \(O_F(T)\) for the number of ideals of norm at most \(T\).
+Multiplying by the \(\ell^1\) bound for the finite expansion
+proves \eqref{eq:quadratic-prime-est}.}
+{为此，固定角度--对数范数圆柱上的 \(j\le2\) 阶导数代价为
+\(O((1+B)^j)\)。由 Plancherel，系数乘
+\(1+(\ell^2+t^2)/(1+B)^2\) 后的 \(L^2\) 范数有界。
+在 \((\ell,t)\) 平面上分环带可知，乘对数后的倒数权的
+\(L^2\) 范数为 \(O((1+B)\log^2 X)\)，再用 Cauchy--Schwarz
+即得所需界。范数至多为 \(T\) 的理想数为 \(O_F(T)\)，
+因此去掉理想素幂的代价是 \(O_F(\sqrt X\log^2 X)\)。
+最后乘以有限展开的 \(\ell^1\) 界，即得
+\eqref{eq:quadratic-prime-est}。}
+\end{proof}
+
+\subsection{\Lang{The major-arc coefficient}{主弧系数}}
+
+\Lang{Take \(P_F=X^{3/10}\), \(T_F=X^{1/100}\), and use disks of
+radius \(T_F/R\) for exact conductors of norm at most \(P_F\).
+Two distinct centers of conductors \(\mathfrak q,\mathfrak q'\)
+have distance \(\gg_F (N\mathfrak q N\mathfrak q')^{-1/2}\):
+their nonzero difference, after subtracting any lattice element,
+lies in \((\mathfrak q\mathfrak q')^{-1}\Lambda^*\), and a nonzero
+element of a fractional ideal has norm at least the ideal norm.
+The disks are disjoint. Their total measure is
+\(O_F(P_F^2 T_F^2/X)=O_F(X^{-19/50})\).
+On one disk let \(S_F^*\) be the principal term in
+\eqref{eq:quadratic-prime-est}. The pointwise error there is
+\(O_F(X^{33/50}\log^2 X)\), so the integrated square error
+is \(O_F(X^{47/50}\log^4 X)\). Since each modulus contributes
+\(\Phi(\mathfrak q)\) centers and \(\int_\C|V_F|^2\ll X\), the
+square norm of \(S_F^*\) is \(O_F(X(\log X)^C)\).
+The inequality for the difference of the two squares therefore allows
+replacement under the integral with uniform error \(o(X)\).}
+{取 \(P_F=X^{3/10}\)、\(T_F=X^{1/100}\)，对精确导子范数
+至多为 \(P_F\) 的中心取半径 \(T_F/R\) 的圆盘。
+导子为 \(\mathfrak q,\mathfrak q'\) 的两个不同中心相距
+\(\gg_F(N\mathfrak q N\mathfrak q')^{-1/2}\)，因为其非零差
+减去任意格点后，仍落在 \((\mathfrak q\mathfrak q')^{-1}\Lambda^*\)
+中，而分式理想中非零元的范数至少为该理想的范数。
+所以各圆盘不交，总测度为 \(O_F(P_F^2T_F^2/X)=O_F(X^{-19/50})\)。
+在每个圆盘上令 \(S_F^*\) 为 \eqref{eq:quadratic-prime-est}
+的平凡主项。逐点误差为 \(O_F(X^{33/50}\log^2 X)\)，故平方
+积分误差为 \(O_F(X^{47/50}\log^4 X)\)。
+每个模有 \(\Phi(\mathfrak q)\) 个中心，且 \(\int_\C|V_F|^2\ll X\)，
+因而 \(S_F^*\) 的平方范数为 \(O_F(X(\log X)^C)\)。
+使用平方差不等式，即可在积分中替换，误差一致为 \(o(X)\)。}
+
+\Lang{The resulting factorization into a sum over centers and the
+planar integral of \(|V_F|^2\) gives for \(0<|h|\le R\)}
+{对中心求和并在平面上积分 \(|V_F|^2\)，对 \(0<|h|\le R\) 得}
+\begin{equation}\label{eq:quadratic-major}
+ \int_{\M}|S_F(\alpha)|^2\ee(-\Re(\alpha h))\dd\alpha
+ =\frac{X}{c_F\rho_F^2}J_F(h/R)\,\mathfrak S_F(h)+o(X).
+\end{equation}
+\Lang{Here \(\mathfrak S_F(h)\) is the Euler product
+\[
+ \prod_{\mathfrak p}\frac{Q(Q-\#\{0,h\bmod\mathfrak p\})}{(Q-1)^2},
+ \qquad Q=N\mathfrak p .
+\]
+Indeed at a squarefree modulus the sum of the primitive additive
+characters splits into local sums, \(Q-1\) for a local divisor of
+\((h)\) and \(-1\) otherwise. The local factors are consequently as
+stated. The integrals in the disks can be extended to the plane
+because \(V_F(\beta)\) decays faster than any power of \(R|\beta|\);
+Fourier inversion gives \(XJ_F(h/R)\), and the Haar factor supplies
+one factor of \(c_F\). The tail of the conductor sum is bounded
+uniformly by inserting \(Q^{1/4}\), as in the Euler product:
+the logarithmic contributions at divisor primes are
+\(O((N\mathfrak p)^{-3/4})\), and at the other primes they are
+summable. Splitting the divisor primes at norm \(\log X\) and using
+\(\sum_{\mathfrak p\mid h}\log N\mathfrak p\le\log X\) gives total
+weighted sum \(\exp(O_F((\log X)^{1/4}))\).
+Multiplying by \(P_F^{-1/4}\) bounds the dropped tail by \(o(1)\).}
+{这里 \(\mathfrak S_F(h)\) 是 Euler 乘积
+\[
+ \prod_{\mathfrak p}\frac{Q(Q-\#\{0,h\bmod\mathfrak p\})}{(Q-1)^2},
+ \qquad Q=N\mathfrak p .
+\]
+事实上，平方自由模上原始加法特征之和分成局部和：
+\(\mathfrak p\mid h\) 时为 \(Q-1\)，否则为 \(-1\)。
+因此局部因子如上。因 \(V_F(\beta)\) 关于 \(R|\beta|\)
+快速衰减，圆盘积分可延拓至全平面；Fourier 反演给
+\(XJ_F(h/R)\)，而 Haar 测度多给一个 \(c_F\)。
+为一致地控制导子和的尾项，在 Euler 乘积中插入 \(Q^{1/4}\) 权。
+整除 \(h\) 的素因子的对数贡献是 \(O((N\mathfrak p)^{-3/4})\)，
+其余素理想的贡献可和。以 \(\log X\) 分割素因子，
+并用 \(\sum_{\mathfrak p\mid h}\log N\mathfrak p\le\log X\)，
+所得加权和为 \(\exp(O_F((\log X)^{1/4}))\)。
+再乘 \(P_F^{-1/4}\)，尾项即为 \(o(1)\)。}
+
+\Lang{For \(h\in\mathfrak e_F\setminus\{0\}\), each local factor of
+norm \(2\) equals \(2\). All other factors are at least
+\(1-(Q-1)^{-2}\). There are at most two prime ideals of a given
+integer norm, so
+\(\log\mathfrak S_F(h)\ge-4\sum_{n\ge3}(n-1)^{-2}>-4\).
+In particular \(\mathfrak S_F(h)>1/100\).}
+{若 \(h\in\mathfrak e_F\setminus\{0\}\)，范数为 \(2\) 的每个局部因子
+都等于 \(2\)，其余因子至少为 \(1-(Q-1)^{-2}\)。
+每个整数范数至多对应两个素理想，故
+\(\log\mathfrak S_F(h)\ge-4\sum_{n\ge3}(n-1)^{-2}>-4\)，
+特别地 \(\mathfrak S_F(h)>1/100\)。}
+
+\subsection{\Lang{The small arcs and independent power sums}{小弧与相互独立的幂和}}
+
+\Lang{For \(\alpha\in\C/\Lambda^*\), use the lattice pigeonhole
+argument with a basis of \(O_F\) and a fundamental parallelogram
+of \(\Lambda^*\). Differences of \(O_F\) lattice points of size
+\(O_F(X^{1/4})\) give \(q\ne0\) and \(a'\in\Lambda^*\)
+such that \(|q\alpha-a'|\ll_F X^{-1/4}\).
+Put \(\gamma=a'/q\), \(\beta=\alpha-\gamma\).
+The exact conductor of \(\gamma\) contains \((q)\), so
+\(Q\le |q|^2\) and \(\sqrt Q(1+B)\ll_F X^{1/4}\).
+If \(\alpha\) is on the small arcs, either \(Q>P_F\)
+or \(B>T_F\). In the former case
+\(X/\Phi(\mathfrak q)\ll_F X^{59/80}\); in the latter
+case decay of \(V_F\) bounds the main term by \(O_F(X^{3/4})\).
+Consequently \eqref{eq:quadratic-prime-est} gives}
+{对 \(\alpha\in\C/\Lambda^*\)，使用 \(O_F\) 的一组基及
+\(\Lambda^*\) 的基本平行四边形作格鸽巢。
+将模长为 \(O_F(X^{1/4})\) 的 \(O_F\) 格点中的两点相减，
+得到 \(q\ne0\) 及 \(a'\in\Lambda^*\)，满足
+\(|q\alpha-a'|\ll_F X^{-1/4}\)。
+置 \(\gamma=a'/q\)、\(\beta=\alpha-\gamma\)。
+\(\gamma\) 的精确导子含 \((q)\)，故
+\(Q\le |q|^2\)，并且 \(\sqrt Q(1+B)\ll_F X^{1/4}\)。
+若 \(\alpha\) 在小弧上，则 \(Q>P_F\) 或 \(B>T_F\)。
+前一种情形有 \(X/\Phi(\mathfrak q)\ll_F X^{59/80}\)；
+后一种情形由 \(V_F\) 的衰减，主项为 \(O_F(X^{3/4})\)。
+因此 \eqref{eq:quadratic-prime-est} 给出}
+\begin{equation}\label{eq:quadratic-minor}
+ \sup_{\alpha\in\m}|S_F(\alpha)|\ll_F X^{3/4}\log^2 X .
+\end{equation}
+
+\Lang{Use the two sums
+\(G_v(\alpha)=\sum_{j=1}^{L_F}\ee(\Re(\alpha v a^j))\),
+with \(v=1,u\) and
+\(L_F=\lfloor\log R/\log b_F-\sqrt{\log R}\rfloor\).
+Put \(\lambda=1-1/(40b_F)\).
+The map
+\(\alpha\mapsto(\Re\alpha,\Re(u\alpha))\bmod\Z^2\)
+is a surjective torus homomorphism: as a real-linear map on the
+plane its determinant is nonzero since \(u\) is nonreal, and
+it maps \(\Lambda^*\) into \(\Z^2\).
+Its pushforward of Haar measure is the product of the two one-dimensional
+probability Haar measures. Thus the two events \(|G_v|>\lambda L_F\)
+are independent.}
+{使用两列和
+\(G_v(\alpha)=\sum_{j=1}^{L_F}\ee(\Re(\alpha v a^j))\)，
+其中 \(v=1,u\)，
+\(L_F=\lfloor\log R/\log b_F-\sqrt{\log R}\rfloor\)。
+置 \(\lambda=1-1/(40b_F)\)。
+映射 \(\alpha\mapsto(\Re\alpha,\Re(u\alpha))\bmod\Z^2\)
+是满射环面同态：在平面上它是行列式非零的实线性映射（\(u\) 非实），
+并将 \(\Lambda^*\) 映入 \(\Z^2\)。
+Haar 测度的推前为两个一维概率 Haar 测度的乘积，
+故两个事件 \(|G_v|>\lambda L_F\) 相互独立。}
+
+\Lang{We estimate the one-dimensional probability uniformly in the
+projection direction. Average
+\(\exp(t\cos(2\pi x-\theta))\) over the \(b_F\) preimages of a point
+under multiplication by \(a\) on the circle. The Fourier coefficients
+for zero direction are nonnegative by the exponential power series.
+Changing direction only changes their phases, and averaging over
+the fibers retains only frequencies divisible by \(b_F\).
+Thus the maximum is attained for the aligned grid with endpoint
+and direction zero. From \(1-\cos(2\pi x)\ge8\|x\|^2\) we get the bound}
+{按投影方向一致地估计一维概率。在圆周上取乘 \(a\) 映射的
+\(b_F\) 个原像，对 \(\exp(t\cos(2\pi x-\theta))\) 求平均。
+由指数幂级数，零方向的 Fourier 系数非负；
+改变方向只改变其相位，而纤维平均仅保留 \(b_F\) 的倍频。
+因而最大值在终点与方向均为零的对齐格上取得。
+由 \(1-\cos(2\pi x)\ge8\|x\|^2\)，得到上界}
+\[
+ \frac{e^t}{b_F}\left(1+2\sum_{j\ge1}e^{-8t(j/b_F)^2}\right)
+     \le e^t\left(\frac1{b_F}+\sqrt{\frac{\pi}{8t}}\right),
+\]
+\Lang{where the sum over positive \(j\) is bounded by its integral
+starting at \(0\).
+Take \(t=4b_F\). Since \(b_F\ge4\), the bracket is
+\(<0.814/\sqrt{b_F}\).
+Choose a finite net of directions fine enough that
+\(\lambda \cos(\Delta)>1-1/(32b_F)\) at its largest angular discrepancy
+\(\Delta\). Iterating the one-step fiber bound, then applying
+Markov's inequality at the latter threshold, gives probability}
+{其中正项和由从 \(0\) 开始的积分上估。
+取 \(t=4b_F\)。因为 \(b_F\ge4\)，方括号小于
+\(0.814/\sqrt{b_F}\)。取充分细的有限方向网，使其最大的角度
+误差 \(\Delta\) 下仍有 \(\lambda\cos(\Delta)>1-1/(32b_F)\)。
+迭代一步纤维界，再以这个投影阈值应用 Markov 不等式，得到概率}
+\[
+ \ll_{b_F}
+ \exp\left(-L_F\left\{\tfrac12\log b_F-\log(0.814)-\tfrac18\right\}\right)
+ \ll_{b_F}\exp\left(-L_F\left\{\tfrac12\log b_F+\tfrac1{20}\right\}\right).
+\]
+\Lang{The constant for the net is harmless since \(b_F\) is fixed.
+Multiplying the two independent probabilities and substituting
+the definition of \(L_F\), the double large-value set \(E_F\)
+has measure \(O_F(X^{-1/2-\delta_F})\) for some \(\delta_F>0\).
+Indeed \((\log b_F+1/10)L_F=
+(1+(10\log b_F)^{-1})\log R+O_F(\sqrt{\log R})\).
+On \(\m\cap E_F\), \eqref{eq:quadratic-minor} yields
+\(\int_{\m\cap E_F}|S_F|^2=o(X)\).}
+{因 \(b_F\) 固定，方向网的常数无碍。将两个独立事件的概率相乘，
+并代入 \(L_F\)，双大值集 \(E_F\) 的测度为
+\(O_F(X^{-1/2-\delta_F})\)，其中 \(\delta_F>0\)。
+事实上，\((\log b_F+1/10)L_F=
+(1+(10\log b_F)^{-1})\log R+O_F(\sqrt{\log R})\)。
+在 \(\m\cap E_F\) 上用 \eqref{eq:quadratic-minor}，得到
+\(\int_{\m\cap E_F}|S_F|^2=o(X)\)。}
+
+\subsection{\Lang{A lattice sieve and an explicit second-moment bound}
+                {格点筛与二阶矩的显式界}}
+
+\Lang{For nonzero \(h\in O_F\) set}
+{对非零 \(h\in O_F\)，记}
+\[
+ U_F(h)=\sum_{\pi-\pi'=h}
+   \log N(\pi)\log N(\pi')W(\pi/R)W(\pi'/R),\qquad
+ \mathcal P_F(h)=
+ \prod_{\substack{\mathfrak p\mid(h)\\N\mathfrak p>2}}
+        (1-2/N\mathfrak p)^{-1}.
+\]
+\Lang{For sufficiently large \(X\), depending only on \(F\),
+we have the following uniform pair bound:}
+{当 \(X\) 充分大（只依赖于 \(F\)）时，有一致的素元对上界}
+\begin{equation}\label{eq:quadratic-sieve}
+ U_F(h)\le C_F X\mathcal P_F(h)\qquad(h\ne0).
+\end{equation}
+\Lang{To prove it take the lattice points \(x\) of the disk \(|x|\le R\),
+and remove \(0,h\) modulo every prime ideal \(\mathfrak p\nmid h\)
+of norm \(2<Q\le Y\), with \(Y=X^{1/100}\). These are two distinct
+classes. The prime pairs in the support survive, since their two
+norms exceed \(X/16\). For a squarefree eligible \(\mathfrak d\)
+there are \(\nu(\mathfrak d)=2^{\omega(\mathfrak d)}\) removed classes
+simultaneously, and the class count \eqref{eq:quadratic-lattice}
+gives the main density \(f(\mathfrak d)=\nu(\mathfrak d)/N\mathfrak d\).
+Use the Selberg square with \(\lambda_O=1\) and
+support \(N\mathfrak d\le Y\). As in a diagonalization of its
+quadratic form, one has the identity}
+{为证明该式，取圆盘 \(|x|\le R\) 中的格点。
+对每个不整除 \(h\) 且范数 \(2<Q\le Y\) 的素理想 \(\mathfrak p\)，
+去掉模 \(\mathfrak p\) 的两个不同类 \(0,h\)，其中 \(Y=X^{1/100}\)。
+支撑中的素元对的两个范数均超过 \(X/16\)，故一定保留。
+对平方自由合格理想 \(\mathfrak d\)，同时满足各局部剔除条件的
+类有 \(\nu(\mathfrak d)=2^{\omega(\mathfrak d)}\) 个；
+由 \eqref{eq:quadratic-lattice}，主项密度为
+\(f(\mathfrak d)=\nu(\mathfrak d)/N\mathfrak d\)。
+取 \(\lambda_O=1\)、支撑在 \(N\mathfrak d\le Y\) 的 Selberg 平方。
+其二次型的对角化使用恒等式}
+\[
+ f([\mathfrak d,\mathfrak e])
+ = f(\mathfrak d)f(\mathfrak e)
+    \sum_{\mathfrak r\mid(\mathfrak d,\mathfrak e)}
+       \frac1{g_F(\mathfrak r)},\qquad
+ g_F(\mathfrak r)=\prod_{\mathfrak p\mid\mathfrak r}
+                         \frac{2}{N\mathfrak p-2}.
+\]
+\Lang{Thus the change of variables
+\(y_{\mathfrak r}=\sum_{\mathfrak r\mid\mathfrak d}
+\lambda_{\mathfrak d}f(\mathfrak d)\) turns the main quadratic
+form into \(\sum y_{\mathfrak r}^2/g_F(\mathfrak r)\) with
+constraint \(\sum\mu(\mathfrak r)y_{\mathfrak r}=1\).
+Its minimum is \(1/H_h(Y)\), where \(H_h(Y)\) sums \(g_F\) up to
+\(Y\) over squarefree ideals coprime to \(h\) and to the norm-two
+primes. The minimizing coefficients are obtained by taking
+\(y_{\mathfrak r}=\mu(\mathfrak r)g_F(\mathfrak r)/H_h(Y)\) and
+inverting the divisor sum. From this inversion,
+\(|\lambda_{\mathfrak d}|\le g_F(\mathfrak d)/f(\mathfrak d)
+\le N\mathfrak d\le Y\).
+For the l.c.m.\ \(\mathfrak q=[\mathfrak d,\mathfrak e]\),
+\(N\mathfrak q\le Y^2\) and \(\nu(\mathfrak q)\le Y^2\).
+Thus the total absolute error for one pair of coefficients is
+at most \(O_F(Y^4(R+1))\) by \eqref{eq:quadratic-lattice}.
+There are \(O_F(Y^2)\) pairs, giving
+\(O_F(Y^6(R+1))\) overall.}
+{由此变量替换
+\(y_{\mathfrak r}=\sum_{\mathfrak r\mid\mathfrak d}
+\lambda_{\mathfrak d}f(\mathfrak d)\) 将主二次型化为
+\(\sum y_{\mathfrak r}^2/g_F(\mathfrak r)\)，约束为
+\(\sum\mu(\mathfrak r)y_{\mathfrak r}=1\)。
+最小值为 \(1/H_h(Y)\)，其中 \(H_h(Y)\) 是对范数至多 \(Y\)、
+与 \(h\) 及所有范数为二的素理想互素的平方自由理想的 \(g_F\)-和。
+取 \(y_{\mathfrak r}=\mu(\mathfrak r)g_F(\mathfrak r)/H_h(Y)\)
+并反演除数和，得到达到最小值的系数。由反演，
+\(|\lambda_{\mathfrak d}|\le g_F(\mathfrak d)/f(\mathfrak d)
+\le N\mathfrak d\le Y\)。
+对 \(\mathfrak q=[\mathfrak d,\mathfrak e]\)，有
+\(N\mathfrak q\le Y^2\)、\(\nu(\mathfrak q)\le Y^2\)。
+由 \eqref{eq:quadratic-lattice}，每对系数的绝对误差至多为
+\(O_F(Y^4(R+1))\)。共有 \(O_F(Y^2)\) 对，
+故总误差 \(O_F(Y^6(R+1))\)。}
+
+\Lang{Let \(H_*(Y)\) be the same \(g_F\)-sum with only norm-two
+primes excluded. Splitting each squarefree ideal into its factors
+dividing and not dividing \((h)\) yields
+\(H_*(Y)\le\mathcal P_F(h)H_h(Y)\).
+The Dirichlet series of \(H_*\), divided by \(\zeta_F(1+s)^2\),
+has a factor \((1-2^{-1-s})^2\) for each prime of norm \(2\).
+At \(Q=N\mathfrak p>2\) the factor is
+\((1+2Q^{-s}/(Q-2))(1-Q^{-1-s})^2\).
+Its nonconstant coefficients are \(O(Q^{-2})\) and its value at
+zero is \(1+1/[Q(Q-2)]\ge1\).
+Thus the quotient has absolutely summable coefficients with
+an absolutely summable first logarithmic moment, and its value
+at zero is at least \(1/16\).}
+{令 \(H_*(Y)\) 为仅排除范数为二的素理想时的同一个 \(g_F\)-和。
+将每个平方自由理想拆成整除与不整除 \((h)\) 的素因子两部分，
+得到 \(H_*(Y)\le\mathcal P_F(h)H_h(Y)\)。
+对应的 Dirichlet 级数除以 \(\zeta_F(1+s)^2\) 后，
+每个范数为二的素理想处有因子 \((1-2^{-1-s})^2\)；
+在 \(Q=N\mathfrak p>2\) 处，因子为
+\((1+2Q^{-s}/(Q-2))(1-Q^{-1-s})^2\)。
+它的非平凡系数均为 \(O(Q^{-2})\)，而在零点的值为
+\(1+1/[Q(Q-2)]\ge1\)。故该商的系数及其一阶对数矩绝对可和，
+且它在零点的值至少为 \(1/16\)。}
+
+\Lang{For the convolution with the square of the zeta function,
+\eqref{eq:quadratic-harmonic} and partial summation give}
+{为与 zeta 函数的平方作卷积，由 \eqref{eq:quadratic-harmonic}
+和分部求和可得}
+\begin{align*}
+ \sum_{N\mathfrak a N\mathfrak b\le Y}\frac1{N\mathfrak a N\mathfrak b}
+ &=\rho_F\sum_{N\mathfrak a\le Y}
+          \frac{\log(Y/N\mathfrak a)}{N\mathfrak a}+O_F(\log Y+1)\\
+ &=\frac{\rho_F^2}{2}(\log Y)^2+O_F(\log Y+1).
+\end{align*}
+\Lang{The first log moment of the quotient coefficients controls
+the error when replacing \(\log^2(Y/N\mathfrak a)\) by \(\log^2Y\)
+and extending the main coefficient past \(Y\).
+It follows that \(H_*(Y)\ge(\rho_F^2/64)(\log Y)^2\) for large \(Y\).
+Combining the sieve main term \(\pi X/(c_F H_h(Y))\) with the
+lattice remainder, and multiplying by \(\log^2 X\) to recover
+the two weights, gives \eqref{eq:quadratic-sieve} with \(C_F\)
+as in \eqref{eq:quadratic-c}. The main-constant bound here is
+\(64\pi\cdot10^4/(c_F\rho_F^2)\); the remainder is \(o(X)\).}
+{该商系数的一阶对数矩控制以 \(\log^2Y\) 代替
+\(\log^2(Y/N\mathfrak a)\) 并延拓主项系数时的误差。
+于是大 \(Y\) 时 \(H_*(Y)\ge(\rho_F^2/64)(\log Y)^2\)。
+合并筛主项 \(\pi X/(c_F H_h(Y))\) 与格点余项，
+并乘以 \(\log^2 X\) 还原两个素元权，即得
+\eqref{eq:quadratic-sieve}，\(C_F\) 如 \eqref{eq:quadratic-c}。
+这里主项常数至多为 \(64\pi\cdot10^4/(c_F\rho_F^2)\)，
+余项为 \(o(X)\)。}
+
+\Lang{For \(v=1,u\), the nonzero shifts in the quadratic moment of
+\(G_v\) have the form \(h=va^{j'}(a^m-1)\), \(m=|j-j'|\), up to sign.
+Above any rational prime \(p\ge3\) there are at most two prime
+ideals, each of norm at least \(p\). The primes dividing \(va^{j'}\)
+are covered by \(p\mid b_FN(u)\); above \(2\) the only possible
+norm exceeding \(2\) is \(4\), giving a factor at most \(2\).
+Hence}
+{对 \(v=1,u\)，\(G_v\) 的二阶矩中的非零平移，除去符号，
+都形如 \(h=va^{j'}(a^m-1)\)，其中 \(m=|j-j'|\)。
+每个有理素数 \(p\ge3\) 上方至多有两个素理想，且范数均至少为
+\(p\)。整除 \(va^{j'}\) 的素因子所对应的 \(p\) 整除 \(b_FN(u)\)；
+在 \(2\) 上方，唯一可能超过 \(2\) 的范数是 \(4\)，贡献至多为 \(2\)。
+因此}
+\[
+ \mathcal P_F(va^{j'}(a^m-1))
+ \le D_{b_F,u}\prod_{\substack{p\mid a^m-1\\p\ge3}}(1-2/p)^{-2}.
+\]
+
+\Lang{For odd squarefree \(D\) coprime to \(a\), define \(g_0(D)\)
+multiplicatively by \(g_0(p)=(1-2/p)^{-2}-1\), and write
+\(o_a(D)=\ord_D(a)\), with \(o_a(1)=1\).
+Expanding the product and counting the multiples of \(o_a(D)\)
+gives}
+{对与 \(a\) 互素的奇平方自由整数 \(D\)，令 \(g_0(D)\) 为由
+\(g_0(p)=(1-2/p)^{-2}-1\) 延拓的乘法函数，并记
+\(o_a(D)=\ord_D(a)\)，\(o_a(1)=1\)。
+展开乘积并对 \(o_a(D)\) 的倍数计数，得到}
+\begin{equation}\label{eq:quadratic-romanov}
+ \frac1{L_F}\sum_{m\le L_F}
+       \prod_{\substack{p\mid a^m-1\\p\ge3}}(1-2/p)^{-2}
+ \le\sum_D \frac{g_0(D)}{o_a(D)}\le B_{b_F}.
+\end{equation}
+
+\Lang{For the last bound, if \(o_a(D)\le T\), then \(D\) divides
+\(P_T=\prod_{m\le T}|a^m-1|\). Put \(x=(T+1)^2(1+\log b_F)\).
+The bound \(|a^m-1|\le2b_F^m\) gives \(\log P_T\le x/2\).
+For \(p>x\) the logarithm of a local factor is
+\(-2\log(1-2/p)\le 12/p\). There are at most \(x/(2\log2)\)
+such prime factors, so their product is at most \(e^{12}\)
+(or use the sharper \(x/(2\log x)\)).
+For smaller primes,}
+{为得最后一个界，若 \(o_a(D)\le T\)，则 \(D\) 整除
+\(P_T=\prod_{m\le T}|a^m-1|\)。取
+\(x=(T+1)^2(1+\log b_F)\)，由 \(|a^m-1|\le2b_F^m\) 得
+\(\log P_T\le x/2\)。
+对 \(p>x\)，局部因子的对数
+\(-2\log(1-2/p)\le12/p\)。这样的素因子数至多
+\(x/(2\log2)\)，所以其乘积至多为 \(e^{12}\)
+（也可用更小的 \(x/(2\log x)\)）。对较小的素数，}
+\[
+ \prod_{3\le p\le x}(1-2/p)^{-2}
+ \le e^2\prod_{p\le x}(1-1/p)^{-4}
+ \le 81 e^2(1+\log x)^{12}.
+\]
+\Lang{For the first inequality, the correction factor at \(p\)
+is \((1+1/[p(p-2)])^2\), and
+\(\sum_{n\ge3}2/[n(n-2)]=3/2\).
+For the second, use
+\(\sum_{p\le x}p^{-1}\le e\log\zeta(1+1/\log x)\) since
+\(p^{1/\log x}\le e\) for \(p\le x\).
+Also \(\zeta(1+1/\log x)\le1+\log x\) and the contribution
+of higher powers in the logarithm of the inverse Mertens product
+is bounded using \(\sum_{n\ge2}1/[n(n-1)]=1\).
+Thus \(\sum_{o_a(D)\le T}g_0(D)\le81e^{14}(1+\log x)^{12}\).
+Group the order-weighted sum in \eqref{eq:quadratic-romanov} over
+\(2^r\le o_a(D)<2^{r+1}\). At \(T=2^{r+1}\) we have
+\(1+\log x\le[4+\log(1+\log b_F)](r+2)\), and}
+{第一个不等式中，\(p\) 处的修正因子为
+\((1+1/[p(p-2)])^2\)，并用 \(\sum_{n\ge3}2/[n(n-2)]=3/2\)。
+第二个不等式使用
+\(\sum_{p\le x}p^{-1}\le e\log\zeta(1+1/\log x)\)，
+因为 \(p\le x\) 时 \(p^{1/\log x}\le e\)。
+又 \(\zeta(1+1/\log x)\le1+\log x\)，而逆 Mertens 乘积的对数中
+高次幂的贡献可用 \(\sum_{n\ge2}1/[n(n-1)]=1\) 控制。
+因此 \(\sum_{o_a(D)\le T}g_0(D)\le81e^{14}(1+\log x)^{12}\)。
+将 \eqref{eq:quadratic-romanov} 中带阶权的和按
+\(2^r\le o_a(D)<2^{r+1}\) 分组。
+在 \(T=2^{r+1}\) 时，
+\(1+\log x\le[4+\log(1+\log b_F)](r+2)\)，且}
+\[
+ \sum_{r\ge0}2^{-r}(r+2)^{12}
+ \le 12!\sum_{r\ge0}2^{-r}\binom{r+13}{12}
+ \le 12!\,2^{14}.
+\]
+\Lang{This gives the explicit value of \(B_{b_F}\) in
+\eqref{eq:quadratic-m}.}
+{由此得到 \eqref{eq:quadratic-m} 中 \(B_{b_F}\) 的显式值。}
+
+\Lang{Orthogonality on the dual torus gives
+\(\int |S_F|^2|G_v|^2=\sum_{j,j'}U_F(v(a^j-a^{j'}))\).
+The diagonal is \(L_F U_F(0)\). The prime ideal theorem
+and the class-group projection give
+\(U_F(0)\le 2(w_F/h_F)X\log X\) for sufficiently large \(X\):
+the radial integral of \(W^2\) is at most \(\pi\).
+Since \(w_F\le6\) and \(\log X/L_F\to2\log b_F\), the
+diagonal is at most \(100(1+\log b_F)XL_F^2\).
+Off the diagonal there are at most \(2L_F\) ordered pairs for
+each \(m\); \eqref{eq:quadratic-sieve} and
+\eqref{eq:quadratic-romanov} yield \(2C_FD_{b_F,u}B_{b_F}XL_F^2\).
+We have proved}
+{对偶环面的正交性给
+\(\int |S_F|^2|G_v|^2=\sum_{j,j'}U_F(v(a^j-a^{j'}))\)。
+对角部分为 \(L_F U_F(0)\)。素理想定理与类群投影给出
+充分大 \(X\) 时的界 \(U_F(0)\le2(w_F/h_F)X\log X\)，
+因为 \(W^2\) 的平面积分至多为 \(\pi\)。
+由 \(w_F\le6\) 和 \(\log X/L_F\to2\log b_F\)，对角部分至多为
+\(100(1+\log b_F)XL_F^2\)。
+非对角部分每个 \(m\) 至多对应 \(2L_F\) 个有序对；
+由 \eqref{eq:quadratic-sieve} 和 \eqref{eq:quadratic-romanov}
+得到 \(2C_FD_{b_F,u}B_{b_F}XL_F^2\)。于是}
+\begin{equation}\label{eq:quadratic-moment}
+ \int_{\C/\Lambda^*}|S_F|^2|G_v|^2\dd\alpha
+    \le M_F X L_F^2\qquad(v=1,u).
+\end{equation}
+
+\subsection{\Lang{Positivity of the representation count}{表示计数的正性}}
+
+\Lang{Fix \(z\in\mathfrak e_F\) and write \(k=k_F\).
+The weighted representation count is}
+{固定 \(z\in\mathfrak e_F\)，记 \(k=k_F\)。
+带权表示数为}
+\[
+ \int_{\C/\Lambda^*}
+     |S_F(\alpha)|^2G_1(\alpha)^kG_u(\alpha)^k\ee(-\Re(\alpha z))\dd\alpha .
+\]
+\Lang{This follows from orthogonality and the symmetry of the prime
+weights under negation. Since \(a\in\mathfrak e_F\), all the target
+shifts in the expanded expression belong to \(\mathfrak e_F\).
+They are \(o(R)\) uniformly, since \(b_F^{L_F}=o(R)\).
+If a shift vanishes, two opposite prime elements give a
+representation. Otherwise apply \eqref{eq:quadratic-major}
+uniformly to the \(L_F^{2k}\) terms. We have \(J_F(h/R)\to J_F(0)\)
+and \(J_F(0)\ge5\pi/16\) from the annulus on which \(W=1\).
+Using \(\mathfrak S_F(h)>1/100\), the major coefficient is at least}
+{这是由正交性及素元权关于取负的对称性得到的。
+由于 \(a\in\mathfrak e_F\)，展开后的平移目标都属于
+\(\mathfrak e_F\)。由 \(b_F^{L_F}=o(R)\)，这些目标一致为
+\(o(R)\)。若某个目标为零，取两个互为相反数的素元即得表示；
+否则对 \(L_F^{2k}\) 项一致应用 \eqref{eq:quadratic-major}。
+这里 \(J_F(h/R)\to J_F(0)\)，且由 \(W=1\) 的子环带可知
+\(J_F(0)\ge5\pi/16\)。
+结合 \(\mathfrak S_F(h)>1/100\)，主弧系数至少为}
+\[
+ \frac{XL_F^{2k}}{400c_F\rho_F^2}
+\]
+\Lang{for sufficiently large \(X\). The \(o(X)\) error of
+\eqref{eq:quadratic-major} is uniform and is absorbed in the displayed
+lower bound. On \(\m\cap E_F\), the bound \(|G_v|\le L_F\)
+and \eqref{eq:quadratic-minor} give \(o(X L_F^{2k})\) for the
+absolute integral. On the rest of the small arcs at least one
+\(|G_v|\le\lambda L_F\). Keep its square and use
+\eqref{eq:quadratic-moment}; allowing both choices of \(v\)
+gives a bound \(2M_F\lambda^{k-2}X L_F^{2k}\).
+The definition \eqref{eq:quadratic-k}, together with
+\(1-s\le e^{-s}\), gives}
+{条件是 \(X\) 充分大。\eqref{eq:quadratic-major} 的 \(o(X)\) 误差
+一致成立，可吸收进所示下界。在 \(\m\cap E_F\) 上，
+用 \(|G_v|\le L_F\) 及 \eqref{eq:quadratic-minor}，
+积分绝对值为 \(o(XL_F^{2k})\)。
+在小弧的其余部分，至少一个 \(|G_v|\le\lambda L_F\)。
+保留该和的平方，再用 \eqref{eq:quadratic-moment}；
+对两种 \(v\) 求和，得上界 \(2M_F\lambda^{k-2}XL_F^{2k}\)。
+由 \eqref{eq:quadratic-k} 及 \(1-s\le e^{-s}\)，有}
+\[
+ 2M_F\lambda^{k-2}
+ \le \frac1{1600(1+c_F\rho_F^2)}
+ < \frac1{400c_F\rho_F^2}.
+\]
+\Lang{Thus the count is positive for sufficiently large \(X\).
+In the specialization \(a=u^2=-4d\), the two power sequences
+are \(u^{2j}\) and \(u^{2j+1}\). Here \(a\in\mathfrak e_F\) since
+\(2\) belongs to every ideal of norm two. The argument applies
+to any fixed \(z\in\mathfrak e_F\), and proves
+Theorem~\ref{thm:quadratic}.}
+{因此充分大的 \(X\) 使表示计数为正。特化为 \(a=u^2=-4d\)
+时，两列幂分别为 \(u^{2j}\) 与 \(u^{2j+1}\)。
+因 \(2\) 属于每个范数为二的理想，这一选择满足 \(a\in\mathfrak e_F\)。
+论证适用于任意固定的 \(z\in\mathfrak e_F\)，
+故定理~\ref{thm:quadratic} 得证。}

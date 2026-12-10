@@ -1,0 +1,386 @@
+\section{\Lang{Six powers under Hecke GRH}{Hecke GRH 下的六幂}}
+\label{sec:six}
+
+\subsection{\Lang{An oscillatory prime number theorem}{带振荡权的素元定理}}
+\Lang{For a finite multiplicative character modulo \(\mathfrak q\), extended
+by zero, write}{对模 \(\mathfrak q\) 的有限乘法特征，在非单位类取零，记}
+\[
+ D_\chi(\beta)=\sum_\pi a_R(\pi)\chi(\pi)\ee(\Re(\beta\pi)).
+\]
+\begin{lemma}\label{lem:hecke-primes}
+\Lang{Assume the hypothesis of Theorem~\ref{thm:six}. Uniformly for
+\(Q,\,B=R|\beta|\ll X^{1/2}\),}
+{在定理~\ref{thm:six} 的假设下，对 \(Q,\,B=R|\beta|\ll X^{1/2}\)，
+下式一致成立：}
+\begin{equation}\label{eq:grh-d}
+ D_\chi(\beta)=\mathbf 1_{\chi=1}\rho^{-1}V(\beta)
+             +O\bigl(X^{1/2}(1+B)\log^2 X\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\Lang{Put \(u=\log(|x|^2/X)\) and \(\theta=\arg x\). The weight
+\(W(x/R)\ee(\Re(\beta x))\), as a function \(F_\beta(\theta,u)\), is
+smooth on a fixed compact cylinder. With the Fourier convention}
+{令 \(u=\log(|x|^2/X)\)、\(\theta=\arg x\)。
+权 \(W(x/R)\ee(\Re(\beta x))\) 写成 \(F_\beta(\theta,u)\) 后，
+是固定紧圆柱上的光滑函数。采用展开}
+\[
+ F_\beta(\theta,u)=\sum_{\ell\in\Z}\int_{\mathbf R}
+             a_\ell(t)e^{i\ell\theta+itu}\dd t,\qquad
+ a_\ell(t)=\frac1{(2\pi)^2}\int_0^{2\pi}\int_{\mathbf R}
+         F_\beta(\theta,u)e^{-i\ell\theta-itu}\dd u\dd\theta .
+\]
+\Lang{Take a fixed compactly supported smooth \(H(y)\) on \(y>0\) that
+is \(1\) on the radial support of \(F_\beta\). Each term of the
+expansion may then be multiplied by \(H(e^u)\).
+The sum over the four generators of a principal ideal is zero on
+the \(\ell\)-th term unless \(\chi(\varepsilon)\varepsilon^\ell=1\)
+for every unit \(\varepsilon\). In the compatible case define the
+Hecke character \(\psi((x))=\chi(x)(x/|x|)^\ell\). It is well-defined
+on ideals prime to \(\mathfrak q\). It has finite conductor dividing
+\(\mathfrak q\), and we may use its primitive \(L\)-function. The
+Euler factors thereby restored contribute \(O(\log(2Q))\) on the
+annulus: there are \(O(1)\) powers of each divisor prime in the
+support and the weight of each is \(\log N\mathfrak p\).
+The only possible pole is for \(\chi=1,\ell=0\).
+Indeed the arguments of Gaussian integers \(x\equiv1\bmod\mathfrak q\)
+are dense, so if \(\ell\ne0\), \((x/|x|)^\ell\) is not identically \(1\)
+on that class. For \(\ell=0\), triviality is equivalent to
+\(\chi=1\).}
+{取固定的紧支撑光滑函数 \(H(y)\)（\(y>0\)），使其在
+\(F_\beta\) 的径向支撑上为 \(1\)。因此上述展开的每项都可乘以
+\(H(e^u)\)。对一个主理想的四个生成元求和时，除非对每个单位
+\(\varepsilon\) 都有 \(\chi(\varepsilon)\varepsilon^\ell=1\)，
+否则第 \(\ell\) 项消失。在相容的情形定义 Hecke 特征
+\(\psi((x))=\chi(x)(x/|x|)^\ell\)，它在与 \(\mathfrak q\) 互素的
+理想上有良好定义，有限导子整除 \(\mathfrak q\)，故可使用其
+本原 \(L\) 函数。如此补回的 Euler 因子在环带上贡献
+\(O(\log(2Q))\)：每个整除模数的素理想仅有 \(O(1)\) 个幂次
+落在支撑内，而每项权为 \(\log N\mathfrak p\)。
+只有 \(\chi=1,\ell=0\) 时才有极点。
+事实上，满足 \(x\equiv1\bmod\mathfrak q\) 的高斯整数的辐角稠密，
+故 \(\ell\ne0\) 时 \((x/|x|)^\ell\) 不会在该类上恒为 \(1\)；
+\(\ell=0\) 时，平凡性恰等价于 \(\chi=1\)。}
+
+\Lang{Write \(\widehat H(s)=\int_0^\infty H(y)y^{s-1}\dd y\).
+For the \((\ell,t)\) term the analytic input is the integral}
+{记 \(\widehat H(s)=\int_0^\infty H(y)y^{s-1}\dd y\)。
+对 \((\ell,t)\) 项，所需的积分为}
+\[
+ \frac1{2\pi i}\int_{(2)}
+    -\frac{L'}{L}(s,\psi)\,X^s\widehat H(s+it)\dd s .
+\]
+\Lang{It is the ideal von Mangoldt sum with weight
+\(H(N\mathfrak a/X)(N\mathfrak a/X)^{it}\) by Mellin inversion.
+Moving the line to \(\Re s=-1/4\) gives the pole term
+\(\mathbf1_{\psi=1}X\widehat H(1+it)\) and, for each nontrivial zero
+\(\varrho\), the term \(-X^\varrho\widehat H(\varrho+it)\), counted
+with multiplicity. The functional equation bounds the logarithmic
+derivative on the new line by a power of
+\(\log(2+Q+|\ell|+|\Im s|)\); the gamma factor there is
+\(\Gamma(s+|\ell|/2)\) up to the usual power of \(2\pi\).
+Rapid decay of \(\widehat H\) controls that line integral and the
+trivial-zero contributions. By the unit-window zero count, summing
+the nontrivial residues on GRH costs}
+{Mellin 反演表明，它等于带权
+\(H(N\mathfrak a/X)(N\mathfrak a/X)^{it}\) 的理想 von Mangoldt 和。
+将积分线移至 \(\Re s=-1/4\)，得到极点项
+\(\mathbf1_{\psi=1}X\widehat H(1+it)\)，以及每个非平凡零点
+\(\varrho\) 对应的项 \(-X^\varrho\widehat H(\varrho+it)\)，
+零点按重数计。新积分线上的对数导数由函数方程控制在
+\(\log(2+Q+|\ell|+|\Im s|)\) 的固定幂内；去掉通常的 \(2\pi\) 因子后，
+这里的 Gamma 因子是 \(\Gamma(s+|\ell|/2)\)。
+\(\widehat H\) 的快速衰减控制余下的积分与平凡零点贡献。
+由单位窗零点计数，在 GRH 下非平凡零点的留数和至多为}
+\[
+ \sqrt X\sum_{j\in\Z}
+ \frac{\log^{2}(2+Q+|\ell|+|t|+|j|)}{(1+|j|)^3}
+ \ll \sqrt X\log^{2}(2+Q+|\ell|+|t|).
+\]
+\Lang{Here the windows are centered at heights \(j-t\), since the
+rapidly decreasing parameter is \(\Im\varrho+t\).}
+{这里各单位窗的中心高度为 \(j-t\)，因为快速衰减的变量是
+\(\Im\varrho+t\)。}
+
+\Lang{We sum the errors without losing a second full power of \(1+B\).
+Put \(T=1+B\). The \(L^2\) norms of derivatives of \(F_\beta\) of
+orders \(0,1,2\) are \(O_W(1),O_W(T),O_W(T^2)\), respectively, from
+the fixed support and the linear phase in \(x\).
+By Plancherel the following coefficient norm is bounded:}
+{求和时须避免多损失一个 \(1+B\) 因子。令 \(T=1+B\)。
+由支撑固定及相位关于 \(x\) 的线性性，\(F_\beta\) 的
+零、一、二阶导数的 \(L^2\) 范数分别为
+\(O_W(1),O_W(T),O_W(T^2)\)。Plancherel 表明下列系数范数有界：}
+\[
+ \sum_{\ell}\int_{\mathbf R}
+      \left| \left(1+\frac{\ell^2+t^2}{T^2}\right)a_\ell(t)\right|^2\dd t
+   \ll_W 1 .
+\]
+\Lang{To apply Cauchy--Schwarz with the logarithmic weight, use shells
+\(\max(|\ell|,|t|)\asymp 2^jT\) outside the \(T\)-square.
+The counting--Lebesgue measure in the \(j\)-th shell is
+\(O(2^{2j}T^2)\), and the square of the inverse coefficient weight
+is \(O(2^{-4j})\). The additional logarithm grows at most linearly
+in \(j\). Thus}
+{为对带对数权的和使用 Cauchy--Schwarz，在 \(T\) 方块以外按
+\(\max(|\ell|,|t|)\asymp2^jT\) 分壳。
+第 \(j\) 个壳的计数--Lebesgue 乘积测度为 \(O(2^{2j}T^2)\)，
+而系数倒数权的平方为 \(O(2^{-4j})\)，额外对数至多随 \(j\)
+线性增长。因此}
+\[
+ \sum_\ell\int_{\mathbf R}
+  |a_\ell(t)|\log^2(2+Q+|\ell|+|t|)\dd t
+ \ll_W T\log^2(2+Q+T).
+\]
+\Lang{In the pole term the zero angular mode is an angular average.
+Writing \(y=|x|^2/X\), the factor from the four units and that
+average is \(4X\dd y\dd\theta/(2\pi)\); the corresponding area
+measure is \(X\dd y\dd\theta/2\). This gives density \(4/\pi=\rho^{-1}\).
+Finally the total weight of ideal powers of exponent at least two
+in the annulus is \(O(\sqrt X\log^2 X)\): for each possible exponent
+\(j\ge2\), count ideals of norm at most \(X^{1/j}\) and use the bound
+\(\log X\) on the weight. The factor four from the generators is
+constant. This proves \eqref{eq:grh-d}.}
+{极点项中的零角度模式就是角度平均。写 \(y=|x|^2/X\)，
+四个单位与该平均给出的测度为 \(4X\dd y\dd\theta/(2\pi)\)，
+而相应的面积测度为 \(X\dd y\dd\theta/2\)，
+所以密度为 \(4/\pi=\rho^{-1}\)。
+最后去掉环带中次数不小于二的理想素幂，其总权为
+\(O(\sqrt X\log^2 X)\)：对每个可能的次数 \(j\ge2\)，
+只需数范数至多 \(X^{1/j}\) 的理想，再用每项权至多 \(\log X\)；
+四个生成元只给固定因子。于是 \eqref{eq:grh-d} 得证。}
+\end{proof}
+
+\subsection{\Lang{Parseval over the centers and the diagonal term}{对中心作 Parseval 及对角项}}
+\Lang{Take \(P=X^{49/100}\) and major disks of radius \(T_0/R\), with
+\(T_0=X^{1/1000}\), about all reduced centers with \(Q\le P\).
+Distinct centers \(\gamma=a/q,\gamma'=a'/q'\) have
+\(\|\gamma-\gamma'\|\ge1/|qq'|\): after subtracting any Gaussian
+integer the numerator over \(qq'\) is nonzero.
+In particular the disks are disjoint since \(PT_0/R\to0\).}
+{取 \(P=X^{49/100}\)、\(T_0=X^{1/1000}\)，在所有 \(Q\le P\) 的
+既约中心周围取半径 \(T_0/R\) 的主弧圆盘。不同中心
+\(\gamma=a/q,\gamma'=a'/q'\) 满足
+\(\|\gamma-\gamma'\|\ge1/|qq'|\)：减去任意高斯整数后，
+分母 \(qq'\) 上的分子仍非零。因 \(PT_0/R\to0\)，各盘不交。}
+
+\Lang{Fix \(\mathfrak q\) and \(\beta\), and write
+\(E_r=\sum_{\pi\equiv r\bmod\mathfrak q}a_R(\pi)\ee(\Re(\beta\pi))
+-\rho^{-1}V(\beta)/\Phi(\mathfrak q)\) on the unit classes, and \(E_r=0\)
+on the remaining classes. The support contains no primes dividing
+\(\mathfrak q\). Multiplicative Parseval applied on the unit group gives}
+{固定 \(\mathfrak q,\beta\)，在单位类上令
+\(E_r=\sum_{\pi\equiv r\bmod\mathfrak q}a_R(\pi)\ee(\Re(\beta\pi))
+-\rho^{-1}V(\beta)/\Phi(\mathfrak q)\)，其余类取 \(E_r=0\)。
+支撑内没有整除 \(\mathfrak q\) 的素元。在单位群上作
+乘法 Parseval 得}
+\[
+ \sum_{r\bmod\mathfrak q}|E_r|^2
+ =\frac1{\Phi(\mathfrak q)}\sum_{\chi\bmod\mathfrak q}
+  \big|D_\chi(\beta)-\mathbf 1_{\chi=1}\rho^{-1}V(\beta)\big|^2
+ \ll X(1+B)^2\log^4 X .
+\]
+\Lang{At a reduced numerator \(a\), the additive transform of \(E_r\)
+is exactly \(S(a/q+\beta)-S^*(a/q+\beta)\), with}
+{对既约分子 \(a\)，\(E_r\) 的加法 Fourier 变换恰为
+\(S(a/q+\beta)-S^*(a/q+\beta)\)，其中}
+\[
+ S^*(a/q+\beta)=\frac{\mu(\mathfrak q)}{\rho\Phi(\mathfrak q)}V(\beta).
+\]
+\Lang{Here the unit sum with the primitive additive phase is
+\(c_{\mathfrak q}(1)=\mu(\mathfrak q)\), by Möbius inversion in the
+condition that a residue class be a unit. Include all \(Q\) numerators
+in additive Parseval and then restrict the nonnegative left-hand terms
+to the reduced numerators. This gives}
+{这里原始加法相位在单位群上的和为
+\(c_{\mathfrak q}(1)=\mu(\mathfrak q)\)，可对单位条件作 Möbius 反演得到。
+先对全部 \(Q\) 个分子作加法 Parseval，再将左侧的非负项限制到
+既约分子，得到}
+\[
+ \sum_{(a,q)=1}|S(a/q+\beta)-S^*(a/q+\beta)|^2
+       \ll Q X(1+B)^2\log^4 X .
+\]
+\Lang{After the change of variable \(\xi=R\beta\), integration over
+each disk costs at most \(O(QT_0^4\log^4 X)\).
+By lattice counting \(\sum_{Q\le P}Q=O(P^2)\), whence}
+{令 \(\xi=R\beta\) 后，圆盘上的积分至多为
+\(O(QT_0^4\log^4 X)\)。由格点计数，\(\sum_{Q\le P}Q=O(P^2)\)，故}
+\[
+ \int_{\M}|S-S^*|^2\ll X^{0.984}\log^4 X .
+\]
+\Lang{On the major arcs, \(\int |S^*|^2\ll X\sum_{Q\le P}1/\Phi(\mathfrak q)
+\ll X(\log X)^C\). The inequality
+\(\big||S|^2-|S^*|^2\big|\le |S-S^*|(|S|+|S^*|)\) and Cauchy--Schwarz
+therefore permit the replacement in an integral against any bounded
+weight, with error \(o(X)\).
+On unfolding the torus integrals, the contribution of conductor
+\(\mathfrak q\) to the resulting coefficient at \(h\) is}
+{在主弧上，\(\int |S^*|^2\ll X\sum_{Q\le P}1/\Phi(\mathfrak q)
+\ll X(\log X)^C\)。由
+\(\big||S|^2-|S^*|^2\big|\le |S-S^*|(|S|+|S^*|)\) 和
+Cauchy--Schwarz，对任意有界权积分时可以替换，误差为 \(o(X)\)。
+将环面积分拆成圆盘后，导子 \(\mathfrak q\) 对 \(h\) 处系数的贡献为}
+\[
+ \rho^{-2}\frac{\mu(\mathfrak q)^2 c_{\mathfrak q}(h)}{\Phi(\mathfrak q)^2}
+ \int_{|\beta|\le T_0/R}|V(\beta)|^2
+                                  \ee(-\Re(\beta h))\dd^2\beta .
+\]
+\Lang{The smoothness of \(W\) gives \(V(\beta)\ll_A X(1+R|\beta|)^{-A}\).
+Thus the integrals may be extended to the plane, because the tail
+is \(O_A(XT_0^{-A})\) and the absolute coefficient sum is
+\(O((\log X)^C)\) even at \(h=0\).
+In the full-plane integral use Fourier inversion for the
+autocorrelation of \(W(\,\cdot\,/R)\); this gives \(XJ(h/R)\).
+For \(0<|h|\le R\) extend the coefficient sum by \eqref{eq:ss-tail}.
+We obtain uniformly}
+{\(W\) 的光滑性给出 \(V(\beta)\ll_A X(1+R|\beta|)^{-A}\)，
+故可将积分延拓至全平面：尾积分为 \(O_A(XT_0^{-A})\)，且即使
+在 \(h=0\) 处，系数绝对和也至多为 \(O((\log X)^C)\)。
+对全平面上的积分应用自相关函数的 Fourier 反演，得到
+\(XJ(h/R)\)。对 \(0<|h|\le R\)，由 \eqref{eq:ss-tail} 延拓
+系数和，一致得到}
+\begin{equation}\label{eq:major-h}
+ \int_{\M}|S|^2\ee(-\Re(\alpha h))\dd\alpha
+   =\rho^{-2}XJ(h/R)\SSer(h)+o(X).
+\end{equation}
+\Lang{At \(h=0\) the same computation gives instead}
+{当 \(h=0\) 时，同一计算给出}
+\begin{equation}\label{eq:diagonal}
+ \int_{\M}|S|^2\dd\alpha
+  = I\sum_{Q\le P}\frac{\mu(\mathfrak q)^2}{\Phi(\mathfrak q)}+o(X)
+  =(0.49+o(1))\rho I\log X .
+\end{equation}
+\Lang{To justify the last step, divide the Dirichlet series of
+\(\mu^2/\Phi\) by \(\zeta_{\Q(i)}(1+s)\). The local factor of the
+quotient is
+\((1+Q^{-s}/(Q-1))(1-Q^{-1-s})\). Its nonconstant coefficients
+are \(O(Q^{-2})\), so the resulting coefficients are absolutely
+summable with a first logarithmic moment. At \(s=0\) each factor is
+\(1\). Convolving with \eqref{eq:harmonic-ideals} gives
+\(\sum_{Q\le P}\mu^2/\Phi=\rho\log P+O(1)\). Compare this with the
+nonzero-shift case: the diagonal has size \(X\log X\), not \(X\), and
+must be subtracted at that scale.}
+{为说明最后一步，将 \(\mu^2/\Phi\) 的 Dirichlet 级数除以
+\(\zeta_{\Q(i)}(1+s)\)。商的局部因子为
+\((1+Q^{-s}/(Q-1))(1-Q^{-1-s})\)，非平凡系数为 \(O(Q^{-2})\)，
+故系数绝对可和并有一阶对数矩。在 \(s=0\) 时每个因子的值均为 \(1\)。
+与 \eqref{eq:harmonic-ideals} 作卷积，得到
+\(\sum_{Q\le P}\mu^2/\Phi=\rho\log P+O(1)\)。
+这与非零平移有别：对角项的量级是 \(X\log X\)，必须在这个尺度上扣除。}
+
+\subsection{\Lang{The small-arc estimate and the second moment}{小弧估计与二阶矩}}
+\Lang{We record the lattice approximation for both proofs. For \(H\ge2\)
+choose the Gaussian integers \(m+in\) with \(0\le m,n\le\lfloor H\rfloor\),
+multiply them by \(\alpha\), and reduce them modulo \(O\).
+Partition a fundamental square into \(\lfloor H\rfloor^2\) smaller squares.
+Two images lie in the same square. Subtract their inputs and their
+residue representatives to obtain \(q\ne0\), \(a\in O\), and}
+{先记录两种证明共用的格逼近。给定 \(H\ge2\)，取
+\(0\le m,n\le\lfloor H\rfloor\) 的高斯整数 \(m+in\)，将它们乘以
+\(\alpha\) 后模 \(O\) 取代表元。把基本方块分成
+\(\lfloor H\rfloor^2\) 个小方块，必有两个像落在同一块。
+分别相减原来的点和模 \(O\) 的代表元，得到 \(q\ne0\)、\(a\in O\) 及}
+\begin{equation}\label{eq:lattice-dirichlet}
+ |q|\ll H,\qquad |q\alpha-a|\ll H^{-1}.
+\end{equation}
+\Lang{Cancelling a common divisor of \(q,a\) can only decrease the two
+bounds. Set \(H=X^{1/4}\), and put \(\beta=\alpha-a/q\) for the resulting
+reduced approximation. Then \(\sqrt Q(1+B)=|q|+R|q\alpha-a|\ll X^{1/4}\).
+The multiplicative expansion of \(x\mapsto\ee(\Re(ax/q))\) on
+the unit group has \(\ell^2\) coefficient norm \(1\), by Parseval.
+Its absolute coefficient sum is therefore at most \(\sqrt{\Phi(\mathfrak q)}\).
+Combining it with \eqref{eq:grh-d} leaves an
+\(O(X^{3/4}\log^2 X)\) error. If \(\alpha\in\m\), either \(Q>P\)
+or \(B>T_0\). In the first case the principal term is
+\(O(X/P^{7/8})\) by \(\Phi(\mathfrak q)\gg Q^{7/8}\);
+in the second it is \(O_A(XT_0^{-A})\).
+Both are \(O(X^{3/4})\) with the chosen parameters and large enough \(A\). Thus}
+{约去 \(q,a\) 的公因子只会使两个上界减小。
+取 \(H=X^{1/4}\)，并令 \(\beta=\alpha-a/q\)。于是
+\(\sqrt Q(1+B)=|q|+R|q\alpha-a|\ll X^{1/4}\)。
+由 Parseval，\(x\mapsto\ee(\Re(ax/q))\) 在单位群上乘法展开的系数
+\(\ell^2\) 范数为 \(1\)，因此系数绝对和至多为
+\(\sqrt{\Phi(\mathfrak q)}\)。代入 \eqref{eq:grh-d} 后，
+误差为 \(O(X^{3/4}\log^2 X)\)。
+若 \(\alpha\in\m\)，则 \(Q>P\) 或 \(B>T_0\)。
+前一种情形由 \(\Phi(\mathfrak q)\gg Q^{7/8}\)，平凡主项为
+\(O(X/P^{7/8})\)；后一种情形为 \(O_A(XT_0^{-A})\)。
+在所选参数及足够大的 \(A\) 下，两者均为 \(O(X^{3/4})\)，故}
+\begin{equation}\label{eq:hecke-minor}
+ \sup_{\alpha\in\m}|S(\alpha)|\ll X^{3/4}\log^2 X .
+\end{equation}
+
+\Lang{For the second moment, expand \(|w|^2\) and apply orthogonality:
+the full-torus integral is \(L^{-2}\sum_{j,j'}U(\vp^j-\vp^{j'})\).
+For \(j=j'\), the \(L\) terms use only
+\(U(0)=\sum_\pi\log^2N(\pi)W(\pi/R)^2\).
+Throughout the annulus, \(\log N(\pi)=\log X+O(1)\);
+the prime ideal theorem with the radial weight gives}
+{为估计二阶矩，展开 \(|w|^2\) 并用正交性：
+全环面积分为 \(L^{-2}\sum_{j,j'}U(\vp^j-\vp^{j'})\)。
+对角的 \(L\) 项只涉及
+\(U(0)=\sum_\pi\log^2N(\pi)W(\pi/R)^2\)。
+整个环带上 \(\log N(\pi)=\log X+O(1)\)；
+对径向权使用素理想定理得到}
+\[
+ U(0)=(1+o(1))\,\rho^{-1}XJ(0)\log X
+      =(1+o(1))\,\rho I\log X .
+\]
+\Lang{For \(j\ne j'\) the shifts are uniformly \(o(R)\), so
+Lemma~\ref{lem:sieve} bounds the total off-diagonal contribution
+by \((4+o(1))2C_0 I\RRom\), using \eqref{eq:romanov}.
+On the major arcs the same expansion with \eqref{eq:major-h}
+gives \((1+o(1))2C_0 I\RRom\) off the diagonal, because
+\(J((\vp^j-\vp^{j'})/R)=J(0)+o(1)\) uniformly.
+Its diagonal contribution is \eqref{eq:diagonal} divided by \(L\).
+Since \(\log X/L\to\log 2\), subtracting the two major-arc
+contributions gives}
+{当 \(j\ne j'\) 时，平移一致为 \(o(R)\)，由引理~\ref{lem:sieve}
+和 \eqref{eq:romanov}，非对角总贡献至多为
+\((4+o(1))2C_0 I\RRom\)。在主弧上作同样的展开并应用
+\eqref{eq:major-h}，非对角部分为 \((1+o(1))2C_0 I\RRom\)，因为
+\(J((\vp^j-\vp^{j'})/R)=J(0)+o(1)\) 一致成立。
+对角贡献是 \eqref{eq:diagonal} 除以 \(L\)。
+利用 \(\log X/L\to\log 2\)，减去主弧的这两部分，得到}
+\begin{equation}\label{eq:moment6}
+ \int_{\m}|S|^2|w|^2\dd\alpha
+ \le 2C_0 I\left(3\RRom+0.51\,\frac{\rho\log2}{2C_0}+o(1)\right).
+\end{equation}
+
+\Lang{Section~\ref{sec:deviations} proves
+\(\meas\{|w|>0.7\}\ll X^{-1/2-\delta}\) for some \(\delta>0\).
+By \eqref{eq:hecke-minor} this set contributes \(o(X)\) to
+\eqref{eq:count} on \(\m\). Elsewhere
+\(|w^6|\le0.7^4|w|^2\); \eqref{eq:moment6} bounds the normalized
+minor-arc error by \(1.109+o(1)\), using normalization \(2C_0 I\).
+On the major arcs expand \(w^6\) in \eqref{eq:major-h} and keep only
+the unit ideal and the two ideals of norm 5 and one of norm 9 in
+\eqref{eq:ss}. The two residue fields of size 5 have orbits of sizes 2
+and 4, and the field of size 9 has an orbit of size 8. In the first,
+six independent \(\pm1\) have minimum probability \(7/64\) modulo 5.
+In the other two, the orbit is the full multiplicative group; the
+nontrivial additive Fourier coefficient of its uniform measure is
+\(-1/(Q-1)\). The six-fold convolution therefore has minimum
+\((1-(Q-1)^{-6})/Q\). Averaging over full periods and letting \(X\to\infty\)
+gives the normalized lower bound}
+{第~\ref{sec:deviations} 节证明对某个 \(\delta>0\) 有
+\(\meas\{|w|>0.7\}\ll X^{-1/2-\delta}\)。
+由 \eqref{eq:hecke-minor}，此集在小弧上对 \eqref{eq:count}
+的贡献为 \(o(X)\)。其他位置有 \(|w^6|\le0.7^4|w|^2\)；
+用 \(2C_0 I\) 归一化后，\eqref{eq:moment6} 给小弧误差
+\(1.109+o(1)\) 的上界。
+在主弧上将 \(w^6\) 展开，应用 \eqref{eq:major-h}，
+只保留 \eqref{eq:ss} 中的单位理想、两个范数 5 的理想及一个范数
+9 的理想。两个 5 元域的轨道长是 2、4，9 元域的轨道长为 8。
+第一个域中，六个独立的 \(\pm1\) 的和模 5 的最小概率为 \(7/64\)。
+另两个域的轨道遍历乘法群，均匀分布的非平凡加法 Fourier 系数
+为 \(-1/(Q-1)\)，六次卷积的最小值为
+\((1-(Q-1)^{-6})/Q\)。取全周期的指数平均并令 \(X\to\infty\)，
+得到归一化下界}
+\[
+ 1+\frac{7}{192}+\frac{1-4^{-6}}{15}+\frac{1-8^{-6}}{63}+o(1)
+   >1.118+o(1).
+\]
+\Lang{The strict difference proves Theorem~\ref{thm:six}.}
+{由这个严格差值得到定理~\ref{thm:six}。}

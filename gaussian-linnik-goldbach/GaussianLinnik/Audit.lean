@@ -1,0 +1,25 @@
+import GaussianLinnik
+
+#print axioms GaussianLinnik.exists_varpi_valuation
+#print axioms GaussianLinnik.fixed_val_shift
+#print axioms GaussianLinnik.count_power_hits_le
+#print axioms GaussianLinnik.triangular_period_bound
+#print axioms GaussianLinnik.integral_character
+#print axioms GaussianLinnik.fourierCount_eq
+#print axioms GaussianLinnik.norm_sq_smul_sum_le_of_unit_height_count
+#print axioms GaussianLinnik.norm_sq_smul_sum_eq_sum_angular_blocks
+#print axioms GaussianLinnik.finite_fourier_induced_bound
+#print axioms GaussianLinnik.integral_abs_sq_norm_sub_le_l2
+#print axioms GaussianLinnik.logMoment_at_grid
+#print axioms GaussianLinnik.exponential_projection_bound
+#print axioms GaussianLinnik.MomentConstants.finite_moment_lt_of_rounded_sum
+#print axioms GaussianLinnik.MomentConstants.six_rate
+#print axioms GaussianLinnik.MomentConstants.seven_grid_rate
+#print axioms GaussianLinnik.region_polynomial_sq_bound
+#print axioms GaussianLinnik.directional_polynomial_bound
+#print axioms GaussianLinnik.LocalCertificate.six_local_at
+#print axioms GaussianLinnik.LocalCertificate.seven_romanovExact
+#print axioms GaussianLinnik.LocalCertificate.seven_signedExact
+#print axioms GaussianLinnik.LocalCertificate.seven_tail_margin
+#print axioms GaussianLinnik.six_of_arc_bounds
+#print axioms GaussianLinnik.seven_of_arc_bounds

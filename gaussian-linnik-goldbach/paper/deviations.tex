@@ -1,0 +1,356 @@
+\section{\Lang{Lacunary moments and the signed count}{间隙幂和的矩与有符号计数}}
+\label{sec:deviations}
+
+\subsection{\Lang{A bound from conditional block moments}{由分块条件矩得到的大值界}}
+
+\Lang{Let \(T\alpha=\vp\alpha\) on \(\T_O\). It is surjective,
+preserves probability Haar measure, and every fiber of \(T^m\)
+has \(2^m\) points. For a block of length \(m\) and a direction
+\(\theta\), put}
+{在 \(\T_O\) 上令 \(T\alpha=\vp\alpha\)。
+它是满射并保持概率 Haar 测度，且 \(T^m\) 的每个纤维均有
+\(2^m\) 个点。对长度 \(m\) 的块及方向 \(\theta\)，令}
+\[
+ F_{m,t,\theta}(x)=\exp\left(t\sum_{j=0}^{m-1}
+             \cos(2\pi\Re(\vp^j x)-\theta)\right),\qquad
+ B_m(t,\theta;\omega)=2^{-m}\sum_{T^m x=\omega}F_{m,t,\theta}(x).
+\]
+\Lang{The conditional averaging identity, for bounded \(H\), is}
+{对有界函数 \(H\)，条件平均满足恒等式}
+\[
+ \int_{\T_O}F_{m,t,\theta}(x)H(T^m x)\dd x
+    =\int_{\T_O}B_m(t,\theta;\omega)H(\omega)\dd\omega .
+\]
+\Lang{Indeed \(B_m(t,\theta;T^m x)\) averages \(F_{m,t,\theta}\) over
+the translates of \(x\) by the kernel of \(T^m\); translations
+preserve Haar measure and leave \(H(T^m x)\) unchanged. On pushing
+forward by \(T^m\) we obtain the right-hand integral.
+If \(L=am+r\), \(0\le r<m\), the exponential of the projected
+sum over \(L\) powers is a product of \(a\) complete-block
+factors and one factor of modulus at most \(e^{tr}\).
+Starting at exponent \(b+1\) amounts to
+precomposing by \(T^{b+1}\), which preserves Haar measure.
+If \(B_m(t,\theta;\omega)\le B\) for all endpoints, repeated
+application of the identity bounds the integral of this
+exponential by \(B^a e^{tr}\).
+Markov's inequality therefore gives}
+{事实上，\(B_m(t,\theta;T^m x)\) 是 \(F_{m,t,\theta}\) 对
+\(x+\ker T^m\) 各点的平均；平移保持 Haar 测度，也不改变
+\(H(T^m x)\)。再由 \(T^m\) 推前，即得右端。
+若 \(L=am+r\)，其中 \(0\le r<m\)，则 \(L\) 个幂的投影和的
+指数是 \(a\) 个整块因子与一个模长至多为 \(e^{tr}\) 的因子的乘积。
+初始指数 \(b+1\) 只相当于先施加 \(T^{b+1}\)，仍保持 Haar 测度。
+若所有终点均满足 \(B_m(t,\theta;\omega)\le B\)，反复使用上式，
+指数的积分至多为 \(B^a e^{tr}\)。于是 Markov 不等式给出}
+\begin{equation}\label{eq:chernoff}
+ \meas\{\Re(e^{-i\theta}w)>u\}
+    \ll \exp\left[-L\left(tu-\frac{\log B}{m}\right)\right].
+\end{equation}
+
+\Lang{For a bound uniform in the direction we exploit the positivity
+of the Fourier coefficients. The expansion}
+{为了得到关于方向一致的上界，利用 Fourier 系数的非负性。展开}
+\[
+ e^{t\cos(2\pi s-\theta)}
+    =\sum_{a,b\ge0}\frac{(t/2)^{a+b}}{a!\,b!}
+                  \ee((a-b)s)e^{-i(a-b)\theta}
+\]
+\Lang{is absolutely convergent, and changing direction from zero
+only multiplies individual terms by unit phases. This gives
+coefficientwise domination by the zero-direction case, and
+taking the product over the block preserves the domination.
+Averaging over \(\ker T^m\) annihilates all nontrivial restricted
+characters. At the zero endpoint all surviving characters have
+value \(1\) on the fiber, so}
+{绝对收敛；从零方向改到 \(\theta\) 时，每项只多一个单位相位。
+因此各 Fourier 系数由零方向的对应系数逐项控制，对整块取乘积后
+仍保持这种控制。对 \(\ker T^m\) 求平均消去限制在核上非平凡的
+特征。在零终点，剩余的特征在纤维上的值都为 \(1\)，故}
+\begin{equation}\label{eq:aligned-moment}
+ B_m(t,\theta;\omega)\le B_m(t,0;0).
+\end{equation}
+\Lang{For even \(m\), \(\vp^m\) is a unit times \(2^{m/2}\), and the
+zero fiber is \(2^{-m/2}O/O\).
+The exact-integer enumeration of Appendix~\ref{app:certificates}
+gives}
+{若 \(m\) 为偶数，则 \(\vp^m\) 为 \(2^{m/2}\) 的单位伴随元，
+所以零纤维为 \(2^{-m/2}O/O\)。
+附录~\ref{app:certificates} 的整数枚举给出}
+\[
+ B_{20}(22/25,0;0)<213,\qquad B_{24}(19/20,0;0)<2010 .
+\]
+\Lang{In 256 equally spaced directions, the maximum projection is
+at least \(|w|\cos(\pi/256)\).
+Thus \(|w|>0.7\) gives a projection \(>0.6995\) and
+\((22/25)0.6995-(\log 213)/20>(\log2)/2\), proving the six-power
+exceptional-set bound. Similarly \(|w|>0.774\) gives a projection
+\(>0.7739\), whose rate in \eqref{eq:chernoff} is \(>0.418\).
+We also need sharper bounds in some fixed directions.}
+{对 256 个等距方向，最大投影至少为 \(|w|\cos(\pi/256)\)。
+因此 \(|w|>0.7\) 给投影 \(>0.6995\)，且
+\((22/25)0.6995-(\log 213)/20>(\log2)/2\)，即六幂的大值集估计。
+同理，\(|w|>0.774\) 给投影 \(>0.7739\)，在
+\eqref{eq:chernoff} 中的速率 \(>0.418\)。
+以下在若干固定方向上进一步收紧。}
+
+\begin{center}
+\begin{tabular}{@{}c c c r c@{}}
+\toprule
+\(j\) & \(u_j\) & \(t\) & \(B_{\rm grid}\) & \Lang{upper bound on}{上界}\(\ \log B_{\rm grid}\)\\
+\midrule
+1 & 0.757 & \(11/10\) & 62 & 4.128\\
+2 & 0.663 & \(8/5\) & 601 & 6.399\\
+3 & 0.601 & \(2\) & 2475 & 7.814\\
+4 & 0.583 & \(23/10\) & 9750 & 9.186\\
+5 & 0.619 & \(2\) & 3490 & 8.158\\
+6 & 0.640 & \(9/5\) & 1510 & 7.320\\
+8 & 0.677 & \(7/5\) & 195 & 5.273\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Lang{For \(\theta=j\pi/8\) the table bounds the ten-step conditional
+moment on the \(32\times32\) endpoint grid, by enumerating all
+\(2^{10}\) preimages of each endpoint. At these nonzero directions
+\eqref{eq:aligned-moment} would lose the improvement we seek,
+so we pass from the discrete endpoint bounds to the entire torus
+using a one-sided second derivative bound. On a local lift of the
+torus, let \(\omega(s)=\omega_0+s v\) with \(|v|=1\).
+The preimage branches are \(x_\nu(s)=x_\nu(0)+\vp^{-m}s v\).
+Write \(f_\nu(s)=\log F_{m,t,\theta}(x_\nu(s))\).
+Since the \(j\)-th cosine has derivative frequency at most
+\(2\pi|\vp|^{j-m}\),}
+{当 \(\theta=j\pi/8\) 时，表中给出的十步条件矩上界是在
+\(32\times32\) 的终点格子上对每个终点的 \(2^{10}\) 个原像
+逐一枚举所得。在这些非零方向上，直接用
+\eqref{eq:aligned-moment} 会失去所需的改进，因此以单侧二阶导数界
+将离散终点的估计推广到整个环面。
+在环面的局部提升中，令 \(\omega(s)=\omega_0+s v\)，\(|v|=1\)。
+原像分支为 \(x_\nu(s)=x_\nu(0)+\vp^{-m}s v\)。
+记 \(f_\nu(s)=\log F_{m,t,\theta}(x_\nu(s))\)。
+第 \(j\) 个余弦项的导数频率至多为 \(2\pi|\vp|^{j-m}\)，因此}
+\[
+ f_\nu''(s)\ge -4\pi^2t\sum_{j=0}^{m-1}|\vp|^{2(j-m)}
+              \ge -4\pi^2t.
+\]
+\Lang{Set \(p_\nu(s)=e^{f_\nu(s)}/\sum_\kappa e^{f_\kappa(s)}\).
+Direct differentiation gives}
+{令 \(p_\nu(s)=e^{f_\nu(s)}/\sum_\kappa e^{f_\kappa(s)}\)。
+直接求导得到}
+\[
+ \frac{\dd^2}{\dd s^2}\log B_m(t,\theta;\omega(s))
+    =\sum_\nu p_\nu f_\nu''
+     +\sum_\nu p_\nu(f_\nu')^2-\left(\sum_\nu p_\nu f_\nu'\right)^2
+    \ge-4\pi^2t .
+\]
+\Lang{The last two terms are a variance. The estimate is independent
+of the labeling of the lifts, so holds along a segment in the torus.
+Starting at a maximizer, the first derivative is zero. Integrating
+the lower bound twice to the nearest grid point, whose squared
+distance is at most \(1/(2\cdot32^2)\), shows that the log of the
+maximum exceeds the computed grid upper bound by at most
+\(\pi^2t/32^2\) on the logarithmic scale. In particular one may take
+\(\log B\le \log B_{\rm grid}+\pi^2t/32^2\) in
+\eqref{eq:chernoff}. Negating \(x\) gives the same bound for
+\(-\theta\). Each row gives \(tu_j-\tfrac1{10}\log B>0.418\),
+using \(\pi^2<10\) and the logarithmic upper bounds in the last column.}
+{最后两项是方差。该估计不依赖提升分支的编号，故沿环面中的线段成立。
+从最大点出发时一阶导数为零。对下界积分两次至最近格点，
+而该格点的距离平方至多为 \(1/(2\cdot32^2)\)，可知在对数尺度上，
+最大值高出格点上界至多 \(\pi^2t/32^2\)。
+因此在 \eqref{eq:chernoff} 中可取
+\(\log B\le\log B_{\rm grid}+\pi^2t/32^2\)。
+将 \(x\) 取负给出方向 \(-\theta\) 的同一界。
+用 \(\pi^2<10\) 与末列的对数上界，每行都有
+\(tu_j-\tfrac1{10}\log B>0.418\)。}
+
+\Lang{Let \(\mathcal D\) be the intersection of the disk
+\(|w|\le0.774\) with the half-planes
+\(\Re(e^{\pm ij\pi/8}w)\le u_j\) indexed by the table. Put
+\(E=\{\alpha:w(\alpha)\notin\mathcal D\}\).
+The union bound and \eqref{eq:chernoff} give
+\(\meas E\ll\exp(-0.418L)\).
+Since \(L=(\log X)/\log2+O(\sqrt{\log X})\) and
+\(0.418>(1-\eta)\log 2\), this is
+\(O(X^{-1+\eta-\delta})\) for some \(\delta>0\).
+By \eqref{eq:vaughan}, for sufficiently small \(\varepsilon\),}
+{令 \(\mathcal D\) 为圆盘 \(|w|\le0.774\) 与表中各半平面
+\(\Re(e^{\pm ij\pi/8}w)\le u_j\) 的交，设
+\(E=\{\alpha:w(\alpha)\notin\mathcal D\}\)。
+对各排除条件取并集并用 \eqref{eq:chernoff}，
+有 \(\meas E\ll\exp(-0.418L)\)。
+由 \(L=(\log X)/\log2+O(\sqrt{\log X})\) 和
+\(0.418>(1-\eta)\log 2\)，该界为 \(O(X^{-1+\eta-\delta})\)
+（某个 \(\delta>0\)）。由 \eqref{eq:vaughan}，取足够小的 \(\varepsilon\)，}
+\[
+ \int_{\m\cap E}|S|^2
+      \ll X^{2-\eta+2\varepsilon}\meas E=o(X).
+\]
+\Lang{All the half-plane thresholds and the radius exceed \(1/2\),
+so \(E\subseteq\{|w|>1/2\}\). The estimate following
+\eqref{eq:mod-moment} therefore gives
+\(\int_{\M_o\cap E}|S|^2=o(X)\).}
+{所有半平面阈值及半径均超过 \(1/2\)，故
+\(E\subseteq\{|w|>1/2\}\)。用 \eqref{eq:mod-moment} 后面的估计，
+得到 \(\int_{\M_o\cap E}|S|^2=o(X)\)。}
+
+\subsection{\Lang{The remainder of the signed coefficient}{有符号系数的余项}}
+\Lang{Fix a nonzero even \(z\) and put \(c=7/25\). The coefficient
+to be estimated is \(C_7(z)-cC_5(z)\). Its integrand contains
+\(w^7-cw^5=w^2\cdot w^3(w^2-c)\); the factor \(|w|^2\) will be
+treated by \eqref{eq:moment7}. The bound on the other factor,
+proved in Appendix~\ref{app:certificates}, is}
+{固定非零偶元 \(z\)，令 \(c=7/25\)。
+所要估计的是 \(C_7(z)-cC_5(z)\)。
+其被积函数含 \(w^7-cw^5=w^2\cdot w^3(w^2-c)\)；
+\(|w|^2\) 由 \eqref{eq:moment7} 控制。另一因子的界在
+附录~\ref{app:certificates} 中证明：}
+\begin{equation}\label{eq:polynomial-domain}
+ \sup_{w\in\mathcal D}|w^3(w^2-c)|<0.165 .
+\end{equation}
+\Lang{This use of the complex domain is essential to the comparison:
+estimating the summands separately would remove the cancellation
+between \(w^7\) and \(cw^5\).
+We first remove the integrals over \(\M_2\) from both \(C_7\)
+and \(C_5\); their total error is \(o(X)\), by the estimate with the
+fixed valuation \(b\). Next, on \((\m\cup\M_o)\cap E\),
+we use \(|w^7-cw^5|\le1+c\) and the preceding bounds for the
+prime square integral. This costs another \(o(X)\).
+On the remaining part of \(\T_O\setminus\M_0\),
+\eqref{eq:polynomial-domain} gives \(|w^7-cw^5|\le0.165|w|^2\).
+Since \(I\asymp X\), the discarded terms are \(o(1)\) after
+division by \(2C_0I\). The normalized absolute error is at most}
+{这里需要在复平面上的域内估计：若分别估计两项，
+便无法利用 \(w^7\) 与 \(cw^5\) 的抵消。
+先从 \(C_7\) 和 \(C_5\) 中分别去掉 \(\M_2\) 上的积分；
+由固定估值 \(b\) 的估计，总误差为 \(o(X)\)。
+再在 \((\m\cup\M_o)\cap E\) 上用 \(|w^7-cw^5|\le1+c\)
+及上面的素元和平方积分界，代价仍为 \(o(X)\)。
+在 \(\T_O\setminus\M_0\) 的其余部分，
+\eqref{eq:polynomial-domain} 给出 \(|w^7-cw^5|\le0.165|w|^2\)。
+由于 \(I\asymp X\)，去掉的项除以 \(2C_0I\) 后为 \(o(1)\)。
+由此归一化绝对误差至多为}
+\[
+ 0.165\left(3\RRom+\frac{\rho\log2}{2C_0}\right)+o(1)
+      <0.784+o(1),
+\]
+\Lang{using \(\RRom<1.468,\ \rho<0.786,\ C_0>4/5\), and
+\(\log2<0.694\) in \eqref{eq:moment7}.}
+{其中在 \eqref{eq:moment7} 中代入
+\(\RRom<1.468,\ \rho<0.786,\ C_0>4/5\) 与 \(\log2<0.694\)。}
+
+\subsection{\Lang{The signed main term and positivity}{有符号主项与正性}}
+\Lang{Let \(\nu_{\mathfrak d}\) be uniform on the multiplicative
+orbit of \(\vp\) modulo an odd squarefree \(\mathfrak d\), with
+additive convolution denoted by \(*\).
+Expanding \(w^k\) in the small-conductor integral and using
+\eqref{eq:major-h} on \(\M_0\), the normalized main coefficient
+for \(k=5,7\) becomes}
+{令 \(\nu_{\mathfrak d}\) 为模奇平方自由理想 \(\mathfrak d\) 的
+\(\vp\) 乘法轨道上的均匀分布，卷积 \(*\) 取加法。
+在小导子积分中展开 \(w^k\) 并对 \(\M_0\) 使用
+\eqref{eq:major-h}，得到 \(k=5,7\) 的归一化主项}
+\[
+ \frac{1}{L^k}\sum_{j_1,\ldots,j_k}
+   \frac{J(h/R)}{J(0)}
+            \sum_{\mathfrak d\mid(h)}g(\mathfrak d)+o(1),
+ \qquad h=z-\sum_{i=1}^k\vp^{j_i}.
+\]
+\Lang{The \(o(1)\) here is uniform in the tuple before averaging.
+For each fixed \(\mathfrak d\), the exponent interval traverses
+the orbit in periods of length \(o(\mathfrak d)\), with only a
+bounded remainder. The probability that a sum of \(k\) such powers
+is \(z\) modulo \(\mathfrak d\) therefore tends to
+\(\nu_{\mathfrak d}^{*k}(z)\).
+To justify passage to the full series, fix all but the last exponent.
+Write \(h_j=h_0-\vp^j\).
+For a fixed \(\mathfrak d\), two solutions of \(\mathfrak d\mid h_j\)
+have indices congruent modulo \(o(\mathfrak d)\), since \(\vp\)
+is a unit modulo \(\mathfrak d\). Hence there are at most
+\(L/o(\mathfrak d)+1\) solutions. When \(\mathfrak d\) has at least
+one solution, it divides the ideal of \(\prod_j h_j\).
+No factor is zero by the fixed valuation. Uniformly in the other
+exponents, each norm has logarithm \(O_z(L)\) and hence
+\(\log N(\prod_j h_j)=O_z(L^2)\). For \(A\ge1\) the averaged tail
+with \(N\mathfrak d>A\) is at most}
+{平均之前的 \(o(1)\) 对指数元组一致。
+对固定的 \(\mathfrak d\)，指数区间按长度 \(o(\mathfrak d)\)
+的周期遍历轨道，仅剩有界长度的余段。因此 \(k\) 个幂之和
+模 \(\mathfrak d\) 等于 \(z\) 的概率趋于 \(\nu_{\mathfrak d}^{*k}(z)\)。
+为将极限推广到整个级数，固定最后一个指数以外的各指数，
+写 \(h_j=h_0-\vp^j\)。对固定的 \(\mathfrak d\)，
+\(\mathfrak d\mid h_j\) 的任意两个解的指标模 \(o(\mathfrak d)\)
+相同，因为 \(\vp\) 模 \(\mathfrak d\) 可逆。
+故解数至多为 \(L/o(\mathfrak d)+1\)。
+若 \(\mathfrak d\) 至少有一个解，则整除 \(\prod_j h_j\) 的主理想。
+由估值固定，所有 \(h_j\) 均不为零。
+每个范数的对数关于其他指数一致为 \(O_z(L)\)，从而
+\(\log N(\prod_j h_j)=O_z(L^2)\)。
+对 \(A\ge1\)，范数 \(N\mathfrak d>A\) 的平均尾项至多为}
+\[
+ \sum_{N\mathfrak d>A}\frac{g(\mathfrak d)}{o(\mathfrak d)}
+   +\frac1L
+      \prod_{\substack{\mathfrak p\mid(\prod_j h_j)\\
+                        \mathfrak p\ne(\vp)}}
+          \left(1+\frac1{N\mathfrak p-2}\right).
+\]
+\Lang{The product is \(O((\log L)^C)\), uniformly in the fixed
+exponents. For prime ideals with \(N\mathfrak p\le L^3\), this
+follows from their reciprocal sum. For the larger prime divisors,
+the logarithm is at most \(O((L^3\log L)^{-1})
+\log N(\prod_j h_j)\). The second term of the tail tends to zero
+with \(X\), and the first tends to zero with \(A\), by
+Lemma~\ref{lem:romanov}. This argument also bounds the whole
+average by \(O(1)\), so \(J(h/R)/J(0)=1+o(1)\) may be substituted
+uniformly in the main term. Therefore the normalized signed
+main coefficient tends to}
+{该乘积关于先固定的指数一致为 \(O((\log L)^C)\)。
+对 \(N\mathfrak p\le L^3\) 的素理想，用倒数和上估；
+对较大的素因子，对数贡献至多为
+\(O((L^3\log L)^{-1})\log N(\prod_j h_j)\)。
+尾项的第二部分随 \(X\) 趋零，第一部分由引理~\ref{lem:romanov}
+随 \(A\) 趋零。该论证也给出整个平均的 \(O(1)\) 界，
+所以可在主项中以 \(1+o(1)\) 一致替换 \(J(h/R)/J(0)\)。
+因此归一化有符号主项趋于}
+\begin{equation}\label{eq:signed-main}
+ \sum_{\mathfrak d}g(\mathfrak d)
+      \bigl(\nu_{\mathfrak d}^{*7}(z)-c\nu_{\mathfrak d}^{*5}(z)\bigr).
+\end{equation}
+\Lang{For fixed \(\mathfrak d\), conditioning on the first \(k-1\)
+orbit elements proves \(\nu_{\mathfrak d}^{*k}(z)\le1/o(\mathfrak d)\):
+the last element has at most one possible value and is uniform on
+the orbit of that size. Thus the contribution from \(N\mathfrak d>150\)
+to \eqref{eq:signed-main} is bounded below by
+\(-c\sum_{N\mathfrak d>150}g(\mathfrak d)/o(\mathfrak d)\).
+For \(N\mathfrak d\le150\), use the minimum over all residue classes
+of the difference \(\nu_{\mathfrak d}^{*7}-c\nu_{\mathfrak d}^{*5}\)
+at that same class. Taking the minimum of the difference, rather
+than subtracting a separate maximum for the five-power probability,
+keeps the local correlation. The calculation
+\eqref{eq:crt-certificate} of Appendix~\ref{app:certificates} shows
+that the sum of these local lower bounds with weights \(g(\mathfrak d)\)
+is \(>0.834\), and that the Romanov subsum up to \(150\) is \(>1.398\).
+It follows that the normalized main term is bounded below by}
+{对固定 \(\mathfrak d\)，固定前 \(k-1\) 个轨道元素，就有
+\(\nu_{\mathfrak d}^{*k}(z)\le1/o(\mathfrak d)\)：最后一项至多有
+一个可能值，并在该长度的轨道上均匀分布。
+故 \eqref{eq:signed-main} 中 \(N\mathfrak d>150\) 的贡献下界为
+\(-c\sum_{N\mathfrak d>150}g(\mathfrak d)/o(\mathfrak d)\)。
+对 \(N\mathfrak d\le150\)，在同一剩余类上取
+\(\nu_{\mathfrak d}^{*7}-c\nu_{\mathfrak d}^{*5}\) 的最小值。
+直接取差的最小值保留了同一类上的关联，而不必另行扣去
+五幂概率的最大值。附录~\ref{app:certificates} 的计算
+\eqref{eq:crt-certificate} 给出，这些局部下界以 \(g(\mathfrak d)\)
+加权后的和 \(>0.834\)，且范数不超过 \(150\) 的 Romanov 子和
+\(>1.398\)。因此归一化主项的下界为}
+\[
+ 0.834-\frac7{25}(1.468-1.398)>0.814.
+\]
+\Lang{Subtracting the normalized error \(<0.784+o(1)\) gives
+\(C_7(z)-cC_5(z)>0\) for sufficiently large \(R\).
+Since \(C_5(z)\ge0\), there is a seven-power representation.
+For \(z=0\), two opposite primes already give a representation
+with no powers. This proves Theorem~\ref{thm:seven}.}
+{扣去 \(<0.784+o(1)\) 的归一化误差，得到充分大 \(R\) 时
+\(C_7(z)-cC_5(z)>0\)。由于 \(C_5(z)\ge0\)，必有七幂表示。
+当 \(z=0\) 时，两个相反的素元已给出不含幂的表示。
+定理~\ref{thm:seven} 得证。}

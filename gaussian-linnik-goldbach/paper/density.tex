@@ -1,0 +1,328 @@
+\section{\Lang{The density estimate with finite and angular conductors}
+              {含有限导子与角度阶的零密度估计}}
+\label{app:density}
+
+\Lang{We give the argument for \eqref{eq:density}, in order to specify
+the conductors over which the estimate is uniform. In the range used
+in Section~\ref{sec:dirichlet} we have \(1\le D\le X\) and
+\((\log X)^3\le M\le X\). Set \(C=D^2M^2\) and \(\mathcal L=\log X\).
+The family consists of \(\psi=\chi_\ell\) with primitive finite component
+of conductor norm at most \(2D\), and all \(\ell\) with
+\(|\ell|\le M\) satisfying the unit condition. A given pair
+\((\chi,\ell)\) occurs once. Zeros are counted with multiplicity.}
+{以下给出 \eqref{eq:density} 的证明，并明确其一致性所涉及的导子。
+第~\ref{sec:dirichlet} 节使用的范围为 \(1\le D\le X\)、
+\((\log X)^3\le M\le X\)。令 \(C=D^2M^2\)、\(\mathcal L=\log X\)。
+特征族由 \(\psi=\chi_\ell\) 组成：有限部分本原且导子范数至多 \(2D\)，
+角度阶 \(|\ell|\le M\) 满足单位相容条件。
+每个 \((\chi,\ell)\) 只出现一次，零点按重数计。}
+
+\subsection{\Lang{Mean values and large values}{均值与大值}}
+
+\Lang{For a set of pairs \((\psi,t)\), with \(|t|\le2M\) and
+the ordinates separated by \(1\) for each fixed \(\psi\),
+we use the hybrid mean-square and fourth-moment estimates of
+Coleman--Swallow \cite[Theorems 10 and 12]{CS}, in their discrete form:}
+{取一组 \((\psi,t)\)，其中 \(|t|\le2M\)，且对每个固定的 \(\psi\)，
+不同纵坐标相隔至少 \(1\)。使用 Coleman--Swallow
+\cite[定理 10 和 12]{CS} 的离散混合均方及四阶矩界：}
+\begin{align}
+ \sum_{(\psi,t)}
+  \left|\sum_{N\mathfrak a\le N} a_{\mathfrak a}
+                \psi(\mathfrak a)(N\mathfrak a)^{-it}\right|^2
+   &\ll (N+C)\mathcal L^{O(1)}\sum_{N\mathfrak a\le N}|a_{\mathfrak a}|^2,
+       \label{eq:density-ms}\\
+ \sum_{(\psi,t)} |L(1/2+it,\psi)|^4
+   &\ll C\mathcal L^{O(1)}. \label{eq:density-fourth}
+\end{align}
+\Lang{These estimates are stated for the unit-compatible family
+\(C^*(\ell,\mathfrak f)\); in particular they do not require
+\(4\mid\ell\). The enlargement of the ordinate and conductor bounds
+by fixed factors does not affect the estimates.
+The \(O(1)\) in the logarithmic exponents will always denote fixed
+constants.}
+{这些估计适用于单位相容的 \(C^*(\ell,\mathfrak f)\) 族，特别是
+不要求 \(4\mid\ell\)。扩大纵坐标和导子范围的固定倍数不影响估计。
+下文对数幂中的 \(O(1)\) 均为固定常数。}
+
+\Lang{We will also use a large-value consequence of the functional
+equation, following the method of Hinz \cite[Satz 5.3]{Hinz}.}
+{还需函数方程给出的一个大值估计，推导沿用 Hinz
+\cite[Satz 5.3]{Hinz} 的方法。}
+
+\begin{lemma}\label{lem:large-values}
+\Lang{Suppose \(N\) is bounded by a fixed power of \(X\), set
+\(G_a=\sum_{N\mathfrak a\le N}|a_{\mathfrak a}|^2\), and let
+\(\mathcal V\) be a set of pairs as in \eqref{eq:density-ms} for which
+the polynomial has modulus at least \(V_1\). There are fixed constants
+\(c_1,C_1>0\) such that if
+\(V_1^2\ge c_1 C^{1/2}G_a\mathcal L^{C_1}\), then}
+{设 \(N\) 不超过 \(X\) 的某个固定次幂，令
+\(G_a=\sum_{N\mathfrak a\le N}|a_{\mathfrak a}|^2\)。
+设 \(\mathcal V\) 由满足 \eqref{eq:density-ms} 中间隔条件且
+多项式模长至少为 \(V_1\) 的数对组成。存在固定常数 \(c_1,C_1>0\)，
+使得若 \(V_1^2\ge c_1 C^{1/2}G_a\mathcal L^{C_1}\)，则}
+\[
+ \lvert\mathcal V\rvert\ll \frac{NG_a}{V_1^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+\Lang{In the coefficient space introduce the vectors indexed by
+\(v=(\psi,t)\) whose \(\mathfrak a\)-coordinates are}
+{在系数空间中，以 \(v=(\psi,t)\) 为指标引入向量，其
+\(\mathfrak a\) 坐标为}
+\[
+ b_v(\mathfrak a)=
+ e^{-N\mathfrak a/(2N)}\overline{\psi(\mathfrak a)}
+                           (N\mathfrak a)^{it}.
+\]
+\Lang{The polynomial is the inner product with the coefficient
+vector \(a_{\mathfrak a}\exp(N\mathfrak a/(2N))\) on
+\(N\mathfrak a\le N\). The squared norm of this coefficient vector
+is at most \(eG_a\). The entries in the Gram matrix of the \(b_v\)
+are smooth character sums. With the convention linear in the second
+argument, Mellin inversion gives, for \(v=(\psi,t)\),
+\(v'=(\psi',t')\),}
+{多项式是该向量与系数向量的内积，系数在 \(N\mathfrak a\le N\)
+时为 \(a_{\mathfrak a}\exp(N\mathfrak a/(2N))\)，其余取零。
+系数向量的平方范数至多为 \(eG_a\)。
+\(b_v\) 的 Gram 矩阵的元素是平滑特征和；内积取第二变量线性的约定，
+Mellin 反演给 \(v=(\psi,t)\)、\(v'=(\psi',t')\) 的矩阵元素}
+\[
+ \frac1{2\pi i}\int_{(2)}
+   L(s+i(t-t'),\psi\overline{\psi'})N^s\Gamma(s)\dd s .
+\]
+\Lang{Shift to \(\Re s=1/\mathcal L\). The product character has
+modulus of norm \(O(D^2)\), angular index \(O(M)\), and ordinate
+shift \(O(M)\); the imaginary part of \(s\) is effectively
+\(O(\mathcal L^2)\) by the gamma factor. The functional equation
+and convexity imply a bound \(C^{1/2}\mathcal L^{O(1)}\) for
+the integral on the new line. More explicitly, for a primitive
+product of conductor \(\mathfrak d\), the convexity bound there
+is at most
+\((N\mathfrak d)^{1/2}(2+M+|\Im s|)\mathcal L^{O(1)}\),
+using the analytic conductor in degree two. For an imprimitive
+product modulo \(\mathfrak q\), the omitted Euler factors at
+\(\Re s>0\) cost at most \(2^{\omega(\mathfrak q/\mathfrak d)}\).
+This is \(O((N\mathfrak q/N\mathfrak d)^{1/2})\), since there is
+only one Gaussian prime ideal of norm less than \(4\).
+Also \(N^{1/\mathcal L}=O(1)\), and the integral of the gamma factor
+on the new line costs only a logarithmic power.}
+{移线至 \(\Re s=1/\mathcal L\)。乘积特征的模范数为 \(O(D^2)\)，
+角度阶及高度平移均为 \(O(M)\)；由 Gamma 因子的衰减，
+\(\Im s\) 的有效范围为 \(O(\mathcal L^2)\)。
+函数方程与凸性界给新积分线上的积分上界
+\(C^{1/2}\mathcal L^{O(1)}\)。具体地，对本原导子为
+\(\mathfrak d\) 的乘积，用二次域的解析导子，凸性界至多为
+\((N\mathfrak d)^{1/2}(2+M+|\Im s|)\mathcal L^{O(1)}\)。
+若乘积在模 \(\mathfrak q\) 上非本原，在 \(\Re s>0\) 附加的
+Euler 因子至多给 \(2^{\omega(\mathfrak q/\mathfrak d)}\)。
+由于范数小于 \(4\) 的高斯素理想只有一个，这一项
+\(=O((N\mathfrak q/N\mathfrak d)^{1/2})\)。
+又 \(N^{1/\mathcal L}=O(1)\)，新积分线上 Gamma 因子的积分
+只带来对数幂。}
+
+\Lang{There is a pole only when \(\psi=\psi'\); its contribution is
+\(O(N|\Gamma(1-i(t-t'))|)\). For each row, summing these contributions
+over \(t'\) gives \(O(N)\) by the ordinate separation and Stirling's
+formula. The bound for the integral gives the remaining row sum
+\(O(\lvert\mathcal V\rvert C^{1/2}\mathcal L^{O(1)})\).
+The Gram matrix is Hermitian, so the maximum row sum of its
+entrywise absolute values bounds its operator norm. Combining with
+the coefficient norm bound,}
+{仅当 \(\psi=\psi'\) 时有极点，其贡献为
+\(O(N|\Gamma(1-i(t-t'))|)\)。每行对 \(t'\) 求和，利用纵坐标间隔与
+Stirling 公式，得到 \(O(N)\)。积分的估计给其余行和
+\(O(\lvert\mathcal V\rvert C^{1/2}\mathcal L^{O(1)})\)。
+Gram 矩阵是 Hermitian 矩阵，故其算子范数不超过元素绝对值的
+最大行和。结合系数范数上界，得到}
+\[
+ \lvert\mathcal V\rvert V_1^2
+ \ll G_a\left(N+\lvert\mathcal V\rvert C^{1/2}
+                        \mathcal L^{O(1)}\right).
+\]
+\Lang{The hypothesis on \(V_1\) permits absorption of the term
+with \(\lvert\mathcal V\rvert\) on the right.}
+{由 \(V_1\) 的假设，右端含 \(\lvert\mathcal V\rvert\) 的项可吸收到左端。}
+\end{proof}
+
+\subsection{\Lang{Zero detection and the two density exponents}{零点探测与两个密度指数}}
+
+\Lang{We apply the smoothed detector of Duke \cite[Section 2]{Duke}
+and Hinz \cite{Hinz}. There are \(O(D^2M)\) characters in the
+family. The unit-window count gives \(O(C\mathcal L)\) zeros in
+total at heights at most \(M\). This proves \eqref{eq:density}
+for \(1/2\le\sigma\le3/5\). Assume henceforth \(\sigma>3/5\).
+For two parameters \(U,Y\) to be chosen, write}
+{采用 Duke \cite[第 2 节]{Duke} 与 Hinz \cite{Hinz} 的平滑探测式。
+特征族含 \(O(D^2M)\) 个特征；单位窗零点计数给出高度至多 \(M\)
+的总零点数 \(O(C\mathcal L)\)，故 \(1/2\le\sigma\le3/5\) 时
+\eqref{eq:density} 已成立。以下设 \(\sigma>3/5\)。
+对待选参数 \(U,Y\)，写}
+\[
+ M_U(s,\psi)=\sum_{N\mathfrak a\le U}
+             \frac{\mu(\mathfrak a)\psi(\mathfrak a)}{(N\mathfrak a)^s},
+ \qquad L(s,\psi)M_U(s,\psi)
+        =1+\sum_{N\mathfrak a>U}\frac{b_{\mathfrak a}}{(N\mathfrak a)^s}.
+\]
+\Lang{The coefficient of every ideal of norm between \(1\) and \(U\)
+is zero by Möbius inversion, and
+\(|b_{\mathfrak a}|\le\tau(\mathfrak a)\) for the remaining ideals.
+At a zero \(\varrho=\beta+i\gamma\) with \(\beta\ge\sigma\),
+Mellin inversion gives}
+{由 Möbius 反演，范数在 \(1\) 与 \(U\) 之间的非单位理想的系数为零，
+其余系数满足 \(|b_{\mathfrak a}|\le\tau(\mathfrak a)\)。
+在零点 \(\varrho=\beta+i\gamma\)、\(\beta\ge\sigma\) 处，
+Mellin 反演给出}
+\[
+ e^{-1/Y}+
+ \sum_{N\mathfrak a>U} b_{\mathfrak a}
+                  (N\mathfrak a)^{-\varrho} e^{-N\mathfrak a/Y}
+ =\frac1{2\pi i}\int_{(2)}
+       L(\varrho+s,\psi)M_U(\varrho+s,\psi)\,Y^s\Gamma(s)\dd s .
+\]
+\Lang{Move the line to \(\Re s=1/2-\beta\). The residue at \(s=0\)
+vanishes because \(L(\varrho,\psi)=0\). For the principal character
+discard the \(O(\mathcal L^3)\) zeros with \(|\gamma|\le4\mathcal L^2\);
+at the others the residue of the pole of \(L\) is exponentially small
+by Stirling's formula. This is sufficient since \(Y\) will be at most
+a fixed power of \(X\). The Dirichlet series on the left may be
+truncated at \(Y\mathcal L^2\), and the new integral at
+\(|\Im s|\le\mathcal L^2\), with negligible errors.
+It follows that at least one of the following alternatives holds:}
+{移线至 \(\Re s=1/2-\beta\)。因为 \(L(\varrho,\psi)=0\)，
+\(s=0\) 的留数消失。对平凡特征，舍弃
+\(|\gamma|\le4\mathcal L^2\) 的 \(O(\mathcal L^3)\) 个零点；
+对其余零点，\(L\) 的极点留数由 Stirling 公式指数衰减，而下文的
+\(Y\) 至多为 \(X\) 的固定次幂，故可忽略。
+左端的级数可截至 \(Y\mathcal L^2\)，新积分可截至
+\(|\Im s|\le\mathcal L^2\)，两者的余项均可忽略。
+因此至少发生以下两种情形之一：}
+\begin{align}
+ \left|\sum_{U<N\mathfrak a\le Y\mathcal L^2}
+      b_{\mathfrak a}(N\mathfrak a)^{-\varrho}e^{-N\mathfrak a/Y}\right|
+       &\gg 1, \label{eq:density-alt-a}\\
+ |L(1/2+it,\psi)M_U(1/2+it,\psi)|
+       &\gg Y^{\sigma-1/2}\mathcal L^{-O(1)}
+       \quad (|t-\gamma|\le\mathcal L^2). \label{eq:density-alt-b}
+\end{align}
+\Lang{For each character, first select a subcollection of zeros with
+heights separated by \(4\mathcal L^2\). A greedy selection loses only
+a fixed power of \(\mathcal L\), by the unit-window count. The ordinates
+\(t\) selected in \eqref{eq:density-alt-b} for a single character
+are then separated by \(1\). Thus both \eqref{eq:density-ms} and
+\eqref{eq:density-fourth} apply.}
+{对每个特征先选一组纵坐标相隔 \(4\mathcal L^2\) 的零点。
+由单位窗零点计数，逐个选取只损失 \(\mathcal L\) 的固定次幂。
+在 \eqref{eq:density-alt-b} 中，同一特征选出的纵坐标 \(t\) 仍相隔
+至少 \(1\)，因而 \eqref{eq:density-ms} 和 \eqref{eq:density-fourth}
+均可使用。}
+
+\Lang{To count the first alternative, split the sum
+into dyadic blocks \(V<N\mathfrak a\le2V\), with \(V\gg U\).
+One block has modulus \(\gg\mathcal L^{-O(1)}\).
+Within the block partial summation removes the monotone factor
+\((N\mathfrak a)^{\sigma-\beta}e^{-N\mathfrak a/Y}\), at the cost of
+maximizing over a truncation point. Each resulting initial interval
+in the integer norm variable is the union of \(O(\mathcal L)\)
+dyadic subintervals. One has an unweighted value of modulus at least
+\(\mathcal L^{-O(1)}\), with coefficients
+\(a_{\mathfrak a}=(N\mathfrak a)^{-\sigma}
+\sum_{\mathfrak d\mid\mathfrak a,\,N\mathfrak d\le U}\mu(\mathfrak d)\).
+These coefficients are independent of \(\psi\), since the original
+coefficient \(b_{\mathfrak a}\) is the same divisor sum multiplied
+by \(\psi(\mathfrak a)\).
+On each level the subintervals are disjoint and the sum of their
+coefficient square norms is \(\ll V^{1-2\sigma}\mathcal L^{O(1)}\),
+by the divisor moment estimate. Applying \eqref{eq:density-ms}
+on each subinterval and summing its bounds therefore gives at most}
+{为数第一种情形，将和式分为 \(V<N\mathfrak a\le2V\) 的二进块，
+其中 \(V\gg U\)。有一块的模长 \(\gg\mathcal L^{-O(1)}\)。
+在块内分部求和，可去掉单调因子
+\((N\mathfrak a)^{\sigma-\beta}e^{-N\mathfrak a/Y}\)，代价是对
+截点取最大值。整数范数变量的每个这样的前缀，可分成
+\(O(\mathcal L)\) 个二进子区间。其中一段去掉该单调权后的值
+的模长至少为 \(\mathcal L^{-O(1)}\)。
+系数可统一取为
+\((N\mathfrak a)^{-\sigma}\sum_{\mathfrak d\mid\mathfrak a,\,
+N\mathfrak d\le U}\mu(\mathfrak d)\)，与 \(\psi\) 无关，因为
+\(LM_U\) 的相应系数就是该除数和乘以 \(\psi(\mathfrak a)\)。
+同一层的子区间互不相交，利用除数函数矩，各段系数平方范数
+之和为 \(\ll V^{1-2\sigma}\mathcal L^{O(1)}\)。
+逐段使用 \eqref{eq:density-ms} 后求和，故第一种情形至多有}
+\begin{equation}\label{eq:density-a-count}
+ O\!\left(\bigl(Y^{2-2\sigma}+CU^{1-2\sigma}\bigr)
+                                  \mathcal L^{O(1)}\right)
+\end{equation}
+\Lang{zeros. The two terms come from bounding
+\((V+C)V^{1-2\sigma}\) over the dyadic blocks.
+If \(U^{2\sigma-1}\) exceeds \(C^{1/2}\) times a sufficiently large
+fixed power of \(\mathcal L\), Lemma~\ref{lem:large-values} applies
+on each subinterval; it removes the term \(CU^{1-2\sigma}\)
+from \eqref{eq:density-a-count}.}
+{个零点。括号内两项来自各二进块上
+\((V+C)V^{1-2\sigma}\) 的上界。
+若 \(U^{2\sigma-1}\) 超过 \(C^{1/2}\) 乘足够大的固定对数幂，
+则每一子区间均可应用引理~\ref{lem:large-values}，
+从 \eqref{eq:density-a-count} 中去掉 \(CU^{1-2\sigma}\) 一项。}
+
+\Lang{For \(3/5<\sigma\le4/5\) choose
+\(U=C^{1/(2-\sigma)}\), \(Y=U^{3/2}\). In the second alternative,
+if \(|L|\ge U^{(\sigma-1/2)/2}\), use \eqref{eq:density-fourth}
+to obtain at most \(CU^{1-2\sigma}\mathcal L^{O(1)}\) zeros.
+Otherwise \eqref{eq:density-alt-b} gives
+\(|M_U|\gg U^{\sigma-1/2}\mathcal L^{-O(1)}\).
+The polynomial has coefficient square norm
+\(\sum_{N\mathfrak a\le U}|\mu(\mathfrak a)|^2/N\mathfrak a
+\ll\log(2U)\), so \eqref{eq:density-ms} gives the same upper bound,
+since \(U\le C\). The two terms in \eqref{eq:density-a-count} also
+have this size, yielding the exponent \(3(1-\sigma)/(2-\sigma)\).}
+{当 \(3/5<\sigma\le4/5\) 时，取
+\(U=C^{1/(2-\sigma)}\)、\(Y=U^{3/2}\)。
+在第二种情形中，若 \(|L|\ge U^{(\sigma-1/2)/2}\)，
+由 \eqref{eq:density-fourth} 得到 \(CU^{1-2\sigma}\mathcal L^{O(1)}\)
+的上界。否则由 \eqref{eq:density-alt-b} 得
+\(|M_U|\gg U^{\sigma-1/2}\mathcal L^{-O(1)}\)。
+该多项式的系数平方和
+\(\sum_{N\mathfrak a\le U}|\mu(\mathfrak a)|^2/N\mathfrak a
+\ll\log(2U)\)；因 \(U\le C\)，用 \eqref{eq:density-ms}
+仍得同一个上界。\eqref{eq:density-a-count} 的两项也同阶，
+故 \(C\) 的指数为 \(3(1-\sigma)/(2-\sigma)\)。}
+
+\Lang{For \(4/5\le\sigma<1\), choose}
+{当 \(4/5\le\sigma<1\) 时，取}
+\[
+ U=C^{1/(2(2\sigma-1))}\mathcal L^{K_1},
+ \qquad Y=C^{1/\sigma}\mathcal L^{K_2}
+\]
+\Lang{with sufficiently large fixed \(K_1,K_2\).
+In the first alternative use the large-value estimate just described;
+the bound is \(Y^{2-2\sigma}\mathcal L^{O(1)}
+=C^{2(1-\sigma)/\sigma}\mathcal L^{O(1)}\).
+In the second alternative, use \eqref{eq:density-fourth} on
+\(|L|\ge C^{(3\sigma-2)/(4\sigma)}\), which gives the same bound.
+Below this threshold \eqref{eq:density-alt-b} gives}
+{其中 \(K_1,K_2\) 为足够大的固定常数。第一种情形改用上面的大值界，
+得到 \(Y^{2-2\sigma}\mathcal L^{O(1)}
+=C^{2(1-\sigma)/\sigma}\mathcal L^{O(1)}\)。
+第二种情形中，当 \(|L|\ge C^{(3\sigma-2)/(4\sigma)}\) 时，
+由 \eqref{eq:density-fourth} 仍得同一上界。
+低于该阈值时，\eqref{eq:density-alt-b} 给出}
+\[
+ |M_U|^2\gg
+ Y^{2\sigma-1}C^{-(3\sigma-2)/(2\sigma)}\mathcal L^{-O(1)}
+ = C^{1/2}\mathcal L^{K_2(2\sigma-1)-O(1)} .
+\]
+\Lang{Thus Lemma~\ref{lem:large-values} applies to \(M_U\) if \(K_2\)
+is large enough, and gives \(O(UC^{-1/2}\mathcal L^{O(1)})\).
+The exponent here is
+\((1-\sigma)/(2\sigma-1)\le2(1-\sigma)/\sigma\).
+Since the two density exponents divided by \(1-\sigma\) are bounded
+by \(5/2\) on their respective ranges, and the separation losses
+are logarithmic, this proves \eqref{eq:density}.}
+{故 \(K_2\) 足够大时，可对 \(M_U\) 应用引理~\ref{lem:large-values}，
+得到 \(O(UC^{-1/2}\mathcal L^{O(1)})\)。这里的指数为
+\((1-\sigma)/(2\sigma-1)\le2(1-\sigma)/\sigma\)。
+将两段的零密度指数除以 \(1-\sigma\)，在各自范围上均不超过 \(5/2\)，
+而选取分离零点只损失对数幂，故 \eqref{eq:density} 得证。}

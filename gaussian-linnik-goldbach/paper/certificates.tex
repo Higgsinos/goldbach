@@ -1,0 +1,321 @@
+\section{\Lang{Finite certificates}{有限核验}}
+\label{app:certificates}
+
+\Lang{The computations below use integer or rational bounds.
+In each case we give the recurrence, the rounding direction,
+and the comparison that enters the proof. The corresponding
+programs are \texttt{verify-six.mjs} and
+\texttt{verify-dirichlet.mjs}.}
+{下面的计算只使用整数或有理数界。对每一项，给出递推关系、
+取整方向及证明实际使用的比较。实现分别见
+\texttt{verify-six.mjs} 和 \texttt{verify-dirichlet.mjs}。}
+
+\subsection{\Lang{Enumeration of conditional moments}{条件矩的枚举}}
+\label{app:conditional-moments}
+
+\Lang{In a block with even \(m\), let \(n=2^{m/2}\), so
+\(\vp^m=i^{m/2}n\). Write \(g=1\) for the aligned moment and \(g=32\)
+for the endpoint grid. With common coordinate denominator \(ng\),
+the fiber over \(i^{m/2}(u+iv)/g\) consists exactly of the points
+with numerator coordinates \(x\equiv u,\ y\equiv v\pmod g\).
+Each fiber therefore has \(n^2=2^m\) points. The unit rotation
+permutes the endpoint grid, so it does not affect the maximum.
+Along the orbit the coordinates are updated by}
+{对偶数块长 \(m\)，令 \(n=2^{m/2}\)，于是
+\(\vp^m=i^{m/2}n\)。对齐矩取 \(g=1\)，终点格取 \(g=32\)。
+以 \(ng\) 为坐标的公分母，则终点 \(i^{m/2}(u+iv)/g\) 的纤维
+恰由分子坐标满足 \(x\equiv u,\ y\equiv v\pmod g\) 的点组成。
+每个纤维因此含 \(n^2=2^m\) 个点。单位旋转置换终点格，
+故不影响最大值。沿轨道的坐标更新为}
+\[
+ (x,y)\longmapsto(x-y,x+y)\pmod {ng}.
+\]
+\Lang{In direction \(j\pi/8\), the argument of the cosine is encoded
+by \(x-jng/16\) modulo \(ng\). The shift is an integer for
+every grid used here. This reduces each block to additions,
+table lookups, and modular reductions at a power of two.}
+{在 \(j\pi/8\) 方向上，余弦的相位指标为 \(x-jng/16\bmod ng\)。
+对所用的每一格子，该平移均为整数。因而每个块只需加法、
+查表和模二次幂的约化。}
+
+\Lang{For the cosine table use the scale \(C_{\cos}=10^9\).
+Start from the exact values \(1,0,-1,0\) at denominator \(4\).
+To double a denominator \(q\), compute the first-quadrant entries of
+denominator \(2q\) using
+\(\cos(\theta/2)=\sqrt{(1+\cos\theta)/2}\).
+If integers \(\ell,u\) bracket \(C_{\cos}\cos\theta\), then the
+corresponding scaled half-angle is between}
+{余弦表用尺度 \(C_{\cos}=10^9\)。
+从分母 \(4\) 的精确值 \(1,0,-1,0\) 出发，
+每次将分母 \(q\) 加倍，用
+\(\cos(\theta/2)=\sqrt{(1+\cos\theta)/2}\)
+计算分母 \(2q\) 的第一象限。若整数 \(\ell,u\) 夹住
+\(C_{\cos}\cos\theta\)，则相应尺度化半角值夹在}
+\[
+ \left\lfloor\sqrt{\left\lfloor
+                C_{\cos}(C_{\cos}+\ell)/2\right\rfloor}\right\rfloor,
+ \qquad
+ \left\lceil\sqrt{\left\lceil
+                C_{\cos}(C_{\cos}+u)/2\right\rceil}\right\rceil
+\]
+\Lang{by monotonicity of the positive square root. Reflections and
+negation give the other quadrants, reversing the two endpoints
+when the sign is changed. This constructs an upper entry for
+every rational phase used above.}
+{之间，这是正平方根单调性的结果。由反射与取负得到其余象限；
+改变符号时交换区间的两个端点，从而得到上述每个有理相位的余弦上界。}
+
+\Lang{For each orbit point sum the upper cosine entries to get an
+integer \(C_x\). For \(t=p/q\), set}
+{对每个轨道点，把各余弦上界相加，记和为整数 \(C_x\)。
+若 \(t=p/q\)，令}
+\[
+ k_x=\left\lceil\frac{1000p C_x}{q C_{\cos}}\right\rceil.
+\]
+\Lang{The exponential at that orbit point is at most \(e^{k_x/1000}\).
+The enumeration records the number \(n_k\) of occurrences of each
+integer bin \(k\) in the fiber. The signed integer quotient
+is rounded toward \(+\infty\) to form \(k_x\), also for negative \(C_x\).
+The products \(1000p C_x\) have absolute value below \(2^{53}\)
+for all parameters in the computation. The use of machine
+integers for the bins and coordinates is therefore exact;
+the accumulated bounds for the exponentials use unbounded integers.}
+{则该点的指数至多为 \(e^{k_x/1000}\)。
+枚举时记录纤维中每个整数档 \(k\) 的出现次数 \(n_k\)。
+构造 \(k_x\) 时，有符号整数商朝 \(+\infty\) 取整，
+负的 \(C_x\) 也按此处理。对计算中的所有参数，
+\(1000p C_x\) 的绝对值均小于 \(2^{53}\)；
+因此档号与坐标可精确地用机器整数表示，
+指数上界的累加使用任意精度整数。}
+
+\Lang{For the exponential table set \(C_{\exp}=10^{30}\).
+To enclose \(e^{1/1000}\), use terms \(0,\ldots,8\) of its
+Taylor series, taking each scaled term downward for the lower
+bound and upward for the upper bound. For the upper bound add
+twice the ninth term, rounded upward, which bounds the tail
+because all subsequent ratios are at most \(1/1000\).
+Repeated directed multiplication and division by \(C_{\exp}\)
+now give integers \(L_k,U_k\) with
+\(L_k/C_{\exp}\le e^{k/1000}\le U_k/C_{\exp}\) for \(k\ge0\).
+For \(k<0\) use the reciprocal of the positive lower bound:
+\(U_k=\lceil C_{\exp}^2/L_{-k}\rceil\).
+The comparison in each fiber is the integer test}
+{指数表的尺度取 \(C_{\exp}=10^{30}\)。
+为夹住 \(e^{1/1000}\)，取 Taylor 级数的第 \(0,\ldots,8\) 项；
+每项尺度化后分别向下、向上取整，给出下界与上界。
+求上界时再加上向上取整的第九项的两倍，它上估尾项，
+因为后继各项的比值至多为 \(1/1000\)。
+反复作有向乘法并除以 \(C_{\exp}\)，得到 \(k\ge0\) 时的整数
+\(L_k,U_k\)，满足 \(L_k/C_{\exp}\le e^{k/1000}\le U_k/C_{\exp}\)。
+对 \(k<0\) 取正的下界的倒数：
+\(U_k=\lceil C_{\exp}^2/L_{-k}\rceil\)。
+每个纤维需通过的整数比较为}
+\[
+ \sum_k n_k U_k < n^2 C_{\exp} B_{\rm grid}.
+\]
+\Lang{The same test with \(g=1\) gives the two aligned-moment bounds.
+The values used in the exponential rates also require upper bounds
+for the logarithms of these moments. Each such comparison
+\(\log v<r\) is certified by a lower Taylor sum for \(e^r\)
+through degree \(60\), with all terms rounded downward.
+For example \(\log213<5.362\), \(\log2010<7.606\), and
+\(\log2<0.6932\). The geometric correction from the grid to
+continuous endpoints is treated analytically in
+Section~\ref{sec:deviations}.}
+{同一检验取 \(g=1\) 得到两项对齐矩的界。
+速率不等式还需矩的对数上界。每个 \(\log v<r\) 的比较，
+以 \(e^r\) 的截至第 \(60\) 次项的 Taylor 下界验证，
+全部项均向下取整。例如
+\(\log213<5.362\)、\(\log2010<7.606\)、\(\log2<0.6932\)。
+由格点推广至连续终点的修正在第~\ref{sec:deviations} 节
+以解析方法处理。}
+
+\subsection{\Lang{Strip bounds for the signed polynomial}{有符号多项式的条带界}}
+
+\Lang{To prove \eqref{eq:polynomial-domain}, write
+\(x=\Re w,\ y=|\Im w|,\ u=x^2+y^2\). Since
+\(\Re(w^2)=u-2y^2\),}
+{为证明 \eqref{eq:polynomial-domain}，记
+\(x=\Re w,\ y=|\Im w|,\ u=x^2+y^2\)。
+因为 \(\Re(w^2)=u-2y^2\)，有}
+\[
+ |w^3(w^2-c)|^2=u^3((u-c)^2+4cy^2).
+\]
+\Lang{For \(u\le c\) use \(|w^2-c|\le u+c\), which gives
+a square bound \(4c^5<0.165^2\). For \(u\ge c\) the expression
+is increasing in \(u\) and \(y\). The two signs of each projection
+give \(x\cos(j\pi/8)+y\sin(j\pi/8)\le u_j\), and
+the fourth row gives \(0\le y\le0.583\).
+Take a strip \(a/1000\le y\le(a+1)/1000\), \(0\le a<583\).
+For \(x\ge0\) and \(j=1,2,3\) the projection gives}
+{当 \(u\le c\) 时用 \(|w^2-c|\le u+c\)，得到平方界
+\(4c^5<0.165^2\)。当 \(u\ge c\) 时，右端随 \(u\) 与 \(y\) 增大。
+每个投影的两个符号给出
+\(x\cos(j\pi/8)+y\sin(j\pi/8)\le u_j\)，第四行给出
+\(0\le y\le0.583\)。
+取一个条带 \(a/1000\le y\le(a+1)/1000\)，\(0\le a<583\)。
+当 \(x\ge0\)、\(j=1,2,3\) 时，投影不等式给出}
+\[
+ x\le
+ \frac{u_j-(a/1000)\sin(j\pi/8)}{\cos(j\pi/8)} .
+\]
+\Lang{For \(x\le0\), the analogous upper bound for \(-x\) uses
+\(j=5,6,8\) and the denominator \(|\cos(j\pi/8)|\).
+In each case lower bounds for sine and absolute cosine produce an
+upper bound on the quotient. One may use the dyadic cosine
+intervals at scale \(10^{12}\); the rational certificate can also
+use the lower bounds \(0.923879,0.382683,0.707106\) for
+\(\cos(\pi/8),\sin(\pi/8),\cos(\pi/4)\), respectively.
+The latter inequalities follow from the half-angle formulas
+by squaring. Take the minimum with \(0.774\) in each of the
+two bounds for \(|x|\), then the larger of the resulting bounds
+\(x_+,x_-\). On the strip we obtain}
+{若 \(x\le0\)，对 \(-x\) 的相应上界使用 \(j=5,6,8\) 及
+分母 \(|\cos(j\pi/8)|\)。各商可用正弦和余弦绝对值的下界
+上估。可使用尺度为 \(10^{12}\) 的二进余弦区间；
+有理证书也可分别使用
+\(\cos(\pi/8),\sin(\pi/8),\cos(\pi/4)\) 的下界
+\(0.923879,0.382683,0.707106\)，这些不等式由半角公式
+平方验证。对两个符号各自的 \(|x|\) 上界与 \(0.774\)
+取最小，再取所得 \(x_+,x_-\) 的较大值。故条带上有}
+\[
+ u\le U=\min\!\left(0.774^2,
+    \max(x_+,x_-)^2+\bigl((a+1)/1000\bigr)^2\right).
+\]
+\Lang{When \(U<c\) the first case already applies. Otherwise the
+integer or rational comparison on the strip is}
+{当 \(U<c\) 时已属于第一种情形。否则对该条带作整数或有理数比较}
+\[
+ U^3\bigl((U-c)^2+4c((a+1)/1000)^2\bigr)<0.165^2.
+\]
+\Lang{All 583 comparisons, including the last upper endpoint
+\(y=0.583\), give \eqref{eq:polynomial-domain}.}
+{共作 \(583\) 项比较，最后一条带包含上端点 \(y=0.583\)，
+从而得到 \eqref{eq:polynomial-domain}。}
+
+\subsection{\Lang{Computing the truncated order series}{截断乘法阶级数的计算}}
+
+\Lang{Here we describe the computation for \eqref{eq:romanov-computed}.
+Enumerate rational primes up to \(M=10^6\) by least prime factors.
+For a prime \(p\equiv1\bmod4\), take a quadratic nonresidue and
+raise it to \((p-1)/4\) to obtain a square root \(r\) of \(-1\).
+The two factors of norm \(p\) then have \(\vp\) represented by
+\(1+r\) and \(1-r\) over \(\mathbf F_p\). Start the order calculation
+from \(p-1\). For \(p\equiv3\bmod4\) keep the factor only when
+\(p^2\le M\), use \(\mathbf F_p[i]\), and start from \(4(p-1)\)
+because \(\vp^4=-4\) is in \(\mathbf F_p^\times\).
+In either case, divide the starting multiple by its prime factors
+as long as the smaller power of \(\vp\) still equals \(1\).
+This finds the exact order: if the current multiple is not
+the order, at least one prime dividing their quotient is removable.}
+{下面说明 \eqref{eq:romanov-computed} 的计算。
+用最小素因子筛枚举不超过 \(M=10^6\) 的有理素数。
+对 \(p\equiv1\bmod4\)，取一个二次非剩余并作 \((p-1)/4\) 次幂，
+得到 \(-1\) 的平方根 \(r\)。两个范数为 \(p\) 的因子中，
+\(\vp\) 在 \(\mathbf F_p\) 内分别表示为 \(1+r\) 与 \(1-r\)。
+从 \(p-1\) 开始求阶。对 \(p\equiv3\bmod4\)，仅在 \(p^2\le M\)
+时保留其因子，在 \(\mathbf F_p[i]\) 中运算，并从 \(4(p-1)\)
+开始，因为 \(\vp^4=-4\in\mathbf F_p^\times\)。
+两种情况下，只要除以当前倍数的某个素因子后对应幂仍等于 \(1\)，
+就继续相除。这样得到恰阶，因为当当前倍数不等于阶时，
+它们的商至少含一个可以约去的素因子。}
+
+\Lang{For each prime ideal of order \(d\), multiply
+\((Q-1)/(Q-2)\) into every \(A_M(m)\) with \(d\mid m\) and
+\(m\le T=20000\), maintaining lower and upper integer enclosures
+at scale \(10^{24}\). Recover \(u_{m,M}\) by ascending through
+\(m=1,\ldots,T\) and subtracting its interval from the current
+interval at every proper multiple of \(m\). The subtraction uses
+the opposite endpoints; the lower endpoint can be increased to
+zero since the true weight is nonnegative. At step \(m\), the
+divisor identity for \(A_M(m)\) shows that the residual interval
+encloses precisely the weight of exact order \(m\). Summing the
+upper endpoints divided by \(m\), with upward rounding, gives
+\(\sum_{m\le T}u_{m,M}/m<1.434\). The original \(A_M\)
+intervals give \(\max_{m\le T}A_M(m)<4.1\).}
+{每个恰阶为 \(d\) 的素理想贡献因子 \((Q-1)/(Q-2)\)：
+将其乘入所有满足 \(d\mid m,\ m\le T=20000\) 的 \(A_M(m)\)，
+在尺度 \(10^{24}\) 上维持整数上下界。
+再按 \(m=1,\ldots,T\) 递增，在 \(m\) 的每个真倍数处减去当前
+得到的 \(u_{m,M}\) 区间。区间减法使用相反端点：
+以下界减上界，以新上界的原值减下界；因真权重非负，
+下界还可提高到零。第 \(m\) 步时，\(A_M(m)\) 的除数和恒等式
+说明余下区间恰夹住恰阶 \(m\) 的权重。
+以向上取整的上端点除以 \(m\) 后求和，
+得到 \(\sum_{m\le T}u_{m,M}/m<1.434\)。
+原有的 \(A_M\) 区间给出 \(\max_{m\le T}A_M(m)<4.1\)。}
+
+\subsection{\Lang{Orbit convolutions at small ideals}{小理想处的轨道卷积}}
+
+\Lang{For the six-power main term, the three nontrivial ideals
+used are the two factors of norm \(5\) and the inert factor of norm \(9\).
+For the order-two factor, a sum of six independent signs
+\(\pm1\) has residue-class counts \((20,7,15,15,7)\) modulo \(5\).
+For the other two ideals, the orbit is the entire nonzero
+field. Its additive Fourier coefficient at every nontrivial
+character is \(-1/(Q-1)\): the sum of the character over the
+whole field is zero, and the zero class contributes \(1\).
+Taking the sixth power and inverting shows that the zero residue
+has probability \(Q^{-1}(1+(Q-1)^{-5})\) and all other residues
+have probability \(Q^{-1}(1-(Q-1)^{-6})\).
+This verifies all three lower probabilities used for six powers.}
+{六幂主项使用的三个非平凡理想是两个范数 \(5\) 的分裂因子
+和一个范数 \(9\) 的惰性因子。在阶为二的因子上，
+六个独立的 \(\pm1\) 之和模 \(5\) 的计数为
+\((20,7,15,15,7)\)。在另两个理想处，轨道正好是剩余域的
+全部非零元。对每个非平凡加法特征，其 Fourier 系数为
+\(-1/(Q-1)\)，因为全域上的和为零而零类贡献 \(1\)。
+取六次幂并反演，零类概率为 \(Q^{-1}(1+(Q-1)^{-5})\)，
+其余类各为 \(Q^{-1}(1-(Q-1)^{-6})\)。
+由此得到六幂证明中使用的三个最小概率。}
+
+\Lang{For the seven-power main term, enumerate all products of
+distinct odd prime ideals of norm product at most \(150\).
+For a split factor \(p\equiv1\bmod4\) the two choices of \(r\)
+with \(r^2=-1\) give two distinct ideals over \(p\), which
+are listed separately. For an inert factor use the pair of
+coordinates in \(\mathbf F_p[i]\). The product of the residue
+fields is identified with \(O/\mathfrak d\) by CRT.
+Starting from \(1\) in every factor, multiply by
+\(1+r\) in a split field, and map \((x,y)\) to
+\((x-y,x+y)\) in an inert field, until the orbit returns to \(1\).
+If its length is \(d_0=o(\mathfrak d)\), the integer convolution
+arrays are}
+{对七幂主项，枚举所有范数乘积不超过 \(150\) 的不同奇素理想之积。
+当 \(p\equiv1\bmod4\) 分裂时，满足 \(r^2=-1\) 的两个 \(r\)
+对应 \(p\) 上方两个不同素理想，分别列入。
+惰性因子使用 \(\mathbf F_p[i]\) 内的一对坐标。
+中国剩余定理将各剩余域的直积与 \(O/\mathfrak d\) 认同。
+从每个因子内的 \(1\) 出发，在分裂域内乘 \(1+r\)，
+在惰性域内将 \((x,y)\) 映为 \((x-y,x+y)\)，直至回到 \(1\)。
+若轨道长度为 \(d_0=o(\mathfrak d)\)，整数卷积数组为}
+\[
+ f_0(s)=\mathbf1_{s=0},\qquad
+ f_{k+1}(s)=\sum_{v\in\langle\vp\bmod\mathfrak d\rangle} f_k(s-v).
+\]
+\Lang{All these arrays satisfy \(\sum_s f_k(s)=d_0^k\).
+To compute the minimum of the signed difference, minimize the
+integer \(25f_7(s)-7d_0^2 f_5(s)\) over all \(s\).
+Dividing by \(25d_0^7\) gives the local probability difference,
+which is then multiplied by \(g(\mathfrak d)\).
+Round down each summand at scale \(10^{12}\), and likewise each
+summand of \(g(\mathfrak d)/d_0\) for the Romanov subsum.
+Including the unit ideal, the resulting comparisons are}
+{这些数组均满足 \(\sum_s f_k(s)=d_0^k\)。
+计算有符号差的最小值时，先在所有 \(s\) 上对整数
+\(25f_7(s)-7d_0^2 f_5(s)\) 取最小。
+除以 \(25d_0^7\) 得到局部概率差，再乘以 \(g(\mathfrak d)\)。
+各项在尺度 \(10^{12}\) 下向下取整；Romanov 子和的每项
+\(g(\mathfrak d)/d_0\) 也按同一尺度向下取整。
+将单位理想计入后，所得比较为}
+\begin{align}
+ \sum_{N\mathfrak d\le150}
+    g(\mathfrak d)\min_s
+        \bigl(\nu_{\mathfrak d}^{*7}(s)-(7/25)\nu_{\mathfrak d}^{*5}(s)\bigr)
+   &\ge 0.834579710064>0.834, \label{eq:crt-certificate}\\
+ \sum_{N\mathfrak d\le150}\frac{g(\mathfrak d)}{o(\mathfrak d)}
+   &\ge 1.398408571830>1.398. \label{eq:crt-romanov}
+\end{align}
+\Lang{This is the lower bound for the finite part of the signed
+main term in \eqref{eq:signed-main}.}
+{这就是 \eqref{eq:signed-main} 中有符号主项的有限部分下界。}
