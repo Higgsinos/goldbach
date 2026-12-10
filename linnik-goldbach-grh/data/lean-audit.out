@@ -1,0 +1,18 @@
+Checking Linnik/ArcErrors.lean
+Checking Linnik.lean
+Checking Linnik/Axioms.lean
+'Linnik.selberg_l1_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.exists_powTwo_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.binary_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.normalizedM9_major_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.finite_layers_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.cw_transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.romanov_order_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.sineFourierKernel_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.integrated_arc_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.Checkpoints.interval_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.moment9_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.all_even_exact18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.all_even_exact17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.all_even_exact12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linnik.all_even_at_most12' depends on axioms: [propext, Classical.choice, Quot.sound]
