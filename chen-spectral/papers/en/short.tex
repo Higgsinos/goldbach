@@ -1,0 +1,950 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,geometry}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\geometry{left=28mm,right=28mm,top=28mm,bottom=28mm,headheight=14pt,headsep=7mm}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen=false]{hyperref}
+\hypersetup{pdfauthor={ZHE WEI},pdftitle={A spectral proof of Chen's theorem (Short version)},pdfsubject={Cross moments on reflected pairs}}
+\definecolor{Ink}{RGB}{28,53,81}
+\definecolor{Wave}{RGB}{0,104,107}
+\definecolor{Opp}{RGB}{153,67,31}
+\tikzset{rail/.style={draw=Ink!76,line width=.45pt},
+         trace/.style={line width=1.1pt,draw=Wave,line cap=round},
+         guide/.style={draw=Ink!48,densely dashed,thin}}
+\hypersetup{colorlinks=true,linkcolor=Ink,citecolor=Wave,urlcolor=Wave}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\frenchspacing
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\la}{\lambda}
+\newcommand{\lm}{\mathfrak S}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bB}{\mathcal B}
+\newcommand{\mM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pair}[2]{[#1,#2]_N}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\euler}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\subt}{Short version}
+\title{\LARGE\bfseries A spectral proof of Chen's theorem\\[8pt]\large\normalfont\itshape Cross moments on reflected pairs\quad{\normalsize\upshape (\subt)}}
+\author{\normalsize ZHE WEI}
+\date{}
+\begin{document}
+\maketitle
+\pagestyle{myheadings}
+\markright{\small ZHE WEI\hfill \textit{A spectral proof of Chen's theorem}\hfill}
+\begin{abstract}
+For every sufficiently large even $N$ we count representations
+$N=p+m$ with $p$ prime and $m$ a prime or a product of two primes.
+Two logarithmic profiles agree in their projection onto a short
+vector, yet their values on a prime differ. We transfer this
+orthogonality by character sums and Mellin inversion to the graph
+of the reflection $m\mapsto N-m$. The residual squared norm splits
+under a second reflection. Its two eigenspaces give a lower bound
+of $\lm(N)N/(74\log^2 N)$ in the middle half of the interval.
+We also locate the part of the spectral lower bound carried by
+the large conductors of the fixed modulus $N$.
+\end{abstract}
+
+\section{Counting reflected pairs}
+On the units of $\mathbb Z/N\mathbb Z$ reflection is the translation
+by the element $-1$ of the multiplicative group. Each character
+diagonalizes it, with eigenvalue $1$ or $-1$. The problem is to
+extract a positive matrix element against the primes for each $N$.
+We do so by choosing two profiles with the same inner product against
+a short test function and different values on a prime. The resulting
+orthogonality on integer pairs saves more than the final positive
+margin. A second reflection, this time on an interval of logarithmic
+lengths, controls all factor counts at once.
+
+We write $\Omega$ with multiplicity, so $q^2$ belongs to the second
+layer. Put $P=\one_{\PP}$ and $S=\one_{\Omega\in\{1,2\}}$.
+The existence assertion is due to Chen \cite{Chen}.
+
+Write $L=\log N$, $I=[N/4,3N/4]$ and $H=\lm(N)N/(2L^2)$. Set
+\begin{equation}\label{e:series}
+ \lm(N)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+              \prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2},
+ \qquad
+ \pair JK=\frac1H\sum_{\substack{m\in I\\(m,N)=1}}J(m)K(N-m).
+\end{equation}
+Both products run over primes. Since $\prod_{j\ge2}(1-j^{-2})=1/2$,
+we have $\lm(N)\ge1$.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large even $N$,
+\[
+ R_1(N)+R_2(N)=R_{\rm out}(N)+H\pair SP
+ \ >\ R_{\rm out}(N)+\frac{\lm(N)N}{74 L^2}.
+\]
+Here $R_i$ counts primes $p<N$ with $N-p\ge2$ and $\Omega(N-p)=i$.
+The term $R_{\rm out}$ counts all such representations omitted from the bracket.
+\end{theorem}
+
+\paragraph{The spectrum of the reflection.}
+Write $\mathcal I_N=\{m\in I\cap\NN:(m,N)=1\}$. On the unit group
+extend any real test $J$ by zero off $\mathcal I_N$ and put
+$\widehat J(\chi)=\sum_{m\in\mathcal I_N}J(m)\overline{\chi(m)}$.
+The interval is invariant under $m\mapsto N-m$, so the unitary
+involution $\mathcal R J(m)=J(-m)$ preserves this support.
+Character orthogonality gives the exact formula
+\begin{equation}\label{e:reflection}
+ \pair JK=\frac1{H\varphi(N)}
+   \sum_{\chi\bmod N}\chi(-1)\widehat J(\chi)\overline{\widehat K(\chi)} .
+\end{equation}
+Thus a reflection average is a difference of two spectral pairings.
+We first construct a minorant with computable matrix elements. We return
+to the conductors in \eqref{e:reflection} at the end.
+
+\section{Four vectors on the logarithmic line}
+
+For a real profile $f$ on $[0,1]$, extended by zero, put
+\[
+ \Phi_f(u)=\int_u^\infty f(t)\dd t,\qquad
+ X_f(m)=\sum_{d\mid m}\mu(d)\Phi_f(\log d/L),\qquad X_t=X_{\one_{[0,t]}}.
+\]
+In particular $LX_t$ is a truncated logarithmic divisor sum of the type
+studied in \cite{GY}. On the log axis each distinct prime factor acts by the
+difference $1-\tau_{\log p/L}$, with $\tau_x\Phi(u)=\Phi(u+x)$.
+For a continuous compact extension of $\Phi_f$ to the left, the
+differences commute on $L^2(\RR)$ and have joint multiplier
+\[
+ \prod_{p\mid m}\big(1-\exp(i\xi\log p/L)\big)
+\]
+at the frequency $\xi$. Indeed a term of the product selects a subset
+of distinct primes, and its translation length is $\log d/L$ for the
+corresponding squarefree divisor. For the profiles below an extension
+with derivative of bounded variation gives absolute Fourier inversion.
+The value at zero only uses nonnegative arguments.
+
+Set $\varepsilon=10^{-16}$ and choose
+\begin{align*}
+ a&=1/10,& b&=2/5-\varepsilon,& c&=3/20,& e&=7/20-\varepsilon,\\
+ j&=1/5,& \beta&=14/5,& \gamma&=3/10,& \alpha&=1+j+\beta c/2.
+\end{align*}
+Use the four functions
+\begin{equation}\label{e:waves}
+ A=X_a/\sqrt a,\quad B=X_b/\sqrt a,\quad U=X_c/\sqrt c,\quad V=X_v/\sqrt c,
+ \quad v(t)=(\alpha-\beta t)\one_{[0,e]}-j\one_{[0,c]} .
+\end{equation}
+Write $F=AB$, $d_0=\int v=e+(e-c)(j-\beta e/2)$ and $s_0=d_0/c$.
+The two inner products of the corresponding profile pairs equal one.
+On primes in $I$ we have $U^2=c$ and $V=s_0U$.
+
+The particular affine profile is chosen to achieve two readings.
+Against $\one_{[0,c]}$ its difference from that indicator integrates
+to zero. On a prime the entire difference is visible. In formulas,
+\begin{equation}\label{e:tilt}
+ \frac1c\int_0^c(v(t)-1)\dd t=0,\qquad
+ \frac1c\int_0^e(v(t)-\one_{[0,c]}(t))\dd t=s_0-1>0 .
+\end{equation}
+At $\varepsilon=0$ the latter difference is $71/75$.
+Figure~\ref{fig:profiles} illustrates the two readings.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\normalsize,>=stealth]
+\begin{scope}[x=13.5cm,y=1.65cm]
+ \fill[Ink!6] (0,0) rectangle (.4,1);
+ \fill[Wave!17] (0,0) rectangle (.1,1);
+ \draw[rail,->] (-.009,0)--(.443,0) node[right] {$t$};
+ \draw[rail,->] (0,-.04)--(0,1.39);
+ \draw[Ink,line width=.9pt] (0,1)--(.4,1)--(.4,0);
+ \draw[trace] (0,1)--(.1,1)--(.1,0);
+ \node[left] at (0,1) {$1$};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (.1,0) {$a$};
+ \node[below] at (.4,0) {$b$};
+ \node[Wave] at (.05,.5) {$a$};
+ \node[Ink] at (.25,.51) {$b-a$};
+ \node[above,Ink] at (.22,1.15) {$\one_{[0,a]}\,,\ \one_{[0,b]}$};
+\end{scope}
+\begin{scope}[shift={(7.25cm,0)},x=15cm,y=1.65cm]
+ \fill[Wave!12] (.15,0)--(.15,.99)--(.35,.43)--(.35,0)--cycle;
+ \fill[Wave!41] (0,1)--(0,1.21)--(.075,1)--cycle;
+ \fill[Opp!43] (.075,1)--(.15,.79)--(.15,1)--cycle;
+ \draw[rail,->] (-.009,0)--(.388,0) node[right] {$t$};
+ \draw[rail,->] (0,-.04)--(0,1.39);
+ \draw[Ink,line width=.85pt] (0,1)--(.15,1)--(.15,0);
+ \draw[guide] (.075,1)--(.075,0);
+ \draw[trace] (0,1.21)--(.15,.79);
+ \draw[trace] (.15,.99)--(.35,.43)--(.35,0);
+ \draw[Wave,line width=.6pt] (.15,.79)--(.15,.99);
+ \node[left] at (0,1) {$1$};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (.075,0) {$c/2$};
+ \node[below] at (.15,0) {$c$};
+ \node[below] at (.35,0) {$e$};
+ \node[Wave] at (.24,.33) {$d_0-c$};
+ \node[above,Ink] at (.215,1.15) {$\one_{[0,c]}\,,\ v$};
+\end{scope}
+\end{tikzpicture}
+\caption{The four profiles before normalization. The two small
+triangles have equal area. A test against the short profile sees zero
+change, while a prime reads the additional area $d_0-c$.}\label{fig:profiles}
+\end{figure}
+
+Let $K=\int v^2/c$. An affine function of slope $-\beta$ and
+mean $m$ on an interval of length $h$ contributes
+$hm^2+\beta^2 h^3/12$ to the square integral. Hence
+\[
+ cK=c+\frac{\beta^2 c^3}{12}
+      +\frac{(d_0-c)^2}{e-c}+\frac{\beta^2(e-c)^3}{12}.
+\]
+On the logarithmic line the two Gram matrices, in the displayed
+order of each pair, are therefore
+\[
+ \begin{pmatrix}1&1\\1&b/a\end{pmatrix},
+ \qquad
+ \begin{pmatrix}1&1\\1&K\end{pmatrix}.
+\]
+A product on the integers has two divisor indices. Their least common
+multiple has logarithmic length at most the sum of the profile lengths.
+For both cross products $AB$ and $UV$ this sum is $1/2-\varepsilon$.
+For $B^2$ and $V^2$ it is $2b$ and $2e$. We shall put a short product
+on the modulus side whenever a long square occurs.
+
+\section{Separating the prime column}
+For $m\in I$ with $S(m)=1$, $0\le F(m)\le b$.
+In fact each linear difference on one or two factors lies between zero
+and its cutoff. On the other side $UV\ge0$ for $\Omega\le3$. To see this,
+write $Y_e=\sum_{d\mid m}\mu(d)(e-\log d/L)_+^2$. Then
+\[
+ \sqrt c\,V=(\alpha-\beta e)X_e+(\beta/2)Y_e-jX_c .
+\]
+For at most three distinct lengths $x_i$ from a number with $\Omega\le3$,
+$X_e,X_c\ge0$ and $Y_e\ge cX_c$. If each pair has sum at least $e$, then
+$X_t=t-\sum_i(t-x_i)_+\ge0$ for $t=c,e$ by the pair inequalities and,
+for three factors, $\sum x_i\ge 2e$. Summing
+$(e-x_i)_+^2\le(e-c)(e-x_i)_++e(c-x_i)_+$ gives $Y_e\ge eX_c$.
+If $x+y\le e$, a third length is at least $e$, $X_e=0$, $Y_e=2xy$,
+and $X_c$ vanishes for $c\ge x+y$ and is at most $\min(x,y)$ otherwise.
+This proves the sign since $\beta c/2>j$.
+
+\paragraph{Where the second factor enters.}
+On the row $m$, define the excess $J_+=F_+\one_{\Omega\ge3}$ and
+the nonnegative remainder
+$J=(b-F)S+(-F)_+\one_{\Omega\ge3}$. Then
+\[
+ bS=F-J_++J .
+\]
+For a prime $F=b$. On a product of two primes with smaller log length
+$x$, the longer length is at least $(1-\log 4/L)/2>b$ for large $N$.
+Thus $X_t=\min(t,x)$ for $t=a,b$, also on a square where the sole
+distinct length exceeds $b$. The whole positive product $F$ stays
+in the count. If only primes were allowed it would have to be
+subtracted on this row. This is the change of support that we use
+in the proof.
+
+Let $\cE=\{\Omega\ge3\}$ and put $r=(B/A)_+\one_{\cE}$, zero at $A=0$.
+The nonnegative solution of $s_0h+h^2/(4\gamma)=r$ is
+\[
+ h=\frac{2r}{\sqrt{s_0^2+r/\gamma}+s_0},\qquad
+ G=A^2h,\quad G_2=A^2h^2/(4\gamma),\qquad p(r)=h+h^2/(4\gamma).
+\]
+Here is the reason for the scalar equation. The form
+$G(m)U(y)V(y)+G_2(m)U(y)^2$ reads $c(s_0G+G_2)$ on a prime $y$.
+For it to recover $cJ_+$ exactly we must have $s_0G+G_2=J_+$.
+On the other hand the same form is bounded below on every column
+by $-\gamma A(m)^2 V(y)^2$ if the discriminant of the completed
+quadratic is nonpositive. For $A\ne0$ the choice $G_2=G^2/(4\gamma A^2)$
+attains equality in that condition. The two equations give the root
+above, with both coefficients set to zero at $A=0$.
+In particular
+\[
+ 0\le G+G_2=A^2p(r)\le J_+\le|AB|,\qquad
+ p(r)-r/s_0=(1-1/s_0)h^2/(4\gamma).
+\]
+
+These coefficients minimize the cost of the completion. On a row with
+$A\ne0$, let $x,y$ be the coefficients after division by $A^2$. Covering
+the prime value and retaining a nonnegative quadratic form require
+$s_0x+y\ge r$ and $4\gamma y\ge x^2$. The two profile products have
+the same inner product, so the quantity to minimize is $x+y$.
+Using the first constraint to the left of $h$ and the second to its
+right gives
+\[
+ x+y-p(r)\ge
+ \begin{cases}
+ (s_0-1)(h-x),&x\le h,\\
+ (x-h)(1+(x+h)/(4\gamma)),&x\ge h .
+ \end{cases}
+\]
+Thus the minimum is attained only at $x=h$ and $y=h^2/(4\gamma)$.
+
+In the space of reflected pairs $(m,y)$, $y=N-m$, with mass $1/H$ per pair,
+take $T=A(m)h(m)U(y)$ and $Z=A(m)V(y)$. Project by $\Omega(y)$ onto
+$1,2,3,\ge4$, writing $H'$ for the last index. Set
+$E_i=\ip{T_i}{Z_i}+\|T_i\|^2/(4\gamma)$.
+Then $E_1=c\pair{F_+\one_\cE}P$, $E_2,E_3\ge0$, and
+$E_{H'}+\gamma\|Z_{H'}\|^2=\|T_{H'}+2\gamma Z_{H'}\|^2/(4\gamma)$.
+Thus with $D_N=\pair G{U(V-U)}$ we obtain
+\begin{equation}\label{e:main}
+ bc\pair SP\ge c\pair FP-\pair{G+G_2}{U^2}-D_N
+                  -\gamma\pair{A^2}{V^2\one_{\Omega\ge4}} .
+\end{equation}
+In fact the complete difference between the left and right sides of
+\eqref{e:main} is
+\[
+ c\pair JP+E_2+E_3+\frac{\|T_{H'}+2\gamma Z_{H'}\|^2}{4\gamma}.
+\]
+This follows by summing the four orthogonal projections and splitting
+$UV=U^2+U(V-U)$. All estimates of $D_N$ below take the two terms
+against the same arithmetic row. The contribution of each
+sign is measured in Section~\ref{s:checks}.
+
+\section{A continuous spectral resolution}
+A shape of length $z>0$ consists of $k\ge1$ positive numbers with sum $z$.
+Use symmetric functions and the measure
+\[
+ \dd\la_k^{(z)}=\frac{\dd x_1\cdots\dd x_{k-1}}{k!\,x_1\cdots x_k},
+ \quad x_k=z-\sum_{i<k}x_i,\qquad
+ \la^{(z)}=\sum_{k\ge1}\la_k^{(z)},\qquad \la=\la^{(1)} .
+\]
+The one-factor mass is $1/z$. In $X_f$ replace $\log d/L$ by a subset
+sum and $\mu(d)$ by its alternating sign. This defines the same notation
+on shapes.
+
+\begin{lemma}\label{l:iso}
+For $f,g\in L^2[0,z]$,
+$\int X_f X_g\dd\la^{(z)}=\int_0^z f g$.
+\end{lemma}
+\begin{proof}
+Mark a coordinate $x$ with probability $x/z$. The remaining shape sees
+$D_x f(t)=f(t)-f(t+x)$ on $[0,z-x]$. Thus $J_z(f)=\int X_f^2\dd\la^{(z)}$
+satisfies
+\[
+ zJ_z(f)=\left(\int_0^z f\right)^2+\int_0^z J_{z-x}(D_x f)\dd x .
+\]
+The right side with $J$ replaced by the ordinary squared norm equals
+$z\int_0^z f^2$, by integrating $(f(t)-f(u))^2$ over $0<t<u<z$.
+On polynomials the difference lowers degree, proving equality by induction.
+Polynomials are dense, and every shape evaluates finitely many bounded
+integral functionals. The isometry extends by completion, with the same
+pointwise formula by an almost everywhere convergent subsequence. Polarize.
+\end{proof}
+
+\paragraph{Marking and the Jacobian.}
+For a symmetric function $W$ on the $k$th layer, $k\ge2$, the
+probabilities of all possible marks add to one. Rename the marked
+coordinate $x$. Its probability cancels its denominator, and there are
+$k$ possible choices. Consequently
+\[
+ \int W\dd\la_k^{(z)}=
+ \frac1z\int_0^z\int W(x,\mathbf y)
+          \dd\la_{k-1}^{(z-x)}(\mathbf y)\dd x .
+\]
+For a wave, pairing subsets that differ in the marked index yields
+$X_f(x,\mathbf y)=X_{D_x f}(\mathbf y)$, since the marked
+difference of the primitive integrates $D_x f$ up to an additive
+constant and any remaining difference kills that constant. The
+coefficient $1/z$ is also the mass of the one-factor shape.
+These identities implement the isometry over all layers without imposing a
+positive lower cutoff on one of the lengths.
+
+\section{From characters to the four limits}
+The required spectral estimates are
+\begin{align}
+ \pair FP&=1+o(1),&
+ \pair{A^2}{V^2\one_{\Omega\ge4}}&=\mM+o(1),&
+ \mM&=\int_{k\ge4}V^2\dd\la ,\label{e:limitsA}\\
+ \pair{G+G_2}{U^2}&=\bB+o(1),&
+ D_N&=o(1),&
+ \bB&=\int A^2p(r)\dd\la .\label{e:limitsB}
+\end{align}
+We give the transfer argument. For background on the character and Mellin transforms see \cite{MV}.
+The full account gives the analytic estimates and the exact integration rules.
+
+If $f,g$ have support lengths $t,w$, write $X_fX_g(m)=\sum_{d\mid m}b_d$.
+Here $b_d$ is the sum of the two M\"obius coefficients times their
+primitives over pairs with least common multiple $d$. It is supported on
+squarefree $d\le N^{t+w}$ and is $O(\tau(d)^2)$ for fixed profiles.
+We need two rules for step or piecewise linear profiles. Write
+$(f,g)=\int_0^1 f g$. If the support lengths of $h,k$ sum to $\theta<1/2$,
+then
+\begin{align}
+ \pair{\Psi}{X_h X_k}&=\left(\int\Psi\dd\la\right)(h,k)+o(1),\label{e:compact}\\
+ \pair{X_f X_g}{X_h X_k}&=(f,g)(h,k)+o(1) \qquad(t+w<1).\label{e:global}
+\end{align}
+Here $\Psi$ is a H\"older function on finitely many compact parts of
+the open factor simplices, evaluated on the squarefree sample. This
+includes the prime atom.
+
+\subsection{One conductor for all multiples}
+For an interval of primes or an ordered prime box let $W(m)$ count its
+products, and set $S_\chi=\sum_{m\in I}W(m)\chi(m)$. Put
+$S_0=\sum_{m\in I}W(m)$. If $q$ is coprime to $N$, orthogonality gives
+\[
+ \sum_{\substack{m\in I\\m\equiv N\bmod q}}W(m)
+ =\frac1{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(N)}S_\chi.
+\]
+Every character has a primitive representative of conductor $r\mid q$.
+An induced character differs from that representative by the condition
+$(m,q/r)=1$. Keep this condition at large conductors. In passing to
+the principal and small primitive terms it can be removed at a cost
+$O_k(N^{1-\delta}L)$ per character, since any lost prime factor of
+the product is a divisor of $q$ of size at least $N^\delta$.
+The same reasoning removes products sharing a factor with $N$.
+
+The estimate required for the transfer, proved in Sections 6--7 of the
+complete account, is the following. For each fixed $A_0>0$ and
+integer $j_0\ge0$,
+\begin{equation}\label{e:box}
+ \sum_{\substack{q\le N^\theta\\(q,N)=1}}\tau(q)^{j_0}
+ \left|\sum_{\substack{m\in I\\m\equiv N\bmod q}} W(m)
+       -\frac{S_0+\one_{r_*\mid q}\overline{\chi_*(N)}S_{\chi_*}}
+              {\varphi(q)}\right|\ll N L^{-A_0}.
+\end{equation}
+At most one real nonprincipal primitive character $\chi_*$ is
+retained, of conductor $r_*$ tending to infinity if present. Its
+coefficient has the same phase at every multiple of $r_*$. This
+common coefficient will be summed before an absolute value is taken.
+
+\subsection{The norm of the sampling operator}
+
+For \eqref{e:compact} divide each compact part into boxes of mesh $L^{-C}$.
+On a box the coefficients are products of prime indicators with all
+variables $\ge N^\delta$ for fixed $\delta>0$. The principal component
+has mass $(|I|/L)(\int\Psi\dd\la+o(1))$ by partial summation in the
+prime number theorem. Repetitions and primes dividing $N$ cost
+$N^{1-\delta+o(1)}$. Resolve the congruence in characters and group them
+by primitive conductor $r$. For a product of two blocks of lengths
+$M,K\ge N^\delta$ with $MK\asymp N$, dyadic conductors $r\asymp R$
+cost, after summing multiples with weight $1/\varphi(d)$,
+\[
+ \ll L^{O(1)}\frac{\sqrt{(M+R^2)(K+R^2)MK}}{R}
+ \ll L^{O(1)}\left(N/R+N^{1-\delta/2}+R\sqrt N\right).
+\]
+More precisely, on a block of $M$ consecutive indices put
+$D(t)=\sum_{n=1}^M a_n\exp(2\pi int)$ after removing the initial
+phase. For disjoint arcs $J_\nu$ of length $\delta_0=1/(4R^2)$
+centered at the reduced fractions of denominators in $[R,2R)$,
+\[
+ \sum_\nu |D(t_\nu)|^2
+ \le\delta_0^{-1}\int_0^1|D|^2+2\int_0^1|DD'|
+ \le(4R^2+4\pi M)\sum_n|a_n|^2 .
+\]
+The first step integrates the variation of $|D|^2$ on each arc.
+The second uses the derivative multiplier $2\pi in$ and Parseval.
+For a primitive character modulo $r$, the Gauss transform has modulus
+$\sqrt r$ on the units and vanishes elsewhere. Character Parseval
+at each denominator now yields
+\[
+ \sum_{R\le r<2R}\frac r{\varphi(r)}
+ \sum_{\chi\bmod r}^{*}\left|\sum_n a_n\chi(n)\right|^2
+ \le (4R^2+4\pi M)\sum_n |a_n|^2 .
+\]
+The initial phase removed on the left of the first estimate has
+modulus one at every sample. With $q=rs$ fix $s$ first and insert
+coprimality to $s$ in both polynomials. Cauchy--Schwarz on their
+transforms gives the bilinear bound, since
+$1/\varphi(rs)\le1/(\varphi(r)\varphi(s))$ and
+$\sum_{s\le N}1/\varphi(s)\ll L^2$.
+
+The product endpoint separates by logarithmic Fourier inversion with a logarithmic loss.
+
+For the prime atom expand $\Lambda$ by Vaughan's identity at $N^{1/12}$.
+The short factors have product at most $N^{1/6}$ and the interval character
+bound $O(\sqrt r\log(2r))$ gives $O(N^{11/12}L^{O(1)})$ in total.
+With $u=N^{1/12}$ the identity used here is
+\[
+ \Lambda=\Lambda_{\le u}+\mu_{\le u}*\log
+       -\mu_{\le u}*\Lambda_{\le u}*1
+       +\Lambda_{>u}*(\mu_{>u}*1).
+\]
+It follows by applying $\mu*1=\one_{\{1\}}$ to $\Lambda_{>u}$
+and using $\Lambda*1=\log$. The last term has both factors above
+$u$. In the middle terms the interval bound follows from a Gauss
+transform of the interval and the harmonic sum over its frequencies.
+The exponent $11/12$ comes from the factors
+$N^{1/6}$, $N^{1/2}$ and $N^{1/4}$ for the short indices, the
+moduli and the square root of the conductor. On the remaining
+dyadic blocks the three terms of the bilinear estimate have a power
+saving or a saving $1/R$.
+To insert $\tau(q)^{j_0}$ one splits at $\tau(q)^{j_0}=L^B$.
+Above this threshold the trivial bound $O_k(N/\varphi(q))$
+for a box discrepancy and
+$\sum_{q\le N}\tau(q)^{2j_0}/\varphi(q)\ll L^{O_{j_0}(1)}$
+save an arbitrarily large fixed power of $L$ by choosing $B$ first.
+Below it the extra power of $L$ is absorbed by the choice of $C'$.
+
+\subsection{The possible exceptional frequency}
+
+For $r\le L^{C'}$ the Mellin transform of the prime measure is obtained
+from $-L'/L$ for the Dirichlet characters. With
+$T=\exp(L^{1/50})$ and $J=\log(10L^{C'}(T+4))$, at most one real
+primitive nonprincipal character has $L(1,\chi)<J^{-10}$. Two would
+contradict $\zeta L(\chi_1)L(\chi_2)L(\chi_1\chi_2)\ge1$ at $1+J^{-10}$,
+using periodic summation to bound first derivatives by $O(J^2)$.
+For the others the nonnegative trigonometric polynomial
+$3+4\cos u+\cos 2u$ and the same derivative estimate permit a shift to
+$1-J^{-32}$ up to height $T$, using the value at $1$ near the real axis.
+Any exceptional conductor $r_*$ tends to infinity by real nonvanishing.
+
+To see the distinction between a real and a nonreal frequency,
+take $\sigma>1$. Positivity of the prime-power coefficients after
+multiplication by the trigonometric polynomial gives
+\[
+ \zeta(\sigma)^3
+ |L(\sigma+it,\chi)|^4\,|L(\sigma+2it,\chi^2)|\ge1 .
+\]
+The only pole in the third factor for nonprincipal $\chi$ can occur
+for a real character at $t=0$. For a nonreal character or $|t|\ge J^{-13}$, take
+$\sigma=1+J^{-32}$. The last factor is $O(J^{13})$ by periodic
+summation, hence the middle $L$-value is $\gg J^{-109/4}$.
+A shift of length $2J^{-32}$ changes it by $O(J^{-30})$.
+For a real character with $|t|\le J^{-13}$ the error from the
+value at one is $O(J^{-11})$ and the retained lower bound is
+$J^{-10}$.
+The resulting shift gives arbitrary powers of logarithmic saving for
+the nonexceptional sums. Positivity at one for a fixed real character
+also follows from the nonnegative coefficients of $\zeta(s)L(s,\chi)$.
+A zero at one would allow convergence on the real axis down to
+$s=1/2$, contrary to the subseries of squares.
+For the retained term it will suffice that $S_{\chi_*}$ is bounded in
+absolute value by the mass of the same sample.
+
+\section{Mellin transfer and the short side of a pair}
+
+For \eqref{e:global} expand the first product in divisors $l$ and write
+$m=lu$. The progression modulus is the second divisor $q\le N^\theta$.
+Small $l$ are counted directly. Otherwise $l,u$ are both of power size,
+so the same matrix estimate applies above a small power of $N$.
+Below it the free $u$ sum is bounded by the conductor times $\tau(Nq)$.
+This gives a power saving over the principal term
+\[
+ |I|\frac{\varphi(N)}N
+ \sum_{\substack{(lq,N)=1\\(l,q)=1}}\frac{b_l(f,g)b_q(h,k)}{lq}
+\]
+in the unnormalized bracket.
+
+Here are the exponents in the second use of the sampling norm.
+Write $t+w\le1-\epsilon$, with $\epsilon>0$ independent of $N$,
+and fix $0<\delta'<\min(\epsilon,1-\theta)/4$.
+For $l\le N^{\delta'}$ the direct count of $u$ gives
+$|I|\varphi(N)/(Nlq)+O(\tau(N))$ after expanding $(u,N)=1$.
+This costs $O(N^{\delta'+\theta+o(1)})$ in total.
+For the other $l$, the principal character has the same main term
+and an aggregate error $O(N^{1-\epsilon+o(1)})$. Choose
+$0<\kappa<\epsilon/6$. Conductors above $N^\kappa$ use the bilinear
+bound since $u\ge N^\epsilon/4$. For smaller nonprincipal conductors
+there are at most $N^{2\kappa}$ characters per modulus. Summing in
+the free variable first costs at most $N^\kappa\tau(Nq)$ per
+character. The resulting bound is $N^{1-\epsilon+3\kappa+o(1)}$
+after the weights $1/\varphi(q)$. In particular the only modulus
+averaged here is $q\le N^\theta$.
+
+\subsection{The zero shift of the local factors}
+
+Finally invert each primitive $\Phi_f$ on $\Re z=1$ after a continuous
+compact extension to negative arguments with derivative of bounded variation.
+For $\Re z=\Re w=1$ the choices in a least common multiple
+put a prime in both divisors or in exactly one. Their signed sum is
+\[
+ B_p(z,w)=p^{-(z+w)/L}-p^{-z/L}-p^{-w/L}.
+\]
+Before integrating against the transforms we therefore have the
+two kernels, with $B'_p=B_p(z',w')$,
+\begin{align*}
+ K_1&=\prod_{p\nmid N}\left(1+\frac{B_p}{p-1}\right),\\
+ K_2&=\frac{\varphi(N)}N\prod_{p\nmid N}
+                \left(1+\frac{B_p+B'_p}{p}\right).
+\end{align*}
+There is no term $B_pB'_p$ since $(l,q)=1$.
+At fixed $N$ all products converge absolutely on these lines.
+
+Each pair contributes the quotient
+\[
+ Z(z,w)=\frac{\zeta(1+(z+w)/L)}{\zeta(1+z/L)\zeta(1+w/L)},\qquad
+ LZ(z,w)\longrightarrow\frac{zw}{z+w}.
+\]
+Dividing out these quotients leaves local factors $1+O(p^{-2})$ at
+$p\nmid N$ and the product at zero shifts is $\lm(N)$ in both rules.
+Indeed $Z_p=1+B_p/p+O(p^{-2})$. At zero shifts $B_p=-1$,
+$Z_p=1-1/p$. The local values in $K_1/Z$ and $K_2/(ZZ')$ agree.
+At $p\nmid N$ both are $1-1/(p-1)^2$, and at $p\mid N$ both are
+$p/(p-1)$. Their product is \eqref{e:series}. At frequencies of
+size at most $\sqrt L$ the logarithmic variation on the primes
+dividing $N$ is
+\[
+ \ll L^{-1/2}\sum_{p\mid N}(\log p)/p=o(1).
+\]
+For the last estimate split at $L^2$ and use $\sum_{p\mid N}\log p\le L$
+above the split. Thus all local errors here are uniform in the
+factorization of $N$.
+
+For $u=\Im z,\ v'=\Im w$ the two
+transforms times $LZ$ are bounded by a power of $\log(3+|u|+|v'|)$ divided
+by $(1+|u|)(1+|v'|)(1+|u+v'|)$. This follows by the same zero-free
+estimate for $\zeta$ and two integrations by parts. The tails beyond
+$\sqrt L$ absorb the polylogarithmic loss from primes dividing $N$.
+Plancherel applied to $(z+w)^{-1}=\int_0^\infty\exp(-t(z+w))\dd t$
+gives the inner products in \eqref{e:compact}--\eqref{e:global}.
+
+If $r_*$ is squarefree and coprime to $N$, each $p\mid r_*$
+forces the local choice $B_p/(p-1)$ in $K_1$. Its ratio to $Z_p$
+is bounded by $C/p$. Their product is at most
+$C^{\omega(r_*)}/r_*\ll r_*^{-1/2}$. The restricted sum vanishes
+in the other cases. This is the point of retaining a common character
+coefficient in \eqref{e:box}. No estimate of the rate at which $r_*$
+grows has to pay for a partition of the sample.
+
+\subsection{Exhaustion at fixed \texorpdfstring{$N$}{N} and a limit along the even integers}
+
+To remove the compact restriction take $0\le\psi\uparrow1$ on finite
+unions of compact shape sets. By Lemma~\ref{l:iso} and the two rules,
+$\lim_N\pair{(1-\psi)B^2}{U^2}=\int(1-\psi)B^2\dd\la\to0$.
+Since $0\le G,G_2\le|AB|$, the tail of $\pair G{UV}$ is bounded by
+\[
+ \pair{(1-\psi)B^2}{U^2}^{1/2}\pair{A^2}{V^2}^{1/2}.
+\]
+The same argument with the sides interchanged controls the high projection.
+The profiles of $U$ and $V-U$ are orthogonal, giving $D_N=o(1)$.
+All progression moduli used here have exponent at most $1/2-\varepsilon$.
+
+\section{Computing the two energies}
+First put $\varepsilon=0$ in the continuous problem. The one-, two- and
+three-factor contributions to $\int V^2$ are subtracted from $\int v^2/c$.
+On two parts, with $x$ the smaller, the long wave satisfies
+\[
+ \sqrt c\,V=\alpha\min(x,e)-(\beta/2)\min(x,e)^2-j\min(x,c).
+\]
+The measure is $\dd x/(x(1-x))$. On the ordered three-part simplex
+$x\le y\le z$, $x+y+z=1$, the two pairs containing $z$ have sums
+at least $1/2$. Thus for $0<t<1/2$,
+\[
+ X_t=t-(t-x)_+-(t-y)_+-(t-z)_++(t-x-y)_+ .
+\]
+The formula for $Y_t$ follows by squaring each ramp separately.
+These formulas determine both the row and column integrands on
+each cell. Figure~\ref{fig:shape} shows how a whole region disappears
+from the row cost.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=14cm,y=10.8cm,>=stealth,font=\normalsize]
+ \fill[Ink!5] (0,0)--(0,.4)--(.2,.2)--cycle;
+ \fill[Wave!16] (0,.4)--(0,.5)--(.2,.4)--cycle;
+ \fill[Ink!12] (0,.4)--(.2,.4)--(.3,.3)--(.2,.2)--cycle;
+ \fill[Opp!20] (.2,.4)--(.333333,.333333)--(.3,.3)--cycle;
+ \draw[rail,->] (0,0)--(.395,0) node[right] {$x$};
+ \draw[rail,->] (0,0)--(0,.55) node[above] {$y$};
+ \draw[Ink,line width=.85pt] (0,0)--(.333333,.333333)--(0,.5);
+ \draw[trace] (0,.4)--(.2,.2);
+ \draw[Ink!74] (0,.4)--(.2,.4)--(.3,.3);
+ \draw[guide] (.1,0)--(.1,.45);
+ \draw[guide] (.2,0)--(.2,.2);
+ \node[left] at (0,.5) {$\tfrac12$};
+ \node[left] at (0,.4) {$b$};
+ \node[below] at (.1,0) {$a$};
+ \node[below] at (.2,0) {$b/2$};
+ \node[below left] at (0,0) {$0$};
+ \node[Ink] at (.073,.214) {$0$};
+ \node[Wave] at (.036,.444) {$x$};
+ \node[Ink] at (.183,.338) {$x+y-b$};
+ \draw[Opp,thin] (.277,.344)--(.324,.45) node[above] {$1-2b$};
+ \node[below right,Ink] at (.297,.295) {$x=y$};
+ \node[above,Ink] at (.151,.463) {$y=z$};
+ \draw[Wave,thin] (.20,.20)--(.259,.128) node[right] {$x+y=b$};
+ \begin{scope}[shift={(.50,.008)}]
+  \node[anchor=west,Ink] at (0,.469) {$x\le y\le z,\quad x+y+z=1$};
+  \draw[rail] (0,.424)--(.39,.424);
+  \node[anchor=west] at (0,.369) {$X_b=0\quad (x+y\le b)$};
+  \node[anchor=west] at (0,.294) {$X_a=\min(a,x)\quad(x+y>b)$};
+  \node[anchor=west] at (0,.215) {$AB=X_a X_b/a$};
+  \draw[rail] (0,.156)--(.39,.156);
+  \node[anchor=west] at (0,.072) {$\displaystyle\dd\la_3=\frac{\dd x\dd y}{xy(1-x-y)}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The ordered three-factor simplex at the endpoint $b=2/5$.
+The regions give the four affine pieces of $X_b$. The dashed line at
+$x=a$ subdivides the positive region for $X_a$.}\label{fig:shape}
+\end{figure}
+
+For $\bB$ the fourth layer vanishes. Indeed, order $x\le y\le z\le w$.
+If $X_a<0$ then $x+y+z<2a$ and $X_b=0$. If $w\ge b$, reflection in the
+sum of the first three entries gives $X_b\le0$. If $w<b$, expansion gives
+$1-3b+\sum_{i<j}(b-x_i-x_j)_+$. Active pairs intersect, and the five
+values for no edge, one edge, two edges, a star or a triangle are
+$1-3b,z+w-2b,w-x-b,-2x,2w-1$, all nonpositive.
+
+For the remaining layers mark three entries in order, each proportionally
+to its share of the remaining sum. Write them $x,y,z$ and put $s=1-x-y-z$.
+For $t=a,b$ put $L_t=D_x D_y D_z\one_{[0,t]}$ on $[0,s]$,
+$m_t=\int L_t$ and $R_s f(u)=f(s-u)$.
+Complementary subsets give $X_{R_sf}=(-1)^{k'+1}X_f$ on $k'$ remaining
+factors. Thus the even and odd Gram matrices of $(A,B)$ after removing the
+single remaining factor are
+\[
+ Q^{\rm ev}_{tu}=\frac{(L_t,(1-R_s)L_u)}{2a},\qquad
+ Q^{\rm od}_{tu}=\frac{(L_t,(1+R_s)L_u)}{2a}-\frac{m_tm_u}{as}.
+\]
+Indeed the marking probabilities cancel three denominators in $\la_k$,
+leaving $\dd x\dd y\dd z/((1-x)(1-x-y))$ times $\la^{(s)}$.
+
+The map $R_s$ is a self-adjoint involution. Write
+$P_\pm=(1\pm R_s)/2$. The isometry identifies $P_-$ with an even
+number of remaining factors and $P_+$ with an odd number. The vector of
+one remaining part has to be removed from the second space.
+That subtraction is the rank-one matrix $(m_tm_u/(as))$.
+For any choice of $u>0$, summing the quadratic costs with the same
+$u$ on both spaces makes all entries involving $R_s$ cancel.
+Different values of $u$ retain those entries. They will account
+for a change of sign with the very same quadrature rule.
+
+\paragraph{A rational envelope.}
+Write $\rho=\sqrt{s_0^2+r/\gamma}-s_0$. Then
+$p=\gamma\rho(\rho+2)$ and $\sqrt p$ is concave in $r$.
+The square of any upper tangent is $H_u(r+u)^2$ with $u,H_u>0$.
+Consequently each matrix contributes at most
+$H_u(u^2 Q_{aa}+2uQ_{ab}+Q_{bb})$, with independent tangents on
+the two parity spaces. On cells where the endpoints of the steps have
+fixed order this quadratic form is concave. Interpolate the convex
+density from above at the vertices and apply Jensen at its weighted
+centroid. On the third layer the two linear waves are affine on each
+triangle. For the lower integrals of $V^2$ use
+$\EE(V^2/(xyz))\ge(\EE V)^2/\EE(xyz)$.
+
+For clarity, a rational parameter $d>0$ at the point $\rho=d$
+gives the line with squared coefficients
+\[
+ H_d=\frac{(d+1)^2}{4\gamma d(d+2)(s_0+d)^2},\qquad
+ u_d=\gamma d\,\frac{d^2+3d+2s_0}{d+1}.
+\]
+Here the bound is $H_d(r+u_d)^2$. After clearing the denominator
+the difference from $p(r)$ factors as $(\rho-d)^2$ times
+\[
+ (d+1)^2\rho^2+(4s_0+2d)(d+1)^2\rho+(d^2+3d+2s_0)^2 .
+\]
+Thus on $AB>0$ the cost is bounded by $H_d(u_d A+B)^2$.
+On $AB\le0$ the cost is zero, and the same bound holds.
+On a tetrahedron the step endpoints are affine with fixed ordering.
+For the even space the relevant Gram form is affine. In the odd
+space the subtracted term is a square of a linear combination of
+$m_a,m_b$ divided by $as$. It is convex by the perspective
+inequality. This proves the concavity used in the cell estimate.
+
+The rational calculation in \texttt{verify\_cross\_moments.py} uses
+triangular grids of denominators $720,500$ and $31980$ ordered tetrahedra.
+It gives, with outward rounding,
+\[
+ \bB_3<0.08448049,\qquad \bB-\bB_3<0.04311362,\qquad
+ \mM<0.06925284 .
+\]
+Write $U_5$ for the higher row bound with a separate tangent on each
+eigenspace, and $U_\Sigma$ for the bound obtained by adding the matrices
+before choosing a tangent. To eleven decimal places these are
+\[
+ U_5\simeq0.04311360622,\qquad U_\Sigma\simeq0.04493914819 .
+\]
+With the other two rational enclosures fixed, the margins obey
+\begin{equation}\label{e:split}
+ c-U_3-U_\Sigma-\gamma U_M<-0.00019,\qquad
+ c-U_3-U_5-\gamma U_M>0.001630 .
+\end{equation}
+Here $U_3,U_M$ denote the unrounded rational bounds. This comparison
+measures the use of the two eigenspaces on the residual interval.
+
+Restoring the fixed $\varepsilon$, the changes are bounded respectively
+for $\bB,\mM$ by $\sqrt{\varepsilon/a}+2\alpha\varepsilon/c$ and
+$4\alpha\sqrt{\varepsilon/c}$ by Lemma~\ref{l:iso} and
+$|\partial_r p|\le1,\ |\partial_{s_0}p|\le r$.
+Thus $\bB<0.12759431,\ \mM<0.06925304$. Substitution in \eqref{e:main} yields
+\[
+ bc\pair SP\ \ge\ c-\bB-\gamma\mM+o(1)>0.001627
+\]
+for all sufficiently large even $N$. Since $0.001627/(2bc)>1/74$,
+this proves Theorem~\ref{thm:main}.
+
+\section{Two tests of the lower bound}\label{s:checks}
+
+The size of the second alternative can be read off without numerical
+integration. If only primes were admitted, the two-factor layer would
+enter $\bB$. On smaller lengths $x\in[a,b]$, $A^2=a,\ AB=x$.
+The inequality $p(r)\ge r/s_0$ would charge at least
+\[
+ \frac c{d_0}\int_a^b\frac{\dd x}{1-x}
+ \ \ge\ \frac c{d_0}(b-a)>c .
+\]
+This one part of the layer would consume more than the entire prime
+column. Counting the layer instead is exactly what leaves a positive gap.
+
+\paragraph{A check on the sign.}
+A second comparison keeps both alternatives and changes just the way
+the signed moment is estimated. Set
+\[
+ T_N=c\pair FP-0.12759431-\gamma\cdot0.06925304,\qquad
+ D_N^{\rm abs}=\pair G{|U(V-U)|}.
+\]
+Section~12 of the complete account bounds $D_N^{\rm abs}$ from below
+on the original integer pairs. Even the smaller of its two certificates
+gives $D_N^{\rm abs}>0.001646$ for all sufficiently large even $N$.
+Since $T_N\to0.001629778$ and $D_N\to0$, the two estimates satisfy
+\[
+ T_N-D_N>0.001627,\qquad
+ T_N-D_N^{\rm abs}<-0.000016.
+\]
+The change of sign measures the contribution of the orthogonality
+in \eqref{e:limitsB} with the same bounds on both costs.
+
+One can verify the needed sign change with just the first three
+shape layers. Put $\Delta=V-U$ and
+\[
+ D=\frac{2X_a+X_c+2X_{1/5}}{\sqrt{63/20}},\quad
+ g=\min(G,D^2/2),\quad \Phi=g-g^2/D^2 ,
+\]
+using zero for the quotient at $D=0$. The profile of $D$ has norm
+one. With $Q=(0.3U+0.7V)^2$ and
+$J=Q-\min_{-10\le t\le4}(U+t\Delta)^2\ge0$ one obtains
+\[
+ 7\pair G{|U\Delta|}
+ \ge\pair{\Phi}{U^2}-3\pair g{U\Delta}
+       +\tfrac14\big(\pair{D^2}J-\pair{D^2}Q\big).
+\]
+Indeed $|3+t|\le7$ and
+$-(3+t)gU\Delta=gU^2-3gU\Delta-gU(U+t\Delta)$.
+Complete the square in the last term and minimize the residual.
+Insert compact cuts in $g,\Phi,J$ before taking limits. The mixed
+term tends to zero, and the full square gives $0.51+0.49K$.
+The lower integrals $\int\Phi>0.03611870$ and $\int J>1.255255$
+are evaluated in Section~12 of the complete account. With
+$K<1.721678$ this yields the claimed margin. In particular the
+positive and negative parts of $G(m)U(y)\Delta(y)$ each have
+normalized mass greater than $0.000822$ on the same graph.
+
+One may also vary the profile continuously. Replace $V$ by
+$U+\theta(V-U)$ and $s_0$ by $1+\theta(s_0-1)$ in the calibration.
+Section~13 of the complete account proves that for each sufficiently
+large even $N$ the right side of \eqref{e:main} is strictly concave
+in $0\le\theta\le1$ and changes sign exactly once, from negative to
+positive. The set of reflected pairs stays fixed.
+
+\section{Return to the spectrum modulo \texorpdfstring{$N$}{N}}
+We conclude with a localization on the finite group in
+\eqref{e:reflection}. For $J\otimes K$ write
+$Z_\chi(J\otimes K)=\widehat J(\chi)\overline{\widehat K(\chi)}$
+and extend linearly. Form the four-term kernel
+\[
+ W=cF\otimes P-G\otimes UV-G_2\otimes U^2
+               -\gamma A^2\otimes(V^2\one_{\Omega\ge4}).
+\]
+On the reflection graph it lies below $bcS\otimes P$.
+For a set $\mathcal A$ of conductors denote by
+$\mathcal F_N(\mathcal A)$ the sum in \eqref{e:reflection} with
+$Z_\chi(W)$ in place of the product of transforms and
+$\mathrm{cond}(\chi)\in\mathcal A$. Put
+$\rho_N=N/(2\varphi(N)\lm(N))$ and $d_\infty=c-\bB-\gamma\mM$.
+
+\begin{proposition}\label{p:high}
+For every fixed $0<\delta<1$,
+\begin{align*}
+ \mathcal F_N(\{1\})&=\rho_N d_\infty+o(1),\\
+ \mathcal F_N((1,N^{1-\delta}])&=O(N^{-\delta/12+o(1)}),\\
+ \mathcal F_N((N^{1-\delta},N])&=(1-\rho_N)d_\infty+o(1)>1/6000
+\end{align*}
+for all sufficiently large even $N$.
+\end{proposition}
+
+\begin{proof}
+The one-variable Mellin kernel on the units is
+$(\varphi(N)/N)\prod_{p\nmid N}(1+B_p/p)$.
+Its quotient by $Z$ has value one at zero shift.
+Counting multiples of $l$ in $\mathcal I_N$ costs $O(\tau(N))$
+per divisor. This yields the corresponding one-variable inner products
+for total length less than one. Compact exhaustion handles $G$,
+$G_2$ and the restricted square as before. Their one-variable means
+with normalization $L/|I|$ therefore give the first line, since
+$|I|^2/(L^2\varphi(N)H)=\rho_N$.
+
+For the middle line, in each tensor choose the factor $D$ with
+divisor support $d\le\sqrt N$, respectively $F,UV,U^2,A^2$.
+Write $D(m)=\sum_{d\mid m}b_d$, with $|b_d|\le N^{o(1)}$.
+At primitive conductor $r>1$ the two fourth moments needed are
+\begin{align*}
+ \sum_{\chi\bmod r}^*\Big|\sum_{d\le X}b_d\chi(d)\Big|^4
+  &\ll (r+X^2)X^2N^{o(1)},\\
+ \sum_{\chi\bmod r}^*\Big|\sum_{\substack{u\in J\\(u,N)=1}}\chi(u)\Big|^4
+  &\ll rX^2N^{o(1)} \qquad (J\subset[1,X]\text{ an interval}).
+\end{align*}
+For the first, square the polynomial and apply orthogonality in each
+residue class, which contains at most $1+X^2/r$ products as distinct
+integers. Their multiplicities are at most $N^{o(1)}$. This also gives
+the second for $X\le\sqrt r$. Otherwise complete the interval by the
+Gauss transform. A dyadic frequency block $|h|\asymp T$ contributes
+at most
+\[
+ N^{o(1)}r^{-1/2}\min(X,r/T)(r+T^2)^{1/4}T^{1/2}
+ \ll N^{o(1)}r^{1/4}X^{1/2}
+\]
+to the fourth norm by the first estimate. Split at $T=\sqrt r$
+and sum. The restriction to units follows by expansion over divisors
+of $N$.
+
+Divide each dyadic block $d\asymp D_0$ into $\lceil N^{\delta/6}\rceil$
+equal subintervals. Freeze $u\in I/d$ at the left endpoint.
+On each piece the second norm of the product over primitive
+characters is bounded by the product of fourth norms, hence by
+\[
+ (r+D_0^2)^{1/4}r^{1/4}\sqrt N\,N^{o(1)}
+ \ll N^{1-\delta/4+o(1)}
+\]
+when $r\le N^{1-\delta}$. There are $N^{o(1)}$ divisors $r$ of $N$.
+The change in products $du$ is confined to two intervals of total
+length $O(N^{1-\delta/6})$ about the endpoints of $I$. Parseval
+bounds the second norm of this change by $N^{1-\delta/12+o(1)}$.
+Summing the preceding pieces gives the same exponent. The opposite
+factor has second norm at most $N^{1+o(1)}$. Divide the product by
+$H\varphi(N)\ge N^{2-o(1)}$.
+
+The full sum is $d_\infty+o(1)$ by \eqref{e:limitsA}--\eqref{e:limitsB}.
+Also $\rho_N^{-1}=2\prod_{p>2,\ p\nmid N}(1-(p-1)^{-2})\ge9/8$,
+since $3$ is absent among the integers $p-1$ for odd primes.
+Subtracting the first two lines proves the last.
+\end{proof}
+
+For $N=2\ell^2$ with $\ell$ an odd prime and $\delta=1/2$, this last
+sum consists exactly of the characters of conductor $\ell^2$.
+For $N=2\ell$ it contains all nonprincipal characters.
+The sum is taken for the minorant $W$. Its full matrix element is
+what passes to the representation count in \eqref{e:main}.
+
+\begin{thebibliography}{9}
+\bibitem{Chen}
+J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes,
+\emph{Sci. Sinica} \textbf{16} (1973), 157--176.
+\bibitem{GY}
+D. A. Goldston and C. Y. Y{\i}ld{\i}r{\i}m,
+Higher correlations of divisor sums related to primes I. Triple correlations,
+\href{https://arxiv.org/abs/math/0111212}{arXiv:math/0111212}.
+\bibitem{MV}
+H. L. Montgomery and R. C. Vaughan,
+\emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.
+\end{thebibliography}
+\par\nobreak\medskip\noindent{\footnotesize This work was developed in collaboration with GPT-6.3.\par}
+\end{document}

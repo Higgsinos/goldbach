@@ -1,0 +1,19 @@
+A spectral proof of Chen's theorem
+Cross moments on reflected pairs
+ZHE WEI
+
+Third-party Lean code
+
+lean/SpectralChen/CharacterLogRange.lean contains an adaptation of the
+primitive-character estimates in OAI.LargePrimeGaps. These originate
+in openai/math, lean/OAI/NumberTheory/PrimeGaps, revision
+f5702854040e97fa7675c21ba37a9608f5f92dd3.
+https://github.com/openai/math/tree/f5702854040e97fa7675c21ba37a9608f5f92dd3/lean/OAI/NumberTheory/PrimeGaps
+
+The port used here is the work of the goldbach-proofs contributors.
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/184e10afc85ddc013d355dd9e4be541650530abc/lean/Conjectures/Goldbach/CosetLograngeAp.lean
+Git blob b496ccd813ff29aeca4cfa35cf98360f2f69e7b5.
+This project extracts the initial section through siegelWalfisz,
+replaces the introductory comment and closes the section at that point.
+The upstream Lean sources are distributed under the Apache License,
+Version 2.0. A copy accompanies this notice in LICENSE.

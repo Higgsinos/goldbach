@@ -1,0 +1,4249 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,geometry}
+\usepackage{tikz}
+\newfontfamily\codefont{lmmono10-regular.otf}
+\newcommand{\code}[1]{{\codefont #1}}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\geometry{left=28mm,right=28mm,top=28mm,bottom=28mm,headheight=14pt,headsep=7mm}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen=false]{hyperref}
+\hypersetup{pdfauthor={ZHE WEI},pdftitle={陈氏定理的一个谱证明（详本）},pdfsubject={反射对上的交叉矩}}
+\definecolor{Ink}{RGB}{28,53,81}
+\definecolor{Wave}{RGB}{0,104,107}
+\definecolor{Opp}{RGB}{153,67,31}
+\tikzset{rail/.style={draw=Ink!76,line width=.45pt},
+         trace/.style={line width=1.1pt,draw=Wave,line cap=round},
+         guide/.style={draw=Ink!48,densely dashed,thin}}
+\hypersetup{colorlinks=true,linkcolor=Ink,citecolor=Wave,urlcolor=Wave}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{2em}
+\raggedbottom
+\frenchspacing
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\renewcommand{\proofname}{证明}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\la}{\lambda}
+\newcommand{\lm}{\mathfrak S}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bB}{\mathcal B}
+\newcommand{\mM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pair}[2]{[#1,#2]_N}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\euler}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\subt}{详本}
+\title{\LARGE\bfseries 陈氏定理的一个谱证明\\[8pt]\large\normalfont 反射对上的交叉矩\quad{\normalsize\upshape （\subt）}}
+\author{\normalsize ZHE WEI}
+\date{}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{%
+ \ifnum\c@tocdepth>\z@
+ \par\addvspace{.36em}%
+ \@dottedtocline{1}{0pt}{2.1em}{#1}{#2}%
+ \fi}
+\makeatother
+\begin{document}
+\maketitle
+\pagestyle{myheadings}
+\markright{\small ZHE WEI\hfill 陈氏定理的一个谱证明\hfill}
+\begin{abstract}
+对每个充分大的偶数 $N$，区间 $[N/4,3N/4]$ 内使 $N-p$ 恰有一个或两个素因子的素数 $p$
+超过 $\lm(N)N/(74\log^2 N)$ 个，素因子按重数计。
+证明用到两个反射。先在模 $N$ 的单位群上考察 $m\mapsto N-m$ 的矩阵元。
+对数轴上两个向量在同一短轮廓上的投影相等，在素数处的取值却不同。
+一个标量方程将这一差别转化为计数下界，列端的损失仅来自四因子及以上各层的一个范数平方。
+利用乘法 Fourier 分析与 Mellin 反演，可将正交性转移到真实整数对上，
+所用算术级数的模数均严格小于 $\sqrt N$。
+第二个反射作用在对数长度区间上，将剩余能量分入两个特征空间，
+使遍及全部因子层的无穷和化为至多三维的积分。
+本文定量计算带符号矩阵元中的抵消，并给出表示数下界的 Lean 证明。
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\section{两类表示}\label{s:count}
+\subsection{定理}
+给定偶数 $N$，若素数 $p$ 使得 $m=N-p$ 本身是素数，或使得 $m$ 可写成两个素数的乘积 $m=q r$，就把 $p$ 计入表示数。
+每个 $p$ 只计一次。例如，$m=q^2$ 给出一个表示，而交换 $q$ 与 $r$ 不产生新的表示。
+记 $\Omega$ 为按重数计算的素因子个数，约定 $\Omega(1)=0$。置
+\[
+ P(n)=\one_{\PP}(n),\qquad S(n)=\one_{\Omega(n)\in\{1,2\}},\qquad
+ R_i(N)=\sum_{\substack{p<N\\N-p\ge2\\p\in\PP}}
+               \one_{\Omega(N-p)=i}\quad (i=1,2).
+\]
+全文均用自然对数。奇异级数的归一化取为
+\begin{equation}\label{eq:series}
+ \lm(N)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+    \prod_{\substack{p>2\\p\mid N}}\frac{p-1}{p-2}.
+\end{equation}
+这里及下文以 $p$ 为指标的乘积均取遍相应的素数。第一个乘积绝对收敛。
+因 $p-1$ 构成所有整数 $j\ge2$ 的一个子集，该乘积不小于 $1-1/j^2$ 对所有这些整数的乘积。
+后者截至 $j=k$ 的部分积为
+\[
+ \prod_{j=2}^k\frac{j-1}{j}\frac{j+1}{j}=\frac{k+1}{2k}.
+\]
+式 \eqref{eq:series} 中的第二个乘积至少为 $1$。因此，无论 $N$ 的素因子如何，都有 $\lm(N)\ge1$。
+
+令 $L=\log N$，并记
+\[
+ I=[N/4,3N/4],\qquad \mathcal I_N=\{m\in I\cap\NN:(m,N)=1\},
+ \qquad H=\frac{\lm(N)|I|}{L^2}.
+\]
+这里 $|I|$ 表示区间长度，即使端点不是整数也等于 $N/2$。
+用 $R_{\rm out}(N)$ 计数 $R_1+R_2$ 中满足 $m\notin\mathcal I_N$ 的表示。
+这包括 $m$ 落在中间区间内但与 $N$ 不互素的情形。
+
+\begin{theorem}\label{thm:main}
+对每个充分大的偶数 $N$，有
+\begin{equation}\label{eq:result}
+ R_1(N)+R_2(N)\ >\ R_{\rm out}(N)+
+                 \frac{\lm(N)N}{74\log^2 N}.
+\end{equation}
+\end{theorem}
+
+其中关于表示存在性的结论由陈景润首先证明 \cite{Chen}。
+证明 \eqref{eq:result} 所用的各项算术估计都针对固定的 $N$。
+本文不具体给出 $N$ 充分大的起始值。
+
+\subsection{反射算子的矩阵元}
+区间条件和互素条件在反射 $m\mapsto N-m$ 下都保持不变。
+给 $\mathcal I_N$ 中每个点赋予质量 $1/H$，反射便定义了一个自伴酉对合算子 $\mathcal R_N$。
+对实值函数，记
+\begin{equation}\label{eq:bracket}
+ [J,K]_N=\ip{J}{\mathcal R_NK}
+   =\frac1H\sum_{m\in\mathcal I_N} J(m)K(N-m)=[K,J]_N.
+\end{equation}
+等价地，求和在反射的图像上进行，第一坐标为 $m$，第二坐标为 $y=N-m$。计数恒等式为
+\begin{equation}\label{eq:exact}
+ R_1+R_2=R_{\rm out}+H[S,P]_N .
+\end{equation}
+下文将证明 $[S,P]_N>1/37$。
+我们把对第二坐标施加的限制称为一列，例如素数列由 $P(y)=1$ 给出。
+
+上述归一化是为下文两次关于对数长度的积分而选取的。
+矩阵元能否分解为乘积，取决于两端所用检验函数的支集。
+例如，$\mathcal I_N$ 的无权计数除以 $H$ 未必接近 $1$。
+
+\subsection{观测量的选取}
+在给出观测量的具体定义前，先说明证明思路。
+选择 $F$，使得 $[F,P]_N$ 渐近于 $1$，且在 $S=1$ 时有 $0\le F\le b$。
+其余各行上只有 $F$ 的正部会妨碍我们给出下界，记这一部分为 $J_+$。
+若能证明
+\[
+ c[J_+,P]_N
+   \le [G,UV]_N+[G_2,U^2]_N+
+                \gamma[A^2,V^2\one_{\Omega\ge4}]_N
+\]
+并算出右端三项之和小于 $c$，就足以得到正下界。
+我们将使 $[G,UV]_N$ 与 $[G,U^2]_N$ 具有相同的极限。
+$U,V$ 两个函数远非成比例。两极限相等，是因为在每一行都乘以相同的行系数 $G(m)$ 后，有关的正交关系仍然成立。
+
+这一选择有两个依据。首先，$UV$ 所对应的两个轮廓函数在对数轴上的支集长度之和小于 $V^2$ 的相应长度之和。
+因此，交叉矩可在 $m$ 的固定因子层上计算，而最后一个范数平方可交换坐标后计算。
+其次，素数列上的比值 $V/U$ 是已知常数。选取 $G,G_2$ 所用的标量方程利用这一比值，使素数列上的取值恰为 $cJ_+$，
+同时保留随后两列的非负性。这样，只需计入 $V$ 在其余各列上的范数所带来的代价。
+投影到这些列时使用的是实际的 $\Omega(y)$。
+
+下文的对数差分具有素数相关问题中截断和所常用的除数展开 \cite{GY}。
+算术部分负责计算这些差分的内积，导出正计数的步骤则在 \eqref{eq:bracket} 的反射图像上进行。
+我们先给出固定 $N$ 时的恒等式，再求其中各矩阵元的极限。
+
+\section{平移差分}\label{s:waves}
+\subsection{对数轴}
+称 $L^2[0,1]$ 中的实值函数 $f$ 为轮廓函数，在区间外将其延拓为零。
+若 $f$ 在 $t$ 以外为零，就称其长度为 $t$。
+记 $u_d=\log d/L$，定义
+\begin{equation}\label{eq:wave}
+ \Phi_f(u)=\int_u^\infty f(v)\dd v,\quad u\ge0,\qquad
+ X_f(m)=\sum_{d\mid m}\mu(d)\Phi_f(u_d).
+\end{equation}
+这里 $\mu$ 是 Möbius 函数。置 $\tau_x\Phi(u)=\Phi(u+x)$，$D_x=1-\tau_x$。
+由唯一分解定理，
+\begin{equation}\label{eq:diff}
+ X_f(m)=\left(\prod_{p\mid m}D_{u_p}\right)\Phi_f(0),
+\end{equation}
+其中先施行算子，再在零点取值。事实上，从不同的素因子中选出一个子集，便得到一次平移，
+平移量为所选长度之和，符号由子集基数的奇偶性决定。
+所选素因子的乘积是一个无平方因子的除数，\eqref{eq:wave} 中的每个非零项都恰好出现一次。
+
+为给出谱表述，将积分函数 $\Phi_f$ 向负半轴连续延拓，使其具有紧支集。
+平移算子在 $L^2(\RR)$ 上构成交换酉群。
+取 Fourier 核为 $\exp(-i\xi u)$ 时，\eqref{eq:diff} 中的乘子为
+\[
+ \prod_{p\mid m}(1-\exp(i\xi u_p)).
+\]
+式 \eqref{eq:diff} 在零点取值时只用到非负半轴上的函数值。
+对下文的分段线性轮廓函数，若在负半轴上选择分段线性延拓，则延拓后的积分函数的 Fourier 变换可积。
+因此也可用 Fourier 反演求值。
+第~\ref{s:kernel} 节将把反演积分移到一条平行线上，使除数和绝对收敛。
+
+为方便起见，用截点标记线性正部函数。对 $t\ge0$，记 $X_t=X_{\one_{[0,t]}}$，并引入相应的二次式 $Y_t$，
+\[
+ X_t(m)=\sum_{d\mid m}\mu(d)(t-u_d)_+,\qquad
+ Y_t(m)=\sum_{d\mid m}\mu(d)(t-u_d)_+^2=2\int_0^t X_u(m)\dd u .
+\]
+最后一个等号由有限和逐项积分得到。
+对一组给定的长度，可取其全部指标子集来作同样的定义。
+在整数上，\eqref{eq:diff} 中每个不同的素因子只对应一个长度，而列投影始终按重数计入重复的素因子。
+
+\subsection{两组支集长度的限制}
+取
+\begin{equation}\label{eq:par}
+ \begin{aligned}
+ \varepsilon&=10^{-16},&
+ a&=1/10,& b&=2/5-\varepsilon,& c&=3/20,& e&=7/20-\varepsilon,\\
+ j&=1/5,& \beta&=14/5,& \gamma&=3/10,&
+ \alpha&=1+j+\beta c/2 .
+ \end{aligned}
+\end{equation}
+为与参数 $e$ 区分，指数函数一律写成 $\exp$。定义
+\[
+ v(t)=(\alpha-\beta t)\one_{[0,e]}(t)-j\one_{[0,c]}(t)
+\]
+以及四个波形
+\begin{equation}\label{eq:four}
+ A=\frac{X_a}{\sqrt a},\qquad B=\frac{X_b}{\sqrt a},\qquad
+ U=\frac{X_c}{\sqrt c},\qquad V=\frac{X_v}{\sqrt c}.
+\end{equation}
+记 $F=AB$。在 $[0,c]$ 上，$v$ 的均值为 $\alpha-j-\beta c/2=1$。
+将 $v$ 的总积分、总积分与 $c$ 的比值以及归一化后的范数平方分别记为
+\begin{align}
+ d_0&=\alpha e-\beta e^2/2-jc=e+(e-c)(j-\beta e/2),
+ \qquad s_0=d_0/c,\label{eq:d0}\\
+ K&=\frac1c\int_0^e v^2=\frac1c\left(c+\frac{\beta^2c^3}{12}
+ +\frac{(d_0-c)^2}{e-c}+\frac{\beta^2(e-c)^3}{12}\right).\label{eq:normv}
+\end{align}
+为验证最后一式，注意斜率为 $-\beta$ 的仿射函数在长度为 $h$ 的区间上若有均值 $\bar v$，
+则其平方的积分为 $h\bar v^2+\beta^2h^3/12$。
+分别取均值 $1$ 和 $(d_0-c)/(e-c)$ 即可。
+在端点参数 $\varepsilon=0$ 处有 $d_0=73/250$。在所用参数范围内始终有 $s_0>1$ 且 $K<4$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\normalsize,>=stealth]
+\begin{scope}[x=13.5cm,y=1.65cm]
+ \fill[Ink!6] (0,0) rectangle (.4,1);
+ \fill[Wave!17] (0,0) rectangle (.1,1);
+ \draw[rail,->] (-.009,0)--(.443,0) node[right] {$t$};
+ \draw[rail,->] (0,-.04)--(0,1.39);
+ \draw[Ink,line width=.9pt] (0,1)--(.4,1)--(.4,0);
+ \draw[trace] (0,1)--(.1,1)--(.1,0);
+ \node[left] at (0,1) {$1$};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (.1,0) {$a$};
+ \node[below] at (.4,0) {$b$};
+ \node[Wave] at (.05,.5) {$a$};
+ \node[Ink] at (.25,.51) {$b-a$};
+ \node[above,Ink] at (.22,1.15) {$\one_{[0,a]}\,,\ \one_{[0,b]}$};
+\end{scope}
+\begin{scope}[shift={(7.25cm,0)},x=15cm,y=1.65cm]
+ \fill[Wave!12] (.15,0)--(.15,.99)--(.35,.43)--(.35,0)--cycle;
+ \fill[Wave!41] (0,1)--(0,1.21)--(.075,1)--cycle;
+ \fill[Opp!43] (.075,1)--(.15,.79)--(.15,1)--cycle;
+ \draw[rail,->] (-.009,0)--(.388,0) node[right] {$t$};
+ \draw[rail,->] (0,-.04)--(0,1.39);
+ \draw[Ink,line width=.85pt] (0,1)--(.15,1)--(.15,0);
+ \draw[guide] (.075,1)--(.075,0);
+ \draw[trace] (0,1.21)--(.15,.79);
+ \draw[trace] (.15,.99)--(.35,.43)--(.35,0);
+ \draw[Wave,line width=.6pt] (.15,.79)--(.15,.99);
+ \node[left] at (0,1) {$1$};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (.075,0) {$c/2$};
+ \node[below] at (.15,0) {$c$};
+ \node[below] at (.35,0) {$e$};
+ \node[Wave] at (.24,.33) {$d_0-c$};
+ \node[above,Ink] at (.215,1.15) {$\one_{[0,c]}\,,\ v$};
+\end{scope}
+\end{tikzpicture}
+\caption{归一化前的四个轮廓。两个小三角形面积相等。与短轮廓作内积时增量为零，素数却能读出新增的面积 $d_0-c$。}\label{fig:profiles}
+\end{figure}
+
+
+下表每行给出 $L^2[0,1]$ 中的一个内积。最后一列列出相应两个轮廓函数的支集长度之和。
+\begin{center}
+\begin{tabular}{ccl}
+\hline
+波形乘积 & 轮廓函数的内积 & 支集长度之和\\ \hline
+$A^2$ & $1$ & $2a=1/5$\\
+$AB$ & $1$ & $a+b=1/2-\varepsilon$\\
+$B^2$ & $b/a$ & $2b=4/5-2\varepsilon$\\
+$U^2$ & $1$ & $2c=3/10$\\
+$UV$ & $1$ & $c+e=1/2-\varepsilon$\\
+$V^2$ & $K$ & $2e=7/10-2\varepsilon$\\ \hline
+\end{tabular}
+\end{center}
+两个除数和的乘积可按一个最小公倍数 $[d_1,d_2]$ 分组。
+其对数长度不超过两个长度之和。因此 $AB$ 和 $UV$ 可用于检验同余条件，
+而 $B^2$ 和 $V^2$ 的长度超出了这一用途所允许的范围。后两者将作为反射另一端的系数。
+
+\subsection{整数上的端点取值}
+若 $N\ge4^5$ 且 $n\in I$，则
+\begin{equation}\label{eq:length}
+ 4/5\le\frac{\log n}{L}\le1 .
+\end{equation}
+这是因为 $\log n\ge L-\log4$ 且 $L\ge5\log4$。
+在素数列上，所有非空子集对应的长度之和都超过四个截点。因此
+\[
+ A=\sqrt a,\quad B=b/\sqrt a,\quad U=\sqrt c,\quad V=d_0/\sqrt c .
+\]
+对素数的平方，唯一的素因子长度至少为 $2/5$，也有同样的性质。
+若 $m$ 是两个不同素数的乘积，且其长度为 $x\le y$，则 $y\ge2/5$。对 $0\le t\le b$，
+\[
+ X_t=t-(t-x)_+=\min(t,x).
+\]
+因此
+\begin{equation}\label{eq:legal}
+ 0\le F(m)\le b\quad\text{当 }S(m)=1\text{ 时}.
+\end{equation}
+当 $a\le x\le b$ 时，还有 $A^2=a$ 和 $F=x$，下文将用到这一点。
+
+\begin{lemma}[前三列的符号]\label{lem:sign}
+若 $n\in I$，$N\ge4^5$ 且 $\Omega(n)\le3$，则
+\[
+ X_c(n)\ge0,\qquad X_e(n)\ge0,\qquad Y_e(n)\ge cX_c(n),\qquad U(n)V(n)\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+以 $x_i$ 表示各个不同素因子的长度。若有三个长度，由 \eqref{eq:length} 知 $\sum x_i\ge2e$。
+先设任意两个长度之和至少为 $e$。当 $t=c,e$ 时，只有空集和单元子集可能有贡献，故
+\[
+ X_t=t-\sum_i(t-x_i)_+ .
+\]
+若和式中至多一项非零，则此式非负。若有两项非零，则此式等于相应的两个长度之和减去 $t$。
+若有三项非零，则此式等于总长减去 $2t$。这两个差均非负。
+
+置 $u_i=(e-x_i)_+$，$v_i=(c-x_i)_+$。
+由 $u_i\le(e-c)+v_i$ 及 $u_i\le e$ 得 $u_i^2\le(e-c)u_i+ev_i$。此时
+\[
+ Y_e=e^2-\sum_i u_i^2\ge(e-c)X_e+eX_c\ge cX_c.
+\]
+再设有两个长度满足 $x+y\le e$。第三个长度若存在，必不小于 $2e-x-y\ge e$，因而不参与计算。
+这两个长度对应的四项给出
+\begin{align*}
+ X_e&=e-(e-x)-(e-y)+(e-x-y)=0,\\
+ Y_e&=e^2-(e-x)^2-(e-y)^2+(e-x-y)^2=2xy .
+\end{align*}
+若 $c\ge x+y$，则 $X_c=0$。在 $c<x+y$ 的范围内，随着 $c$ 增大，
+线性差分从零增至 $\min(x,y)$，保持该值直至 $c=\max(x,y)$，随后降至零。
+故 $cX_c\le(x+y)\min(x,y)\le2xy$。
+
+最后，将仿射函数从 $u$ 积分到 $e$，得到
+\[
+ \int_u^e(\alpha-\beta t)\dd t
+   =(\alpha-\beta e)(e-u)+(\beta/2)(e-u)^2\qquad(u\le e).
+\]
+用正部写出截断后，便在每个正整数上得到
+\begin{equation}\label{eq:Vramps}
+ \sqrt c\,V=(\alpha-\beta e)X_e+\tfrac\beta2 Y_e-jX_c .
+\end{equation}
+这里 $\alpha-\beta e>0$，且 $\beta c/2-j=1/100$。
+由前面的不等式可知 $\sqrt c\,V\ge X_c/100$，从而得到最后一个符号结论。
+\end{proof}
+
+\section{固定整数上的能量恒等式}\label{s:energy}
+\subsection{第一坐标上的超额项}
+记 $\cE=\{m:\Omega(m)\ge3\}$，置
+\[
+ J_+=(F)_+\one_\cE,\qquad
+ J=(b-F)S+(-F)_+\one_\cE .
+\]
+由 \eqref{eq:legal} 知二者均非负。对 $m\in I$ 有恒等式
+\begin{equation}\label{eq:first}
+ bS=F-J_++J .
+\end{equation}
+在前两层上，此式为 $b=F+(b-F)$。在其余各层上，此式为 $0=F-(F)_++(-F)_+$。
+因此，三因子及以上各行中 $F$ 的负部不会计入损失。
+
+为把 $J_+$ 写成能量的一部分，以短波形的振幅平方为基准，令
+\[
+ r=\left(\frac BA\right)_+\one_\cE \quad (A\ne0),\qquad
+ r=0\quad(A=0).
+\]
+两边乘以 $A^2$ 得 $A^2 r=J_+$，在 $A$ 的零点也成立。
+在素数列上，$UV=d_0$，$U^2=c$。要使含 $UV$ 的一次项与含 $U^2$ 的二次项之和取得所需的值，
+只需令一次项中的标量满足
+\begin{equation}\label{eq:calibration}
+ s_0 h+\frac{h^2}{4\gamma}=r .
+\end{equation}
+左端在 $[0,\infty)$ 上严格递增，在原点取值为零。
+非负解及其对应的代价为
+\begin{align}
+ h(r)&=\frac{2r}{\sqrt{s_0^2+r/\gamma}+s_0}
+      =2\gamma\left(\sqrt{s_0^2+r/\gamma}-s_0\right),\notag\\
+ p(r)&=h(r)+\frac{h(r)^2}{4\gamma}=r-(s_0-1)h(r).\label{eq:price}
+\end{align}
+不致混淆时，简记 $h(r(m))$ 为 $h$。定义
+\[
+ G=A^2h,\qquad G_2=\frac{A^2h^2}{4\gamma}.
+\]
+由 \eqref{eq:calibration} 得
+\begin{align}
+ s_0 G+G_2&=J_+,&
+ 0\le G+G_2&=A^2p(r)\le J_+\le |AB|,\label{eq:rowbounds}\\
+ p(r)-r/s_0&=(1-1/s_0)h^2/(4\gamma)\ge0.\notag
+\end{align}
+特别地，两个行系数均非负。即使 $r$ 的分母经过零点，它们也保持正则性。
+具体地说，在 $\cE$ 上可写成
+\begin{equation}\label{eq:regular}
+ G=2\gamma\big(\sqrt{s_0^2 A^4+A^2(AB)_+/\gamma}-s_0A^2\big),
+ \qquad G_2=(AB)_+-s_0G .
+\end{equation}
+这只需把因子 $A^2$ 移入根号。由于在非负实数上 $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$，
+若 $A,B$ 局部 Lipschitz 连续，则在每个固定层上，$G,G_2$ 局部 Hölder 连续，指数为 $1/2$。
+因此，后文可用小盒逼近，把精度控制在 $L$ 的指定幂次。
+
+\subsection{行代价的支撑直线}\label{s:rowminimum}
+式 \eqref{eq:price} 中的平方根可以由一个极小问题推出。
+这个问题在用到分布估计以前，就解释了为何选取混合乘积。
+固定一个 $A\ne0$ 的行，暂记素数处两个波形值之比为 $s$，允许 $s\ge1$。
+提出因子 $A^2$ 后，把 $UV$ 与 $U^2$ 的系数分别记为 $x,y$。
+在素数上，两个乘积的值为 $cs,c$。在高因子层上，希望负值造成的损失至多为 $\gamma V^2$。
+若要求后一条件对任意一对实数波形值都成立，就得到
+\begin{equation}\label{eq:dualconstraints}
+ sx+y\ge r,\qquad
+ xuv+yu^2+\gamma v^2\ge0\quad(u,v\in\RR).
+\end{equation}
+第二个条件等价于 $y\ge x^2/(4\gamma)$。事实上，该二次型可以写成
+\[
+ \gamma\left(v+\frac{xu}{2\gamma}\right)^2+
+             \left(y-\frac{x^2}{4\gamma}\right)u^2,
+\]
+且在 $(u,v)=(1,-x/(2\gamma))$ 处第一项恰好为零。
+另一方面，$UV$ 与 $U^2$ 各自对应的轮廓内积都等于一，故待求极小值的线性泛函为 $x+y$。
+这样，素数取值和轮廓内积先后给出了两个方向 $(s,1)$ 与 $(1,1)$。只要 $s>1$，这两个方向就不重合。
+
+\begin{lemma}\label{lem:dual}
+以 $h_s$ 表示 $sh_s+h_s^2/(4\gamma)=r$ 的非负解，令
+$p_s=h_s+h_s^2/(4\gamma)$。当 $s>1$ 时，$x+y$ 在条件 \eqref{eq:dualconstraints}
+下唯一的极小点为 $(h_s,h_s^2/(4\gamma))$。任一点的代价与极小值之差满足
+\begin{equation}\label{eq:dualgap}
+ \begin{aligned}
+ x+y-p_s={}&\eta(sx+y-r)
+       +(1-\eta)\left(y-\frac{x^2}{4\gamma}\right)
+       +\frac{1-\eta}{4\gamma}(x-h_s)^2,\\
+ \eta={}&\frac{1+h_s/(2\gamma)}{s+h_s/(2\gamma)} .
+ \end{aligned}
+\end{equation}
+当 $s=1$ 时，极小值为 $r$。
+\end{lemma}
+\begin{proof}
+展开右端，$x$ 的二次项相消，一次项系数为 $\eta s-(1-\eta)h_s/(2\gamma)=1$。
+由 $h_s$ 的定义，常数项为 $-\eta r+(1-\eta)h_s^2/(4\gamma)=-p_s$。
+当 $s>1$ 时，$\eta$ 与 $1-\eta$ 均严格为正。若取等号，最后的平方项给出 $x=h_s$，
+中间一项又给出 $y=x^2/(4\gamma)$。将这两个值代回，两个约束在相应的检验点均取等号。
+当 $s=1$ 时，第一个约束本身就给出了下界，且在 $(0,r)$ 处达到这个界。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=4.65cm,y=1.78cm,>=stealth,font=\normalsize]
+ \fill[Wave!10] (-.06,2.31)--(-.06,2.20747)--(.8,.533333)
+   -- plot[domain=.8:1.65,samples=56] (\x,{5*\x*\x/6}) -- (1.65,2.31)--cycle;
+ \draw[rail,->] (-.13,0)--(1.98,0) node[right] {$x$};
+ \draw[rail,->] (0,-.12)--(0,2.58) node[above] {$y$};
+ \draw[guide] (.8,0)--(.8,.533333)--(0,.533333);
+ \draw[trace] plot[domain=-.06:1.73,samples=72] (\x,{5*\x*\x/6});
+ \draw[Ink,line width=1pt] (-.06,2.20747)--(1.073973,0);
+ \draw[Opp,densely dashed,line width=.95pt] (-.06,1.393333)--(1.333333,0);
+ \fill[Ink] (.8,.533333) circle[radius=2.1pt];
+ \node[left] at (-.02,2.09) {$r$};
+ \node[left,Opp] at (-.02,1.333333) {$p_s$};
+ \node[below] at (.8,-.012) {$h_s$};
+ \node[above,Ink] at (.82,1.48) {$sx+y\ge r$};
+ \node[above,Ink] at (.82,1.10) {$4\gamma y\ge x^2$};
+ \node[anchor=west,Wave] at (1.59,1.97) {$y=x^2/(4\gamma)$};
+ \node[anchor=west,Opp] at (1.28,.30) {$x+y=p_s$};
+\end{tikzpicture}
+\caption{素数取值给出的半平面与二次型非负的区域。虚线在唯一极小点支撑两者的交集。
+图中 $s=146/75$、$\gamma=3/10$、$r=784/375$，相应地 $h_s=4/5$、$p_s=4/3$。}
+\label{fig:dualcost}
+\end{figure}
+
+极小化过程中允许 $x$ 取任意符号。所得的两个系数均非负，故也满足列端第二、三层的符号要求。
+恢复行因子 $A^2$ 并取 $s=s_0$，这两个系数正是 $G,G_2$。
+将 \eqref{eq:dualgap} 乘以 $A^2$，还能看出混合项系数偏离最优值所增加的代价。
+仅最后一项就给出偏差平方的一个正倍数。
+第~\ref{s:rotation} 节将沿着与短波形正交的方向改变轮廓，考察 $s$ 变化的效果。
+
+\subsection{四个正交投影}
+在 $\Gamma_N=\{(m,N-m):m\in\mathcal I_N\}$ 上给每个反射对赋予质量 $1/H$，
+在相应的实 Hilbert 空间中取
+\[
+ T(m,y)=A(m)h(r(m))U(y),\qquad Z(m,y)=A(m)V(y).
+\]
+对 $i=1,2,3$，令 $P_i$ 为乘以 $\one_{\Omega(y)=i}$ 的算子，置
+$P_H=1-P_1-P_2-P_3$。这些都是正交投影。下标 $H$ 表示集合 $\{\Omega(y)\ge4\}$。
+对每个下标定义
+\[
+ E_i=\ip{P_iT}{P_iZ}+\frac{\|P_i T\|^2}{4\gamma}.
+\]
+投影前的被积函数为
+\begin{equation}\label{eq:localenergy}
+ G(m)U(y)V(y)+G_2(m)U(y)^2 .
+\end{equation}
+在素数列上，其值为 $c(s_0G+G_2)=cJ_+$。
+由引理~\ref{lem:sign} 和行系数的非负性得
+\begin{equation}\label{eq:columns}
+ E_1=c[J_+,P]_N,\qquad E_2\ge0,\qquad E_3\ge0 .
+\end{equation}
+以上三式对实际的整数对均成立，包括任意一端含有平方因子的情形。
+
+对高层投影，完整保留配方所得的平方项，
+\begin{equation}\label{eq:completion}
+ E_H=\frac{\|P_H(T+2\gamma Z)\|^2}{4\gamma}
+       -\gamma[A^2,V^2\one_{\Omega\ge4}]_N .
+\end{equation}
+展开范数平方即得此式。等价地，若 $X=\|P_H T\|^2/(4\gamma)$，$Y=\|P_H Z\|^2$，
+则二阶 Gram 矩阵不等式给出 $E_H\ge X-2\sqrt{\gamma XY}\ge-\gamma Y$。
+算术上需要确定的是 $Y$ 在指定子空间上的大小。若改用全空间的范数平方，
+便会把一个小于 $0.07$ 的量换成一个大于 $1.72$ 的量。
+
+将四个投影的贡献相加，得到
+\begin{equation}\label{eq:orth}
+ \sum_i E_i=[G+G_2,U^2]_N+\cD_N,\qquad
+ \cD_N=[G,U(V-U)]_N .
+\end{equation}
+$\cD_N$ 的各个加项没有符号限制。
+$U$ 对应的轮廓函数为 $\one_{[0,c]}/\sqrt c$，$V-U$ 对应的轮廓函数为 $(v-\one_{[0,c]})/\sqrt c$，
+两者的内积为 $c^{-1}(\int_0^c v-c)=0$。
+下文将证明，在保留因子 $G(m)$ 的条件下，算术矩仍可转化为这一内积，从而 $\cD_N=o(1)$。
+
+\begin{proposition}[反射恒等式]\label{prop:identity}
+对每个偶数 $N\ge4^5$，有
+\begin{equation}\label{eq:all}
+ \begin{aligned}
+ bc[S,P]_N={}&c[F,P]_N-[G+G_2,U^2]_N-\cD_N
+                     -\gamma[A^2,V^2\one_{\Omega\ge4}]_N\\
+ &+E_2+E_3+\frac{\|P_H(T+2\gamma Z)\|^2}{4\gamma}+c[J,P]_N .
+ \end{aligned}
+\end{equation}
+第二行的每一项均非负。
+\end{proposition}
+\begin{proof}
+将 \eqref{eq:first} 乘以 $cP(y)$ 后求和。将 $c[J_+,P]_N$ 换成 $E_1$，
+再写成 $-E_1=-\sum_i E_i+E_2+E_3+E_H$。
+由 \eqref{eq:completion} 和 \eqref{eq:orth} 即得 \eqref{eq:all}。
+\end{proof}
+
+\subsection{所需的谱估计}
+引入四个量
+\[
+ q_N=[F,P]_N,\qquad b_N=[G+G_2,U^2]_N,\qquad
+ d_N=\cD_N,\qquad m_N=[A^2,V^2\one_{\Omega\ge4}]_N .
+\]
+式 \eqref{eq:all} 的第一行为
+\begin{equation}\label{eq:net}
+ \Delta_N=cq_N-b_N-d_N-\gamma m_N .
+\end{equation}
+先给出固定 $N$ 时的比较。设 $\bB\le0.12759715$，$\mM\le0.06925269$，并记
+\[
+ \mathfrak e_N=c|q_N-1|+|b_N-\bB|+|d_N|+\gamma|m_N-\mM|.
+\]
+则 $\Delta_N\ge0.001627043-\mathfrak e_N$。
+例如，若这四个绝对值均不超过 $10^{-8}$，则 $\mathfrak e_N\le2.45\cdot10^{-8}$，$\Delta_N>0.001627$。
+由于 $bc\le0.06$，这已足以推出 $[S,P]_N>1/37$。
+余下的渐近分析只需计算 $\bB,\mM$，并对上式中的四项证明相应的极限，使 $\mathfrak e_N\to0$。
+特别地，涉及 $G$ 的两项恰可合并为
+\[
+ b_N+d_N=[G_2,U^2]_N+[G,UV]_N .
+\]
+采用这一等价形式，便无须另求 $[G,U^2]_N$ 的极限。
+
+对最后一个范数平方所作的分层限制在上述估计中至关重要。
+交叉项的被积函数 \eqref{eq:localenergy} 本身既可为正，也可为负。
+例如，第一端取三个相等的长度 $1/3$，第二端取五个相等的长度 $1/5$。
+在极限参数下，第一端有 $r=2$，第二端有 $U=\sqrt c$，且
+$\sqrt c\,V=0.292-5(0.096)=-0.188$。
+其中 $0.096$ 是 $\alpha-\beta t$ 从 $1/5$ 到 $7/20$ 的积分。
+由于 $h(2)/(4\gamma)<2/3$，可知 $V/U+h(2)/(4\gamma)$ 为负。
+这些不等式在相应的开邻域内以及将参数按 \eqref{eq:par} 微调后仍然成立。
+此例用来说明符号的变化。第~\ref{s:abs} 节将考察实际反射对上正部与负部的大小。
+
+\section{全因子层上的等距映射}\label{s:isometry}
+\subsection{形状及其测度}
+设 $z>0$。总长为 $z$ 的形状由 $k\ge1$ 个和为 $z$ 的正数组成，不计次序。
+在这些单形的不交并 $\X^{(z)}$ 上，我们以带标号坐标的对称函数表示形状上的函数。
+第 $k$ 层的测度由下式规定
+\begin{equation}\label{eq:lambda}
+ \int F\dd\la_k^{(z)}
+   =\frac1{k!}\int_{\substack{x_i>0\ (i<k)\\\sum_{i<k}x_i<z}}
+       F(x_1,\ldots,x_{k-1},x_k)
+       \frac{\dd x_1\cdots\dd x_{k-1}}{x_1\cdots x_k},
+ \qquad x_k=z-\sum_{i<k}x_i .
+\end{equation}
+当 $k=1$ 时，此式给出 $F(z)/z$。
+记 $\la^{(z)}=\sum_{k\ge1}\la_k^{(z)}$，在 $z=1$ 时略去上标。
+该测度是 $\sigma$ 有限的。事实上，若限制坐标个数有界且所有坐标有共同的正下界，
+就得到有限测度的子集，而这样的子集可逐步穷尽整个空间。
+
+给定 $f\in L^2[0,z]$，对 $0\le u\le z$ 令 $\Phi_f(u)=\int_u^z f$。
+对 $J\subset\{1,\ldots,k\}$，记 $l_J=\sum_{i\in J} x_i$。定义形状变换
+\begin{equation}\label{eq:shape}
+ \mathcal T_z f(\mathbf x)=X_f(\mathbf x)
+    =\sum_J(-1)^{|J|}\Phi_f(l_J).
+\end{equation}
+若 $f$ 原先在 $z$ 以外也有定义，将它限制到 $[0,z]$ 上不改变结果。
+这是因为积分函数多出的尾项在全部子集和的取值范围内均为同一常数，而 $k\ge1$ 时 $\sum_J(-1)^{|J|}=0$。
+特别地，即使 $t>z$，形状上的 $X_t$ 仍可用 $(t-l_J)_+$ 计算。
+对无平方因子的整数 $m$，取长度为 $\log p/L$，则 \eqref{eq:shape} 在 $z=\log m/L$ 时正是 \eqref{eq:wave}。
+
+\subsection{选取一个坐标}
+按每个坐标的长度占总长 $z$ 的比例，随机标记一个坐标。
+对未标记坐标具有对称性的任意非负函数 $Q(x,\mathbf u)$，有
+\begin{equation}\label{eq:mark}
+ \int_{k\ge2}\sum_{i=1}^k\frac{x_i}z
+ Q(x_i,\mathbf x_{\widehat i})\dd\la^{(z)}(\mathbf x)
+ =\frac1z\int_0^z\int Q(x,\mathbf u)\dd\la^{(z-x)}(\mathbf u)\dd x .
+\end{equation}
+为证明此式，先固定 $k$。由置换不变性，$k$ 种选择给出相同的积分。
+在 \eqref{eq:lambda} 中改选另一个坐标作为最后消去的坐标，变量变换的雅可比行列式的绝对值为 $1$。
+将标记坐标作为第一坐标后，其分母被约去，并且 $k/k!=1/(k-1)!$。
+其余坐标之和为 $z-x$，相应的因子给出右端内层积分的测度。
+最后由 Tonelli 定理对 $k$ 求和。对绝对可积的带符号函数，同一公式也成立。
+
+标记了坐标 $x$ 后，对 $0\le t\le z-x$ 定义 $D_x f(t)=f(t)-f(t+x)$。则
+\begin{equation}\label{eq:restriction}
+ X_f(x,\mathbf u)=X_{D_x f}(\mathbf u)\qquad(\#\mathbf u\ge1).
+\end{equation}
+事实上，$D_x f$ 的积分函数为 $\Phi_f(t)-\Phi_f(t+x)-\Phi_f(z-x)$。
+由于 $\mathbf u$ 非空，施行余下各坐标所对应的差分后，最后一个常数项消失。
+前两项分别来自不含和含有标记坐标的子集。
+因此，每标记一次，对数轴的长度就缩短一次，轮廓函数也相应地作一次差分。
+
+\subsection{内积的保持}
+\begin{theorem}[形状等距映射]\label{thm:isometry}
+对每个 $z>0$，变换 $\mathcal T_z$ 都是从 $L^2[0,z]$ 到 $L^2(\la^{(z)})$ 的线性等距映射。
+特别地，
+\begin{equation}\label{eq:iso}
+ \int X_f X_g\dd\la^{(z)}=\int_0^z f(t)g(t)\dd t,\qquad
+ \int X_t X_w\dd\la^{(z)}=\min(t,w,z)\quad(t,w\ge0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+起初允许 $J_z(f)=\int X_f^2\dd\la^{(z)}$ 取无穷大。
+单因子层的贡献为 $(\int_0^z f)^2/z$。
+对其余各层应用 \eqref{eq:mark} 和 \eqref{eq:restriction}，得到各项非负的恒等式
+\begin{equation}\label{eq:restart}
+ zJ_z(f)=\left(\int_0^z f(t)\dd t\right)^2
+                   +\int_0^z J_{z-x}(D_x f)\dd x.
+\end{equation}
+在原区间上，算子
+\[
+ f\longmapsto\left(
+ z^{-1/2}\int_0^z f,\quad (x,t)\longmapsto z^{-1/2}D_x f(t)\right)
+\]
+取值于 $\RR\oplus L^2(\{x,t>0:x+t<z\},\dd x\dd t)$。
+两个分量分别记录常数模态和全部平移差分。下列计算说明该算子保持范数，
+\begin{align}
+ \int_0^z\int_0^{z-x}|D_x f(t)|^2\dd t\dd x
+ &=\int_{0<t<u<z}(f(t)-f(u))^2\dd t\dd u\notag\\
+ &=\frac12\int_0^z\int_0^z
+       (f(t)^2+f(u)^2-2f(t)f(u))\dd t\dd u\notag\\
+ &=z\int_0^z f(t)^2\dd t-\left(\int_0^z f(t)\dd t\right)^2 .
+ \label{eq:variance}
+\end{align}
+第一步换元 $u=t+x$，第二步利用对称性。
+由区间上的 Cauchy--Schwarz 不等式，这里的积分均有限。
+
+对多项式 $f$，每个非零的 $D_xf$ 都比 $f$ 的次数低。
+因此，对次数作归纳，同时考虑一切 $z>0$，即可证明 $J_z(f)=\int_0^z f^2$。
+归纳从零多项式开始。对常数，\eqref{eq:restart} 右端的积分项为零。
+一般情形下，在该积分内代入归纳假设，再用 \eqref{eq:variance} 即可。
+这也逐步证明了各次积分的有限性。事实上，$n$ 次多项式在每个满足 $k>n+1$ 的层上的变换恒为零。
+
+为说明一般情形，取在 $L^2[0,z]$ 中收敛于 $f$ 的多项式列 $p_n$。
+这样的序列存在，因为连续函数在有界区间的 $L^2$ 空间中稠密，且多项式能一致逼近闭区间上的连续函数。
+由多项式情形，
+\[
+ \|X_{p_n}-X_{p_m}\|_{L^2(\la^{(z)})}
+       =\|p_n-p_m\|_{L^2[0,z]} .
+\]
+取 $F$ 为 $X_{p_n}$ 在左端空间中极限的一个代表元。存在子列几乎处处收敛于 $F$。
+另一方面，对每个含 $k$ 个坐标的固定形状，由
+\[
+ |X_{p_n}(\mathbf x)-X_f(\mathbf x)|
+       \le 2^k\sqrt z\,\|p_n-f\|_{L^2[0,z]}
+\]
+可知整个序列收敛于 \eqref{eq:shape}。故几乎处处有 $F=X_f$。
+取范数即得对 $f$ 的结论，再分别用于 $f+g$ 和 $f-g$，便得到双线性恒等式。
+两个示性函数所对应的区间重叠部分的长度为 $\min(t,w,z)$。
+\end{proof}
+
+\subsection{同一空间的有序模型}
+还可以构造一个无须对置换取商的模型。
+固定 $k$，取 $u_1,\ldots,u_{k-1}\in(0,1)$，赋以通常的 Lebesgue 测度。
+从 $s_0'=z$ 开始，依次置 $x_i=u_i s'_{i-1}$，$s'_i=s'_{i-1}-x_i$，最后一个坐标为 $x_k=s'_{k-1}$。
+在这组坐标下，观测量为 $X_f(\mathbf x)/\sqrt{x_k}$。当 $k=1$ 时，参数空间为单点。
+将各个单位立方体上观测量的平方积分相加，所得结果与定理~\ref{thm:isometry} 中的积分相同。
+
+事实上，$(u_i)\mapsto(x_i)_{i<k}$ 的雅可比行列式为 $\prod_{i<k}s'_{i-1}$。
+在带标号的单形上，这一有序积分的密度为
+\[
+ \frac1{x_k\prod_{i<k}s'_{i-1}}
+   =\frac1{x_1\cdots x_k}\prod_{i<k}\frac{x_i}{s'_{i-1}} .
+\]
+右端的连乘积是按指定次序逐一标记坐标的概率。对全部 $k!$ 种次序求和，概率之和为 $1$。
+对称被积函数允许我们按所有次序对密度取平均，从而恢复 $1/(k!x_1\cdots x_k)$。
+证明中使用的是带标号的指标，因此当某些长度相等时也成立。
+最后一个长度的倒数恰好是最终所余单因子层的质量。
+
+\subsection{长度反射的谱}
+映射 $R_z f(t)=f(z-t)$ 是另一个酉对合算子。它的特征值区分因子个数的奇偶性，
+\begin{equation}\label{eq:reflection}
+ \mathcal T_z R_z f(\mathbf x)=(-1)^{k+1}\mathcal T_z f(\mathbf x).
+\end{equation}
+在子集和 $l_J$ 处，$R_zf$ 的积分函数等于
+$\int_0^{z-l_J}f=\Phi_f(0)-\Phi_f(l_{J^c})$。
+常数项的交错和为零。取补集产生因子 $(-1)^k$，再计入余下的负号即得 \eqref{eq:reflection}。
+因此，$+1$ 特征子空间映到奇数层，$-1$ 特征子空间映到偶数层。
+对实值轮廓函数 $f,g$，记 $(f,g)_z=\int_0^z fg$。两组因子层上的内积分别为
+\begin{align}
+ \int_{k\text{ 为偶数}}X_fX_g\dd\la^{(z)}
+     &=\tfrac12(f,(1-R_z)g)_z,\notag\\
+ \int_{k\text{ 为奇数}}X_fX_g\dd\la^{(z)}
+     &=\tfrac12(f,(1+R_z)g)_z.\label{eq:parity}
+\end{align}
+单因子层的贡献 $z^{-1}\int_0^z f\int_0^z g$ 全部归入第二式。
+从两式之和中扣去这一项，便得到两个轮廓函数通常的协方差乘以 $z$。
+
+由此可得两个推论。首先，由 Cauchy--Schwarz 不等式，第~\ref{s:waves} 节表中的每个乘积在 $\X$ 上均绝对可积，
+其积分即为表中所列的内积。其次，若 $f,g$ 的支集长度之和不超过 $z$，则 $(f,R_zg)_z=0$。
+两者的混合矩在偶数层和奇数层上各占一半。
+后文在标记三个坐标后，剩余总长可能远小于原来的支集长度，届时将使用更精确的公式 \eqref{eq:parity}。
+
+\section{从形状空间的紧集到整数反射图}\label{s:transfer}
+\subsection{两个矩阵元公式}
+计算矩阵元有两种不同的方法。第一种把一端限制在固定的因子层上，要求每个素因子的对数长度都有固定的正下界。
+第二种要求两端都是波形的乘积。将两个公式一并列出，是因为它们对同一个范数平方给出相符的结果，借此便可从一种方法过渡到另一种。
+
+轮廓函数取为只有有限段的阶梯函数或分段仿射函数。
+以 $t_f$ 表示 $f$ 的长度上界，记 $(f,g)=(f,g)_1$。以下命题中的长度均固定，与 $N$ 无关。
+称 $\Psi$ 为紧支集检验函数，如果它只支撑在有限个因子层上，且支集内每个坐标都不小于某个固定的 $\eta>0$。
+在每层上，要求 $\Psi$ 对称且 Hölder 连续，也允许沿有限个测度为零的多面体面分片。
+当 $k=1$ 时，要求检验函数在 $(1)$ 的一个邻域内 Hölder 连续。
+在整数上，按实际长度 $(\log p_i/L)$ 代入同一公式，若有重复素因子则令检验函数为零。
+这些公式在总长为 $1$ 的一个邻域内定义，并在该邻域内具有同样的正则性。
+若先将各个坐标除以总长，所得极限相同。这种变换把每个分割平面拉回到一个平面，并保持总长为一的邻域内的局部 Hölder 正则性。分界面上的函数值可从任一侧选取。
+
+\begin{proposition}[算术矩阵元]\label{prop:arith}
+设 $t_h+t_k<1/2$。对每个紧支集检验函数，有
+\begin{equation}\label{eq:compact}
+ [\Psi,X_h X_k]_N=\left(\int_{\X}\Psi\dd\la\right)(h,k)+o(1).
+\end{equation}
+若 $t_f+t_g<1$，则
+\begin{equation}\label{eq:gram}
+ [X_f X_g,X_h X_k]_N=(f,g)(h,k)+o(1).
+\end{equation}
+当 $N$ 遍历所有偶数趋于无穷时，各误差项均趋于零。
+\end{proposition}
+
+证明见第~\ref{s:small}--\ref{s:kernel} 节。
+在 \eqref{eq:gram} 中，只有 $t_h+t_k$ 用作算术级数模数的对数长度上界。
+特别地，下文会遇到 $2b+2c>1$ 和 $2e>1/2$ 两种情形。
+我们将指明每次取哪一端来提供模数。
+
+\subsection{利用共同的平方矩作穷尽逼近}
+下面由这一命题推出全部四个极限。
+对 $j\ge1$，在形状空间及中间区间内无平方因子的整数上，令 $\psi_j$ 为因子个数至多为 $j+1$ 且每个长度至少为 $1/(j+2)$ 这一条件的示性函数。
+在一切含平方因子的整数上取 $\psi_j=0$。
+对固定的 $j$，这是一个紧支集检验函数，且在 $\X$ 上随 $j$ 增大而单调趋于 $1$。
+在维数至少为一的因子层上，它所引入的有限个分界面在该层的测度均为零。
+
+在 \eqref{eq:gram} 中，必要时可借助反射将长波形的平方置于方括号左端。
+由此得到的全空间极限及相应的短支集长度如下，
+\begin{equation}\label{eq:total}
+ \begin{array}{c|c|c}
+ \text{矩阵元}&\text{极限}&\text{模数端的支集长度之和}\\ \hline
+ {}[B^2,U^2]_N & b/a &2c\\
+ {}[A^2,U^2]_N & 1   &2c\\
+ {}[A^2,V^2]_N & K   &2a .
+ \end{array}
+\end{equation}
+对固定的 $j$，命题~\ref{prop:arith} 中的第一个公式给出
+\begin{align}
+ [\psi_j B^2,U^2]_N&\longrightarrow \int\psi_j B^2\dd\la,\notag\\
+ {}[A^2,\psi_j V^2]_N&\longrightarrow \int\psi_j V^2\dd\la.\label{eq:compactnorms}
+\end{align}
+将这两式分别从对应的全空间极限中减去，并应用等距公式，得到
+\begin{align}
+ X_{j,N}=[(1-\psi_j)B^2,U^2]_N&\longrightarrow
+               \int(1-\psi_j)B^2\dd\la,\notag\\
+ Y_{j,N}=[A^2,(1-\psi_j)V^2]_N&\longrightarrow
+               \int(1-\psi_j)V^2\dd\la.\label{eq:twoerrors}
+\end{align}
+由保留部分的平方项单调收敛，右端两个积分均趋于零。
+这两个恒等式中，整数上的余项包含指定坐标含有重复素因子的所有点。
+同一减法也就控制了这些点的加权总贡献。
+
+设行函数 $D$ 满足 $|D|\le C|AB|$，在各个无平方因子的层上可用实际长度的局部 Hölder 连续函数表示。
+取 $W$ 为 $U$ 或 $V$。在整数反射图上应用 Cauchy--Schwarz 不等式，得到
+\begin{equation}\label{eq:crossed}
+ \left|[(1-\psi_j)D,UW]_N\right|^2
+ \le C^2 X_{j,N}\,[A^2,W^2]_N .
+\end{equation}
+所用的两个向量在反射对 $(m,y)$ 上的分量分别为
+\[
+ (1-\psi_j)^{1/2}|B(m)U(y)|,\qquad
+ (1-\psi_j)^{1/2}|A(m)W(y)|.
+\]
+在第二个范数平方中去掉 $1-\psi_j$ 只会使上界增大。
+四个因子的配对方式至关重要。若将 $B$ 与 $V$ 配对，就需要估计 $[B^2,V^2]_N$，
+而此时两端都无法提供短支集的检验函数。
+
+对每个固定的 $j$，\eqref{eq:compact} 给出 $[\psi_j D,UW]_N\to\int\psi_j D\dd\la$，
+因为两种选择所对应的轮廓函数内积均为 $1$。
+在形状空间上，由 $\int A^2\dd\la=1$ 知，舍去部分的绝对值积分至多为 $C(\int(1-\psi_j)B^2\dd\la)^{1/2}$。
+给定容许误差，先根据两个极限尾积分选取 $j$，再对这个 $j$ 所涉及的有限个极限取充分大的 $N$。
+由 \eqref{eq:total}--\eqref{eq:crossed} 得
+\begin{equation}\label{eq:same}
+ [D,U^2]_N=\int D\dd\la+o(1),\qquad
+ [D,UV]_N=\int D\dd\la+o(1).
+\end{equation}
+特别地，为得到这些结论，无须估计因子个数随 $N$ 增长的小盒。
+
+\begin{corollary}\label{cor:limits}
+对 \eqref{eq:net} 中的四个量，令
+\begin{equation}\label{eq:BM}
+ \bB=\int_{k\ge3} A^2p(r)\dd\la,\qquad
+ \mM=\int_{k\ge4} V^2\dd\la .
+\end{equation}
+则
+\begin{equation}\label{eq:fourlimits}
+ q_N\longrightarrow1,\quad b_N\longrightarrow\bB,\quad
+ d_N\longrightarrow0,\quad m_N\longrightarrow\mM .
+\end{equation}
+\end{corollary}
+\begin{proof}
+先看第一个极限。因单因子层的质量为 $1$，在 \eqref{eq:compact} 中选择该层的示性函数，
+再将 $AB$ 放在模数一侧，得到内积 $(\one_{[0,a]},\one_{[0,b]})/a=1$。
+这里用到的整数恰为区间 $I$ 内的单位素数。
+
+
+对 $G$ 及 $G+G_2$，\eqref{eq:regular} 和 \eqref{eq:rowbounds} 分别验证了 \eqref{eq:same} 所需的连续性条件和大小条件。
+后一函数在前两层上为零，在其余各层上等于 $A^2p(r)$，因而得到第二个极限。
+在 \eqref{eq:same} 中取 $D=G$ 并将两式相减，即得第三个极限。
+为证明第四个极限，在 $k\ge4$ 的各层上保留 $\psi_j V^2$，以 $A^2$ 为模数端应用 \eqref{eq:compact}。
+剩余的非负和以 $Y_{j,N}$ 为界。应用 \eqref{eq:twoerrors} 并令 $j$ 趋于无穷即可。
+\end{proof}
+
+还可以用线性形式给出误差界。对 $b_N,d_N$ 中任意一个和，记其被积函数为 $f(m,y)$。
+则 $|f|\le |BU|\cdot |A|(|U|+|V|)$，其中 $B,A$ 均在 $m$ 处取值。
+对每个 $\tau>0$，有
+\[
+ 2\tau |f|\le B^2U^2+2\tau^2A^2(U^2+V^2).
+\]
+限制在舍去的集合上求和，可知绝对误差的 $2\tau$ 倍至多为
+$X_{j,N}+2\tau^2([A^2,U^2]_N+[A^2,V^2]_N)$。
+可先使 $\tau(1+K)$ 充分小，再取充分大的 $j$。
+这一形式在紧集的补集上只用到一个平方矩。
+
+\section{小导子处的乘法谱}\label{s:small}
+\subsection{单位群的特征标与对数频率}
+下面证明命题~\ref{prop:arith} 所用的算术估计。
+Dirichlet 级数沿用文献 \cite{MV} 中的通常记号。
+证明中涉及三个量，分别为算术级数的模数 $q$、整除 $q$ 的本原特征标导子 $r$ 以及对数轴上的实频率。
+特别要注意，模数很大时，导子仍可能很小。
+
+模 $q$ 的单位群上的平移 $u\mapsto vu$ 可由特征标同时对角化。
+将特征标在单位群外延拓为零。若 $a$ 是单位，则由正交性，对每个整数 $n$ 有
+\begin{equation}\label{eq:orthchi}
+ \one_{n\equiv a\bmod q}
+   =\frac1{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(a)}\,\chi(n).
+\end{equation}
+这里 $\varphi(q)$ 为单位群的阶。
+为完整起见，将这个群写成各个素数幂模数下单位群的直积。
+对 $p^h$，取使局部特征标在向模 $p^i$ 单位群的约化映射的核上恒等于 $1$ 的最小指数 $i$，允许 $i=0$。
+约化映射是满射，因而该局部特征标由模 $p^i$ 的一个特征标唯一诱导。
+将各个最小的 $p^i$ 相乘便得到 $r$，相应的模 $r$ 特征标 $\xi$ 是本原的。
+写 $q=r l$，则原特征标满足
+\begin{equation}\label{eq:lift}
+ \chi(n)=\xi(n)\one_{(n,l)=1}.
+\end{equation}
+因此，两个不同的本原特征标提升到同一模数后仍然不同。
+导子为 $1$ 的本原主特征标记为 $\mathbf 1$。
+
+取 $Q=L^C$，其中 $C>0$ 固定。置
+\[
+ T_0=\exp(L^{1/50}),\quad J_0=\log(10Q(T_0+4)),\quad
+ \eta_0=J_0^{-32},\qquad \operatorname{li}_2(x)=\int_2^x\frac{\dd u}{\log u}.
+\]
+本节用 $s$ 表示复变量，用 $L(s,\chi)$ 表示 Dirichlet $L$ 函数。
+不带自变量的 $L$ 仍指 $\log N$。
+
+\begin{lemma}\label{lem:small}
+在导子不超过 $Q$ 的本原特征标中，至多须排除一个实非主特征标 $\chi_*$，其导子记为 $r_*$。
+对每个固定的 $\delta>0$，其余特征标在 $N^\delta\le x\le N$ 内一致满足
+\begin{equation}\label{eq:small}
+ \sum_{p\le x}\chi(p)=
+ \one_{\chi=\mathbf 1}\operatorname{li}_2(x)+
+ O_{\delta,C}\big(x\exp(-L^{1/50}/5)\big).
+\end{equation}
+若沿某个趋于无穷的 $N$ 的序列出现例外特征标，则相应导子趋于无穷。
+\end{lemma}
+
+\subsection{周期余项}
+由于还要考虑两个特征标的乘积，以下允许模数为不超过 $Q^2$ 的任意正整数。
+若 $b_\chi$ 表示特征标在一个完整周期内的均值，则
+\[
+ R(u)=\sum_{n\le u}\chi(n)-b_\chi u,\qquad
+ |R(u)|\le 2Q^2 .
+\]
+当 $\chi$ 为非主特征标时，由正交性有 $b_\chi=0$。
+在 $\Re s>1$ 内，Dirichlet 级数和 Euler 乘积均绝对收敛，且
+\[
+ L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}
+     =\prod_p(1-\chi(p)p^{-s})^{-1}.
+\]
+乘积公式由唯一分解定理得到。先取有限个素数，再利用绝对收敛性取极限即可。
+令 $M_0=\lceil Q^4(T_0+4)^4\rceil$。对 $M_0$ 以后的部分作分部求和，得
+\begin{equation}\label{eq:periodic}
+ \begin{aligned}
+ L(s,\chi)={}&\sum_{n\le M_0}\frac{\chi(n)}{n^s}
+       +b_\chi\frac{M_0^{1-s}}{s-1}\\
+      &-R(M_0)M_0^{-s}
+       +s\int_{M_0}^\infty R(u)u^{-s-1}\dd u .
+ \end{aligned}
+\end{equation}
+最后一个积分在 $\Re s>0$ 内局部一致收敛。
+由此得到亚纯延拓，唯一可能的极点为式中所示的 $s=1$。
+
+若 $1-2\eta_0\le\Re s\le2$，$|\Im s|\le2T_0+2$，$i=0,1,2$，则
+\begin{equation}\label{eq:deriv}
+ \left|\left(\frac{\dd}{\dd s}\right)^i
+  \left(L(s,\chi)-\frac{b_\chi}{s-1}\right)\right|\ll J_0^{i+1}.
+\end{equation}
+事实上，$\log M_0\ll J_0$，$M_0^{2\eta_0}\ll1$，
+有限和的 $i$ 阶导数的模至多为 $\sum_{n\le M_0}(\log n)^i/n$ 的常数倍。
+对两个极点项的差，利用
+\[
+ \frac{M_0^{1-s}-1}{s-1}
+   =-\int_0^{\log M_0}\exp(-(s-1)t)\dd t .
+\]
+在周期余项的积分中令 $u=M_0 v$，可知其求导后的界为
+$O((1+|s|)Q^2M_0^{-\Re s}(1+\log M_0)^i)$。
+三部分均满足所需的估计。
+
+\subsection{实特征标的 L 函数在 1 处的正性与例外特征标}
+先固定一个实非主特征标 $\xi$。对实数 $s>1$，其 Euler 乘积为正。
+下面证明 $L(1,\xi)>0$。若该值为零，则 $\zeta(s)L(s,\xi)$ 在 $\Re s>0$ 内全纯。
+其 Dirichlet 系数
+\[
+ a_n=\sum_{d\mid n}\xi(d)
+\]
+均非负，且 $a_{m^2}\ge1$。事实上，在素数幂 $p^\nu$ 处，
+当 $\xi(p)=0$ 时该和为 $1$，当 $\xi(p)=1$ 时为 $\nu+1$，
+当 $\xi(p)=-1$ 时则随 $\nu$ 为偶数或奇数而分别为 $1$ 或 $0$。
+由乘法性即得上述结论。
+
+以 $t=\log y$ 为变量，函数 $\exp(-\exp t+\sigma t)$ 的 Fourier 变换给出直线 $\Re s=\sigma>0$ 上的 Gamma 函数，频率方向相反。
+反复分部积分可知，在 $1/4\le\sigma\le2$ 内，其衰减一致快于 $|\Im s|$ 的任意负幂。
+由直线 $\Re s=2$ 上的 Fourier 反演及绝对收敛性，
+\[
+ \sum_{n\ge1}a_n\exp(-n/Y)
+    =\frac{1}{2\pi i}\int_{(2)}
+       \Gamma(s)Y^s\zeta(s)L(s,\xi)\dd s ,
+\]
+其中 $(\sigma)$ 表示方向朝上的竖直线。
+在假设 $L(1,\xi)=0$ 的条件下，可把积分线移至 $\Re s=1/4$，其间没有留数。
+对固定的模数，在 \eqref{eq:periodic} 中取固定截点，可知在带形区域内远离极点处函数至多按多项式增长，
+而在极点附近，乘积由全纯性可知有界。因此积分为 $O_\xi(Y^{1/4})$。
+但仅平方数 $m^2\le Y$ 的贡献就至少为 $\exp(-1)\lfloor\sqrt Y\rfloor$。
+这一矛盾证明了严格正性。
+
+在导子不超过 $Q$ 的本原实非主特征标中，考察满足 $L(1,\xi)<J_0^{-10}$ 的特征标。
+若有两个不同的特征标 $\xi_1,\xi_2$ 满足此条件，则由 \eqref{eq:deriv}，
+它们的 $L$ 函数在 $\sigma=1+J_0^{-10}$ 处的值均为 $O(J_0^{-8})$。
+由于提升后仍然不同，二者的乘积是模数不超过 $Q^2$ 的非主特征标。
+乘积
+\[
+ \zeta(\sigma)L(\sigma,\xi_1)L(\sigma,\xi_2)
+                      L(\sigma,\xi_1\xi_2)
+\]
+的对数等于 $(1+\xi_1(p)^\nu)(1+\xi_2(p)^\nu)/(\nu p^{\nu\sigma})$ 对所有 $p$ 和 $\nu\ge1$ 的和。
+每一项都非负，故乘积至少为 $1$，而 \eqref{eq:deriv} 给出上界 $O(J_0^{10-8-8+1})$。
+由此可知当 $N$ 充分大时，例外特征标至多有一个。若存在，记为 $\chi_*$。
+在任意固定的导子上界内，只有有限个实非主特征标，其 $L$ 函数在 $1$ 处的值有正的最小值。
+由于 $J_0^{-10}\to0$，沿出现例外特征标的序列必有 $r_*\to\infty$。
+
+\subsection{由非负三角多项式得到的无零点带}
+下面估计其余各个本原特征标所对应的对数导数。
+我们断言，在矩形
+\[
+ 1-\eta_0\le\Re s\le1+\eta_0,\qquad |\Im s|\le T_0
+\]
+内，扣除极点项后的函数全纯，且满足
+\begin{equation}\label{eq:strip}
+ \left|\frac{L'}{L}(s,\chi)+
+          \frac{\one_{\chi=\mathbf 1}}{s-1}\right|\ll J_0^{31}
+\end{equation}
+对实非主特征标，在 $|\Im s|\le J_0^{-13}$ 时，\eqref{eq:deriv} 给出
+$|L(s,\chi)-L(1,\chi)|\ll J_0^{-11}$。
+当 $N$ 充分大时，此量小于下界 $J_0^{-10}$ 的一半。
+对 $\zeta(s)$，函数 $(s-1)\zeta(s)$ 在以 $1$ 为中心的一个固定圆盘内全纯，且在圆心取值为 $1$，
+故适当缩小圆盘后处处非零。
+
+对其余频率，利用三角多项式的非负性，
+\[
+ 3+4\cos u+\cos(2u)=2(1+\cos u)^2 .
+\]
+取 $\sigma=1+\eta_0$，置 $t=\Im s$。
+在 Euler 乘积的对数展开中，对每个未分歧素数取 $\exp(iu)=\chi(p)^\nu p^{-i\nu t}$，得到
+\begin{equation}\label{eq:trig}
+ \zeta(\sigma)^3 |L(\sigma+it,\chi)|^4
+                         |L(\sigma+2it,\chi^2)|\ge1 .
+\end{equation}
+分歧素数在 $\zeta$ 函数中余下的各项均为正。
+若 $\chi$ 非实，则 $\chi^2$ 为非主特征标。
+其余情形中，或有 $|t|\ge J_0^{-13}$，或在 $\zeta$ 函数的上述固定圆盘之外。
+故 \eqref{eq:trig} 中最后一个因子即使计入可能的极点项，按 \eqref{eq:deriv} 也仍为 $O(J_0^{13})$。
+由于 $\zeta(\sigma)\ll J_0^{32}$，可知
+\[
+ |L(\sigma+it,\chi)|\gg J_0^{-(96+13)/4}=J_0^{-109/4}.
+\]
+沿水平方向移入矩形时，函数值的变化至多为 $O(\eta_0J_0^2)=O(J_0^{-30})$。
+对 $\zeta$ 函数，作这一估计的水平线段与极点保持固定的正距离。
+因此上述下界仍成立，用它去除导数的上界即得 \eqref{eq:strip}。
+这一论证同时说明了作除法处没有零点。
+
+\subsection{还原素数和}
+令 $\Lambda(p^\nu)=\log p$（$\nu\ge1$），在其他正整数上令 $\Lambda$ 为零。
+在 $\Re s>1$ 上作对数微分，得到 $-L'/L=\sum_{n\ge1}\Lambda(n)\chi(n)n^{-s}$。
+取 $x'=\lfloor x\rfloor+1/2$，在直线 $\sigma_1=1+1/L$ 上反演该级数。
+对 $z>0$，$z\ne1$，使用初等截断公式
+\begin{equation}\label{eq:cutkernel}
+ \frac1{2\pi i}\int_{\sigma_1-iT_0}^{\sigma_1+iT_0}
+     z^s\frac{\dd s}{s}
+ =\one_{z>1}
+   +O\left(z^{\sigma_1}\min\left(1,\frac1{T_0|\log z|}\right)\right).
+\end{equation}
+事实上，采用负号约定时，$\exp(-\sigma_1 u)\one_{u>0}$ 的 Fourier 变换为 $(\sigma_1+it)^{-1}$。
+在 $u=\log z$ 处反演并乘以 $z^{\sigma_1}$，对两端尾积分作分部积分，便得第二个界。
+若 $T_0|u|\le1$，将正负频率配对，在 $[0,T_0]$ 上被积函数的模至多为
+$(1+t^2)^{-1}+|u|$ 的常数倍，由此得到第一个界。
+
+对 $N^{\delta/2}\le x\le N$，上式给出
+\begin{equation}\label{eq:sharpinvert}
+ \sum_{n\le x}\Lambda(n)\chi(n)=
+ \frac1{2\pi i}\int_{\sigma_1-iT_0}^{\sigma_1+iT_0}
+    -\frac{L'}{L}(s,\chi)(x')^s\frac{\dd s}{s}
+       +O(xL^2/T_0).
+\end{equation}
+在 $[x'/2,2x']$ 以外，利用 $\sum_{n\ge2}(\log n)n^{-\sigma_1}\ll L^2$ 及 $(x')^{\sigma_1}\ll x$。
+在区间内，利用 $|\log(x'/n)|\gg|x'-n|/x$ 及 $\Lambda(n)\ll L$。
+因 $x'$ 是半整数，$1/|x'-n|$ 在该区间内的和为 $O(L)$。
+
+由于 $J_0\sim L^{1/50}$，当 $N$ 充分大时有 $1/L<\eta_0$。
+将积分线移至 $1-\eta_0$。主特征标在 $1$ 处给出留数 $x'$。
+对两条水平边，在 \eqref{eq:strip} 中利用 $|(x')^s|\ll x$ 和 $|s|\ge T_0$。
+在新的竖直线上，先前扣去的极点项以 $\eta_0^{-1}$ 为界。故水平边与竖直线的误差分别为
+\[
+ O(xJ_0^{31}/T_0),\qquad
+ O\big(x\exp(-\eta_0\log x)J_0^{32}(1+\log T_0)\big).
+\]
+由于在所述范围内 $\eta_0\log x\gg_\delta L^{1-32/50}=L^{9/25}$，上述估计一致成立。
+对 $2\le\nu\le\log x/\log2$ 将初等上界 $x^{1/\nu}\log x$ 求和，
+可知指数至少为 $2$ 的素数幂的贡献为 $O(\sqrt x\log^2 x)$。
+扣去这一部分，并以 $x$ 代替 $x'$，得到
+\[
+ \Theta(x,\chi)=\sum_{p\le x}\chi(p)\log p
+    =\one_{\chi=\mathbf 1}x+O_{\delta,C}(x\exp(-L^{1/50}/2)).
+\]
+最后，
+\[
+ \sum_{p\le x}\chi(p)
+   =\frac{\Theta(x,\chi)}{\log x}
+      +\int_2^x\frac{\Theta(u,\chi)}{u\log^2u}\dd u .
+\]
+在 $N^{\delta/2}$ 以下，用平凡界 $u\log u$。
+当 $x\ge N^\delta$ 时，由此产生的误差可被 \eqref{eq:small} 中的误差项吸收。
+将截点以下的预期主项补回，代价也只有 $O(N^{\delta/2})$。从 $2$ 开始的完整主项与 $\operatorname{li}_2(x)$ 只相差一个绝对常数。
+这就证明了引理~\ref{lem:small}。证明中无须给出 $L(1,\chi_*)$ 随导子变化的下界。
+
+\section{特征标采样与素数乘积}\label{s:sampling}
+\subsection{采样映射的范数}
+本节记 $\mathrm e(t)=\exp(2\pi i t)$。取支撑在 $M$ 个连续整数上的复系数，用原来的指标写成 $D_{\rm orig}(t)=\sum_n b_n\mathrm e(nt)$。
+平移指标只使三角多项式多出一个模为 $1$ 的因子，因而可在平移后写成 $D(t)=\sum_{n=1}^M b_n\mathrm e(nt)$。
+设圆群上一组点 $\xi$ 两两相距至少为 $h$，其中 $0<h\le1$。
+各区间 $I_\xi=[\xi-h,\xi]$ 除端点外互不相交。对每个 $t\in I_\xi$，
+\[
+ |D(\xi)|^2\le |D(t)|^2+
+           \int_{I_\xi}\left|\frac{\dd}{\dd v}|D(v)|^2\right|\dd v.
+\]
+先对 $t$ 取平均，再对 $\xi$ 求和。模平方的导数为 $2\Re(D'\overline D)$。
+由 Cauchy--Schwarz 不等式和 Fourier 正交关系，
+\begin{align}
+ \sum_\xi |D(\xi)|^2
+ &\le h^{-1}\|D\|_2^2+2\|D\|_2\|D'\|_2\notag\\
+ &\le (h^{-1}+4\pi M)\sum_n |b_n|^2,\label{eq:addLS}
+\end{align}
+其中用到了 $\|D'\|_2^2=\sum_n(2\pi n)^2|b_n|^2$。
+这里所有积分都在总测度为 $1$ 的圆群上进行。
+
+对模 $r$ 的本原特征标 $\chi$，记
+$\tau(\overline\chi)=\sum_{a\bmod r}\overline{\chi(a)}\mathrm e(a/r)$。
+相应的有限加法 Fourier 变换为
+\begin{equation}\label{eq:gauss}
+ \sum_{a\bmod r}\overline{\chi(a)}\mathrm e(an/r)
+                 =\chi(n)\tau(\overline\chi).
+\end{equation}
+若 $(n,r)=1$，作变量代换 $a\mapsto an$ 即可。否则令 $r'=r/(n,r)$。
+从模 $r$ 的单位群到模 $r'$ 的单位群的约化映射是满射。
+若 $\chi$ 在其核上恒为 $1$，则 $\chi$ 可降至模 $r'$，这与本原性矛盾。
+因此存在单位 $v\equiv1\bmod r'$，使 $\chi(v)\ne1$。
+将 $a$ 乘以 $v$ 保持加法相位不变，而使整个和乘以 $\overline{\chi(v)}$，故该和为零。
+对 $n\bmod r$ 将模平方求和，由有限 Parseval 等式得 $r\varphi(r)=\varphi(r)|\tau(\overline\chi)|^2$。
+
+用星号表示只对本原特征标求和。对原来的指标应用 \eqref{eq:gauss}，再在单位群上应用 Bessel 不等式，得到
+\[
+ \frac r{\varphi(r)}\sum_{\chi\bmod r}^{*}
+     \left|\sum_n b_n\chi(n)\right|^2
+ \le \sum_{\substack{a\bmod r\\(a,r)=1}} |D(a/r)|^2 .
+\]
+为说明归一化，注意到 Gauss 和的模平方为 $r$，故
+左端除以 $\varphi(r)$ 之前的每个加项都是
+$\sum_{a\bmod r}\overline{\chi(a)}D_{\rm orig}(a/r)$ 的模平方。
+单位群上的特征标除以 $\sqrt{\varphi(r)}$ 后，在计数测度下范数为 $1$。
+应用 Bessel 不等式后，右端可用 $|D_{\rm orig}(a/r)|=|D(a/r)|$。
+由交叉相乘可知，分母在 $[R,2R)$ 内的既约分数所给出的不同圆群点相距至少为 $1/(4R^2)$。因此
+\begin{equation}\label{eq:multLS}
+ \sum_{R\le r<2R}\frac r{\varphi(r)}\sum_{\chi\bmod r}^{*}
+     \left|\sum_n b_n\chi(n)\right|^2
+ \le (4R^2+4\pi M)\sum_n |b_n|^2 .
+\end{equation}
+这就给出了实际特征标矩阵的范数估计。下文将在双线性和的两端分别应用它。
+
+若 $\chi$ 是本原非主特征标，则常数 Fourier 系数为零。
+由 \eqref{eq:gauss}、等比数列求和的上界和 $[0,1]$ 上的不等式 $|\sin\pi t|\ge2\min(t,1-t)$，还可得
+\begin{equation}\label{eq:interval}
+ \sup_{I'}\left|\sum_{n\in I'}\chi(n)\right|
+ \le \frac1{\sqrt r}\sum_{a=1}^{r-1}\frac{r}{2\min(a,r-a)}
+ \ll\sqrt r\log(2r).
+\end{equation}
+上确界取遍任意长度的区间。
+
+\subsection{系数的初等估计}
+记 $\tau_i(n)$ 为将 $n$ 分解成 $i$ 个正整数的乘积的有序分解数。
+下面列出控制系数所需的估计，使其引起的损失仅为对数幂。
+对正整数 $i,j$，有
+\begin{equation}\label{eq:divisor}
+ \tau_i(n)^j\le \tau_{i^j}(n),\qquad
+ \sum_{n\le x}\frac{\tau_i(n)}n\le(1+\log x)^i,\qquad
+ \sum_{n\le x}\tau_i(n)\le x(1+\log x)^{i-1}.
+\end{equation}
+为证明第一式，考虑一个素数的指数 $\nu$。
+把这 $\nu$ 个因子分配到 $i$ 个位置，可用一个长为 $\nu$ 的非降位置标号序列表示。
+给定 $j$ 个这样的序列，将各序列中同一位置的标号合成一个 $j$ 元组。
+所得元组有 $i^j$ 种可能的取值。由这些元组组成的多重集，逐坐标取出标号并排序，便可恢复每个原序列。
+对各素数分别作这一单射，便得第一式。
+对其余两式，只需将各个调和和式的上限扩至 $x$，其中第三式留出最后一个因子直接计数。
+此外，$n/\varphi(n)=\prod_{p\mid n}(1-1/p)^{-1}\le\tau_2(n)$。
+对固定的 $i$ 和 $\epsilon'>0$，当 $p$ 充分大时，
+$\tau_i(p^\nu)=\binom{\nu+i-1}{i-1}\le i^\nu\le p^{\epsilon'\nu}$。
+对余下的每个素数，该二项式系数与 $p^{\epsilon'\nu}$ 之比都有有限的上确界。
+故 $\tau_i(n)\ll_{i,\epsilon'} n^{\epsilon'}$。
+特别地，$\sum_{l\le x}1/\varphi(l)\ll(1+\log x)^2$。
+
+\subsection{乘积受区间限制的双线性估计}
+固定 $0<\theta<1/2$，置 $D_0=N^\theta$。
+设 $m\in[M,2M)$，$n\in[K_1,2K_1)$，其中 $M K_1\asymp N$，$M,K_1\gg N^\delta$，$\delta>0$ 固定。
+略去乘积范围与 $I$ 不相交的分块后，可设 $N/16\le M K_1\le3N/4$。
+假定
+\[
+ \sum |a_m|^2\le M L^{C_1},\qquad
+ \sum |b_n|^2\le K_1 L^{C_1}.
+\]
+在 \eqref{eq:orthchi} 中写 $q=r l$，其中 $r$ 是本原特征标的导子。
+固定 $l$ 和 $R$，取 $r\in[R,2R)$ 且 $rl\le D_0$。
+对这些 $r$ 及模 $r$ 的本原特征标 $\chi$，将
+\[
+ \sum_{mn\in I'} a_m b_n\one_{(m,l)=1}\one_{(n,l)=1}\chi(m)\chi(n)
+\]
+的绝对值按权 $1/\varphi(rl)$ 求和。
+即使对每一对 $(r,\chi)$ 分别选取区间 $I'\subset I$，所得之和仍一致满足
+\begin{equation}\label{eq:bilin}
+ \begin{aligned}
+ &\ll \frac{L^{C_2}}{R\varphi(l)}
+       \sqrt{(M+R^2)(K_1+R^2)M K_1}\\
+ &\ll \frac{L^{C_2}}{\varphi(l)}
+       \left(\frac NR+N^{1-\delta/2}+R\sqrt N\right).
+ \end{aligned}
+\end{equation}
+这里 $C_2$ 只依赖于 $C_1$ 和已固定的大小限制。
+
+下面详述如何分离乘积 $mn$。
+将 $I'$ 的两个端点移至相邻整数之间的半整数处，使区间所含的整数乘积不变。若区间内没有整数，则略去。
+在坐标 $u=\log(mn/N)$ 下，每个乘积点到两个端点的距离都 $\gg N^{-1}$。
+当 $N$ 充分大时，所有乘积点与两个端点均落在 $(-5,5)$ 内。
+将区间的示性函数以 $20$ 为周期延拓。
+直接积分可知，第 $j$ 个 Fourier 系数的大小为 $O((1+|j|)^{-1})$。
+在超过 $J$ 的尾项中，系数为两个端点相位之差除以 $2\pi i j$。
+在任一乘积点处，相应两个等比数列的部分和均为 $O(N)$。
+对正负两端的尾和作分部求和，得到误差 $O(N/J)$。
+取 $J=\lceil N^5\rceil$ 后，误差为 $O(N^{-4})$，而所保留的系数上界之和为 $O(L)$。
+每个保留的相位都可分解为一个常数因子以及分别依赖于 $m,n$ 的两个模为 $1$ 的因子。
+由 Cauchy--Schwarz 不等式，单个特征标和的误差为 $O(N^{-3}L^{C_1})$。
+由于 $\sum_{q\le D_0}\varphi(q)\le D_0^2$，即使对所有模数和所有特征标不加权地累加这一误差，也不影响所需的界。
+
+先对 Fourier 系数取一致上界，再对特征标求和。对每个分离后的相位，把互素条件的示性函数和相位因子并入 $a,b$。
+由 $\varphi(rl)\ge\varphi(r)\varphi(l)$，在两端均取权 $r/\varphi(r)$ 应用 Cauchy--Schwarz 不等式，
+再用 \eqref{eq:multLS}，即得 \eqref{eq:bilin} 的第一行。
+为得第二行，利用 $\sqrt{M+R^2}\le\sqrt M+R$ 以及对 $K_1$ 的相应不等式。
+中间两项之和至多为 $\sqrt N(\sqrt M+\sqrt{K_1})\ll N^{1-\delta/2}$。
+对 $l$ 以及每个变量的 $O(L)$ 个二进分块求和，只损失 $L$ 的固定次幂。
+因此，只要 $C$ 充分大，$r>L^C$ 的部分便可节省任意指定的对数幂。
+若 $r>N^\kappa$，其中 $\kappa>0$ 固定，则可节省 $N$ 的一个正幂。
+最后一项的节省来自 $R\le N^\theta$ 和 $\theta<1/2$ 这一限制。
+
+\subsection{单因子层}
+当坐标本身为素数时，需要先构造乘积结构。
+以 $*$ 表示 Dirichlet 卷积，以 $1$ 表示常值函数，以 $\epsilon_1$ 表示卷积单位元 $\one_{\{1\}}$。
+对素因子的指数求和得 $1*\Lambda=\log$，展开 $\prod_{p\mid n}(1-1)$ 得 $\mu*1=\epsilon_1$。
+用下标表示对自变量的限制。令 $u=N^{1/12}$，则有精确分解
+\begin{equation}\label{eq:vaughan}
+ \Lambda=\Lambda_{\le u}+\mu_{\le u}*\log
+  -\mu_{\le u}*\Lambda_{\le u}*1
+  +\Lambda_{>u}*(\mu_{>u}*1).
+\end{equation}
+为验证此式，写
+$\Lambda_{>u}=\Lambda_{>u}*1*(\mu_{\le u}+\mu_{>u})$。
+在含 $\mu_{\le u}$ 的一项中，用 $\log-\Lambda_{\le u}*1$ 代替 $\Lambda_{>u}*1$，
+再加上 $\Lambda_{\le u}$，即得 \eqref{eq:vaughan}。
+
+第一项在 $I$ 上为零。最后一项中，因 $\mu_{>u}*1$ 在不超过 $u$ 的范围内为零，两个自变量均超过 $u$。
+相应系数的绝对值分别以 $L$ 和 $\tau_2$ 为界。
+把端点 $u$ 处的限制并入系数后，\eqref{eq:divisor} 与 \eqref{eq:bilin} 适用于所有二进分块。
+
+对另两项，将各短因子的自变量合并为 $m\le u^2$。
+相应系数分别以 $1$ 和 $L\tau_2(m)$ 为界。固定 $m$ 后，对 $n$ 在某个区间内按权 $1$ 或 $\log n$ 求和。
+在 \eqref{eq:lift} 中写 $\one_{(n,l)=1}=\sum_{d\mid(n,l)}\mu(d)$。
+对每个 $d$，换元 $n=dv$ 后得到本原特征标的区间和乘以模至多为 $1$ 的因子 $\chi(d)$。
+若有对数权，分部求和所带来的因子至多为 $2L$。
+因此，由 \eqref{eq:interval}，对该分块中的每个本原非主特征标有上界 $O(\tau_2(l)L^2\sqrt R)$。
+对 $m$ 求和再付出因子 $O(u^2 L^2)$。
+模 $r$ 的本原特征标个数至多为 $\varphi(r)$，故在 $r\in[R,2R)$ 内加权求和至多再引入因子 $O(R/\varphi(l))$。
+对 $l$ 和各二进分块求和，得到上界
+\[
+ \ll L^{O(1)}u^2 D_0^{3/2}
+ \le L^{O(1)} N^{1/6+3/4}=L^{O(1)}N^{11/12}.
+\]
+这里由 \eqref{eq:divisor} 知 $\sum_{l\le D_0}\tau_2(l)/\varphi(l)\ll L^4$。
+
+还原素数示性函数时，每个模数下指数至少为二的素数幂带来的误差为 $O(\sqrt N L^2)$，
+因为该模数下特征标的权重之和至多为 $1$。
+对模数求和得 $O(N^{1/2+\theta}L^2)$。
+在 $I$ 上以 $1/\log n$ 为权作分部求和时，仍可用相同的区间估计。
+这样，在单因子层上对大导子部分也可节省任意指定的对数幂。
+
+\subsection{小盒与两个可能的主项系数}
+固定整数 $k\ge2$ 和实数 $\delta>0$。
+对长方体 $\mathcal Q\subset[\delta,1]^k$，令
+\[
+ B_0(m)=\#\{(p_1,\ldots,p_k)\in\PP^k:
+     \prod_i p_i=m,\ (u_{p_1},\ldots,u_{p_k})\in\mathcal Q\}.
+\]
+小盒的端点可以随 $N$ 变化。也允许 $k=1$，此时对任意子区间 $I'\subset I$ 取 $B_0=P\one_{I'}$，其中允许 $I'=I$。
+单因子层的所有估计均对该区间的选择一致成立。
+暂记
+\[
+ S_0=\sum_{m\in I}B_0(m),\qquad
+ S_*=\sum_{m\in I}B_0(m)\chi_*(m).
+\]
+若无例外特征标，涉及星号的项一律视为零。
+对任意固定的 $A_0>0$ 和整数 $j_0\ge0$，只要在 $Q=L^C$ 中取充分大的指数 $C$，就有
+\begin{equation}\label{eq:boxes}
+ \begin{aligned}
+ \sum_{\substack{q\le D_0\\(q,N)=1}}\tau_2(q)^{j_0}
+ \left|\sum_{\substack{m\in I\\m\equiv N\bmod q}} B_0(m)
+ -\frac{S_0+\one_{r_*\mid q}\overline{\chi_*(N)}S_*}{\varphi(q)}
+ \right|
+ \ll N L^{-A_0}.
+ \end{aligned}
+\end{equation}
+此式中不对 $S_*$ 作渐近估计。它是整个小盒共用的一个系数，在所有诱导特征标中均以相同的符号出现。
+
+下面证明此式。应用 \eqref{eq:orthchi}。
+当 $k\ge2$ 时，在大导子部分将第一个素数与其余素数的乘积分别作为两个变量，
+二者均至少为 $N^\delta$，系数分别以 $1$ 和 $(k-1)!$ 为界。
+小盒对两个变量的限制彼此分离，乘积的区间限制则由 \eqref{eq:bilin} 处理。
+$k=1$ 时的相应结论刚刚已经证明。
+先略去因子 $\tau_2(q)^{j_0}$。
+
+对小导子 $r\le Q$，去掉 \eqref{eq:lift} 中的互素限制。
+受影响的乘积有一个素因子 $p\mid q$，且 $p\ge N^\delta$（单因子层上可将 $\delta$ 减小至不超过 $1/2$）。
+对每个 $q$，计入重数后这些乘积的个数至多为
+\[
+ k!\sum_{\substack{p\mid q\\p\ge N^\delta}} N/p
+     \ll_k N^{1-\delta} L .
+\]
+每个模数下至多有 $\sum_{r\le Q}\varphi(r)\le Q^2$ 个这样的小导子特征标。
+乘以 $1/\varphi(q)$ 并对 $q$ 求和后，仍可节省 $N$ 的一个正幂。
+
+主特征标的导子和可能出现的例外导子分别给出式中的两个系数。
+对其他导子，固定 $p_2,\ldots,p_k$ 并记 $m'=p_2\cdots p_k$。
+第一个素数所在区间的上端点至多为 $N/m'$，下端点至少为 $N^\delta$。
+由引理~\ref{lem:small}，相应的素数特征标和为 $O((N/m')\exp(-L^{1/50}/5))$。
+如有必要，稍减小指数中的常数即可吸收端点误差 $O(1)$。
+对 $1/m'$ 求和得到 $O((1+L)^{k-1})$。
+当 $k=1$ 时，令 $m'=1$ 并用同一估计。
+因子 $Q^2$ 及 $1/\varphi(q)$ 的和均可由上述指数衰减吸收。
+
+为恢复除数权，先考虑满足 $\tau_2(q)>L^J$ 的模数，其中 $J$ 为充分大的固定常数。
+因 $B_0\le k!$，绝对值内的表达式为 $O_k(N/q+N/\varphi(q))$。
+由 \eqref{eq:divisor}，这些模数的加权总贡献为
+\[
+ \ll_k NL^{-J}\sum_{q\le D_0}\frac{\tau_2(q)^{j_0+2}}q
+ \ll_k NL^{-J}(1+L)^{2^{j_0+2}}
+\]
+先选定 $J$。对其余模数，计入因子 $L^{Jj_0}$，再选择无权估计中的 $C$。
+这就证明了 \eqref{eq:boxes}，对 $N$ 的素因子没有任何限制。
+
+\subsection{单形上的质量}
+对有序 $k$ 元组按 $1/k!$ 归一化，并在其上计算紧支集检验函数的值。
+记由此求和得到的算术函数为 $B_\Psi$。我们断言
+\begin{align}
+ \sum_{m\in I}B_\Psi(m)
+   &=\frac{|I|}{L}\left(\int\Psi\dd\la_k+o(1)\right),\notag\\
+ \sum_{m\in I}|B_\Psi(m)|&\ll_\Psi N/L .\label{eq:mass}
+\end{align}
+单因子层的情形由引理~\ref{lem:small} 中主特征标的估计以及该层长度一致趋于 $1$ 得到。
+对 $k\ge2$，固定 $p_1,\ldots,p_{k-1}$，记
+\[
+ m'=p_1\cdots p_{k-1},\qquad
+ x_i=\log p_i/L,\quad z=1-\sum_{i<k}x_i .
+\]
+当 $p_k\in I/m'$ 时，其长度介于 $z-\log4/L$ 与 $z+\log(3/4)/L$ 之间。
+若检验函数非零，则对某个固定的 $\delta>0$ 有 $z\ge\delta$。
+在此范围内，将 \eqref{eq:small} 中主特征标的主项在 $I/m'$ 上积分，得
+\[
+ \#\{p_k\in I/m'\}
+   =\frac{|I|}{m' L}\left(\frac1z+O_\delta(1/L)\right).
+\]
+为涵盖区间下端点，在素数和估计中可用 $\delta/2$ 代替 $\delta$。
+远离分界面时，可在 $(x_1,\ldots,x_{k-1},z)$ 处计算检验函数的值，所引起的误差一致趋于零。
+
+对固定的 $\delta\le a_0<b_0\le1$，分部求和给出
+\[
+ \sum_{N^{a_0}<p\le N^{b_0}}\frac1p
+ =\int_{N^{a_0}}^{N^{b_0}}\frac{\dd u}{u\log u}+o(1)
+ =\int_{a_0}^{b_0}\frac{\dd x}{x}+o(1).
+\]
+事实上，端点误差除以相应的 $p$ 后，以及误差项积分后，均为 $O((1+L)\exp(-L^{1/50}/5))$。
+先在长方体上取乘积，可知余下 $k-1$ 个素数按权 $1/m'$ 求和所给出的测度收敛到 $\prod_{i<k}\dd x_i/x_i$。
+对分界面，在极限单形内取宽度为 $\xi$ 的固定邻域。
+用长方体覆盖该邻域，并利用最后一个素数和的一致上界，则除以 $|I|/L$ 后，该邻域贡献的上极限至多为其体积的常数倍。
+因每个分界面在该单形上测度为零，这些体积随 $\xi$ 趋于零而趋于零。
+在补集上，从上下两侧用阶梯函数逼近，均收敛到检验函数除以 $z$ 后的积分。
+这就证明了 \eqref{eq:mass} 的第一式，其中也包含 \eqref{eq:lambda} 中的因子 $1/k!$。
+对绝对值作同样的计算即得第二式。
+
+若各个素因子互不相同，则对全部排列归一化求和恰好给出检验函数的值。
+含有 $p^2$（$p\ge N^\delta$）的乘积和含有素因子 $p\mid N$（$p\ge N^\delta$）的乘积，其总数至多为
+\begin{equation}\label{eq:removed}
+ \sum_{n\ge N^\delta}\frac N{n^2}
+  +\sum_{\substack{p\mid N\\p\ge N^\delta}}\frac Np
+       \ll N^{1-\delta}(1+L)
+\end{equation}
+按顺序计数时的重数以 $k!$ 为界。
+即使对这些点乘以另一坐标上某个除数函数的固定次幂，总贡献也只有 $N^{1-\delta+o(1)}$。
+因此，可在特征标展开前补入这些点，再在展开后去掉它们。
+下文将对紧支集检验函数所对应的各小盒求和，然后使用 \eqref{eq:mass}。
+
+\subsection{紧集上质量的精确耦合}\label{s:draws}
+下面给出 \eqref{eq:mass} 的另一种证明。它在有限整数和中直接引入
+第 \ref{s:isometry} 节的有序长度，形式化证明采用的正是这种耦合。
+每一步按一个有限加权集合的分位数选取素数。对所有 $N$，选取所用的参数都在同一个立方体上。
+
+设已经选出的素数之积为 $d$，其中 $1\le d\le N$，初始值为 $1$。
+令 $X=N/d$，$z_N=\log X/L$。在最后一步之前，每次从素数表
+\[
+ \mathcal P(N,d)=\{p\le X:p\nmid Nd\},\qquad
+ Z(N,d)=\sum_{p\in\mathcal P(N,d)}\frac{\log p}{p}
+\]
+中按概率 $(\log p)/(pZ(N,d))$ 选取 $p$，随后将 $d$ 换为 $dp$。
+最后一步从素数表
+\[
+ \mathcal Q(N,d)=\{q:X/4\le q\le3X/4,\ q\nmid Nd\}
+\]
+中等概率选取。若有一步遇到空表，约定整个读数为零。
+具体说来，若表中各项的权重 $w_p$ 之和为一，则当参数 $u\in(0,1]$ 落在
+$(\sum_{q<p}w_q,\sum_{q\le p}w_q]$ 时取 $p$。
+
+最后一步乘上因子 $2dL\#\mathcal Q(N,d)/N$。
+对于前面的每一步，记从这一步起至最后所选素数的乘积为 $m$，
+乘上因子 $Z(N,d)/\log m$。以 $C$ 表示所有这些因子的乘积。
+令 $\mathcal A_n(N,d)$ 为满足 $(m,Nd)=1$、$dm\in I$，
+恰有 $n+1$ 个素因子的平方自由整数 $m$ 的集合。
+先选 $n$ 次，再作最后一次选取。对任一实值函数 $f$，有有限恒等式
+\begin{equation}\label{eq:sample-exact}
+ \EE[Cf(m)]=\frac{2dL}{N}\sum_{m\in\mathcal A_n(N,d)} f(m).
+\end{equation}
+当 $n=0$ 时，素数表的基数与等概率权恰好相消。假设深度为 $n-1$ 时等式成立，
+固定第一步选出的 $p$，将 $Z(N,d)$ 提到条件期望外，再在 $dp$ 处对函数
+$v\mapsto f(pv)/\log(pv)$ 应用归纳假设。这样 $f(m)$ 的系数为
+\[
+ \sum_{p\mid m}\frac{\log p}{pZ(N,d)}
+       \frac{Z(N,d)}{\log m}\frac{2dpL}{N}
+ =\frac{2dL}{N}\frac{\sum_{p\mid m}\log p}{\log m}
+ =\frac{2dL}{N}.
+\]
+其中每个素因子都能作第一步选取，因为 $(m,Nd)=1$，$m\le3X/4$，
+且由平方自由性知 $(m/p,p)=1$。这里也看得出选取概率的分母中为什么需要 $p$。
+
+现令 $d$ 随 $N$ 变化，设 $z_N\to z>0$。
+对 $\sum_{p\le x}\log p\sim x$ 作分部求和，得
+$\sum_{p\le x}(\log p)/p\sim\log x$。
+略去整除 $Nd$ 的素数所损失的量一致为 $o(L)$。
+在 $\sqrt L$ 以下，即使把所有整数都计入，由 $\log t\le t$ 可知其和也至多为 $\sqrt L$。
+在此以上，略去的项之和至多为 $\log(Nd)/\sqrt L\le2\sqrt L$。
+故对每个固定的 $0<t\le1$ 有
+\[
+ \frac1L\sum_{\substack{p\le X^t\\p\nmid Nd}}\frac{\log p}{p}\longrightarrow zt,
+ \qquad Z(N,d)/L\longrightarrow z .
+\]
+固定 $0<u<1$，在 $u$ 左右各取一个充分靠近它的 $t$，
+便知参数 $u$ 选出的素数长度趋于 $zu$，余下宽度趋于 $z-zu$。
+在末步，表内所有素数的长度与 $z_N$ 相差至多 $\log 4/L$。由素数定理，
+\[
+ \frac{2dL}N\#\mathcal Q(N,d)\longrightarrow \frac1z .
+\]
+这是因为从末表中去掉的素数至多有 $\log(Nd)/\log 2$ 个，
+而对充分大的 $N$ 有 $X\ge N^{z/2}$。若 $z_N\ge\delta>0$，
+由 $\pi(X)\le2X/\log X$ 还知上式左端对充分大的 $N$ 至多为 $4/\delta$。
+
+从 $d=1$ 开始，沿立方体内部每一条固定的选取路径作归纳，
+就得到了有序构造的各个极限长度。每一步余下乘积的长度趋于当时的宽度，
+故除末步外，各乘数都趋于一。末步乘数趋于剩余长度的倒数。
+若 $k>1$，第~\ref{s:isometry} 节的变量代换给出前 $k-1$ 个极限长度的联合密度。
+因此，两个坐标相等的集合以及在单纯形中为零测集的各个分割面，其在立方体中的原像都是零测集。
+避开这些集合后，紧支集检验函数由分片连续性收敛。
+对单因子层，取严格小于一的截点即可。若所有长度均至少为 $\delta$，
+由 $Z(N,d)\le Z(N,1)\le2L$ 及 $\log m\ge\delta L$，
+各个非末步乘数至多为 $2/\delta$。
+于是对限制在该紧集上的有界检验函数，整个立方体上有一个常数控制函数。
+在 \eqref{eq:sample-exact} 中使用控制收敛定理，右端的极限就是有序形状积分。
+选取末素数所用的额外坐标积分为一。最后按排列对称化，得到
+\eqref{eq:lambda} 以及前面的质量极限。
+
+\section{两个 Mellin 核}\label{s:kernel}
+\subsection{模数端的选择}
+对轮廓函数 $f,g$，将 \eqref{eq:wave} 中的两个除数按最小公倍数分组。
+本节用不带下标的 $[d_1,d_2]$ 表示最小公倍数。于是
+\begin{align}
+ X_f X_g(m)&=\sum_{l\mid m} b_l(f,g),\notag\\
+ b_l(f,g)&=\sum_{[d_1,d_2]=l}\mu(d_1)\mu(d_2)
+              \Phi_f(u_{d_1})\Phi_g(u_{d_2}).\label{eq:lcm}
+\end{align}
+只有无平方因子且 $l\le N^{t_f+t_g}$ 的 $l$ 才有贡献。
+每个积分函数的绝对值以相应轮廓函数的 $L^1$ 范数为界。
+所涉及的除数对个数不超过 $l$ 的除数个数的平方，故 $|b_l|\ll_{f,g}\tau_2(l)^2$。
+
+记 $c_q=b_q(h,k)$，取固定的 $\theta<1/2$，使 $t_h+t_k\le\theta$。
+于是 $q\le D_0=N^\theta$。在紧支集问题中，$c_q$ 是 \eqref{eq:boxes} 中算术级数和的系数。
+在两端均为波形乘积的问题中，另一端满足 $t_f+t_g\le1-\epsilon$，其中 $\epsilon>0$ 固定。
+我们先证明，对某个 $\epsilon_1>0$ 有
+\begin{equation}\label{eq:twodiv}
+ H[X_fX_g,X_hX_k]_N=
+ |I|\frac{\varphi(N)}N
+ \sum_{\substack{(lq,N)=1\\(l,q)=1}}\frac{b_l c_q}{lq}
+        +O(N^{1-\epsilon_1})
+\end{equation}
+若只对单独一对 $l,q$ 作初等计数，误差相对于主项未必很小。
+
+展开第一端并写 $m=lu$。由于反射图的两个坐标都是模 $N$ 的单位，故 $(lq,N)=1$。
+条件 $lu\equiv N\bmod q$ 又强制 $(l,q)=1$。
+因此内层和要计数的是满足以下条件的整数 $u$，
+\[
+ u\in I/l,\qquad (u,N)=1,\qquad lu\equiv N\bmod q .
+\]
+取 $0<\delta<\min(\epsilon,1-\theta)/4$。
+对 $l\le N^\delta$，展开 $\one_{(u,N)=1}=\sum_{d\mid(u,N)}\mu(d)$。
+每个 $d$ 均与 $q$ 互素，故余下的单个算术级数有 $|I|/(ldq)+O(1)$ 项。
+求和得 $|I|\varphi(N)/(lqN)+O(\tau_2(N))$。
+这一部分的总误差为 $O(N^{\delta+\theta+o(1)})$。
+
+对更大的 $l$，由于 $u\ge N^\epsilon/4$，$l$ 和 $u$ 都至少为 $N$ 的某个正幂。
+模 $q$ 应用 \eqref{eq:orthchi}。
+主特征标对应的 $u$ 的和为
+\[
+ \frac1{\varphi(q)}
+ \left(\frac{|I|}{l}\frac{\varphi(Nq)}{Nq}+O(\tau_2(Nq))\right).
+\]
+这由上面同样的互素条件展开得到。主项仍为 $|I|\varphi(N)/(lqN)$。
+因 $\sum_{q\le D_0}1/\varphi(q)\ll L^2$，将误差相加得 $O(N^{1-\epsilon+o(1)})$。
+
+对非主特征标，取 $0<\kappa<\epsilon/6$。
+对导子大于 $N^\kappa$ 的部分，以 $b_l\one_{(l,N)=1}$ 和 $\one_{(u,N)=1}$ 为系数应用 \eqref{eq:bilin}。
+与 $q$ 互素的条件已由特征标保证。因 $c_q$ 以 $N^{o(1)}$ 为界，仍能节省 $N$ 的一个正幂。
+对导子不超过 $N^\kappa$ 的部分，利用本原非主特征标在任意区间上的和的绝对值不超过其周期 $r$。
+为同时施加 $(u,N)=1$ 和 \eqref{eq:lift} 中的附加条件，对与 $N(q/r)$ 互素的示性函数作 Möbius 反演。
+所得上界至多为 $r\tau_2(Nq)$。
+对每个 $q$，这样的小导子特征标至多有 $N^{2\kappa}$ 个，故按权 $1/\varphi(q)$ 求和并遍历所有 $l$ 后，
+总贡献为 $O(N^{1-\epsilon+3\kappa+o(1)})$。这就证明了 \eqref{eq:twodiv}。
+特别地，整个过程中从未将较长的变量 $l$ 用作算术级数的模数。
+
+\subsection{先反演，后估计}
+为计算所得主项，需要考察
+\[
+ C_N=\sum_{(q,N)=1}\frac{c_q}{\varphi(q)},\quad
+ C_N^*=\sum_{\substack{(q,N)=1\\ r_*\mid q}}\frac{c_q}{\varphi(q)},\quad
+ D_N=\frac{\varphi(N)}N
+      \sum_{\substack{(lq,N)=1\\(l,q)=1}}\frac{b_l c_q}{lq}.
+\]
+没有例外特征标时，令 $C_N^*=0$。
+下面的计算保留了每个系数内部两个 Möbius 因子的符号。
+\begin{lemma}\label{lem:kernel}
+对固定的阶梯轮廓函数或分段仿射轮廓函数，有
+\begin{equation}\label{eq:kernel}
+ \begin{aligned}
+ C_N&=\frac{\lm(N)}L\big((h,k)+o(1)\big),&
+ C_N^*&=o(\lm(N)/L),\\
+ D_N&=\frac{\lm(N)}{L^2}\big((f,g)(h,k)+o(1)\big).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+将 $\Phi_f$ 在 $0$ 处的值与 $-1$ 处的零值用直线连接，并在 $-1$ 以左取零，
+从而在 $\RR$ 上得到一个连续的紧支集函数。其导数有界变差。置
+\begin{equation}\label{eq:inv}
+ \widehat\Phi_f(z)=\int_\RR\Phi_f(u)\exp(zu)\dd u,\qquad
+ \Phi_f(u)=\frac{1}{2\pi i}\int_{(1)}
+                    \widehat\Phi_f(z)\exp(-zu)\dd z .
+\end{equation}
+这就是对 $\exp(u)\Phi_f(u)$ 作 Fourier 反演。
+分部积分两次，第二次对导数所对应的有限变差测度积分，得到在此直线上
+$|\widehat\Phi_f(z)|\ll_f(1+|\Im z|)^{-2}$。
+
+对 $C_N$，将定义 $c_q$ 的两个积分函数所对应的频率记为 $z,w$。
+对 $D_N$，用 $z,w$ 表示 $b_l$ 对应的频率，用 $z',w'$ 表示 $c_q$ 对应的频率。定义
+\[
+ B_p(z,w)=p^{-(z+w)/L}-p^{-z/L}-p^{-w/L},
+ \qquad Z(z,w)=
+ \frac{\zeta(1+(z+w)/L)}
+      {\zeta(1+z/L)\zeta(1+w/L)} .
+\]
+出现在最小公倍数中的一个素数有三种可能的来源。
+它可以同时出现在两个除数中，也可以只出现在第一个或第二个除数中。
+三种情形的符号依次为 $+,-,-$，对应的三个局部项之和为 $B_p$。
+因此，Mellin 积分的核为
+\begin{align}
+ K_1(z,w)&=\prod_{p\nmid N}\left(1+\frac{B_p(z,w)}{p-1}\right),\notag\\
+ K_2(z,w,z',w')&=\frac{\varphi(N)}N\prod_{p\nmid N}
+     \left(1+\frac{B_p(z,w)+B_p(z',w')}{p}\right).\label{eq:kernels}
+\end{align}
+第二个乘积中没有同时含有两个 $B_p$ 的项，因为 $(l,q)=1$。
+例如，$C_N$ 是 $\widehat\Phi_h(z)\widehat\Phi_k(w)K_1(z,w)$ 关于测度 $\dd z\dd w/(2\pi i)^2$ 的积分，
+其中两个变量的实部均为 $1$。$D_N$ 的相应积分含有四个变换。
+由于积分函数在支集外为零，将原来的除数和延伸至无穷不改变其值。
+在这些竖直线上，每个素数对非常数项绝对值之和的贡献为 $O(p^{-1-1/L})$。
+因此，固定 $N$ 时，可以交换所有求和、乘积与积分的次序。
+若 $r_*$ 无平方因子且与 $N$ 互素，则计算 $C_N^*$ 时只须将 $K_1$ 中 $p\mid r_*$ 处的因子换成 $B_p/(p-1)$。
+否则 $C_N^*=0$。
+
+\subsection{各素数处的剩余因子}
+$Z(z,w)$ 的局部因子为
+\[
+ Z_p(z,w)=\frac{(1-p^{-1-z/L})(1-p^{-1-w/L})}{1-p^{-1-(z+w)/L}}
+       =1+\frac{B_p(z,w)}p+O(p^{-2}).
+\]
+所有隐含常数沿各条竖直线一致。
+将 $K_1$ 除以 $Z(z,w)$，将 $K_2$ 除以 $Z(z,w)Z(z',w')$，
+所得剩余乘积分别记为 $E_1^0,E_2^0$。
+对 $p\nmid N$，二者的局部因子均为 $1+O(p^{-2})$。
+下文所谓零点处的取值，是指将这些局部因子中的小平移量 $z/L,w/L,z'/L,w'/L$ 均置为零。
+此时 $B_p=-1$，$Z_p=1-1/p$。逐个素数计算两乘积的局部因子，结果如下，
+\[
+ \begin{array}{c|cc}
+ & p\nmid N & p\mid N\\ \hline
+ E_1^0 & \dfrac{1-1/(p-1)}{1-1/p} & (1-1/p)^{-1}\\[5pt]
+ E_2^0 & \dfrac{1-2/p}{(1-1/p)^2} & (1-1/p)^{-1}.
+ \end{array}
+\]
+左列均等于 $1-(p-1)^{-2}$。对 $p=2$，只会出现右列的情形。
+对整除 $N$ 的奇素数 $p$，右列与左列之比为 $(p-1)/(p-2)$。
+这恰好给出 \eqref{eq:series}。
+
+下面验证这一计算关于 $N$ 所需的一致性。
+当所有虚部的绝对值均不超过 $\sqrt L$ 时，对 $p\le P_0$ 且 $p\nmid N$ 的有限个素数，每个因子都趋于表中所列的值。
+取充分大的 $P_0$ 后，余下不整除 $N$ 的素数所对应的乘积与其极限乘积的相对误差为 $O(\sum_{p>P_0}p^{-2})$。
+对 $p\mid N$，因 $Z_p$ 中各因子从 $1$ 减去的量的模至多为 $1/p$，可用幂级数定义相应的三个对数。
+从零平移量出发，沿直线段积分这些对数的导数，所得总变化量为
+\[
+ \ll L^{-1/2}\sum_{p\mid N}\frac{\log p}{p}=o(1).
+\]
+事实上，在 $L^2$ 以下可用对所有整数求和的上界 $O((1+\log L)^2)$，
+在其上则用 $L^{-2}\sum_{p\mid N}\log p\le1/L$。
+因此，对 $i=1,2$，在整个区域内均有 $E_i^0/\lm(N)=1+o(1)$。
+
+在完整的积分直线上，被排除的素数所对应的对数的绝对值为 $O(1/p)$。
+取 $x=L^2$，由 Euler 乘积的对数展开及 $\zeta(1+1/\log x)\le1+\log x$ 得
+\[
+ \sum_{p\le x}\frac1p
+ \le \exp(1)\sum_{p\le x}p^{-1-1/\log x}
+ \le \exp(1)\log\zeta(1+1/\log x)\ll 1+\log\log x
+\]
+整除 $N$ 且大于 $x$ 的素数的贡献为 $O(1/L)$。
+故在完整的直线上，$|E_i^0|/\lm(N)$ 以 $(1+\log L)^{O(1)}$ 为界。
+
+对附加条件 $r_*\mid q$，直接估计每个必须出现的因子。
+由于 $|B_p|\le3$ 且 $|Z_p|^{-1}$ 有界，除去 $Z_p$ 后相应因子的模至多为 $C_3/p$，其中 $C_3$ 为绝对常数。
+在不整除 $N$ 的素数处，无额外限制的因子即使略去任意子集，其绝对值之积也一致有界。
+由于所有奇素数处零平移量对应的乘积为正，与零平移量时的取值相比，仍有同样的一致界。
+因此，当 $r_*$ 无平方因子时，前述中心区域及整条直线上的界都多出因子
+\begin{equation}\label{eq:star}
+ \prod_{p\mid r_*}\frac{C_4}{p}\ll_{\epsilon'}r_*^{-1+\epsilon'}
+ \qquad(\epsilon'>0)
+\end{equation}
+最后一个不等式是因为从某个固定的素数起就有 $C_4\le p^{\epsilon'}$，而在此之前只有有限个素数。
+即使某个无额外限制的因子在某一频率处为零，该估计仍然适用。
+
+\subsection{可积控制函数}
+这里详列竖直线上的尾积分估计，因为只要有一对变量损失一个 $L$ 的因子，就无法得到 \eqref{eq:kernel}。
+对 $1<\sigma\le2$ 和 $|u|\ge u_0>0$，需要以下估计
+\begin{equation}\label{eq:zetabounds}
+ |\zeta(\sigma+iu)|\ll_{u_0}\log(3+|u|),\qquad
+ |1/\zeta(\sigma+iu)|\ll_{u_0}\log^{C_5}(3+|u|).
+\end{equation}
+为证明第一式，在 \eqref{eq:periodic} 中取模数为 $1$，$M_0=\lceil(3+|u|)^4\rceil$。
+有限和的模至多为 $1+\log M_0$，极点项及误差项均有界。
+同样的计算给出 $|\zeta'(\sigma+iu)|\ll_{u_0}\log^2(3+|u|)$。
+为估计倒数，令 $J_1=C_6\log(3+|u|)$，$\eta_1=J_1^{-32}$。
+对 $\sigma\ge1+\eta_1$，由 Euler 乘积的倒数得 $|1/\zeta(\sigma+iu)|\le\zeta(\sigma)$。
+在 $1+\eta_1$ 处，对主特征标应用 \eqref{eq:trig}，并利用刚刚在频率 $2u$ 处证明的上界，
+即得 $|\zeta(1+\eta_1+iu)|$ 的下界 $\gg_{u_0}J_1^{-97/4}$。
+向实部为 $1$ 的直线移动至多 $\eta_1$ 的距离，函数值的变化为 $O_{u_0}(J_1^{-30})$。
+取 $C_6$ 充分大即证 \eqref{eq:zetabounds}。
+在 $1$ 的邻域内，则利用简单极点及非零全纯因子 $(s-1)\zeta(s)$。
+
+置 $u=\Im z$，$v_1=\Im w$，$R_0=3+|u|+|v_1|$。
+合并极点附近与远离极点时的估计，可知对两条直线上的点有
+\[
+ \begin{aligned}
+ L |Z(z,w)|&\ll(\log R_0)^{C_7}
+    \frac{\min(L,|z|)\min(L,|w|)}{\min(L,|z+w|)}\\
+ &\ll(\log R_0)^{C_7}\frac{|zw|}{|z+w|}.
+ \end{aligned}
+\]
+例如，$z$ 对应的倒数因子的模至多为 $(\log R_0)^{C_5}\min(1,|z|/L)$ 的常数倍，
+而 $z+w$ 对应的分子以 $O(\log R_0\max(1,L/|z+w|))$ 为界。
+若 $|z+w|>L$，最后一个不等式用到 $\min(|z|,|w|)\le2|zw|/|z+w|$。
+由 \eqref{eq:inv} 中变换的衰减性，两个变换的乘积再乘以 $LZ$ 后，其模以
+\begin{equation}\label{eq:majorant}
+ \frac{C_8(\log R_0)^{C_7}}
+ {(1+|u|)(1+|v_1|)(1+|u+v_1|)}
+\end{equation}
+为界。
+在 $T_1\le\max(|u|,|v_1|)<2T_1$，$T_1\ge2$ 的区域中，先设 $|u|\ge|v_1|$。
+若 $|v_1|\le|u|/2$，则第一个和最后一个分母因子均 $\gg T_1$，余下关于 $v_1$ 的积分为 $O(\log T_1)$。
+若 $|v_1|>|u|/2$，则前两个分母因子均 $\gg T_1$，关于 $u+v_1$ 的积分有同样的界。
+变量 $u$ 的取值范围长度为 $O(T_1)$。另一种次序只需交换两个变量。
+因此，这一环域上的积分为 $O(T_1^{-1}\log^{C_7+1}T_1)$。
+该上界对二进尺度 $T_1$ 可求和，且 $\sqrt L$ 以外的尾积分即使乘以 $1+\log L$ 的任意固定次幂，仍趋于零。
+在四变量情形，使用两个控制函数的乘积，并取两个尾部区域的并集。
+
+\subsection{极限的内积表示}
+对每对固定的变量，由 $1$ 处的极点得到
+\[
+ L Z(z,w)\longrightarrow\frac{zw}{z+w}.
+\]
+前面的估计表明，可以先去掉尾积分，再在中心区域内使用剩余因子的一致估计，
+并用示性函数标明积分区域，在其中应用控制收敛定理。
+由 \eqref{eq:star} 及引理~\ref{lem:small}，例外部分趋于零。
+对一对不受附加条件限制的变量，极限形式为
+\begin{equation}\label{eq:planch}
+ \frac1{(2\pi i)^2}\int_{(1)}\int_{(1)}
+       \widehat\Phi_f(z)\widehat\Phi_g(w)
+              \frac{zw}{z+w}\dd w\dd z=\int_0^\infty f(t)g(t)\dd t.
+\end{equation}
+为验证这一步，先将两个频率都截断到高度 $T_2$。
+代入 $(z+w)^{-1}=\int_0^\infty\exp(-t(z+w))\dd t$。
+在有限高度下，代入后的积分绝对收敛。
+两个截断反演分别等于 $\exp(t)(-\Phi_f'(t))$ 和 $\exp(t)(-\Phi_g'(t))$ 的 Fourier 截断再乘以 $\exp(-t)$。
+这是因为分部积分将 $-\Phi_f'$ 变换为 $z\widehat\Phi_f(z)$。
+由 Plancherel 定理，乘以该因子前，两个截断在 $L^2(\RR)$ 中收敛。
+在 $t\ge0$ 上，乘子以 $1$ 为界。因此两者之积在 $L^1[0,\infty)$ 中收敛到 $fg$。
+左端的收敛性由 \eqref{eq:majorant} 得到。
+这就证明了 \eqref{eq:planch}，结果与负半轴上的延拓无关。
+每对 Mellin 变量恰好给出一个通常的内积。引理~\ref{lem:kernel} 证毕。
+
+\subsection{完成算术转移}
+先合并 \eqref{eq:twodiv} 与 \eqref{eq:kernel}。
+主项为 $|I|D_N$，而 $H=|I|\lm(N)/L^2$。
+由于 $\lm(N)\ge1$，节省了 $N$ 的一个正幂的误差项除以 $H$ 后趋于零。
+由此得到 \eqref{eq:gram}。
+
+下面详证紧支集情形，包括随 $N$ 变化的小盒和不经平滑的边界。
+先考虑一个固定层 $k\ge2$，取稍大的紧邻域，使其中所有长度均 $\ge\delta>0$。
+在环境空间的 $k$ 个坐标上取边长至多为 $L^{-B_0}$ 的长方体网格，共有 $O_k(L^{kB_0})$ 个小盒。
+在每个盒内取检验函数的一个值，再将所得阶梯函数对坐标的所有排列取平均。
+若局部 Hölder 指数为 $\alpha_0>0$，则除去与分界面相交的小盒后，逼近误差为 $O(L^{-\alpha_0 B_0})$。
+在另一端，$|X_hX_k(y)|\ll\tau_2(y)^2$，且由 \eqref{eq:divisor} 有
+$\sum_{y\in I}\tau_2(y)^2\ll NL^3$。
+因此，这些边界小盒以外的归一化误差为 $O(L^{5-\alpha_0 B_0})$。
+
+对位于 $\sum_i a_i x_i=a_0$ 上的分界面，选取 $a_i\ne0$ 的一个指标 $i$。
+固定其余坐标后，与该面相交的小盒之并在第 $i$ 个坐标方向上落在宽度为 $O(L^{-B_0})$ 的带内。
+以 $m'$ 表示其余素数的乘积，则剩余因子落在一个对数长度为 $O(L^{1-B_0})$ 的区间内，且不超过 $N/m'$。
+即使计入该区间内的所有整数，也只有 $O(1+L^{1-B_0}N/m')$ 种可能。
+必有 $m'\le N^{1-\delta}$，而它的有序分解重数至多为 $(k-1)!$。
+求和可知，边界小盒内的元组个数为 $O_k(N^{1-\delta}+NL^{2-B_0})$，其中常数还依赖于各分界面。
+由 Cauchy--Schwarz 不等式和 $\sum_{y\in I}\tau_2(y)^4\ll N L^{15}$，其归一化后的贡献为
+\[
+ \ll L^{2+15/2}\big(N^{-\delta}+L^{2-B_0}\big)^{1/2}.
+\]
+取 $B_0$ 充分大，上式趋于零。
+当 $k=1$ 时，只需在素数上考察实际长度的函数。
+对该处的 Hölder 连续函数，可用同样的一维网格，在每个小盒内使用素数的区间估计。
+因此，单因子层的原子处没有边界问题。
+
+将所得有序逼近记为 $B^{(N)}$，其中包括因子 $1/k!$。
+起初在另一端的展开中限制 $(q,N)=1$，这在两端均与 $N$ 互素时是精确的。
+然后将有序逼近中的所有乘积 $m$ 补入，包括含重复素因子和不与 $N$ 互素的情形，代价见 \eqref{eq:removed}。
+此处由两个除数给出的系数定义可知，在 $N-m$ 处除数系数的绝对值之和为 $O(\tau_2(N-m)^2)$。
+于是
+\[
+ H[\Psi,X_h X_k]_N=
+    \sum_{\substack{q\le D_0\\(q,N)=1}} c_q
+       \sum_{\substack{m\in I\\m\equiv N\bmod q}} B^{(N)}(m)+o(H).
+\]
+在 \eqref{eq:boxes} 中取 $j_0=2$ 及 $A_0>kB_0+4$，并为所有小盒统一选定相应的导子截点。
+所得误差为 $O(L^{kB_0}NL^{-A_0})=o(H)$。
+在取任何极限之前，必须先分别合并主特征标和例外特征标的系数。令
+\[
+ S_0=\sum_{m\in I}B^{(N)}(m),\qquad
+ S_*=\sum_{m\in I}B^{(N)}(m)\chi_*(m).
+\]
+再次应用同一网格与边界估计，这次不带另一端的权，便可对完整的检验函数使用 \eqref{eq:mass}。
+因此
+\[
+ S_0=\frac{|I|}{L}\left(\int\Psi\dd\la_k+o(1)\right),\qquad
+ |S_*|\ll_\Psi N/L .
+\]
+归一化后得到
+\begin{equation}\label{eq:combine}
+ [\Psi,X_h X_k]_N=
+ \frac{S_0}H C_N+\frac{\overline{\chi_*(N)}S_*}H C_N^*+o(1).
+\end{equation}
+由引理~\ref{lem:kernel}，第一项为 $(h,k)\int\Psi\dd\la_k+o(1)$，第二项为 $o(1)$。
+特别地，无须将 $r_*\to\infty$ 的速度与小盒个数的增长速度作比较。
+对有限个因子层求和即证 \eqref{eq:compact}，从而完成命题~\ref{prop:arith} 的证明。
+
+本证明中的各项误差在所有超过同一阈值的偶数 $N$ 上一致趋于零。
+局部因子对 $N$ 的素因子的依赖一直保留到除以 $H$ 时为止。
+所用算术级数的模数均不超过 $N^\theta$，其中 $\theta<1/2$ 固定。
+
+
+\subsection{形式证明中的矩阵元}
+计数所需的收敛性只涉及固定的轮廓函数对。下面说明形式证明怎样求出这些矩阵元。
+在小导子部分，它还给出另一种处理。在 $r\le L^D$ 范围内，
+使用 \code{CharacterLogRange} 中证明的本原特征标估计 \code{siegelWalfisz}。
+对任意固定的 $A,D$，带对数权的非主特征标前缀和为 $O_{A,D}(N/L^A)$。
+扣除高次素数幂，将前缀和对 $1/\log x$ 的导数作分部求和，
+再按因子长度的固定下界换算 $L$，便得到素数和的估计。
+于是 \eqref{eq:combine} 中的例外系数均可取零。
+计算无权素数测度时，形式证明对 zeta 函数的对数导数使用 Wiener--Ikehara 定理，
+再作分部求和。由此得到抽样律所需的两个极限
+$\pi(X)\sim X/\log X$ 与 $\sum_{p\le X}(\log p)/p\sim\log X$。
+
+特征标双线性型中的乘积约束也可以离散地分离。
+固定一侧的指标，另一侧的容许指标组成一个区间。将有序指标集逐次二分，直到只剩单点。
+每个区间都能写成其中极大二分子区间的不交并。每个深度至多用两个子区间，分别来自两端。
+同一深度的节点两两不交，故节点上的系数范数平方之和不超过全体系数的范数平方。
+另一侧的每个指标在同一深度至多出现两次。
+在每个深度分别应用两侧的特征标采样界，以柯西不等式求和，损失一个对数因子。
+对素数的卷积恒等式，形式证明取短因子截点 $\lfloor (L^D)^{80}\rfloor$。
+第一段中任意固定次幂的对数节省可以吸收上述对数长度。
+长因子仍用同一个双线性采样不等式估计。
+
+在 Mellin 步骤中，基本变换是在 $\Re z=1$ 上的 $e^{az}/z^2$，
+其反演为 $(a-x)_+$。对 $a$ 积分即得二次原函数。
+固定 $N$ 后，在有限素数集上作乘积，反演后所有支集内的约数项最终稳定。
+反演前的绝对收敛性来自局部可求和上界 $6p^{-1-1/L}$。
+再用斜坡函数的反演公式逐对计算极限积分。
+这样，形式证明分别建立了算术级数估计与核估计，并在
+\eqref{eq:compact} 和 \eqref{eq:gram} 处将两者合并。
+
+\section{三个标记坐标与剩余谱}\label{s:marks}
+\subsection{分离各因子层}
+现在计算 \eqref{eq:BM} 中的两项代价。算术部分到此结束。
+除非另行标明总长，本节积分均在总长为 $1$ 的形状空间上进行。
+由积分得到的常数若带上标 $0$，表示取端点参数 $\varepsilon=0$。
+从这里到第~\ref{s:certificate} 节，连续计算都取 $b=2/5$，$e=7/20$。
+第~\ref{s:return} 节将在把这些界用于算术论证前恢复 \eqref{eq:par} 中的参数。
+
+记 $M_i=\int V^2\dd\la_i$。由等距公式，
+\begin{equation}\label{eq:M123}
+ \mM^0=K-M_1-M_2-M_3,\qquad M_1=d_0^2/c .
+\end{equation}
+在双因子层上，取 $x$ 为较小的因子长度。
+两种排列抵消了测度中的 $1/2!$，余下 $0<x<1/2$ 上的测度 $\dd x/(x(1-x))$。
+另一个长度大于 $e$，故
+\begin{equation}\label{eq:Vtwo}
+ \sqrt c\,V=\alpha\min(x,e)-\tfrac\beta2\min(x,e)^2-j\min(x,c).
+\end{equation}
+在三因子层上，设 $x\le y\le z$，$x+y+z=1$。
+两个和 $x+z$ 与 $y+z$ 均大于 $1/2$。当 $0<t<1/2$ 时有
+\begin{equation}\label{eq:Xthree}
+ X_t=t-(t-x)_+-(t-y)_+-(t-z)_++(t-x-y)_+ .
+\end{equation}
+特别地，$0\le X_t\le x$。当 $t\le x$ 时这一点显然成立。
+当 $x<t\le y$ 时，函数值为 $x$。
+超过 $y$ 后，函数值为 $x+y-t$，直至在 $z$ 或 $x+y$ 处再次改变表达式。
+若先到 $x+y$，则此后函数值为零，因为这时 $z\ge1/2$。
+若先到 $z$，则函数值变为 $1-2t$，并递减至零，此时 $x+y\ge1/2$。
+将同一公式中的每个线性正部函数换成它的平方，便得到 $Y_t$。
+在这个有序区域上使用测度 $\dd x\dd y/(xyz)$，或在整个三角形上使用 $\dd x\dd y/(6xyz)$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=14cm,y=10.8cm,>=stealth,font=\normalsize]
+ \fill[Ink!5] (0,0)--(0,.4)--(.2,.2)--cycle;
+ \fill[Wave!16] (0,.4)--(0,.5)--(.2,.4)--cycle;
+ \fill[Ink!12] (0,.4)--(.2,.4)--(.3,.3)--(.2,.2)--cycle;
+ \fill[Opp!20] (.2,.4)--(.333333,.333333)--(.3,.3)--cycle;
+ \draw[rail,->] (0,0)--(.395,0) node[right] {$x$};
+ \draw[rail,->] (0,0)--(0,.55) node[above] {$y$};
+ \draw[Ink,line width=.85pt] (0,0)--(.333333,.333333)--(0,.5);
+ \draw[trace] (0,.4)--(.2,.2);
+ \draw[Ink!74] (0,.4)--(.2,.4)--(.3,.3);
+ \draw[guide] (.1,0)--(.1,.45);
+ \draw[guide] (.2,0)--(.2,.2);
+ \node[left] at (0,.5) {$\tfrac12$};
+ \node[left] at (0,.4) {$b$};
+ \node[below] at (.1,0) {$a$};
+ \node[below] at (.2,0) {$b/2$};
+ \node[below left] at (0,0) {$0$};
+ \node[Ink] at (.073,.214) {$0$};
+ \node[Wave] at (.036,.444) {$x$};
+ \node[Ink] at (.183,.338) {$x+y-b$};
+ \draw[Opp,thin] (.277,.344)--(.324,.45) node[above] {$1-2b$};
+ \node[below right,Ink] at (.297,.295) {$x=y$};
+ \node[above,Ink] at (.151,.463) {$y=z$};
+ \draw[Wave,thin] (.20,.20)--(.259,.128) node[right] {$x+y=b$};
+ \begin{scope}[shift={(.50,.008)}]
+  \node[anchor=west,Ink] at (0,.469) {$x\le y\le z,\quad x+y+z=1$};
+  \draw[rail] (0,.424)--(.39,.424);
+  \node[anchor=west] at (0,.369) {$X_b=0\quad (x+y\le b)$};
+  \node[anchor=west] at (0,.294) {$X_a=\min(a,x)\quad(x+y>b)$};
+  \node[anchor=west] at (0,.215) {$AB=X_a X_b/a$};
+  \draw[rail] (0,.156)--(.39,.156);
+  \node[anchor=west] at (0,.072) {$\displaystyle\dd\la_3=\frac{\dd x\dd y}{xy(1-x-y)}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{端点参数 $b=2/5$ 下的有序三因子单纯形。各区域标出 $X_b$ 的四个仿射表达式。虚线 $x=a$ 将正值区按 $X_a$ 的两种取值继续划分。}\label{fig:shape}
+\end{figure}
+
+\begin{lemma}[四因子层]\label{lem:fourth}
+设 $3a<b<1/2$，$a=1/10$，$b>1/3$。在总长为 $1$ 的四因子层上，恒有 $X_aX_b\le0$。
+\end{lemma}
+\begin{proof}
+按 $x\le y\le z\le w$ 排列四个坐标。
+若 $z<a$，则 $x+y+z<3a<b$ 且 $w>b$。
+在三个较小坐标的全部子集和上，截点为 $b$ 的积分函数是仿射的。
+其三阶差分为零，故 $X_b=0$。
+若 $z\ge a$，则至多两个坐标对截点为 $a$ 的线性正部函数有贡献，由双因子公式得 $X_a\ge0$。
+
+下面只需证明 $X_b\le0$。先设 $w\ge b$，置 $s=x+y+z=1-w\le1-b<2b$。
+第四个坐标不影响计算。若 $b\ge s$，则上述仿射函数的计算仍给出零。
+若 $s/2<b<s$，对前三个坐标的子集取补集，得到 $X_b=-X_{s-b}$。
+事实上，截点为 $b$ 的线性正部函数变成截点为 $s-b$、方向相反的线性正部函数，并多出一个负号，
+而两个方向的线性正部函数之差是仿射函数。
+将前面的三因子计算缩放到总长 $s$，便得 $X_{s-b}\ge0$。
+
+若 $w<b$，则所有单元子集均有贡献，所有三元子集均无贡献。因此
+\[
+ X_b=1-3b+\sum_{i<j}(b-x_i-x_j)_+ .
+\]
+把和小于 $b$ 的坐标对称为有效对。由于 $2b<1$，任意两个有效对必有公共坐标。
+由坐标次序可知，若存在有效对，则 $xy$ 是有效对。若至少有两个有效对，则 $xy,xz$ 都是有效对。
+第三条边只能补成星形或三角形。表中用 $xy$ 等记号表示坐标对 $x,y$。
+\begin{center}
+\begin{tabular}{lll}
+\hline
+有效对 & $X_b$ & 所用条件\\ \hline
+无 & $1-3b$ & $b>1/3$\\
+$xy$ & $z+w-2b$ & $z,w<b$\\
+$xy,xz$ & $w-x-b$ & $w<b$\\
+$xy,xz,xw$ & $-2x$ & $x>0$\\
+$xy,xz,yz$ & $2w-1$ & $w<b<1/2$\\ \hline
+\end{tabular}
+\end{center}
+表中 $X_b$ 的各个取值均非正。和恰为 $b$ 的坐标对没有贡献，故证明也涵盖所有等号情形。
+\end{proof}
+
+因此，只有三因子层和五因子及以上各层可能对 $\bB^0$ 有贡献。记
+\[
+ \bB^0=\bB_3^0+\bB_{\ge5}^0,\qquad
+ \bB_3^0=\int A^2p(r)\dd\la_3 .
+\]
+
+\subsection{依次标记三个坐标}
+依次选取三个不同的坐标，每次选取某个坐标的概率等于其长度占剩余总长的比例。
+以 $x,y,z>0$ 表示依次标记的三个坐标的长度，其中 $x+y+z<1$。置
+\[
+ s=1-x-y-z,\qquad
+ \dd\pi=\frac{\dd x\dd y\dd z}{(1-x)(1-x-y)} .
+\]
+对指定各层上的任意可积对称函数 $J$，三次应用 \eqref{eq:mark} 得
+\begin{equation}\label{eq:three}
+ \int_{k\ge5} J\dd\la
+  =\int\left(\int_{k'\ge2}J(x,y,z,\mathbf u)
+                      \dd\la^{(s)}(\mathbf u)\right)\dd\pi .
+\end{equation}
+也可固定 $k$ 直接验证。按指定次序选中三个给定标号的概率为 $x\,y/(1-x)\cdot z/(1-x-y)$。
+因子 $xyz$ 约去了相应的三个分母。共有 $k(k-1)(k-2)$ 种选择，因而阶乘因子变为 $1/(k-3)!$。
+剩余因子个数为 $k'=k-3$。分别对正部、负部求和，便得按此归一化的 \eqref{eq:three}。
+
+对 $t=a,b$ 和 $J\subset\{1,2,3\}$，以 $l_J$ 表示指标属于 $J$ 的标记坐标的长度之和。
+定义阶梯轮廓函数及其积分
+\[
+ u_{t,J}=\min(s,(t-l_J)_+),\qquad
+ L_t(r)=\sum_J(-1)^{|J|}\one_{0\le r<u_{t,J}},\qquad
+ m_t=\sum_J(-1)^{|J|}u_{t,J}.
+\]
+连续应用 \eqref{eq:restriction} 得 $X_t(x,y,z,\mathbf u)=\mathcal T_s L_t(\mathbf u)$。
+每标记一次，轮廓函数就作一次平移差分，积分函数中的一个常数项也随之消去。
+
+对 $t,w\in\{a,b\}$，令
+\begin{align}
+ \ell_{tw}&=(L_t,L_w)_s
+   =\sum_{J,K}(-1)^{|J|+|K|}\min(u_{t,J},u_{w,K}),\notag\\
+ R_{tw}&=(L_t,R_sL_w)_s
+   =\sum_{J,K}(-1)^{|J|+|K|}(u_{t,J}+u_{w,K}-s)_+ .\label{eq:finiteGram}
+\end{align}
+第二式中，两个相交的区间分别以零为起点、以 $s$ 为终点。
+计入全部剩余因子层时，等距公式给出 $\ell_{tw}$。
+单因子层的权为 $1/s$，对应的两个取值为 $m_t,m_w$。扣除这一层后，得到二阶矩矩阵
+\begin{equation}\label{eq:covariance}
+ Q_{tw}=\frac1a(\ell_{tw}-m_tm_w/s),\qquad
+ Q=\int_{k'\ge2}
+   \begin{pmatrix} A^2&AB\\AB&B^2 \end{pmatrix}(x,y,z,\mathbf u)
+                       \dd\la^{(s)}(\mathbf u).
+\end{equation}
+每个矩阵元中分母上的 $a$ 来自两个波形共同的归一化。
+
+在估计代价之前，还可以进一步作投影。
+由 \eqref{eq:parity}，按 $k'\ge2$ 的奇偶性分开的两个 Gram 矩阵为
+\begin{equation}\label{eq:split}
+ Q^{\rm ev}_{tw}=\frac{\ell_{tw}-R_{tw}}{2a},\qquad
+ Q^{\rm od}_{tw}=\frac{\ell_{tw}+R_{tw}}{2a}-\frac{m_t m_w}{as}.
+\end{equation}
+只有奇数层的矩阵扣除了一个秩一项。两个矩阵均为半正定矩阵，其和为 $Q$。
+现在，每个矩阵元都是三个标记长度的初等表达式的有限和。
+特别地，\eqref{eq:finiteGram} 中的反射矩阵记录了在总和 $Q$ 中已经消去的信息。
+
+\subsection{有理参数的支撑直线族}
+固定 \eqref{eq:d0} 中的 $s_0\ge1$。
+为计算一行的代价，令 $t=\sqrt{s_0^2+r/\gamma}-s_0$。
+式 \eqref{eq:calibration}--\eqref{eq:price} 变为
+\[
+ r=\gamma t(t+2s_0),\qquad h=2\gamma t,\qquad
+ p(r)=\gamma t(t+2).
+\]
+对每个 $\zeta_0>0$，定义
+\begin{equation}\label{eq:tangent}
+ H_{\zeta_0}=\frac{(\zeta_0+1)^2}
+  {4\gamma\zeta_0(\zeta_0+2)(s_0+\zeta_0)^2},\qquad
+ u_{\zeta_0}=\gamma\zeta_0
+       \frac{\zeta_0^2+3\zeta_0+2s_0}{\zeta_0+1}.
+\end{equation}
+这些参数给出 $\sqrt{p(r)}$ 在 $t=\zeta_0$ 所对应的点处的切线的平方。
+我们将使用全局不等式
+\begin{equation}\label{eq:tangentbound}
+ p(r)\le H_{\zeta_0}(r+u_{\zeta_0})^2\quad(r\ge0).
+\end{equation}
+下面给出包含 $r=0$ 在内的代数验证。暂记 $d=\zeta_0$。
+代入 $r$ 并清去正分母后，两端之差化为
+\begin{align*}
+ &\big((d+1)t(t+2s_0)+d(d^2+3d+2s_0)\big)^2
+   -4d(d+2)(s_0+d)^2t(t+2)\\
+ &\quad=(t-d)^2
+   \big((d+1)^2t^2+(4s_0+2d)(d+1)^2t+(d^2+3d+2s_0)^2\big)\ge0 .
+\end{align*}
+展开两端即可验证恒等式。二重根解释了切点的选取。
+特别地，取有理数 $d$ 就能得到有理系数，无须计算平方根。
+
+当 $AB>0$ 时，可将 \eqref{eq:tangentbound} 乘以 $A^2$ 并取 $r=B/A$。
+当 $AB\le0$ 时，代价为零。因此，记 $u=u_{\zeta_0}$，有
+\begin{equation}\label{eq:scalar}
+ A^2p(r)\le H_{\zeta_0}(uA+B)^2 .
+\end{equation}
+在 $A=0$ 时，此式也成立。
+固定三个标记坐标的长度，在两个剩余子空间上分别应用 \eqref{eq:scalar}。
+由 \eqref{eq:three} 和 \eqref{eq:split} 得
+\begin{equation}\label{eq:high}
+ \bB_{\ge5}^0\le\int
+ \sum_{\star\in\{{\rm ev},{\rm od}\}} H_{\zeta_\star}
+ \big(u_{\zeta_\star}^2 Q^\star_{aa}
+ +2u_{\zeta_\star} Q^\star_{ab}+Q^\star_{bb}\big)\dd\pi .
+\end{equation}
+在三个标记变量所划分的每个单元上，都可以分别选取两个 $\zeta_\star$。
+按奇偶性分解的作用就在于投影后可以独立选取支撑直线。
+若共用同一条直线，$R_{tw}$ 就会相消，只剩下 \eqref{eq:covariance}。
+
+\section{用有理数运算计算两个单形上的积分}\label{s:certificate}
+\subsection{三个界}
+以下命题只涉及端点参数下的轮廓函数。各项积分都与偶数 $N$ 无关，计算中不含渐近误差。
+
+\begin{proposition}\label{prop:cert}
+当 $a=1/10$，$b=2/5$，$c=3/20$，$e=7/20$ 时，有
+\begin{equation}\label{eq:cert}
+ \bB_3^0<0.08448049,\qquad \bB_{\ge5}^0<0.04311362,\qquad
+ \mM^0<0.06925284 .
+\end{equation}
+\end{proposition}
+
+下面给出只用有限次有理数运算的证明。第三层用二维三角形计算，所有更高层合在一起用三维四面体计算。
+在单元上估计这三个量时，所需的不等式方向有所不同。对行上的代价取上界。
+为估计扣除前三层后剩余的能量，对所扣除的能量取\emph{下界}。
+我们列出含边界单元在内的精确求和式，全部计算均可用整数运算复现。
+配套程序为 \code{verify\_cross\_moments.py}。
+
+置 $R_0=10^{12}$。记
+$\lceil u\rceil_{R_0}=\lceil R_0u\rceil/R_0$，
+$\lfloor u\rfloor_{R_0}=\lfloor R_0u\rfloor/R_0$。
+比较时，有限小数均视为有理数。对半正定矩阵 $\left(\begin{smallmatrix}A_0&B_0\\B_0&C_0\end{smallmatrix}\right)$，
+将参数 $d>0$ 对应的代价定义为
+\begin{equation}\label{eq:cap}
+ H_d\big(u_d^2 A_0+2u_d B_0+C_0\big)
+\end{equation}
+其中 $u_d,H_d$ 由 \eqref{eq:tangent} 给出。这里 $u_d$ 表示切线参数，下标 $d$ 与约数无关。
+若一个单元上的矩阵有一个对角元为零，则对于定义该矩阵的测度，相应振幅几乎处处为零，该单元上混合项的正部也就没有贡献。
+下文还会用到由凹性估计得到的矩阵，届时将另行验证这一点。
+
+为明确切线的选取方法，从整数 $l=0$，$h=64\cdot8192$ 开始。
+只要 $h-l>1$，就取 $n=\lfloor(h+l)/2\rfloor$，$d=n/8192$，
+$r_d=\gamma d(d+2s_0)$，并按 \eqref{eq:tangent} 计算 $u_d$。若
+\[
+ C_0+(u_d-r_d)B_0-u_d r_d A_0>0
+\]
+则用 $n$ 替换 $l$，否则用 $n$ 替换 $h$。最后在 \eqref{eq:cap} 中取 $d=h/8192$。
+这一符号判据用来选取一条候选切线。矩阵元同乘一个正常数不影响判据。
+所得参数只需满足 $d>0$，因为 \eqref{eq:tangentbound} 对每个这样的参数都成立。
+程序中的 \code{choose\_z} 在清去分母后作比较。
+\code{tangent} 检查 $A_0,C_0\ge0$ 和 $A_0C_0\ge B_0^2$，并把最终代价向上舍入到步长为 $1/R_0$ 的网格上。
+
+\subsection{重心坐标的矩与三角形单元}
+以 $\EE_T$ 表示 $m$ 维单形 $T$ 上的均匀平均，以 $l_1,\ldots,l_{m+1}$ 表示其重心坐标。
+对非负整数 $n_i$，有
+\begin{equation}\label{eq:bary}
+ \EE_T\prod_{i=1}^{m+1} l_i^{n_i}
+     =\frac{m!\prod_i n_i!}{(m+\sum_i n_i)!}.
+\end{equation}
+用仿射变换将 $T$ 化为标准单形，取平均时雅可比因子相消。
+固定 $l_1=u$，余下坐标所在的单形维数为 $m-1$，缩放比例为 $1-u$。
+将 $u^{n_1}(1-u)^{m-1+\sum_{i>1}n_i}$ 从零到一积分，分部积分得
+$n_1!(m-1+\sum_{i>1}n_i)!/(m+\sum_i n_i)!$。
+依次积分，再除以体积 $1/m!$，即得 \eqref{eq:bary}。
+
+对第三层，将整个三角形 $x+y+z=1$ 划分为下列小三角形，
+\begin{equation}\label{eq:triangle}
+ (x,y,z)=D^{-1}((i_1,i_2,i_3)+\sigma(l_1,l_2,l_3)),\quad
+ \sigma=\pm1,\quad \sum i_\nu=D-\sigma,\quad i_\nu\ge(1-\sigma)/2 .
+\end{equation}
+正向单元取放大后三个坐标的整数部分作为指标。
+在网格线以外，三个小数部分之和为一或二。若和为二，则将三个坐标分别向上取整，取反向单元。
+由此可见，各单元的内部互不相交，且除边界外覆盖整个三角形。
+每个单元按 $\dd x\dd y$ 计算的面积为 $1/(2D^2)$，因而共有 $D^2$ 个三角形。
+对对称函数求和时，只保留 $i_1\le i_2\le i_3$ 的单元。按三个指标全相等、恰有两个相等、两两不等，重数 $\kappa_T$ 分别取 $1,3,6$。
+若 $C_T$ 是\emph{已包含}分母 $xyz$ 的被积函数在单元上平均值的一个界，计入 \eqref{eq:lambda} 中的测度因子 $1/6$ 后，求和式为
+\begin{equation}\label{eq:trsum}
+ \frac{1}{12D^2}\sum_T\kappa_T C_T .
+\end{equation}
+所得界的不等式方向与各单元的界相同。
+
+在这个单形上，任意两个坐标之和都等于一减去余下的坐标。
+端点 $t$ 所对应的分界线为 $x_i=t$ 和 $x_i=1-t$。
+若 $Dt$ 为整数，它们就是网格线。因此在每个单元上，线性正部函数给出的波形是仿射函数，二次正部函数给出的波形是次数至多为二的多项式。
+
+\subsection{第三层的上和}
+取 $D=720$。在不接触边界的单元上，权函数 $w(x,y,z)=1/(xyz)$ 的对数为凸函数之和，故 $w$ 也是凸函数。
+在三个顶点 $v_i$ 处置 $w_i=\lceil w(v_i)\rceil_{R_0}$。于是 $w\le\widetilde w=\sum_i w_i l_i$。
+对顶点值为 $g_i,h_i$ 的两个仿射函数 $g,h$，记 $G_0=\sum_i g_i$，$H_0=\sum_i h_i$。
+将 $g,h$ 写成 $l_i$ 的线性组合，由 \eqref{eq:bary} 得
+\begin{equation}\label{eq:lgh}
+ \EE_T(l_i g h)=
+ \frac{(G_0+g_i)(H_0+h_i)+\sum_j g_jh_j+g_i h_i}{60}.
+\end{equation}
+事实上，按三个指标两两不等、恰有两个相等、全相等，$60\EE_T(l_i l_j l_k)$ 的值分别为 $1,2,6$。
+展开 \eqref{eq:lgh} 的分子，恰好得到这些系数。
+
+计算矩阵
+\[
+ D_T=\EE_T\left(\widetilde w
+       \begin{pmatrix} A^2&AB\\AB&B^2\end{pmatrix}\right)
+\]
+时使用 \eqref{eq:lgh}，再将 \eqref{eq:cap} 用于 $D_T$ 并向上舍入。
+对每条固定的直线，先应用 \eqref{eq:scalar}，再对所得非负平方项使用 $w\le\widetilde w$。
+因此，即使根据插值所得的矩阵本身选取直线，用该矩阵求界仍然有效。
+为采用整数运算，置
+\[
+ X_i=D X_a(v_i),\qquad Y_i=D X_b(v_i),\qquad h_i=R_0 w_i .
+\]
+由于分界线与网格对齐，且 $w_i$ 已作上述舍入，这些量均为整数。
+例如 $R_0(D_T)_{ab}$ 等于
+\[
+ \frac{10}{60D^2}\sum_i h_i
+ \big((\textstyle\sum X_j+X_i)(\textstyle\sum Y_j+Y_i)
+                   +\textstyle\sum X_jY_j+X_iY_i\big),
+\]
+其中 $10=1/a$。计算两个对角元时，在同一表达式中将两个数列取成同一个数列即可。
+
+对接触坐标面的单元直接估计。置 $j_\nu=i_\nu+\min(\sigma,0)$，于是 $j_1=0$，$j_3>0$。
+在该单元上，第一个坐标 $x$ 至多为 $1/D$，其余两坐标满足 $y\ge j_2/D$，$z\ge j_3/D$。
+由 \eqref{eq:rowbounds} 和 \eqref{eq:Xthree} 得
+\[
+ \frac{A^2p(r)}{xyz}\le\frac{10\min(x,y,z)^2}{xyz}
+     \le\frac{10D}{\max(1,j_2)j_3}.
+\]
+当 $j_2\ge1$ 时用 $x^2/(xyz)\le D/(j_2j_3)$，当 $j_2=0$ 时用 $\min(x,y)^2\le xy$。
+此界在单元内部成立，已足以估计积分。把最后一个表达式向上舍入。
+合并两类单元，按 \eqref{eq:trsum} 求和，即得第三层行代价的上界。
+
+\subsection{列端前三层的下和}
+式 \eqref{eq:M123} 中第一层的贡献 $M_1$ 是精确值。
+对另外两层，记密度的分母为 $q$。对 $q>0$ 和函数 $f$，有
+\begin{equation}\label{eq:lowercell}
+ \EE_T(f^2/q)\ge\frac{(\EE_T f)^2}{\EE_T q}.
+\end{equation}
+这是对 $f/\sqrt q$ 和 $\sqrt q$ 应用 Cauchy--Schwarz 不等式的结果。
+边界上 $q$ 的零点集测度为零，由等距公式知左端各积分有限。这里取 $D=500$。
+
+对 $M_2$，取 \eqref{eq:Vtwo} 中的 $f=\sqrt c\,V$ 及 $q=x(1-x)$。
+在每个区间 $[u,v]=[i/D,(i+1)/D]$，$0\le i<D/2$ 上，$f$ 是次数至多为二的多项式，故
+\[
+ \EE f=\frac{f(u)+4f((u+v)/2)+f(v)}6,\qquad
+ \EE q=\frac{u+v}2-\frac{u^2+uv+v^2}{3}.
+\]
+分别计算 $1,x,x^2$ 的平均值即可得到这些公式。
+将各区间的有理数 $(\EE f)^2/(c D\EE q)$ 精确相加。
+
+对 $M_3$，在整个三角形上取 $q=xyz$。由 \eqref{eq:bary} 得
+\begin{equation}\label{eq:xyz}
+ 60D^3\EE_T q
+    =60i_1i_2i_3+20\sigma\sum_{j<k}i_j i_k+5\sum_j i_j+\sigma .
+\end{equation}
+对 $t=n/D$，整数 $3D\EE_T X_t$ 为
+\[
+ 3n-\sum_\nu\big((3(n-i_\nu)-\sigma)_+-
+                 (3(n-D+i_\nu)+\sigma)_+\big).
+\]
+其中指标 $\nu$ 从一取到三。这是将各段仿射函数在重心处的取值乘以 $3D$ 得到的。
+对二次正部函数，置
+\[
+ S(p,h)=
+ \begin{cases}6p^2-4ph+1,&3p>h,\\0,&3p\le h.\end{cases}
+\]
+在整个单元内，正部函数始终取同一分支。由 $\EE l_i=1/3$ 和 $\EE l_i^2=1/6$ 得
+\[
+ 6D^2\EE_T Y_t=6n^2-\sum_\nu
+       \big(S(n-i_\nu,\sigma)-S(n-D+i_\nu,-\sigma)\big).
+\]
+将上述平均值按 \eqref{eq:Vramps} 作线性组合，得到有理数 $\EE_T(\sqrt c\,V)$。
+把 $(\EE_T(\sqrt c\,V))^2/(c\EE_T q)$ 向下舍入到步长为 $1/R_0$ 的网格上，再用 \eqref{eq:trsum} 求和。
+记由此得到的两个下界为 $\underline M_2,\underline M_3$。
+列端代价的上界即为 $K-M_1-\underline M_2-\underline M_3$。
+
+\subsection{两个投影共用的剖分}
+只要选取直线的方法关于三个标记坐标对称，\eqref{eq:high} 中除去因子 $\dd\pi$ 的被积函数就关于这三个坐标对称。
+取有序四面体及权函数
+\[
+ \mathcal P=\{0\le x_1\le x_2\le x_3,\ x_1+x_2+x_3\le1\},
+ \qquad W=\sum_{i\ne j}\frac{1}{(1-x_i)(1-x_i-x_j)} .
+\]
+每一项都是一种排列所对应的密度，其中未列出的标记坐标排在最后。
+因此，在 $\mathcal P$ 上应按 $W\dd x_1\dd x_2\dd x_3$ 积分，无须再乘以六。
+$W$ 的每个加项在取有限值处均为正且对数凸，因而 $W$ 为凸函数。
+
+我们需要一种剖分，使 $s,m_t,\ell_{tw},R_{tw}$ 在每个单元上都是仿射函数。
+为此将每个坐标乘以 $20$，记 $X_i=20x_i$。此时阈值 $20a=2$ 和 $20b=8$ 都是整数。
+分界面 $t-l_J=0$ 和 $t-l_J=s$、两个截取长度的次序发生变化之处、反射重叠项在 $u_{t,J}+u_{w,K}=s$ 处的分界面，
+均落在如下形式的平面上，
+\begin{equation}\label{eq:planes}
+ \epsilon_1 X_1+\epsilon_2 X_2+\epsilon_3 X_3=n,\qquad
+ \epsilon_i\in\{-1,0,1\},\quad n\in\mathbb Z .
+\end{equation}
+事实上，两个子集的示性函数之差具有这样的系数。
+对反射重叠项，若两个长度均严格介于零与 $s$ 之间，系数为 $1-\one_{i\in J}-\one_{i\in K}$。
+若其中一个长度已为零或 $s$，则只需考虑另一长度的分界面。
+定义 $\mathcal P$ 的各面也具有 \eqref{eq:planes} 的形式。
+
+以各坐标的最近整数构成的点为中心，取单位立方体。
+对三个坐标相对中心的偏移量作符号变换和排列，可将讨论限制在 $0\le u\le v\le w\le1/2$。
+只含一两个偏移量的方程不会横穿这个区域的内部，因为在内部它们的绝对值之和小于一，而两个偏移量相等的情形已是边界。
+三个偏移量的带符号和为零，只有 $w=u+v$ 这一种可能。
+要使其绝对值在内部达到一，则三个符号必须相同。故内部的两个分界面为
+\[
+ w=u+v,\qquad u+v+w=1 .
+\]
+以 $1/12$ 为单位，置
+\[
+ \begin{array}{lll}
+ O=(0,0,0), & A'=(0,0,6), & B'=(0,6,6),\\
+ C'=(6,6,6), & P'=(3,3,6), & Q'=(4,4,4).
+ \end{array}
+\]
+两个截平面都包含线段 $B'P'$。在 $B'$ 的对面上，第一个平面截出从 $O$ 到 $P'$ 的线段，第二个平面截出从 $P'$ 到 $Q'$ 的线段。
+这里 $P'$ 是 $A'C'$ 的中点，且 $OQ'=2OC'/3$。
+将所得三个三角形与 $B'$ 相连，恰好得到图~\ref{fig:mesh} 中的三个四面体。
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{.45\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.02,line cap=round,line join=round]
+ \coordinate (O) at (0,0);
+ \coordinate (A) at (0,3);
+ \coordinate (C) at (4.24264,3);
+ \coordinate (P) at (2.12132,3);
+ \coordinate (Q) at (2.82843,2);
+ \fill[black!5] (O)--(A)--(P)--cycle;
+ \fill[black!17] (O)--(P)--(Q)--cycle;
+ \fill[black!30] (C)--(P)--(Q)--cycle;
+ \draw[semithick] (O)--(A)--(C)--cycle;
+ \draw[semithick] (O)--(P)--(Q);
+ \foreach \x in {O,A,C,P,Q} {\fill (\x) circle (1.1pt);}
+ \node[below left] at (O) {$O$};
+ \node[above left] at (A) {$A'$};
+ \node[above right] at (C) {$C'$};
+ \node[above] at (P) {$P'$};
+ \node[below right] at (Q) {$Q'$};
+ \node at (.65,2.1) {$1$};
+ \node at (1.64,1.65) {$2$};
+ \node at (3.06,2.67) {$3$};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[c]{.49\linewidth}
+\centering
+\begin{tabular}{ccc}
+\hline
+ & $T$ & $|\det T|$\\ \hline
+$1$ & $OA'B'P'$ & $108$\\
+$2$ & $OQ'B'P'$ & $72$\\
+$3$ & $C'Q'B'P'$ & $36$\\ \hline
+\end{tabular}
+\end{minipage}
+\caption{与顶点 $B'$ 相对的面上的两条截线。行列式由整数坐标下从同一顶点出发的三条棱向量构成。
+三个行列式的绝对值之和为 $216$，等于 $OA'B'C'$ 对应的行列式的绝对值。}\label{fig:mesh}
+\end{figure}
+
+依次还原排列、符号、平移和尺度，得到的坐标都是整数除以 $D_*=240$。
+在放大后的坐标系中，取为中心的最近整点 $(i,j,k)$ 只需遍历以下范围，
+\[
+ 0\le i\le7,\qquad i\le j\le10,\qquad j\le k\le22-i-j .
+\]
+事实上，$X_1\le20/3$，$X_2\le10$。除在边界上出现等距的情形外，取最近整数保持坐标次序，且三个整数之和至多为 $20+3/2$。
+多列入的中心不产生贡献。对每种基本四面体施以六种排列和八种符号选择，再平移 $12(i,j,k)$。
+仅保留所有顶点都落在尺度为 $D_*$ 的有序闭域内的四面体。
+由 \eqref{eq:planes}，该区域的四个面在与单元相交处均已落在剖分的边界上。
+任何单元的内部都不会跨过区域的某个面。因此除去零测集，保留下的各单元内部恰好构成有序区域的一个划分。
+枚举核验得
+\begin{equation}\label{eq:geometry}
+ \#\{T\}=31980,\qquad
+ \sum_T |\det T|=D_*^3/6,\qquad
+ \sum_T\vol(T)=1/36
+\end{equation}
+其中 $\vol(T)=|\det T|/(6D_*^3)$。最后一个数也等于整个单形的体积 $1/6$ 除以六。
+
+\subsection{密度与加权重心}
+对每一种奇偶性和固定向量 $v_0\in\RR^2$，写 $J^\star(v_0)=v_0^\mathsf{T}Q^\star v_0$。
+这是单元上的非负凹函数。事实上，偶数层的矩阵是仿射的。
+奇数层矩阵所对应的二次型中，减去的一项是仿射函数的平方除以 $a s$。
+当 $s>0$ 时，这一项的凸性由 Cauchy--Schwarz 不等式给出，
+\[
+ \frac{(\sum_i t_i q_i)^2}{\sum_i t_i s_i}
+        \le\sum_i t_i\,\frac{q_i^2}{s_i}
+ \quad(t_i\ge0,\ \sum_i t_i=1,\ s_i>0).
+\]
+这也证明了 $Q$ 所对应的二次型的凹性。在 $s=0$ 处取连续延拓值零。
+由于所有 $L_t$ 的绝对值至多为八，矩阵元中的各个积分及 $m_tm_w/s$ 都是 $O(s)$。
+
+若 $Q$ 的任一对角元在 $T$ 的重心处为零，则该对角元在整个 $T$ 上恒为零。
+事实上，非负凹函数若在一个内点为零，便处处为零。只需从任一点作线段，经过该内点延伸至对面的边界，即可由凹性看出这一点。
+因此相应波形在剩余形状的 $L^2$ 空间中为零，代价也为零。先略去这类单元，再计算各顶点处的密度。
+对其余每个单元，有限计算核验了所有顶点都满足 $1-x_i>0$ 和 $1-x_i-x_j>0$，故不会用到无穷大的顶点权。
+
+以 $v_i$ 表示某个保留单元的四个顶点。置
+$W_i=\lceil W(v_i)\rceil_{R_0}$，$\widetilde W=\sum W_i l_i$，
+$C_i=W_i+\sum_j W_j$，$\overline v=\sum_i C_i v_i/\sum_i C_i$。
+由凸性得 $W\le\widetilde W$。对单元内的位置向量 $x$，由两个矩
+$\EE_T l_i=1/4$ 和 $\EE_T l_i l_j=(1+\one_{i=j})/20$ 得
+\[
+ \EE_T\widetilde W=\frac{\sum_i C_i}{20},\qquad
+ \frac{\EE_T(\widetilde W x)}{\EE_T\widetilde W}=\overline v
+\]
+对由此得到的概率测度应用 Jensen 不等式，有
+\begin{equation}\label{eq:jensen}
+ \EE_T(WJ^\star(v_0))
+ \le \EE_T(\widetilde W J^\star(v_0))
+ \le \frac{\sum_i C_i}{20}
+           v_0^\mathsf{T}Q^\star(\overline v)v_0 .
+\end{equation}
+若 $Q^\star(\overline v)$ 的任一对角元为零，同样由非负性和凹性可知这个分量的代价为零。
+否则，将 \eqref{eq:cap} 应用于 \eqref{eq:jensen} 右端的矩阵，对两种奇偶性分别计算。
+在同一单元内，所选直线保持不变。可将两次结果分别向上舍入后再相加。
+使用 $\widetilde W$ 时已计入 $W_i$ 的舍入，连同它对重心位置的影响。
+
+\subsection{有限矩阵的尺度换算}
+下面详述 \eqref{eq:jensen} 中的整数尺度换算。在顶点 $v_i$ 处存储的九个数为
+\[
+ D_*(s,m_a,m_b,\ell_{aa},\ell_{ab},\ell_{bb},R_{aa},R_{ab},R_{bb}).
+\]
+程序中的 \code{vertex} 按 $\varnothing,12,13,23,1,2,3,123$ 的顺序计算八个子集和，故前四个取正号，余下四个取负号。
+计算 \eqref{eq:finiteGram} 中的最小值和反射重叠长度时，全程只用整数。
+令 $c_i=R_0 C_i$，$c_\Sigma=\sum_i c_i$。以 $c_i$ 为权将各顶点的九维向量相加。
+所得各分量依次记作 $S,M_t',E_{tw},F_{tw}$。
+由于这九个函数均为仿射函数，各个加权和都等于相应函数在 $\overline v$ 处的值乘以 $D_* c_\Sigma$。
+构造整数矩阵
+\begin{align*}
+ D^{\rm ev}_{tw}&=(E_{tw}-F_{tw})S,\\
+ D^{\rm od}_{tw}&=(E_{tw}+F_{tw})S-2M_t'M_w'.
+\end{align*}
+代入 \eqref{eq:split} 得 $Q^\star(\overline v)=D^\star/(2a S D_* c_\Sigma)$。
+因此，将 \eqref{eq:cap} 中所用的矩阵乘以 $R_0$ 后，得到
+\[
+ R_0\frac{\sum_i C_i}{20}Q^\star(\overline v)
+       =\frac{10 D^\star}{40 S D_*}.
+\]
+这就说明了 \code{calc} 中的因子十和分母的来源。
+令 $n_T$ 为两次向上取整所得整数之和，略去的单元取零。于是 $\bB_{\ge5}^0$ 的上界恰为
+\begin{equation}\label{eq:highsum}
+ U_5=\frac{\sum_T|\det T|\,n_T}{6D_*^3R_0}.
+\end{equation}
+为作比较，再按同一公式求和，但将矩阵换为 $D^{\rm ev}+D^{\rm od}$，每个单元只应用一次 \eqref{eq:cap}。
+将所得结果记为 $U_\Sigma$。
+
+\subsection{有理数求和的核验}
+以 $U_3$ 表示在行端应用 \eqref{eq:trsum} 所得的结果，并记 $U_M=K-M_1-\underline M_2-\underline M_3$。
+下表用有理数区间列出有限次比较的结果。最后一列的单位为 $10^{-9}$，两个端点均不包含在内。
+\begin{center}
+\begin{tabular}{lll}
+\hline
+量 & 计算方法 & 区间，单位为 $10^{-9}$\\ \hline
+$U_3$ & \code{lowX(720)} & $(84480478,84480479)$\\
+$U_5$ & \code{marked()}，分别取两条直线 & $(43113606,43113607)$\\
+$U_\Sigma$ & \code{marked()}，共用一条直线 & $(44939148,44939149)$\\
+$\underline M_2$ & \eqref{eq:Vtwo}, $D=500$ & $(831579237,831579238)$\\
+$\underline M_3$ & \eqref{eq:xyz}, $D=500$ & $(252419037,252419038)$\\
+$U_M$ & \code{Vlower(500)} & $(69252835,69252836)$\\ \hline
+\end{tabular}
+\end{center}
+为复现上表，按指定重数两次枚举 \eqref{eq:triangle}，第一次求和用 \eqref{eq:lgh}，第二次用 \eqref{eq:lowercell}。
+再枚举三种基本四面体、所有符号与排列以及上述整点中心，按 \eqref{eq:highsum} 求和。
+表中每次比较只须将正整数交叉相乘。
+程序 \code{verify\_spectral\_geometry.py} 还将实际端点排序，对各个常值段积分，另行算出重叠积分。
+程序用独立算法核验所有顶点上的 $A,B$ 重叠积分，并检验 \eqref{eq:planes} 的分界平面均不穿过单元内部。
+函数 \code{calc} 还逐一检验各重心处的仿射恒等式。
+第~\ref{s:abs} 节另行说明如何在内部求积节点上独立核验 $U$ 和 $V-U$ 的重叠积分。
+
+上表证明了命题~\ref{prop:cert}。先按奇偶性作投影，再选取直线，有如下数值效果。
+对同一组矩阵元采用这两种算法，得到的差额分别满足
+\begin{align}
+ 0.001630&< c-U_3-U_5-\gamma U_M <0.001631,\notag\\
+          &\phantom{<}\ c-U_3-U_\Sigma-\gamma U_M <-0.00019.\label{eq:splitgain}
+\end{align}
+这里各项参数、网格、密度插值和选取直线的准则均相同。
+第一种算法分别处理 $R_s$ 的两个特征子空间，第二种算法先将两个矩阵相加，再估计代价。
+这一比较仅针对给定积分方法所得的数值。
+两个低因子列的积分还可以用规模小得多的精确计算核验，下面给出这种算法。
+
+\subsection{两个低因子列积分的独立计算}
+\label{s:column-kernel}
+在尚未内移的端点上，还可以得到
+\[
+ M_2\ge 0.83157927,\qquad M_3\ge 0.252419224 .
+\]
+计算只用五个对数不等式，并在 $400$ 个三角形上各选一个二次检验多项式。
+Lean 模块 \code{EndpointPair} 与 \code{EndpointTriple} 核验了这些不等式，包括积分恒等式和末尾的整数和。
+
+\paragraph{二因子积分。}
+写 $f=\sqrt c\,V$。关于 $1/2$ 的反射抵消了因子 $1/2!$，所以由 \eqref{eq:Vtwo} 有
+\[
+ c M_2=\int_0^{1/2}\frac{f(x)^2}{x(1-x)}\,\dd x .
+\]
+在下面的每个区间内，被积函数的形式都是 $Ax^2+Bx+C+D/x+E/(1-x)$。
+表中有限小数均取精确值。
+\[
+\begin{array}{c|rrrrr}
+ [u,v]& A&B&C&D&E\\ \hline
+ {[0,3/20]}&-1.96&1.428&-0.0361&0&0.0361\\
+ {[3/20,7/20]}&-1.96&1.988&-0.0841&0.0009&0.0004\\
+ {[7/20,1/2]}&0&0&0&0.085264&0.085264
+\end{array}
+\]
+在 $[u,v]$ 上的积分为
+\[
+ A(v^3-u^3)/3+B(v^2-u^2)/2+C(v-u)
+ +D\log(v/u)+E\log((1-u)/(1-v)),
+\]
+当 $u=0$ 时略去含 $D$ 的项。对 $r\ge1$ 置 $t=(r-1)/(r+1)$，将
+$2/(1-x^2)\ge2\sum_{j=0}^4x^{2j}$ 从零积到 $t$，得
+$\log r\ge 2\sum_{j=0}^4t^{2j+1}/(2j+1)$。
+取 $r=20/17,7/3,17/13,10/7,13/10$，所得五个对数的下界依次为
+\[
+ 0.162518929,\quad 0.847289035,\quad 0.268263986,\quad
+ 0.356674942,\quad 0.262364264 .
+\]
+代回后除以 $c=3/20$，即得所述下界。
+
+\paragraph{三因子积分。}
+在 \eqref{eq:triangle} 中取 $D=20$，使用全部 $210$ 个正向单元和 $190$ 个反向单元。
+具体地，对 $0\le i<20$，正向单元的偏移量为 $(i,j,19-i-j)$，其中 $0\le j<20-i$。
+反向单元的偏移量为 $(i+1,j+1,19-i-j)$，其中 $0\le j<19-i$。
+在放大后的前两个坐标中，它们是单位正方形的下半部和上半部。
+先按第一个坐标、再按第二个坐标分割，就得到对任意非负可测函数成立的积分分割公式。
+以下用 $F,G$ 表示局部缩放后的多项式。在每个单元上令
+\[
+ X=20x=i_1+\sigma l_1,\quad
+ Y=20y=i_2+\sigma l_2,\quad
+ Z=20z=i_3+\sigma l_3,
+ \qquad Q=XYZ.
+\]
+置
+\[
+ G(t)=43(7-t)_++7(7-t)_+^2-20(3-t)_+,\qquad
+ F=584-\sum_{t\in\{X,Y,Z\}}\bigl(G(t)-G(20-t)\bigr),
+\]
+其中和式按重数计入三个坐标。在交错差分中将每个单元素集与其补集配对，展开得到
+$F=2000\sqrt c\,V$。每个斜坡的折点都是整数，而自变量只走过两端为整数的一个单位区间。
+因此每个斜坡都是仿射函数，$F$ 在整个闭单元上是二次多项式。
+
+对变量 $l_i$ 的任意二次多项式 $P$，配方给出
+\[
+ \frac{V^2}{xyz}
+ =\frac{16 F^2}{8000c\,Q}
+ \ \ge\ \frac{8FP-QP^2}{8000c}
+ \qquad (Q>0).
+\]
+所略去的边界面积为零。右侧分子的次数至多为七。各单元上的检验多项式可以独立选取。
+
+\paragraph{多项式等式的带符号求积。}
+取 $B=11612160$。对 $m=0,1,2,3$，取 $d=2m+3$，权系数 $w_m$ 依次为 $-84,36,-9,1$。
+对每个满足 $i+j+k=m$ 的非负整数组，取节点 $l=(2i+1,2j+1,2k+1)/d$，权重为 $w_md^7/B$。
+这个二十点公式能对次数至多为七的多项式按均匀概率测度精确求积。
+事实上，对每个 $a+b+c'\le7$，直接作整数运算即可核验
+\[
+ (2+a+b+c')!\sum_{m=0}^3 w_m d^{7-a-b-c'}
+   \sum_{i+j+k=m}(2i+1)^a(2j+1)^b(2k+1)^{c'}
+   =2B\,a!b!c'! .
+\]
+这些等式正对应 \eqref{eq:bary} 中的矩。先将逐点不等式积分，再用带符号公式计算多项式的积分。
+
+\paragraph{复现检验多项式。}
+取向量 $b(l)=(l_3^2,l_2l_3,l_2^2,l_1l_3,l_1l_2,l_1^2)^{\mathsf T}$。
+要复现每格的六个整数，可用上述二十点公式和有理数消元法求解
+\[
+ \EE_T(Qbb^{\mathsf T})\,v=4\EE_T(Fb)
+\]
+再将 $10^6v$ 的各分量取最近整数，恰在中点时取偶数。
+矩阵正定，因为 $Q$ 在内部为正，而一个齐次二次式若在该相对内部恒为零，由齐次性即处处为零。
+证明只用所得的整数向量 $q$，全部向量在 \code{CubatureWitness.lean} 中逐一列出。
+令 $U_0=10^6$，取 $P=q^{\mathsf T}b/U_0$。
+
+对分母为 $d$ 的节点直接计算整数
+$\widehat F=d^2 F$、$\widehat Q=d^3 Q$、$\widehat P=d^2 q^{\mathsf T}b$。
+将
+\[
+ w_m\left(8U_0 d^3\widehat F\widehat P-
+                 \widehat Q\widehat P^2\right)
+\]
+对二十个节点和 $400$ 个单元求和，所得整数为 $S=16883322719659220505710592$。
+代入单元面积和测度中的因子 $1/3!$ 得
+\[
+ M_3\ \ge\ \frac{S}{12\cdot20^2\cdot8000\,c\,U_0^2 B}
+      \ >\ 0.252419224 .
+\]
+特别地，\eqref{eq:M123} 给出 $\mathcal M^0<0.069252618$。
+在投影空间中用三角不等式和 \eqref{eq:move}，得到内移后稍强的估计
+\[
+ \mM\le\left(\sqrt{0.069252618}+\alpha\sqrt{\varepsilon/c}\right)^2
+      <0.06925269.
+\]
+最后一步在交叉项中用 $\sqrt{0.069252618}<0.264$，并用 $\alpha\sqrt{\varepsilon/c}<4\cdot10^{-8}$。
+
+\subsection{用三次多项式核验第三层的行代价}
+\label{s:cubic-check}
+在尚未内移的端点上，对三因子层的行代价作另一次独立计算，得到
+\[
+ \bB_3^0<0.084426385 .
+\]
+这次计算将整个单形分成 $100$ 个三角形，每个三角形只需给出 $10$ 个整数系数。
+所有单元共用一个在 $r\ge0$ 上成立的代价上界。
+
+\paragraph{代价函数的四次多项式上界。}
+置 $s_0=146/75$。暂以 $z$ 表示 \eqref{eq:calibration} 中的非负根 $h$，即 $z=2\gamma t$。
+于是
+\[
+ r=s_0z+5z^2/6,\qquad p(r)=z+5z^2/6 .
+\]
+取次数至多为四、常数项为零的多项式 $H$，使它在 $z=1/4$ 和 $z=7/10$ 所对应的两个 $r$ 值处，
+函数值和一阶导数都与 $p$ 相同。由这四个有理系数线性条件可唯一确定 $H$。
+将
+\[
+ H(s_0z+5z^2/6)-z-5z^2/6
+\]
+除以 $z(z-1/4)^2(z-7/10)^2$，余式为零。
+将商按 $z$ 的升幂排列，四个系数依次落在
+$(0.117,0.118)$、$(0.081,0.082)$、$(0.020,0.021)$、$(0.001,0.002)$ 中。
+模块 \code{EndpointQuartic} 核验了这一精确的因式分解。
+因此 $H(r)\ge p(r)$。将 $10^9H$ 的四个非常数项系数分别向上取整，得到
+\[
+ 10^9 p(r)\le
+ 515544464r+96901298r^2-26302249r^3+3809835r^4
+ \qquad(r\ge0).
+\]
+
+\paragraph{三角形上的系数检验。}
+在 \eqref{eq:triangle} 中取 $D=10$，正、反两种取向都计入。
+以下在一个单元内记 $X=10x$，$Y=10y$，$Z=10z$，并暂以 $A,B$ 分别表示 $10X_a,10X_b$。
+这五个量都可写成三个重心坐标的齐次一次式。
+对 $A,B$ 而言，这是因为放大后的线性正部函数只在 $1,4,6,9$ 处改变表达式，分界线正好落在网格线上。
+五个量在各顶点的值均为非负整数。记 $S=l_1+l_2+l_3$。
+模块 \code{CubatureUpperWitness} 为每个三角形给出一个三次齐次式
+\[
+ P(l)=\sum_{i+j\le3}p_{ij}l_1^i l_2^j l_3^{3-i-j},
+\]
+其中 $p_{ij}$ 为非负整数。系数按 $i$ 递增排列，固定 $i$ 后再按 $j$ 递增排列。
+若 $B$ 恒为零，则该单元的代价为零。对其余单元，取八次齐次式
+\[
+ PXYZ A^2-S^4B\big(515544464 A^3+96901298 A^2B
+               -26302249 AB^2+3809835 B^3\big),
+\]
+逐一核验它的所有系数均非负。具体地，将 $n$ 次齐次式乘以 $u l_1+v l_2+w l_3$ 时，
+新系数表中第 $(i,j)$ 项为 $u p_{i-1,j}+v p_{i,j-1}+w p_{ij}$，
+原表中下标超出 $i,j\ge0$、$i+j\le n$ 范围的项取零。
+选取三次式的系数时，可把这 $45$ 个不等式作为线性约束，以积分最小为目标作线性规划。
+证明只用最终的整数不等式。
+
+因 $S=1$，当 $A>0$ 时，在四次多项式上界中代入 $r=B/A$，即得
+$10^9 A^2p(B/A)\le PXYZ$。当 $A=0$ 时，代价按定义为零。
+恢复归一化因子 $1/a$ 并计入 $1/(xyz)$，可知单元上的被积函数几乎处处不超过 $P/10^7$。
+由 \eqref{eq:bary} 得
+\[
+ 60\EE_T P=\sum_{i+j\le3}p_{ij}i!j!(3-i-j)! .
+\]
+将全部 $100$ 个单元的这些整数相加，得 $60786996544$。
+按 \eqref{eq:trsum} 除以 $60\cdot10^7\cdot12\cdot10^2$，便得到本小节开头的上界。
+
+\subsection{五因子及以上各层合计代价的另一种核验}
+\label{s:tree-check}
+前一小节给出的第三层上界较小，因而在估计行代价总和时，可以稍放宽其余各层合计代价的上界。
+下面给出形式化证明中采用的较小剖分。核验所需的输入全为整数。
+取 $D=7680$，$R_0=10^{12}$。共有 $6990$ 个四面体。
+将表中各顶点的整数坐标除以 $D$，便得到它们在 $\mathcal P$ 中的坐标。
+
+\paragraph{剖分与体积。}
+沿用上文的三种四面体模板，先取步长为 $1/10$ 的较粗网格。
+限制在 $\mathcal P$ 内，得到 $3990$ 个四面体。
+每次在一个四面体中取一条棱的中点，将该四面体一分为二。
+在新顶点仍落在分母为 $D$ 的网格上的方案中，选取估计上界降幅最大的一种，共二分 $3000$ 次。
+证书直接列出所得的四面体，核验与二分的选取次序无关。
+
+核验剖分是否覆盖 $\mathcal P$ 时，可以不依赖上述构造过程。
+用一棵二叉树的叶结点表示各个四面体。每个分支结点给出一个整数系数仿射式
+$aDx_1+bDx_2+cDx_3+d$，两棵子树分别取正号和负号。
+对每个后代叶结点，在四个顶点处检验相应的弱不等式，在重心处检验严格不等式。
+因此，两个子树中四面体的内部位于分隔平面的两侧。
+对定义 $\mathcal P$ 的四个不等式作同样的检验，可知所有四面体的内部都包含在 $\mathcal P$ 的内部，
+且两两不交。对每个叶结点，从末顶点引出三条棱，以 $\Delta$ 表示三个整数棱向量组成的行列式的绝对值。
+核验结果为
+\[
+ \Delta>0,\qquad \sum\Delta=75497472000=D^3/6 .
+\]
+将标准单形上的均匀概率测度按顶点确定的仿射映射推到该四面体上，再乘以 $\Delta/(6D^3)$。
+由换元公式，所得测度不超过 Lebesgue 测度，且除零测集外集中在四面体内部。
+逐项相加，得到一个不超过 $\mathcal P$ 上 Lebesgue 测度的测度。
+二者总质量同为 $1/36$，故两测度相等。
+
+\paragraph{单元上的仿射性。}
+在 $\{-1,0,1\}^3$ 的非零向量中，将互为相反数的向量视为同一方向，共有十三个方向。
+对每个代表元 $v$，检验 $v\cdot x$ 在整个四面体上落在同一闭区间 $[j/10,(j+1)/10]$ 内。
+整数 $j$ 由重心处的值确定，两个不等式在各顶点处检验。
+这十三项检验涵盖全部阈值比较，包括与零及剩余长度 $s$ 的比较。
+反射将阈值 $t-l_J$ 换为 $1-t-l_{J^c}$。将两个阈值同时截取到 $[0,s]$ 内仍保持原有的大小关系。
+因此，两个积分 $m_a,m_b$ 以及 \eqref{eq:finiteGram} 中的三个 $\ell_{tw}$ 和三个 $R_{tw}$
+在整个闭单元上都是仿射函数。
+
+\paragraph{加权重心与向上舍入。}
+对略去的单元，核验 $Q$ 在重心处有一个对角元为零。
+对其余单元，在每个顶点处将 $W$ 的六个加项\emph{分别}向上舍入到 $1/R_0$ 的整数倍，再相加，记所得顶点权为 $w_i$。
+相应地，置 $C_i=w_i+\sum_jw_j$。证书给出的两个切线参数都是正整数除以 $8192$。
+对两种奇偶性，分别在重心坐标为 $C_i/\sum_j C_j$ 的点处计算 \eqref{eq:cap}，
+按 \eqref{eq:jensen} 乘以 $\sum_j C_j/20$，再各自向上舍入到 $1/R_0$ 的整数倍。
+将两个结果相加后乘以 $R_0$，记所得整数为 $q$。略去的单元取 $q=0$。
+整数求和给出
+\[
+ \sum\Delta q=117334084754560073859072,\qquad
+ \bB_{\ge5}^0\le\frac{\sum\Delta q}{6D^3R_0}<0.04317072 .
+\]
+第三层已有三次多项式上界，第四层的行代价为零。连同上式，在端点参数下得到
+\[
+ \bB^0<0.084426385+0.04317072=0.127597105 .
+\]
+模块 \code{CubatureTreeWitness} 存放二叉树，模块 \code{CubatureSound} 给出核验所依据的定理。
+
+\section{回到整数计数}\label{s:return}
+\subsection{恢复支集长度的严格间隙}
+计算端点参数下的积分时，取了 $a+b=c+e=1/2$。现在恢复 \eqref{eq:par} 中的 $\varepsilon=10^{-16}$。
+以 $B^0,V^0,s_0^0$ 表示端点参数下的两个波形及相应的比值。
+两个有关的轮廓函数都只在支集的右端发生变化。在删去的区间上有 $|\alpha-\beta t|\le\alpha$，故由等距公式得
+\begin{equation}\label{eq:move}
+ \|B-B^0\|_{L^2(\la)}=\sqrt{\varepsilon/a},\qquad
+ \|V-V^0\|_{L^2(\la)}\le\alpha\sqrt{\varepsilon/c},\qquad
+ |s_0-s_0^0|\le\alpha\varepsilon/c .
+\end{equation}
+短波形 $A$ 的范数为一。两组参数下 $B$ 的范数均至多为二。
+由 \eqref{eq:normv} 及支集缩短可知，两组参数下 $V$ 的范数均小于二。
+
+下面对 $r$ 中可能出现奇点的比值给出稳定性估计。
+以 $p_s(r)$ 表示在 \eqref{eq:calibration} 中取比值 $s\ge1$ 时的代价函数。
+对 $s,t\ge1$，$u,v\ge0$，有
+\begin{equation}\label{eq:stable}
+ p_s(u)-p_t(v)\le |u-v|+|s-t|v .
+\end{equation}
+令 $x,y$ 分别为 $(s,u)$ 和 $(t,v)$ 所对应的非负根。
+若 $x\le y$，则左端写成 $x+x^2/(4\gamma)-y-y^2/(4\gamma)$ 即知其非正。
+若 $x>y$，利用 $0\le y\le v$ 可将左端估计为
+\[
+ u-v+(t-s)y-(s-1)(x-y)
+       \le |u-v|+|s-t|v
+\]
+这样便证明了 \eqref{eq:stable}，无须在零点处求导。
+在计入代价的各层上取 $u=(B/A)_+$，$v=(B^0/A)_+$，并将不等式两边乘以 $A^2$。
+因映射 $x\mapsto x_+$ 的 Lipschitz 常数为一，第一项至多为 $|A(B-B^0)|$，第二项至多为 $|s_0-s_0^0||AB^0|$。
+按先前的约定，这些界在 $A=0$ 时也成立。交换两者的角色，可得同样的估计，只需将第二项中的 $|AB^0|$ 换为 $|AB|$。
+由 Cauchy--Schwarz 不等式及 \eqref{eq:move} 得
+\begin{align}
+ |\bB-\bB^0|&\le\sqrt{\varepsilon/a}+2\alpha\varepsilon/c
+                       <2\cdot10^{-7},\notag\\
+ |\mM-\mM^0|&\le\|V-V^0\|_2\|V+V^0\|_2
+                \le4\alpha\sqrt{\varepsilon/c}<2\cdot10^{-7}.
+ \label{eq:stablecost}
+\end{align}
+第二个界对任意若干因子层的并集均成立，因为差的绝对值总可用整个空间上同一个范数乘积来估计。
+核对第一个常数时用 $\alpha=141/100$ 和 $\sqrt{10}<4$，第二个常数用 $1/\sqrt c<3$。
+第~\ref{s:certificate} 节给出了两组端点估计。
+第一组给出 $\bB<0.12759431$ 及 $\mM<0.06925304$。
+为与形式证明逐步对照，下文统一采用第二组。
+第四层没有贡献，故端点处行代价小于 $0.084426385+0.04317072=0.127597105$。
+式 \eqref{eq:stablecost} 第一行在舍入前小于 $4\cdot10^{-8}$。
+对列代价，先在限制后的空间中用三角不等式，再平方，得
+$\mM\le(\sqrt{0.069252618}+\alpha\sqrt{\varepsilon/c})^2$。
+所以内移后有
+\begin{equation}\label{eq:budget}
+ \bB<0.12759715,\qquad \mM<0.06925269 .
+\end{equation}
+
+\subsection{最终不等式}
+固定上述内移后的参数，合并 \eqref{eq:all}、\eqref{eq:fourlimits} 和 \eqref{eq:budget}，得到
+\begin{align}
+ bc[S,P]_N
+ &\ge cq_N-b_N-d_N-\gamma m_N\notag\\
+ &=c-\bB-\gamma\mM+o(1)\notag\\
+ &\ge 0.15-0.12759715-0.3\cdot0.06925269+o(1)
+        =0.001627043+o(1).\label{eq:positive}
+\end{align}
+求这些极限时，所用算术级数的模数指数都不超过
+\[
+ \max(a+b,c+e,2a,2c)=1/2-10^{-16}.
+\]
+第~\ref{s:kernel} 节对排除的素因子的估计是一致的，穷尽逼近中的各个截点也都在取算术极限之前固定。
+因此，对每个充分大的偶数 $N$，右端都超过 $0.001627$。
+因 $bc<0.06$，这就给出 $[S,P]_N>0.001627/0.06>1/37$。
+代入 \eqref{eq:exact} 得
+\[
+ R_1(N)+R_2(N)>R_{\rm out}(N)+\frac{\lm(N)N}{74\log^2 N}.
+\]
+定理~\ref{thm:main} 得证。
+
+也可以直接考察两类表示同时缺席的情形。
+若沿某一无界偶数列两个表示数均为零，则 \eqref{eq:positive} 的左端沿该数列恒为零。由四个极限必有
+\[
+ \mM\ge\frac{c-\bB}{\gamma}>
+             \frac{0.15-0.12759715}{0.30}=0.0746761\overline{6}.
+\]
+而指定各列上的实际谱质量小于 $0.06925269$。
+这就在同一数列上得到矛盾，无须排除任何例外整数集。
+
+\subsection{第二个素因子的作用}
+在作任何极限估计之前，允许第二个素因子就已改变计算。
+恒等式 \eqref{eq:first} 只在 $\Omega(m)\ge3$ 时将 $F_+$ 计入代价。
+因此，素数列上需要由 \eqref{eq:orth} 中的混合矩抵偿的能量，从行端的第三层才开始出现。
+若要求两端都是素数，则从第二层起就要计算 $r$ 对应的代价。
+
+保持四个波形与高列平方不变，只把扣费的起点从 $\Omega(m)\ge3$
+改成 $\Omega(m)\ge2$。由同一逐点不等式，所得净值 $\Delta_N^{(1)}$
+给出中心素数对个数除以 $H$ 再乘 $bc$ 的下界。记原净值为
+$\Delta_N^{(2)}$，则有精确恒等式
+\[
+ \Delta_N^{(2)}-\Delta_N^{(1)}
+ =[\one_{\Omega=2}C,U^2]_N+
+   [\one_{\Omega=2}G_*,U(V-U)]_N ,
+\]
+其中 $G_*=A^2h((B/A)_+)$，$C=G_*+(5/6)A^2h((B/A)_+)^2$
+均不带行截断。两项都按重数计算素因子个数。沿用紧截断转移和行尾界，
+第二项趋于零，所以上式的极限是 $\int_{\Omega=2}C\,\dd\la$。
+对形状 $(x,1-x)$，$0<x\le1/2$，有
+$s_0 C\ge AB=\min(x,a)\min(x,b)/a$。
+于是 $s_0 C$ 对 $x$ 的积分密度在 $(0,a]$、$(a,b]$ 和 $(b,1/2]$
+上分别至少为 $x/a$、$(16x+8)/9$ 和 $4b$。中间一段用到
+$9-(16x+8)(1-x)=(1-4x)^2$。积分后除以 $s_0$ 得到的下界为
+\[
+ \frac1{s_0}\left(\frac a2+
+ \frac{8(b^2-a^2+b-a)}{9}+4b(1/2-b)\right)>0.31 .
+\]
+起始交叉项趋于 $c=0.15$。对于每个充分大的偶数 $N$，
+原净值超过 $0.001627$，仅准素数的净值小于 $-0.15$。
+原净值比仅准素数的净值高出 $0.309$ 以上。
+
+\subsection{固定模数下高导子的贡献}\label{s:fixed}
+在 \eqref{eq:boxes} 的特征展开中，固定 $N$，让算术级数的模数变化。
+现在将模数也固定为 $N$，考察大导子对 \eqref{eq:positive} 中下界的贡献。
+
+将 $\mathcal I_N$ 上的函数在 $(\mathbb Z/N\mathbb Z)^\times$ 的其余点补零，采用未归一化变换
+\[
+ \widehat J(\chi)=\sum_{m\in\mathcal I_N}J(m)\overline{\chi(m)} .
+\]
+下界所用的算术核为
+\begin{equation}\label{eq:Wfixed}
+ W=cF\otimes P-G\otimes(UV)-G_2\otimes U^2
+                 -\gamma A^2\otimes(V^2\one_{\Omega\ge4}).
+\end{equation}
+在张量 $J\otimes D$ 上置
+$Z_\chi(J\otimes D)=\widehat J(\chi)\overline{\widehat D(\chi)}$，
+并作线性延拓。对一组导子 $\mathcal A$，记
+\[
+ \mathcal F_N(W;\mathcal A)=\frac{1}{H\varphi(N)}
+  \sum_{\substack{\chi\bmod N\\{\rm cond}(\chi)\in\mathcal A}}
+                \chi(-1) Z_\chi(W).
+\]
+共轭特征成对出现。特征正交性给出 $y\equiv-m\bmod N$，在指定区间上即 $y=N-m$。
+因此遍历全部导子所得的和恰为 \eqref{eq:net} 的 $\Delta_N$。
+在反射图上，由 \eqref{eq:first} 和各项能量的非负性有 $bcS(m)P(y)\ge W(m,y)$。
+
+\begin{proposition}\label{prop:fixed}
+记 $\Delta_\infty=c-\bB-\gamma\mM$，$\rho_N=N/(2\varphi(N)\lm(N))$。
+对每个固定的 $0<\delta<1$，当 $N$ 沿偶数趋于无穷时，一致地有
+\begin{align}
+ \mathcal F_N(W;\{1\})&=\rho_N\Delta_\infty+o(1),\notag\\
+ \mathcal F_N(W;(1,N^{1-\delta}])&=O(N^{-\delta/12+o(1)}),\notag\\
+ \mathcal F_N(W;(N^{1-\delta},N])&=(1-\rho_N)\Delta_\infty+o(1)
+                                      >1/6000.\label{eq:fixedgain}
+\end{align}
+最后的不等式对每个充分大的偶数 $N$ 成立。
+\end{proposition}
+
+\begin{proof}
+先算单位群上的主特征系数。若 $t_f+t_g<1$，则
+\begin{equation}\label{eq:onemean}
+ \frac L{|I|}\sum_{m\in\mathcal I_N}X_f(m)X_g(m)=(f,g)+o(1).
+\end{equation}
+在 \eqref{eq:lcm} 中，只有与 $N$ 互素的约数 $l$ 才会出现。
+展开互素条件，在 $\mathcal I_N$ 内逐一计数，得到
+\[
+ \#\{m\in\mathcal I_N:l\mid m\}
+       =\frac{|I|\varphi(N)}{lN}+O(\tau_2(N)).
+\]
+归一化之前，总误差为 $O(N^{t_f+t_g+o(1)})$。主项对应的核为
+\[
+ \frac{\varphi(N)}N\prod_{p\nmid N}
+                      \left(1+\frac{B_p(z,w)}p\right).
+\]
+除以 $Z(z,w)$ 后，无论 $p\mid N$ 还是 $p\nmid N$，零位移处的局部值均为一。
+当 $p\nmid N$ 时，竖线上的商因子为 $1+O(p^{-2})$。当 $p\mid N$ 时，此因子为
+$(1-1/p)/Z_p$。据第~\ref{s:kernel} 节的中心区估计、整条竖线上的估计及反演，
+所得留数因子为一，从而得到 \eqref{eq:onemean}。
+
+对紧支集检验函数，单变量极限由 \eqref{eq:mass} 和 \eqref{eq:removed} 给出。
+对 $A^2,B^2,V^2$ 及其紧截断分别应用这两个极限。
+由等距性，舍去的平方质量先取算术极限再放大截断，所得极限为零。
+又因 $G+G_2\le |AB|\le(A^2+B^2)/2$，这就分别给出了 $G,G_2$ 的单变量极限。
+对 $V^2\one_{\Omega\ge4}$，用舍去的 $V^2$ 作上界。
+$F,P,UV,U^2,A^2$ 的归一化单变量均值都趋于一。故导子为一的系数等于
+\[
+ \frac{|I|^2}{L^2\varphi(N)H}
+   \left(c-\int(G+G_2)\dd\la-\gamma\mM+o(1)\right).
+\]
+由 \eqref{eq:series}，
+\[
+ \rho_N^{-1}=2\prod_{\substack{p>2\\p\nmid N}}
+                    \left(1-\frac1{(p-1)^2}\right)\ge\frac98 .
+\]
+因为 $1-j^{-2}$ 对所有整数 $j\ge2$ 的乘积为 $1/2$，而当 $p>2$ 为素数时，
+$p-1$ 永远取不到 $j=3$。第一式及其误差的一致性即由此得证。
+
+下面详证中间导子的估计。由 \eqref{eq:lcm}，在 \eqref{eq:Wfixed} 的每个张量中，
+两个函数有一个可写为
+\[
+ D(m)=\sum_{\substack{d\mid m\\d\le\sqrt N}} b_d,\qquad
+                       \max_d |b_d|\le N^{o(1)} .
+\]
+这四个函数依次是 $F,UV,U^2,A^2$。
+由约数估计和 \eqref{eq:rowbounds}，另一因子 $J$ 满足
+$\max_{m\in\mathcal I_N}|J(m)|\le N^{o(1)}$。我们证明
+\begin{equation}\label{eq:lowD}
+ \left(\sum_{\substack{\chi\bmod N\\
+             1<{\rm cond}(\chi)\le N^{1-\delta}}}
+              |\widehat D(\chi)|^2\right)^{1/2}
+           \ll N^{1-\delta/12+o(1)}.
+\end{equation}
+此处所有估计都在同一个群的特征上进行。
+
+我们需要两个四阶矩。设 $1<r\mid N$，系数支撑在 $1\le n\le X\le 2N$ 上，
+模长至多为 $N^{o(1)}$，则
+\begin{equation}\label{eq:fourpoly}
+ \sum_{\xi\bmod r}^{*}\left|\sum_{n\le X}a_n\xi(n)\right|^4
+                    \ll (r+X^2)X^2 N^{o(1)} .
+\end{equation}
+将多项式平方。对 $m\le X^2$，所得系数的模长至多为 $\tau_2(m)N^{o(1)}$。
+将求和扩大到全部特征，用正交性按模 $r$ 的剩余类分组。
+每个类中至多有 $1+X^2/r$ 个指标，在各类中应用柯西不等式即得。
+
+第二个估计适用于任意区间 $J_0\subset[1,X]$，其中 $1\le X\le2N$，
+\begin{equation}\label{eq:fourint}
+ \sum_{\xi\bmod r}^{*}\left|
+  \sum_{\substack{u\in J_0\\(u,N)=1}}\xi(u)\right|^4
+                     \ll r X^2 N^{o(1)}.
+\end{equation}
+先略去互素限制。若 $X\le\sqrt r$，直接用 \eqref{eq:fourpoly}。
+否则用 \eqref{eq:gauss}。导子 $r>1$ 的本原特征为非主特征，故没有零频。
+取 $0<|h|\le r/2$ 的代表元，在 $T\le |h|<2T$ 的块上，几何级数的模为
+$O(\min(X,r/T))$。正负两个符号分开，对 $r/2$ 只取一个代表元。
+由 \eqref{eq:fourpoly} 及高斯和因子，此块在本原特征上的四次范数至多为
+\[
+ N^{o(1)} r^{-1/2}\min(X,r/T)(r+T^2)^{1/4}T^{1/2}.
+\]
+若 $T\le\sqrt r$，用 $\min(X,r/T)\sqrt T\le\sqrt{rX}$。
+若 $T>\sqrt r$，用 $r/T$，所得为 $O(N^{o(1)}\sqrt r)$。
+两个估计都至多为 $N^{o(1)}r^{1/4}X^{1/2}$。
+将 $O(\log(2r))$ 个四次范数相加。为恢复 $(u,N)=1$，对 $k\mid N$ 展开互素条件。
+当 $k\le X$ 时，区间 $J_0/k$ 的上端至多为 $X/k$，可用刚证的估计。
+各项系数 $\mu(k)\xi(k)$ 的模不超过一。
+由三角不等式和 $\tau_2(N)=N^{o(1)}$ 即得 \eqref{eq:fourint}。
+
+最后取 $K_0=\lceil N^{\delta/6}\rceil$。
+将 $d$ 的每一个二进区间 $D_0\le d<2D_0$ 等分为 $K_0$ 段，保留 $d\le\sqrt N$。
+在左端为 $d_0$ 的一段中，将 $u\in I/d$ 换为 $u\in I/d_0$。
+变换后的和便分解为 $d$ 的多项式与 $u$ 的区间和的乘积，两边都只取单位。
+每个导子为 $r$ 的特征由唯一的模 $r$ 本原特征 $\xi$ 提升而来。
+在这些特征上用柯西不等式和 \eqref{eq:fourpoly}、\eqref{eq:fourint}，
+这一段的二次范数至多为
+\[
+ N^{o(1)}(r+D_0^2)^{1/4}D_0^{1/2}
+              r^{1/4}(N/D_0)^{1/2}
+ \ll N^{1-\delta/4+o(1)}
+ \qquad (1<r\le N^{1-\delta}).
+\]
+导子至多有 $\tau_2(N)$ 种选择，区间共 $O(K_0\log N)$ 段。
+将各范数相加已达到所需精度。
+
+因 $1\le d/d_0\le1+1/K_0$，这一近似中受影响的乘积 $m=du$
+距 $I$ 的某一端点至多为 $O(N/K_0)$。当 $N$ 充分大时这些乘积都在 $(0,N)$ 内。
+每个乘积上的权重总改变量的模至多为 $\tau_2(m)\max_d|b_d|$。
+在整个单位群上用帕塞瓦尔等式，改变量的二次范数至多为
+\[
+ \big(\varphi(N)\,O(N/K_0+1)\big)^{1/2}N^{o(1)}
+                         \ll N^{1-\delta/12+o(1)} .
+\]
+这就证明了 \eqref{eq:lowD}。由帕塞瓦尔等式，$\widehat J$ 的相应范数至多为
+$N^{1+o(1)}$。由约数估计和 \eqref{eq:series} 有 $\varphi(N)H\ge N^{2-o(1)}$。
+应用柯西不等式即得第二式，即使在这个范围内对各乘积取绝对值仍成立。
+
+从 $\Delta_N$ 中减去前两部分的贡献。由 \eqref{eq:fourlimits} 和 \eqref{eq:positive}，
+因 $1-\rho_N\ge1/9$ 且 $\Delta_\infty\ge0.001627043$，便得第三式。
+这就证明了 \eqref{eq:fixedgain}。
+\end{proof}
+
+若 $N=2\ell^2$，$\ell$ 为奇素数，取 $\delta=1/2$。
+此时大于 $\sqrt N$ 的导子只有 $\ell^2$，因为模 $N$ 的全部特征都来自奇数部分。
+由模 $\ell$ 提升的特征贡献主特征项及一个趋于零的误差。
+故 \eqref{eq:fixedgain} 的末式恰好给出模 $\ell^2$ 新出现的特征的贡献。
+若 $N=2\ell$，末式给出的就是全体非主特征的贡献。
+这两种情形的带符号和都对应于下界核 \eqref{eq:Wfixed}。
+计算中先求出算术矩阵元，随后才作与 $S\otimes P$ 的单侧比较。
+
+\section{整数反射对上的带符号矩}\label{s:abs}
+\subsection{取绝对值前后的比较}
+置 $\Delta=V-U$。对 \eqref{eq:orth} 应用算术转移公式，已得 $\cD_N=[G,U\Delta]_N=o(1)$。
+下面在同一批反射对上，用同一个 $H$ 作归一化，分别估计此和中两种符号的贡献。
+这里无须假定两类表示都不存在。
+
+\begin{proposition}\label{prop:absolute}
+在内移后的参数下，有
+\begin{equation}\label{eq:absolute}
+ \liminf_{\substack{N\to\infty\\2\mid N}}[G,|U\Delta|]_N>0.00210 .
+\end{equation}
+$G(m)U(y)\Delta(y)$ 的正部与负部经归一化求和后，下极限均大于 $0.00105$。
+\end{proposition}
+
+记 $U_B=U_3+U_5$ 为端点参数下行代价的上界，$U_M$ 为端点参数下列代价的上界。
+沿用这两个界，并对每项参数内移误差各预留 $\delta_0=2\cdot10^{-7}$。
+保留带符号矩时，扣除上述误差后，\eqref{eq:net} 中的下界趋于
+\[
+ c-U_B-\gamma U_M-(1+\gamma)\delta_0>0.00162 .
+\]
+若在这一步改用 $-\cD_N\ge-[G,|U\Delta|]_N$，则即使两项内移误差都取最有利的符号，同一下界的上极限也至多为
+\[
+ 0.001631+(1+\gamma)\delta_0-0.00210<-0.00046 .
+\]
+这一比较固定了积分的有理数界，考察的是这组不等式所能保证的下界。
+比较时既未将所得界当作积分的精确值，也未改变因子的分布。
+因正负两部分之差趋于零，命题~\ref{prop:absolute} 的第二个断言由第一个断言立即得到。
+
+\subsection{保留反射关系的下界}
+引入辅助波形和行函数
+\[
+ D=\frac{2X_a+X_c+2X_{1/5}}{\sqrt{63/20}},\qquad
+ g=\one_{\Omega=3}\min(G,D^2/2),\qquad
+ \Phi=g-g^2/D^2 .
+\]
+在 $D=0$ 处规定商为零。在第二个坐标上置 $R=(|U|-8|\Delta|)_+^2$。
+以 $0,a,c,1/5$ 为端点的相邻三个区间上，$D$ 的分子所对应的轮廓函数依次取值 $5,3,2$。
+其范数平方为 $25/10+9/20+4/20=63/20$，故 $\int D^2\dd\la=1$。
+
+对每个反射对 $(m,y)$ 都有
+\begin{align}
+ 8G(m)|U(y)\Delta(y)|
+ &\ge g(m)U(y)^2-g(m)|U(y)|\sqrt{R(y)}\notag\\
+ &\ge \Phi(m)U(y)^2-\tfrac14 D(m)^2R(y).\label{eq:absrow}
+\end{align}
+事实上，$|U|-\sqrt R=\min(|U|,8|\Delta|)$，且 $g\le G$。
+第二行用到 $g|U|/|D|-|D|\sqrt R/2$ 的平方非负。当 $D=0$ 时，两个右端都为零。
+这一不等式利用了 $m+y=N$ 的实际关系，使每个非线性函数的另一端都配有短支集检验函数。
+
+在 $0\le g\le D^2/2$ 上，函数 $(g,D^2)\mapsto g^2/D^2$ 在原点外的偏导数 $2g/D^2$ 和 $-g^2/D^4$ 有界，且在原点有连续延拓。
+沿线段积分即得整个闭锥上的 Lipschitz 界。于是 $\Phi$ 具有 \eqref{eq:same} 所需的局部正则性，且 $0\le\Phi\le G$。
+对于 \eqref{eq:absrow} 中的最后一项，有 $0\le R\le U^2$。
+由 \eqref{eq:gram} 得 $[D^2,U^2]_N\to1$。
+在第二个坐标上限制到紧集后，由 \eqref{eq:compact} 知相应的量趋于 $\int\psi_j U^2\dd\la$，
+其中由 $D^2$ 提供模数，模数指数至多为 $2/5$。
+两者之差控制了 $[D^2,R]_N$ 的尾项，因而 $[D^2,R]_N\to\int R\dd\la$。由此得到
+\begin{equation}\label{eq:absbound}
+ 8[G,|U\Delta|]_N\ge
+      \int\Phi\dd\la-\tfrac14\int R\dd\la+o(1).
+\end{equation}
+只需在端点参数下证明
+\begin{align}
+ \int\Phi\dd\la&>0.03647,\notag\\
+ \int_{k\le3}U^2\dd\la&>0.77190,\qquad
+ \int_{k\le3}R\dd\la<0.06549,\qquad
+ \int_{k\ge4}(U^2-R)\dd\la>0.21536 .\label{eq:abstable}
+\end{align}
+下面给出 \code{verify\_absolute\_mass.py} 所用的公式。
+
+\subsection{三因子行}
+在 \eqref{eq:triangle} 中取网格分母 $D_1=500$，用 $D_1$ 是为区别于辅助波形 $D$。
+在每个单元上，$A,B,D$ 均为非负仿射函数。
+函数 $h(r)=2\gamma(\sqrt{s_0^2+r/\gamma}-s_0)$ 在 $[0,\infty)$ 上单调不减且为凹函数，$\sqrt h$ 也具有这两种性质。
+由此可知 $\sqrt G=A\sqrt{h(B/A)}$ 为凹函数。
+事实上，若 $f$ 为凹函数，则 $(x,y)\mapsto x f(y/x)$ 在 $x>0$ 上为凹函数。
+对若干点对的凸组合，换用与原权重乘以各自 $x$ 成正比的新权重，再应用 $f$ 的凹性即可。
+这里由 $0\le G\le AB$，可在 $A=0$ 处连续延拓。
+
+再作一次复合，得到
+\[
+ \sqrt\Phi=D f(\sqrt G/D),\qquad
+ f(t)=
+ \begin{cases}
+  t\sqrt{1-t^2},&0\le t\le 1/\sqrt2,\\
+  1/2,&t\ge1/\sqrt2 .
+ \end{cases}
+\]
+在第一个区间上，$f'(t)=(1-2t^2)/\sqrt{1-t^2}$，且 $f''(t)=t(2t^2-3)/(1-t^2)^{3/2}\le0$。
+一阶导数在两段接合处达到零。用同样的凹性论证，再结合对分子的单调性，可知 $\sqrt\Phi$ 在每个单元上为凹函数。
+又因 $\sqrt\Phi\le D/2$，在 $D=0$ 处的连续延拓值正是约定的取值。
+因此 $\EE_T\sqrt\Phi$ 不小于三个顶点值的平均。再取 $f=\sqrt\Phi$ 和 $q=xyz$ 应用 \eqref{eq:lowercell}。
+
+这里有限计算所涉及的平方根均可用整数平方根给出界。
+在顶点处置 $x'=D_1X_a$，$y'=D_1X_b$，并令 $v'=D_1(2X_a+X_c+2X_{1/5})$。
+端点参数下的比值为 $146/75$。代入 \eqref{eq:regular} 得
+\[
+ D_1^2G=\frac6{75}
+   \left(\sqrt{146^2(x')^4+18750(x')^3 y'}-146(x')^2\right),
+ \qquad D_1^2D^2=20(v')^2/63 .
+\]
+将被开方数乘以 $R_0^2$，取整数平方根，减去 $146(x')^2R_0$，再乘以 $6/75$ 并向下取整。
+取此整数与 $\lfloor10(v')^2R_0/63\rfloor$ 中的较小者，记作 $q_0$。
+函数 $g\mapsto g-g^2/D^2$ 在 $g$ 增至 $D^2/2$ 之前单调不减。因此当 $v'>0$ 时，$D_1R_0\sqrt\Phi$ 的一个下界为
+\[
+ \left\lfloor\sqrt{q_0R_0-
+      \left\lceil63 q_0^2/(20(v')^2)\right\rceil}\right\rfloor
+\]
+当 $v'=0$ 时则取零。将三个下界还原到原来的尺度后取平均，再平方，除以按原尺度计算的 \eqref{eq:xyz} 中的平均值，并向下舍入。
+按 \eqref{eq:trsum} 求和，即得 \eqref{eq:abstable} 中的第一个下界。
+
+\subsection{列端前三层}
+当 $|\tau|\le8$ 时，由 $|U-\tau\Delta|\ge |U|-8|\Delta|$ 得
+\begin{equation}\label{eq:clip}
+ R\le(U-\tau\Delta)^2,\qquad
+ U^2-R\ge 2\tau U\Delta-\tau^2\Delta^2,\qquad U^2-R\ge0.
+\end{equation}
+在单因子层上，因 $8(s_0-1)>1$ 而有 $R=0$。
+在第二、三层上，用分母为 $500$ 的网格，并对 $U^2$ 应用 \eqref{eq:lowercell}。
+为求 $R$ 的上界，每个单元可分别选取 $\tau$。
+记单元的顶点数为 $n$，其值为二或三。将相应的至多二次多项式写成
+\[
+ U-\tau\Delta=\sum_{i,j=1}^n l_i l_j b_{ij},\qquad b_{ij}=b_{ji}.
+\]
+对角元即各顶点值。对 $i\ne j$，令 $l_i=l_j=1/2$，可知 $2b_{ij}$ 等于棱中点处函数值的四倍减去两个端点值之和。
+两个多项式在各顶点及棱中点处相等，便足以确定全部系数。
+因权 $l_i l_j$ 均非负且和为一，可用 $b_{ij}^2$ 的相应加权平均来控制平方。
+在不接触边界的单元上，令 $w_i$ 为密度分母的倒数在各顶点处向上舍入所得的值。
+以插值函数从上方控制这一凸函数，再用 \eqref{eq:bary}，得到
+\begin{equation}\label{eq:bernstein}
+ \EE_T\big(w(U-\tau\Delta)^2\big)
+ \le\sum_{i\le j}
+ \frac{2(\sum_h w_h+w_i+w_j)}{n(n+1)(n+2)}\, b_{ij}^2 .
+\end{equation}
+当 $i<j$ 时，因子二来自两种次序。当 $i=j$ 时，它来自 $l_i^2$ 的矩。
+特别地，三个指标重合时，该顶点权的系数中有因子六。
+
+右端为 $A_0-2B_0\tau+C_0\tau^2$。在 $[-8,8]$ 上，相对于 $\tau=0$ 的节省量按以下方法取到最大值。
+若 $C_0>0$，取 $\tau=B_0/C_0$，越出区间时取最近端点。否则取零。因此应减去
+\begin{equation}\label{eq:gain}
+ \mathcal G(B_0,C_0)=
+ \begin{cases}
+  0,&C_0=0,\\
+  B_0^2/C_0,&0<C_0,\ |B_0|\le8 C_0,\\
+  8(2|B_0|-8C_0),&0<C_0,\ |B_0|>8C_0 .
+ \end{cases}
+\end{equation}
+当 $C_0=0$ 时，半正定性蕴含 $B_0=0$。
+将节省量向下舍入，再把所得上界向上舍入。
+在边界单元上，用 $R\le U^2$，并在第三层采用界 $\min(x,y,z)^2/(cxyz)$，在区间 $0\le x\le1/D_1$ 上采用界 $1/(c(D_1-1))$。
+这样就得到 \eqref{eq:abstable} 中列端低层的两个界。
+
+\subsection{列端高层节省量的下界}
+余下只需求 $\int_{k\ge4}(U^2-R)\dd\la$ 的下界。
+应用 \eqref{eq:three}，这次允许任意非空的剩余形状。
+将剩余空间分为三部分，即单因子层、因子数为正偶数的各层，以及因子数为奇数且至少为三的各层。置
+\[
+ f_1=\frac{\one_{[0,c]}}{\sqrt c},\qquad
+ f_2=\frac{v-\one_{[0,c]}}{\sqrt c},\qquad
+ L_i(t)=\sum_J(-1)^{|J|}f_i(t+l_J).
+\]
+本段以 $L$ 表示由这两个分量组成的列向量，记 $m=\int_0^s L$，$L_\pm(t)=(L(t)\pm L(s-t))/2$。
+对 $(U,\Delta)$ 构造三个 Gram 矩阵，各乘以 $s$ 以消去单因子层的分母。
+由 \eqref{eq:parity}，它们依次为
+\begin{equation}\label{eq:threeQ}
+ Q_1=mm^\mathsf{T},\qquad Q_2=s\int_0^s L_- L_-^\mathsf{T},\qquad
+ Q_3=s\int_0^s L_+ L_+^\mathsf{T}-Q_1 .
+\end{equation}
+这些矩阵所对应的密度现为 $W/s$。
+在 \eqref{eq:geometry} 中的各四面体上，$0,s,c-l_J$、$e-l_J$ 及其反射点只要落在区间内，相对次序便固定不变。
+这是因为 $20c,20e$ 均为整数，可应用 \eqref{eq:planes}。
+在每一段上，两个轮廓函数作为积分变量及标记坐标的函数，分别为常数函数和仿射函数。
+因此，将它们的乘积在仿射端点之间积分，所得多项式的次数至多为三。
+乘以 $s$ 或将一阶矩相乘后，\eqref{eq:threeQ} 的各个矩阵元在每个四面体上的次数至多为四。
+例如，在长度为 $h$ 的区间上，两个仿射函数的端点值若分别为 $(a,b)$ 和 $(d,e')$，则乘积积分为 $h(2ad+ae'+bd+2be')/6$。
+在跳跃点取相应分段内的单侧极限值。
+
+对每个单元，取非负仿射函数 $g_T\le W/s$。
+对某一排列，令 $r_1=1-x_i$，$r_2=1-x_i-x_j$，$r_3=s$。相应的密度项为 $1/(r_1r_2r_3)$。
+以 $\overline r_i$ 记这三个一次因子各自在四个顶点上的平均值，置
+\[
+ t_0=\min\left(1,\frac4{\max_{v\in{\rm Vert}(T)}
+                        \sum_i r_i(v)/\overline r_i}\right),\qquad
+ \alpha_i=t_0/\overline r_i .
+\]
+该项的仿射下界为
+\[
+ \left(\prod_i\alpha_i\right)\left(4-\sum_i\alpha_i r_i\right).
+\]
+这是倒数乘积这一凸函数在 $(1/\alpha_1,1/\alpha_2,1/\alpha_3)$ 处的切平面。
+由 $t_0$ 的选法，它在每个顶点处均非负，因而在整个 $T$ 上非负。
+将其顶点值向下舍入到步长为 $1/R_0$ 的网格上，再作插值。把六种次序所得的下界相加，即得 $g_T$。
+
+我们先在非负函数 $U^2-R$ 的积分中减小密度，再用 \eqref{eq:clip} 中的带符号下界。
+这个次序至关重要，因为对单个剩余形状，后一个下界可正可负。
+对固定的单元及三个子空间中的一个，记
+\[
+ \int_T g_T Q_i\dd x\dd y\dd z=
+             \begin{pmatrix}A_0&B_0\\B_0&C_0\end{pmatrix}.
+\]
+由 \eqref{eq:gain}，可将 $\mathcal G(B_0,C_0)$ 计作这一部分高层节省量的下界。
+这相当于在积分后为指定单元和子空间选取一个最优常数 $\tau$。
+所得最优值对矩阵元的共同正比例缩放是一次齐次的。
+
+$g_TQ_i$ 的每个矩阵元的次数至多为五。为完整起见，下面给出求其精确平均值的积分公式。
+对 $j=0,1,2$，取满足下式的全部节点，
+\begin{equation}\label{eq:degree5}
+ l_i=\frac{2n_i+1}{4+2j},\qquad n_i\ge0,\quad
+ n_i\in\mathbb Z,\quad \sum_{i=1}^4 n_i=j,\qquad
+ (\omega_0,\omega_1,\omega_2)=\frac1{420}(112,-243,128),
+\end{equation}
+每个节点的权为 $\omega_j$。共有 $1+4+10=15$ 个节点。
+为核对此公式，对每个满足 $|b|\le5$ 的非负整数组 $b$，将 \eqref{eq:bary} 两边乘以 $420\cdot24^{|b|}(3+|b|)!$。
+所需核验的整数等式为
+\[
+ (3+|b|)!\sum_{\rm nodes}420\omega_j
+          \prod_i (24l_i)^{b_i}
+      =6\cdot420\cdot24^{|b|}\prod_i b_i! .
+\]
+这 $\binom94=126$ 个等式由 \code{nodes5} 逐一核验。
+负权出现在有理数之间的恒等式中，等式所用函数值均为单元上多项式的精确取值。
+只有在积分完成后，才对节省量向下取整。
+程序 \code{verify\_spectral\_geometry.py} 独立计算各段端点值，在全部 $31980\cdot15=479700$ 个节点上核验矩阵与密度的下界。
+利用一次齐次性，先由各单元上的平均值计算节省量，再乘以相应单元的体积并求和，即得 \eqref{eq:abstable} 中的最后一个界。
+
+\subsection{正负两部分的贡献}
+因 $\int U^2\dd\la=1$，由 \eqref{eq:abstable} 中的后三个界，在端点参数下有
+\[
+ \int R\dd\la<1-0.77190+0.06549-0.21536=0.07823 .
+\]
+故在端点参数下，\eqref{eq:absbound} 右端的极限除以八，大于 $(0.03647-0.07823/4)/8>0.00211$。
+为恢复 \eqref{eq:par} 中的参数，同证明 \eqref{eq:stable} 时一样，将两个校准方程相减。
+若其中两个根满足 $x\ge y$，则 $x-y\le p_s(u)-p_t(v)$。
+必要时交换两个根，便知 $G$ 的 $L^1$ 变化量与 \eqref{eq:stablecost} 中行代价的变化量同以 $2\cdot10^{-7}$ 为界。
+固定 $D$ 时，从 $G$ 到 $\Phi$ 的映射的斜率介于零与一之间，故同一界也适用于 $\int\Phi$。
+又有 $\sqrt R\le|U|$，且两组参数下余项的平方根之差的绝对值至多为 $8|V-V^0|$。
+由 Cauchy--Schwarz 不等式，$R$ 的积分变化量至多为 $16\alpha\sqrt{\varepsilon/c}<6\cdot10^{-7}$。
+计入这两项误差并除以八后，仍得到所述下界 $0.00210$。
+命题~\ref{prop:absolute} 得证。
+
+
+\subsection{只用前三层的另一种计算}
+下面给出 Lean 形式证明所用的符号比较。高层上的积分可以由一个完整的二次矩代替。
+沿用 $D$ 及 $\Delta=V-U$，将行函数从第三层扩展到所有因子层，在本小节中置
+\[
+ g=\min(G,D^2/2),\qquad \Phi=g-g^2/D^2,\qquad
+ Q=(0.3U+0.7V)^2 .
+\]
+当 $D=0$ 时取 $\Phi=0$。列端记
+\[
+ R=\min_{-10\le\tau\le4}(U+\tau\Delta)^2,\qquad J=Q-R .
+\]
+分别取 $\tau=0,0.7$，可知 $R\le U^2$ 且 $J\ge0$。行函数有两种极值表示
+\begin{equation}\label{eq:capcheck}
+ \Phi=\max_{0\le u\le G}(u-u^2/D^2)
+ =\min_{0\le z\le1/2}\{(1-2z)G+z^2D^2\}.
+\end{equation}
+当 $D\ne0$ 时，两处极值分别在 $g$ 和 $g/D^2$ 取得。
+当 $D=0$ 时采用极小值公式。该公式还表明，$\Phi$ 关于 $G$ 的单侧斜率在零和一之间。
+
+取第~\ref{s:transfer} 节的紧截断指示函数 $\psi_i$，记
+$g_i=\psi_i g$、$\Phi_i=\psi_i\Phi$、$J_i=\psi_i J$。
+对容许区间中的任意 $\tau$ 都有 $|3+\tau|\le7$，故在每一对整数上有
+\begin{align*}
+ 7G|U\Delta|&\ge
+ g_i U^2-3g_i U\Delta-g_i U(U+\tau\Delta)\\
+ &\ge \Phi_i U^2-3g_i U\Delta-\tfrac14 D^2(U+\tau\Delta)^2 .
+\end{align*}
+第二行由配方得到。当 $D\ne0$ 时，$g_i-g_i^2/D^2=\Phi_i$。
+当 $D=0$ 时，右端等于零。对每一列分别取使平方最小的 $\tau$，
+再用 $R\le Q-J_i$，求和得
+\begin{equation}\label{eq:abstrial}
+ 7[G,|U\Delta|]_N\ge
+ [\Phi_i,U^2]_N-3[g_i,U\Delta]_N+
+ \tfrac14\big([D^2,J_i]_N-[D^2,Q]_N\big).
+\end{equation}
+固定 $i$。展开 $U\Delta$，并将第三个方括号的两个坐标互换，便可对前三个方括号用
+\eqref{eq:compact}。最后一个方括号以 $D^2$ 提供进程的模数。
+它的长度为 $2/5$，而 $Q$ 中各乘积的长度均至多为 $2e<1$。
+由 \eqref{eq:gram}，该方括号等于
+\[
+ 0.09\cdot1+0.42\cdot1+0.49K+o(1),\qquad K=\int V^2\dd\la .
+\]
+其中长波形的平方以系数 $0.49$ 计入。
+因 $\Phi\le G$、$0\le J\le Q$，两个积分都收敛。先沿偶数取下极限，再令 $i$ 增大，得到
+\begin{equation}\label{eq:shortabs}
+ 7\liminf [G,|U\Delta|]_N\ge
+ \int\Phi\dd\la+\tfrac14\left(\int J\dd\la-0.51-0.49K\right).
+\end{equation}
+
+\paragraph{端点参数下的一因子层和二因子层。}
+仍用上标 $0$ 表示端点参数。在第一层，取 $\tau=-75/71$ 得 $R^0=0$，从而
+\[
+ \int_1 J^0\dd\la=(0.3c+0.7\cdot0.292)^2/c>0.414669 .
+\]
+在二元组 $(x,1-x)$ 上，取 $0<x\le1/2$，令 $u=\sqrt c\,U=\min(x,c)$，$v=\sqrt c\,V^0$。
+作两次差分可得
+\[
+ v=\begin{cases}
+ 1.21x-1.4x^2 & x\le c,\\
+ -0.03+1.41x-1.4x^2 & c<x\le7/20,\\
+ 0.292 & 7/20<x\le1/2.
+ \end{cases}
+\]
+若 $11u\le10v$，则 $u+\tau(v-u)$ 的两个端点值之间包含零。
+由上式，$(0,11/140]$ 和 $[83/500,1/2]$ 都满足此条件。其余位置取 $\tau=-10$。
+令 $w=(11u-10v)^2\one_{11/140<x<83/500}$，便有
+\[
+ \int_2 J^0\dd\la\ \ge\
+ \frac1c\int_0^{1/2}\frac{(0.3u+0.7v)^2-w}{x(1-x)}\dd x
+ >0.626331 .
+\]
+为用有理数复算，在 $11/140,c,83/500,7/20$ 处分段。
+各段内先略去因子 $1/c$，把被积函数展开为 $A'x^2+B'x+C'+D'/x+E'/(1-x)$。
+按上述次序，系数表为
+\[
+\begin{array}{rrrrr}
+ -0.9604 &1.28772 &-0.027889 &0&0.027889\\
+ 195.0396&166.48772&166.382111&0&-166.382111\\
+ 195.0396&-197.82588&54.656991&-3.801924&-3.421539\\
+ -0.9604&0.97412&0.046991&0.000576&0.000961\\
+ 0&0&0&0.06220036&0.06220036
+\end{array}
+\]
+末两项在 $[l,r]$ 上的积分为 $D'\log(r/l)+E'\log((1-l)/(1-r))$，
+当 $D'=0$ 时省去其中的第一项。对每个比值 $y$ 令 $t=(y-1)/(y+1)$，
+计算 $2\sum_{j=0}^{12}t^{2j+1}/(2j+1)$。余项在零与 $2t^{27}/(27(1-t^2))$ 之间。
+代入即得所列下界。
+
+\paragraph{端点参数下的三因子层。}
+下面两项计算都取端点参数。
+小三角形写成
+$p_i=r_i+\sigma l_i$，$i=1,2,3$，其中 $\sum l_i=1$，
+$l_i\ge0$，$\sigma=\pm1$，$\sum r_i+\sigma=60$。
+实际长度是 $p_i/60$。每格在前两坐标上的面积是 $1/7200$，
+另有无序化因子 $1/6$。所有斜坡函数的折点都落在网格线上。
+
+\paragraph{行积分。}
+令 $S=600000$，$a'=SX_a$，$b'=SX_{2/5}$，
+$d'=S(2X_a+X_c+2X_{1/5})$。每个顶点取整数 $0\le v\le u$，
+检查 $a',b',d'$ 都非负且
+\[
+ 584u^2(a')^2+25u^4\le3000(a')^3b',\qquad
+ 20v^2(d')^2+63u^4\le20u^2(d')^2 .
+\]
+具体地，置 $E=\lfloor\sqrt{146^2(a')^4+18750(a')^3b'}\rfloor$。
+将 $\lfloor6(E-146(a')^2)/75\rfloor$ 和 $\lfloor10(d')^2/63\rfloor$
+中较小的数开平方后向下取整为 $u$。再将
+$u^2-\lceil63u^4/(20(d')^2)\rceil$ 开平方后向下取整为 $v$。
+若 $d'=0$ 则置 $v=0$。任何检查失败的格均取零分。
+
+上述不等式在仿射插值下保持成立。第一式可改写成全体支撑不等式
+\[
+ (1168t+100t^3)u-(584t^2+75t^4)a'\le3000b',\qquad t\in\mathbb R .
+\]
+第二式对应
+\[
+ 20(2tv-t^2u)+63(3s^2u-2s^3d')\le20u,\qquad t\in\mathbb R,\ s\ge0 .
+\]
+这些式子来自凸函数 $584t^2+25t^4$、$t^2$ 和非负半轴上 $s^3$ 的切线。
+反过来，分母为正时在第一式取 $t=u/a'$，在第二式取
+$t=v/u$、$s=u/d'$。若 $a'=0$，令第一组中的 $t$ 任意大可知 $u=0$。
+若 $d'=0$，在第二组取 $t=0,s=1$ 即可。$u=0$ 时用 $0\le v\le u$。
+
+由校准方程得 $u^2/S^2\le G$。在 $0\le h\le G$ 上对 $h-h^2/D^2$
+取最大值，第二个约束便给出 $v^2/S^2\le\Phi$。令
+\[
+ P=60r_1r_2r_3+20\sigma\sum_{i<j}r_ir_j+5\sum_i r_i+\sigma .
+\]
+三个实际长度之积在格内的均值为 $P/60^4$。以 $v_i$ 表示顶点值。
+由单格下界，以 $10^{-8}$ 为单位，每格的行积分得分为
+\[
+ \left\lfloor400\left(\sum_i v_i\right)^2/P\right\rfloor .
+\]
+各格总分为 $156032997951$。除以 $43200\cdot10^8$ 后，得到
+$\int_3\Phi\,\dd\la\ge0.03611874$。
+
+\paragraph{列积分。}
+取 $A_i=\lfloor300000/(3r_i+\sigma)\rfloor$，
+$L=400000-\sum A_i p_i$。若 $L$ 在某顶点为负，则本格计零分。
+否则对 $A_1p_1,A_2p_2,A_3p_3,L$ 用算术几何均值不等式可得仿射下界
+\[
+ w=\frac{60^3 A_1 A_2 A_3 L}{100000^4}
+ \le\frac{1}{(p_1/60)(p_2/60)(p_3/60)} .
+\]
+在重心处对 $-1000U$ 和 $\Delta$ 清去公共分母后做整除，取余数非负的商，
+除数为零时商置零。将此商截断至 $[-10000,4000]$ 得 $t$，
+取 $\tau=t/1000$。多项式 $w(Q-(U+\tau\Delta)^2)$ 的次数至多为五。
+即使多项式为负，它也给出 $J$ 与密度乘积的下界。用带符号的二十节点
+公式精确求出多项式格内均值，再与零取较大者。
+为复算整数总和，写 $u=18000\sqrt c\,U$，$v=18000\sqrt c\,V$，计算
+\[
+ A_1 A_2 A_3 L\big((300u+700v)^2-(1000u+t(v-u))^2\big).
+\]
+使用二十个权重时，先略去公分母 $11612160$。
+将各格的非负得分相加，恢复全部归一化因子后即有
+\[
+ \int_3J\,\dd\la\ge
+ \frac{2418343997194047439219516987520994877440\cdot60^3}
+      {43200\cdot11612160\cdot100000^4\cdot18000000^2c}
+ \ge0.21425886 .
+\]
+
+\paragraph{参数内移与带符号比较。}
+由其余各层上的非负性知 $\int\Phi^0\dd\la\ge0.03611874$。
+将 $J^0$ 的三项估计相加得 $\int J^0\dd\la\ge1.25525886$。
+因 $s_0\le s_0^0$，固定输入并减小校准比值后，方程的根增大。
+该根对输入的斜率至多为一。由 \eqref{eq:capcheck} 得
+\[
+ \Phi^0-\Phi\le(G^0-G)_+\le |A(B^0-B)|
+ \le 2\cdot10^{-8}A^2+12500000(B^0-B)^2 .
+\]
+列端只需比较零点到两个 $U+\tau\Delta$ 值域区间的距离。
+每个端点的位移至多为 $10|V-V^0|$，两个距离都不超过 $|U|$。
+因此 $R$ 的改变量至多为 $20|U||V-V^0|$。
+展开 $Q^0-Q$ 并舍去一个非正的平方项，得上界 $(|U|+|V^0|)|V-V^0|$。
+再用两次 $2xy\le x^2+y^2$，得到
+\[
+ J^0-J\le10^{-6}\big(U^2+(V^0)^2\big)+5\cdot10^8(V-V^0)^2.
+\]
+由 \eqref{eq:move}、$\int A^2\dd\la=\int U^2\dd\la=1$ 及
+$\int (V^0)^2\dd\la<1.721678$，
+可得 $\int\Phi\dd\la>0.03611870$ 及 $\int J\dd\la>1.255255$。
+故 \eqref{eq:shortabs} 的右端大于
+\[
+ 0.03611870+\tfrac14(1.255255-0.51-0.49\cdot1.721678)
+ >7\cdot0.001646 .
+\]
+特别地，对所有充分大的偶数 $N$，正部与负部的归一化质量都大于 $0.000822$。
+按 \eqref{eq:budget} 取 $T_N=cq_N-0.12759715-\gamma\cdot0.06925269$。
+由 $T_N\to0.001627043$ 得到两个严格不等式
+\begin{equation}\label{eq:formalcomparison}
+ T_N-\cD_N>0.001627,\qquad
+ T_N-[G,|U\Delta|]_N<-0.000018 .
+\end{equation}
+结合第~\ref{s:return} 节对 $\Delta_N^{(2)}$ 与 $\Delta_N^{(1)}$ 的比较，
+便得到同一列整数反射图上的两次符号变化。
+
+\section{哪些矩足以保证表示数为正}\label{s:shorttest}
+\subsection{使两类表示的总质量为零的耦合}
+取绝对值的检验沿用了估计 \eqref{eq:net} 的一种具体方法。
+第二个检验考察，若只给出一组矩，允许采用\emph{任意}论证方法，可以推出什么结论。
+在形状空间 $\X$ 上，记素数原子为 $o=(1)$，令 $P=\one_{\{o\}}$，$S=\one_{k=1,2}$。
+对 $\X\times\X$ 上的对称非负测度 $\nu$，写
+$\nu(J,K)=\int J(x)K(y)\dd\nu(x,y)$。
+
+考虑下列已知条件，
+\begin{equation}\label{eq:shorttest}
+ \nu(F,P)=1,\qquad
+ \nu(J,D_1D_2)=\left(\int J\dd\la\right)\left(\int D_1D_2\dd\la\right)
+ \quad(D_1,D_2\in\operatorname{span}\{A,U\}).
+\end{equation}
+这里 $J$ 可取任意可积函数，交换两端后条件仍然成立。
+由此得到短波形代价 $\nu(G+G_2,U^2)=\bB$。
+在另一端取 $J=V^2\one_{k\ge4}$，还得到投影后的长波形代价 $\nu(A^2,V^2\one_{k\ge4})=\mM$。
+甚至全空间上的等式 $\nu(A^2,UV)=1$ 也包含在内。
+
+\begin{proposition}\label{prop:witness}
+在条件 \eqref{eq:shorttest} 下，$\nu(S,P)$ 的下确界为零且可以取到。
+对下文构造的测度，所缺的矩满足
+\[
+ \nu(G,U(V-U))\ge c-\bB-\gamma\mM>0.0015 .
+\]
+\end{proposition}
+
+因此，将所缺的矩指定为它在实际算术极限中的值零，就会改变结论。
+这个测度问题恰好检验 \eqref{eq:shorttest} 中的数据。下文还将考察更大的一类检验函数。
+
+取 $t_*=153/1000$，另取归一化 $C=X_c/\sqrt a$，于是 $C$ 是 $U$ 的常数倍。
+由等距公式得 $\int A^2\dd\la=1$，$\int C^2\dd\la=3/2$，$\int AC\dd\la=1$。
+我们要找支撑在 $k\ge3$ 上的函数 $h_0,k_0$，满足 $0\le h_0,k_0$，$h_0+k_0\le99/100$，且
+\begin{equation}\label{eq:seven}
+ \begin{aligned}
+ \int h_0(F,A^2,C^2,AC)\dd\la&=(t_*,t_*,3t_*/2,t_*),\\
+ \int k_0(A^2,C^2,AC)\dd\la&=(t_*-a,3(t_*-c)/2,t_*-c).
+ \end{aligned}
+\end{equation}
+每个向量都表示逐分量的普通标量积分。给定这七个等式，置 $K_0=P+k_0$，$T_0=1-h_0-K_0$。
+三个函数 $h_0,K_0,T_0$ 均非负且和为一。定义
+\begin{equation}\label{eq:coupling}
+ \frac{\dd\nu}{\dd(\la\otimes\la)}(x,y)
+  =\frac{h_0(x)K_0(y)+K_0(x)h_0(y)}{t_*}
+           +\frac{T_0(x)T_0(y)}{1-2t_*}.
+\end{equation}
+这个密度有界且对称。在原子处，$A^2,C^2,AC$ 的值依次为 $a,c^2/a,c$，其中 $c^2/a=3c/2$。
+故将每个乘积 $D_1D_2$ 分别乘以 $h_0,K_0,T_0$ 再积分，结果依次等于其总积分乘以 $t_*,t_*,1-2t_*$。
+代入 \eqref{eq:coupling} 即得 \eqref{eq:shorttest} 中的第二个等式。
+当 $y=o$ 时，密度为 $h_0(x)/t_*$，故 $\nu(F,P)=1$ 且 $\nu(S,P)=0$。
+能量恒等式在形状空间上同样逐点成立。由密度有界及等距公式，\eqref{eq:net} 所涉及的积分均有限。
+对 $\nu$ 应用相应的不等式，就得到所缺的矩的上述下界。剩下只须构造这七个积分。
+
+\subsection{用同一组权同时实现七个积分}
+下面给出 \code{verify\_symmetric\_witness.py} 所用的有限构造。
+先取 $\varepsilon=0$。对总长为一的形状，若 $k=3$，则按长度所占比例依次选取两个标记坐标。若 $k\ge4$，则选取三个。
+将选中的标记坐标排为 $x_1\le\cdots\le x_d$，其中 $d=2$ 或 $3$，并置 $s=1-\sum_i x_i$。
+由 \eqref{eq:mark}，与剩余形状的测度相伴的密度为
+\[
+ W_d(x)=\sum_{\pi}\prod_{i=1}^{d-1}
+      (1-x_{\pi_1}-\cdots-x_{\pi_i})^{-1},
+\]
+其中 $\pi$ 遍历全部排列。
+用第~\ref{s:marks} 节的方法对 $d$ 个标记坐标作差分，依次取四对参数 $(t,w)=(a,b),(a,a),(c,c),(a,c)$。
+按此顺序，四列恰好为 $F,A^2,C^2,AC$。
+若只剩一个坐标，则被积函数组成的向量为 $10(W_d/s)Q_0$，其中 $Q_0=(m_t m_w)_{tw}$。
+当 $d=3$ 时，还有两种情形，即剩余因子个数为偶数，或为奇数且至少为三。
+这时分别将 $Q_0$ 换为
+\[
+ Q_{\rm ev}=\left(s(\ell_{tw}-R_{tw})/2\right)_{tw},\qquad
+ Q_{\rm od}=\left(s(\ell_{tw}+R_{tw})/2\right)_{tw}-Q_0 .
+\]
+这些公式均在 $Q$ 之外带有公因子 $1/a=10$。
+
+四列共用同一个密度。在每个单元 $T$ 上，将 $W_d/s$ 换为较小的非负仿射密度 $g_T$。
+这相当于为每种标记方式赋予保留权 $g_Ts/W_d\in[0,1]$，与所积分的列无关。
+对有限种标记方式取平均，就得到原形状的一个函数。
+由此可知，即使有一列带符号，四列积分仍可同时实现。
+
+对两个标记坐标，将有序坐标乘以 $200$，按偏移量的符号及其绝对值的次序，将以最近整点为中心的每个正方形分成八个三角形。
+由 \eqref{eq:planes} 的二元形式，区域的各个面和子集和的比较所给出的分界线均在网格线上。
+对三个标记坐标，将坐标乘以 $40$，使用图~\ref{fig:mesh} 中的三种基本四面体。
+两种情形下的公分母 $D$ 分别为 $400,480$，单形数分别为 $80000,255960$。
+对每个单元，令 $\Delta_T$ 为在整数尺度 $D$ 下由各棱向量构成的行列式的绝对值。
+其体积为 $\Delta_T/(d!D^d)$。由于有序区域的体积为 $1/(d!)^2$，在每一维数下枚举时都核验 $d!\sum_T\Delta_T=D^d$。
+
+将 $T$ 上各个坐标的最小值组成一个向量，在该向量处计算 $2^{25}W_d$ 的各个加项，分别向下取整后相加得 $w_0$。
+由各倒数因子的单调性，在整个 $T$ 上有 $w_0\le2^{25} W_d$。
+令 $r_0=Ds$，$u=\min_T r_0+\max_T r_0>0$，取
+\[
+ g_T=\frac{4D(u-r_0)}{2^{55}}
+         \left\lfloor\frac{2^{30}w_0}{u^2}\right\rfloor .
+\]
+不等式 $4r_0(u-r_0)\le u^2$ 给出 $0\le g_T\le W_d/s$。$g_TQ$ 的各个分量都是次数至多为三的多项式。
+对三个仿射函数，记其顶点值向量为 $x,y,z$，对应的分量和为 $X,Y,Z$。
+置 $n=d+1$，则由 \eqref{eq:bary}，这三个函数的乘积的平均值乘以 $n(n+1)(n+2)$ 后为
+\[
+ XYZ+(x\cdot y)Z+(x\cdot z)Y+(y\cdot z)X+2\sum_i x_i y_i z_i .
+\]
+将 $m,\ell,R,s$ 的顶点值乘以 $D$ 后，即可使用这一整数表达式。
+将单因子项的乘积乘以二，并清去奇偶两项中的分母二，所得各个三次表达式的共同乘数为
+\[
+ \frac{20\Delta_T\lfloor 2^{30}w_0/u^2\rfloor}
+ {d!\,D^{d+1}n(n+1)(n+2)\,2^{55}} .
+\]
+因子 $20$ 来自 $10\cdot4/2$。分母中的 $D^{d+1}$ 来自体积、$Q$ 中两个长度的尺度换算以及 $g_T$ 分子中的 $D$。
+
+对每个单元和每种剩余因子情形，记这四个积分构成的向量为 $v$。
+若两个短波形的平方积分都为零，则略去该向量。
+其余向量按 $\lfloor 5v/\|v\|_1+1/2\rfloor$ 的四个整数坐标分组，其中逐个坐标向下取整。
+所得 $154$ 组按字典序编号为 $0,\ldots,153$。
+以 $w_i$ 表示第 $i$ 组的保留权在原形状的各个标记方式上所取的平均。
+各组在带标记的空间中互不相交，故 $w_i\ge0$ 且 $\sum_i w_i\le1$。
+以 $w_i$ 为权的四个积分恰为该组中的四个分量和。
+
+取 $h_0=\sum u_i w_i$，$k_0=\sum v_i w_i$，并置 $\eta=99/100$。
+对下列指标取 $u_i=\eta$，
+\[
+ 110,111,112,113,114,120,122,124,128,136,139,141,142,143,144,145,146
+\]
+对 $6,21,105$ 取 $v_i=\eta$。对 $91,93,101$ 取 $v_i=\eta-u_i$。
+按如下顺序保留七个未知量，
+\[
+ u_{91},u_{93},u_{101},u_{123},u_{125},u_{153},v_{89}
+\]
+其余未指定的系数一律取零。这时 \eqref{eq:seven} 成为七元一次方程组。
+具体地，在零向量处计算左端得到常数列。再在七个坐标单位向量处计算左端，分别减去常数列，得到矩阵 $M_0$。
+用有理数消元得到七个非零主元，并核验每个未知量都严格介于 $1/10$ 与 $9/10$ 之间。
+解保留六位小数为
+\[
+ (0.110015,\,0.555883,\,0.361453,\,0.798051,\,
+  0.229895,\,0.736858,\,0.762570).
+\]
+程序将精确分数代回全部七个方程，并核验每组均有 $u_i,v_i\ge0$，$u_i+v_i\le\eta$。
+
+恢复实际支集时，保留这些选择函数 $w_i$。
+式 \eqref{eq:seven} 中只有第一个方程含有支集发生变化的波形 $B$。
+令 $z=M_0^{-1}(1,0,\ldots,0)^\mathsf{T}$，用有理数消元可得 $\|z\|_\infty<3000$。
+当 $|t|\le10^{-7}$ 时，将原解加上 $t z$，所有系数限制和后六个方程均保持成立。
+记所得第一个选择函数为 $h_{0,t}$。改变支集后，第一个方程的左端减右端为
+\[
+ t+\int h_{0,t}(F-F^0)\dd\la,\qquad F^0=AB^0.
+\]
+积分的绝对值至多为 $\|A\|_2\|B-B^0\|_2=\sqrt{\varepsilon/a}<10^{-7}$。
+上述差值连续且在两个端点异号。取其零点就得到内移后参数下的 \eqref{eq:seven}。
+命题~\ref{prop:witness} 得证。
+
+\subsection{由原来四个波形构成的逐行上界}
+对于另一种可能替换带符号矩的办法，可作如下局部检验。
+固定一行 $x$，令 $J_+(x)=(F(x))_+\one_{k\ge3}$，在另一端记
+\[
+ z=(A,U)^\mathsf{T},\qquad w=(B,V)^\mathsf{T}.
+\]
+允许逐点上界中的系数随行任意变化。设对称矩阵 $C_x$ 和实矩阵 $L_x$ 满足
+\begin{equation}\label{eq:rows}
+ K_x(y)=z(y)^\mathsf{T} C_x z(y)+z(y)^\mathsf{T} L_x w(y)
+                         \ge J_+(x)P(y)
+\end{equation}
+其中不等式对几乎处处的 $y$ 成立。
+这一类函数包含两个短波形的平方、它们的交叉项及全部四个长短波形混合乘积。
+特别地，即使是 $UB$，也允许将其作为形式乘积使用，无须先证明相应的算术转移公式。
+
+\begin{proposition}\label{prop:row}
+对满足 \eqref{eq:rows} 的每一行，均有 $L_x=0$，且 $C_x$ 为半正定矩阵。
+对由这些上界函数组成的任意可测族，有
+\[
+ \int\left(\int K_x(y)\dd\la(y)\right)\dd\la(x)
+       \ge \frac1c\int J_+\dd\la\ge\frac{34}{33}.
+\]
+\end{proposition}
+\begin{proof}
+取两个七因子形状
+\[
+ y^{(i)}=(6,6,6,11,21,i,150-i)/200,\qquad i=34,55.
+\]
+在这两个形状附近，展开短波形的线性正部函数得
+\[
+ X_a=2a-y_1-y_2-y_3-2y_4,\qquad
+ X_c=2c-y_1-y_2-y_3-2y_5 .
+\]
+对第一式，有贡献的单元子集为前四个坐标。有贡献的二元子集由前三个坐标中的任意两个组成，或由前三个中的一个和第四个组成。
+前三个坐标合在一起也有贡献。第二式可由下面的系数计算得到。
+特别地，两个函数在两个中心处均取零值。改变 $y_4,y_5$ 并相应调整 $y_7$，就可以独立地将两个函数值向正负两个方向微调。
+
+下面给出核对所有取值的一种方法。展开
+\[
+ (1-t^6)^3(1-t^{11})(1-t^{21})(1-t^i)(1-t^{150-i})
+             =\sum_j c_j t^j .
+\]
+没有子集和等于 $20$ 或 $30$。对每个有贡献的子集，在计及最后一个坐标的补偿后，若子集包含正在改变的坐标，
+则该坐标的系数等于子集符号的相反数，否则为零。由此得到上面的两个仿射公式。
+和式 $\sum_j c_j(r-j)_+/200$ 与 $\sum_j c_j(r-j)_+^2/200^2$ 分别给出截点为 $r/200$ 的线性和二次波形。
+利用 \eqref{eq:Vramps}，得到端点参数下的取值表
+\[
+ \begin{array}{c|rr}
+ i&X_b&X_v\\\hline
+ 34&4/200&-3059/200000\\
+ 55&0&3059/200000 .
+ \end{array}
+\]
+恢复实际支集后，由定义中的子集和知，每个表项的变化量至多为 $2^7\alpha\varepsilon<2\cdot10^{-14}$。
+行列式仍非零，故两个长波形向量线性无关。
+
+在第七层上，\eqref{eq:rows} 的右端为零。
+由连续性，不等式从几乎处处成立推广到两个邻域内处处成立。
+对任意方向 $v$，沿满足 $z=\pm t v$ 的路径趋近每个中心，其中 $t\downarrow0$。
+除以 $t$ 再取极限，得到对两个 $i$ 均有 $v^\mathsf{T}L_x w(y^{(i)})=0$。故 $L_x=0$。
+将余下的不等式除以 $t^2$，得到对每个方向均有 $v^\mathsf{T}C_x v\ge0$。
+
+将这个半正定二次型分解为平方和 $\sum_j X_{f_j}^2$，其中轮廓函数均支撑在 $[0,c]$ 上。
+由于单因子层是一个原子，\eqref{eq:rows} 在该处成立。
+在 $[0,c]$ 上应用 Cauchy--Schwarz 不等式并用等距公式，得到
+\[
+ J_+(x)\le K_x(o)=\sum_j\left(\int_0^c f_j\right)^2
+       \le c\sum_j\int_0^c f_j^2=c\int K_x\dd\la .
+\]
+最后，由 $h_0$ 的支集条件有 $t_*=\int h_0 F\dd\la\le(99/100)\int J_+\dd\la$。
+除以 $(99/100)c$ 即得所述的 $34/33$。
+\end{proof}
+
+此界超过可用的单位素数矩。
+这说明了为什么 \eqref{eq:completion} 中的 $V^2\one_{k\ge4}$ 能容许 \eqref{eq:rows} 所无法容纳的混合项。
+该项恰好在包含上述七因子形状的高层上加入了长波形的平方。
+
+\subsection{加入一个新平方矩的影响}
+扩大可观测量的范围，答案便可能改变。
+具体地，置 $t=11/50$，$Y=X_t/\sqrt t$。逐点上界 $P\le Y^2/t$ 是一个约数和的平方估计。
+由此得到另一种论证，
+\[
+ [J_+,P]_N\le\frac1t[J_+,Y^2]_N
+             =\frac1t\int J_+\dd\la+o(1).
+\]
+为得到等式，在 \eqref{eq:compact} 中取模数端的支集长度之和为 $2t=0.44$，
+再同 \eqref{eq:crossed} 一样，用 $[A^2,Y^2]_N$ 和 $[B^2,Y^2]_N$ 控制尾项。
+这个新的平方不在 \eqref{eq:shorttest} 之内。
+例如，取两个不同的素数 $q_1,q_2\nmid N$，长度都在 $(0.201,0.21)$ 内。
+在 \eqref{eq:lcm} 中，这个平方在 $q_1q_2$ 处的系数为
+\[
+ 2(t-u_{q_1})(t-u_{q_2})/t>0 .
+\]
+而 $A^2,AU,U^2,AB,AV,UV$ 在该处的系数均为零，因为短波形所用的约数不能含有这两个素数中的任何一个，长波形所用的约数又不能同时含有二者。
+由引理~\ref{lem:small} 及 $N$ 只有 $O(L)$ 个素因子可知，$N$ 充分大时这样的素数确实存在。
+
+为作数值比较，对任意 $u>0$，用 $(\sqrt u A+B/\sqrt u)^2/4$ 从上方估计 $(AB)_+$。
+这个上界函数非负，且从中减去 $AB$ 所得的差，正是将括号中的加号改为减号后所得的平方除以四。
+对矩阵元为 $A_0,B_0,C_0$ 的 \eqref{eq:cap} 中的矩阵，关于 $u>0$ 取下确界得到 $(\sqrt{A_0C_0}+B_0)/2$。
+这是将 $u A_0+C_0/u$ 最小化的结果，对角元为零的情形可用极限处理。
+在相同的网格上，程序 \code{verify\_alternative\_square.py} 用向上取整的整数平方根估计此式。
+对第三层和更高各层的贡献，所得上界分别为 $0.14017$ 和 $0.07020$。
+第四层的贡献仍为零。恢复实际的 $b$ 后，积分变化量至多为 $\sqrt{\varepsilon/a}$，故
+$\int J_+\dd\la<0.21037+\sqrt{\varepsilon/a}<t$。
+因此，若增加这个约数和的平方矩，也可由 \eqref{eq:first} 推出表示数为正。
+
+利用耦合 \eqref{eq:coupling} 可以直接检验这个输入与短矩的区别。
+由于 $\nu(S,P)=0$ 且 $\nu(F,P)=1$，由 \eqref{eq:first} 可得
+$\nu(J_+,P)=1+\nu(J,P)\ge1$。对每个形状都有 $Y^2\ge tP$，故
+\[
+ \nu(J_+,Y^2)\ge t\nu(J_+,P)\ge t>\int J_+\dd\la .
+\]
+因此，在一个满足 \eqref{eq:shorttest} 中全部等式的测度上，这个平方的转移等式失效。
+
+\subsection{沿正交方向改变轮廓}\label{s:rotation}
+在固定的整数反射图上，可以保持四个支集上界和全体整数对不变，考察下界如何改变符号。令
+\[
+ V_\theta=U+\theta(V-U),\qquad
+ \sigma=s_0-1,\qquad s=s(\theta)=1+\sigma\theta,\qquad 0\le\theta\le1 .
+\]
+沿这条线段，轮廓同短波形的内积保持不变，素数处的比值 $V_\theta/U$ 却从 $1$ 增至 $s_0$。
+在第二、三层上，$UV_\theta$ 是 $U^2$ 和 $UV$ 的凸组合，故原有的两个符号估计始终成立。
+每一行都选取引理~\ref{lem:dual} 给出的极小点，记
+\[
+ G^{(s)}=A^2h_s(r),\qquad C_s=A^2p_s(r).
+\]
+特别地，$C_1=J_+$，$C_{s_0}=G+G_2$。定义
+\begin{equation}\label{eq:family}
+ \begin{aligned}
+ \mathcal L_N(\theta)={}&cq_N-[C_s,U^2]_N
+     -\theta[G^{(s)},U(V-U)]_N
+     -\gamma[A^2,V_\theta^2\one_{\Omega\ge4}]_N,\\
+ \mathcal L(\theta)={}&c-\int C_s\dd\la
+     -\gamma\int_{k\ge4}V_\theta^2\dd\la .
+ \end{aligned}
+\end{equation}
+沿用 \eqref{eq:all} 的推导，对每个 $\theta$ 都有 $bc[S,P]_N\ge\mathcal L_N(\theta)$。
+多出的因子 $\theta$ 乘在一个带符号和上，求和仍遍历原来那些整数反射对。
+
+\begin{proposition}\label{prop:rotation}
+当 $N$ 沿偶数趋于无穷时，$\mathcal L_N$ 在 $C^2[0,1]$ 中收敛于 $\mathcal L$。
+对每个充分大的偶数 $N$，函数 $\mathcal L_N$ 严格凹，且恰有一个零点 $\theta_N$。
+在零点左侧它严格为负，在右侧严格为正。又有 $\theta_N\to\theta_*$，其中
+\[
+ \mathcal L(\theta_*)=0,\qquad
+             1/32<\theta_*<99/100 .
+\]
+这里变化的是 \eqref{eq:family} 给出的下界。左端的表示数始终固定。
+\end{proposition}
+
+\begin{proof}
+先固定 $\theta$。在 \eqref{eq:regular} 中以 $s$ 代替 $s_0$，
+可知 $G^{(s)}$ 与 $C_s$ 都满足 \eqref{eq:same} 的条件。
+事实上，$0\le G^{(s)}\le C_s\le J_+\le|AB|$。因此，短波形的平方给出 $\int C_s\dd\la$，
+而带符号的乘积趋于零。最后一项用 \eqref{eq:twoerrors} 中列端的穷尽逼近处理。
+由于 $V_\theta^2\le(1-\theta)U^2+\theta V^2$，只需分别对 $U^2,V^2$ 用总量极限减去紧集上的极限，
+便能控制舍去的范数。由此得到每个参数处的逐点收敛。
+
+考察导数时固定 $r$，令
+\[
+ w=\frac{h_s}{2\gamma s+h_s}
+   =1-\frac{s}{\sqrt{s^2+r/\gamma}} .
+\]
+本证明中 $h_s,w,p_s$ 上的撇号均表示对 $s$ 求导。
+对确定 $h_s$ 的方程作隐函数求导，再对上式最右端直接求导，得到
+\[
+ h_s'=-2\gamma w,\qquad
+ w'=-\frac{w(1-w)(2-w)}{s},\qquad
+ h_s''=\frac{2\gamma}{s}w(1-w)(2-w) .
+\]
+为验证中间的等式，写 $D=\sqrt{s^2+r/\gamma}$。
+此时 $-w'=(D^2-s^2)/D^3$，而 $1-w=s/D$，$2-w=1+s/D$。
+特别地，$0\le w\le1$，$w$ 关于 $s$ 单调不增，且 $2\gamma w\le h_s\le r$。
+将 $h_s''$ 的公式再求导一次，由于多项式 $w(1-w)(2-w)$ 在零点为零，导数在 $[0,1]$ 上有界，
+故 $|h_s'''|\ll w$。结合 $p_s=r-(s-1)h_s$ 得
+\[
+ A^2\big(|\partial_s^i h_s|+|\partial_s^i p_s|\big)
+       \ll |AB| \qquad (0\le i\le3,\ 1\le s\le s_0).
+\]
+当 $A=0$ 时，两项恒等于零。因此求导时无须对 $|A|$ 设正下界。
+
+以下说明收敛的一致性。在整数和中，\eqref{eq:family} 的最后一项是关于 $\theta$ 的至多二次多项式。
+两个含行系数的项从一阶到三阶的导数，其绝对值均不超过下式的一个常数倍
+\[
+ [\,|AB|,U^2+|UV|\,]_N
+ \le [B^2,U^2]_N^{1/2}
+       \left([A^2,U^2]_N^{1/2}+[A^2,V^2]_N^{1/2}\right).
+\]
+两次应用柯西不等式时，都以 $BU$ 为其中一个向量。由 \eqref{eq:total} 知右端有界。
+列端最后一项的前两阶导数用 $2|UV|\le U^2+V^2$ 即可控制。
+由等距公式及 $\int |AB|\dd\la\le\sqrt{b/a}$，极限积分也可作同样的求导。
+先利用公共的一阶导数界选定有限网格的间距，再取 $N$ 充分大，使各个网格点上的误差同时充分小，便得到一致收敛。
+
+为说明导数也一致收敛，取 $0<\delta<1/4$，当 $\theta\le1/2$ 时令 $t=\delta$，其余情形取 $t=-\delta$。
+由 Taylor 公式，对上述全部函数都有
+\[
+ \begin{aligned}
+ f'(\theta)&=\frac{f(\theta+t)-f(\theta)}t+O(\delta),\\
+ f''(\theta)&=\frac{f(\theta+2t)-2f(\theta+t)+f(\theta)}{t^2}
+                    +O(\delta)
+ \end{aligned}
+\]
+且误差中的常数可以共用。即使在两个端点处，三个自变量也都留在参数区间内。
+将 $\mathcal L_N$ 与 $\mathcal L$ 的两组公式相减。对固定的 $\delta$，相应差商之差一致趋于零。
+再令 $\delta$ 趋于零，就得到 $C^2$ 收敛。
+
+还可以定量估计曲率。由以上导数公式，
+\begin{align}
+ p_s''&=2\gamma w\left(2-(1-1/s)(1-w)(2-w)\right)
+               \ge\frac{4\gamma}{s}w,\notag\\
+ -\mathcal L''(\theta)
+       &=\sigma^2\int A^2p_s''\dd\la
+            +2\gamma\int_{k\ge4}(V-U)^2\dd\la .\label{eq:curvature}
+\end{align}
+第一个不等式用到了 $(1-w)(2-w)\le2$。为给它的积分求下界，令 $h=h_{s_0}$，$w_0=h/(2\gamma s_0+h)$。
+由于 $w\ge w_0$，由柯西不等式得到
+\[
+ \left(\int G\dd\la\right)^2
+ \le\int A^2w_0\dd\la\cdot\int A^2 h(2\gamma s_0+h)\dd\la
+ \le4\gamma\int A^2w\dd\la\cdot\int J_+\dd\la .
+\]
+这里由 $h$ 满足的方程知 $h(2\gamma s_0+h)\le4\gamma r$。
+由于 $\Phi\le G$，第~\ref{s:abs} 节的前三层计算给出 $\int G\dd\la>0.036$。
+上文在 $11/50$ 处的平方估计给出 $\int J_+\dd\la<0.211$。
+把 $s_0<2$ 和 $\sigma>0.94$ 用于 \eqref{eq:curvature}，得
+\[
+ -\mathcal L''(\theta)\ge
+ \frac{\sigma^2(\int G\dd\la)^2}{s_0\int J_+\dd\la}
+ >\frac{0.94^2\cdot0.036^2}{2\cdot0.211}>0.0027 .
+\]
+由二阶导数的一致收敛，对所有充分大的偶数 $N$，实际整数反射图上的下界函数也严格凹。
+
+最后确定两个端点附近的符号。由 \eqref{eq:seven} 以及其中所用的权 $h_0\le99/100$，
+有 $\int J_+\dd\la\ge(100/99)t_*=17/110$。
+由于 $p_s\ge r/s$，$\sigma\le71/75$，在 $0\le\theta\le1/32$ 上得到
+\[
+ \mathcal L(\theta)\le c-\frac1s\int J_+\dd\la
+ \le \frac3{20}-\frac{17/110}{1+71/(75\cdot32)}
+ <-0.00010 .
+\]
+另一方面，由 \eqref{eq:abstable} 知 $\int_{k\ge4}U^2\dd\la<1-0.77190$。再用 \eqref{eq:positive} 可得
+\[
+ \mathcal L(0)>0.15-0.211-0.3(1-0.77190)=-0.12943,\qquad
+ \mathcal L(1)\ge0.001627043 .
+\]
+凹函数的图像在两端点连成的弦之上。故当 $\theta\ge99/100$ 时，
+$\mathcal L(\theta)>-0.12943/100+0.99\cdot0.001627043>0.00031$。
+对充分大的 $N$，两个区间上的符号都一致保持。
+若一个凹函数在内点取零，且在右端点为正，则连接这两点的弦在二者之间严格为正。
+所以极限函数及每个充分大偶数对应的函数都只有一个零点。
+在 $\theta_*$ 两侧任取两个内点，极限函数在这两点上严格异号。
+当 $N$ 充分大时，$\theta_N$ 落在这两点之间，从而收敛于 $\theta_*$。
+\end{proof}
+
+无需求出零点的数值，就能量出两端下界之差。将端点公式相减，得
+\[
+ \mathcal L(1)-\mathcal L(0)
+ =\sigma\int G\dd\la+
+      \gamma\int_{k\ge4}(U^2-V^2)\dd\la
+ >0.94\cdot0.036-0.3\cdot0.06925269>0.013 .
+\]
+第一项是两个轮廓在短波形上的投影相等而在素数上的取值不同所节省的行代价，仅这一项就足以支付长波形在高层上的全部投影代价。
+沿整条线段，行端都允许第二个素因子。若撤去这一条件，第~\ref{s:return} 节的计算表明，整个第二层上的 $r$ 都须重新计算。
+
+\section{为何要对长波形作投影}\label{s:totaltest}
+\subsection{另一个矩问题}
+现在保留带符号交叉矩，将投影后的范数换成总范数。记
+\[
+ m_1=\int G\dd\la,\qquad m_2=\int A^2h(r)^2\dd\la,\qquad
+ K=\int V^2\dd\la .
+\]
+这次只给出有限个矩。若要求 \eqref{eq:shorttest} 中所有短波形的边际条件均成立，则取 $J=V^2\one_{k\ge4}$ 再作反射，即可恢复投影后的范数。
+
+\begin{proposition}\label{prop:totaltest}
+在 $\X\times\X$ 上存在有限的非负对称测度 $\xi$，满足
+\begin{equation}\label{eq:totaltest}
+ \begin{aligned}
+ \xi(F,P)&=\xi(A^2,P)=1,\qquad \xi(S,P)=0,\\
+ \xi(J,U^2)&=\xi(J,UV)=\int J\dd\la
+                  \quad (J=A^2,G,G_2),\\
+ \xi(A^2,V^2)&=K .
+ \end{aligned}
+\end{equation}
+其能量 $\xi(A^2,V^2\one_{k\ge4})$ 等于 $K-cs_0^2>1$。
+\end{proposition}
+我们分三步构造这一测度。首先，存在一些形状，使四个波形的值可以独立变化。
+其次，实际目标值 $m_1,m_2$ 所处的范围允许用一个概率分布实现这两个值，同时使能量严格小于 $K$。
+最后，在保持其余所有约束的同时增大方差。
+
+\subsection{四个可独立变化的波形值}
+取八个坐标
+\[
+ (6,9,9,18,32,43,75,108)/300 .
+\]
+在第四至第七个坐标上分别加上 $t_4,t_5,t_6,t_7$，再从最后一个坐标中减去它们的和。
+原形状的每个子集和与 $a,c,2/5,7/20$ 中任一点的距离均至少为 $2/300$。
+故在 $\max|t_i|<10^{-4}$ 时，对内移后的各参数，相应正部函数中有贡献的子集均保持不变。
+在此邻域中有
+\begin{equation}\label{eq:eight}
+ \begin{aligned}
+ X_a&=-2t_4,& X_c&=-2t_5+t_6,\\
+ X_b&=2t_4+4t_5+t_6+3t_7-\varepsilon,&
+ X_e&=2(t_7-t_5-t_6),\\
+ X_v&=\left(\tfrac{43}{100}
+       -\tfrac\beta2(2t_4+t_5+t_6+t_7)\right)X_e-jX_c .
+ \end{aligned}
+\end{equation}
+为核验这些公式，以 $d_J$ 表示整数尺度下的子集和，$v_J$ 表示各分量为 $\one_{i\in J}-\one_{8\in J}$ 的向量，其中 $i=4,5,6,7$。
+依次取四个整数截点 $n=30,45,120,105$，对满足 $d_J<n$ 的子集将 $(-1)^{|J|}$ 求和，得到 $2,1,1,0$。
+若再乘上 $n-d_J$，四个和均为零。
+将 $-(-1)^{|J|}v_J$ 求和所得的各行，正是 \eqref{eq:eight} 前四式中的系数。
+对 $d_J<105$ 的子集展开 $(105-d_J)/300-v_J\cdot t-\varepsilon$ 的平方，同一有限计算还给出
+\[
+ Y_e=-(2t_4+t_5+t_6+t_7+2\varepsilon)X_e
+\]
+这样，\eqref{eq:Vramps} 中的 $\beta\varepsilon X_e$ 项恰好相消。
+程序 \code{verify\_full\_energy.py} 中的 \code{open\_image} 遍历全部 $256$ 个子集，逐项核验上述系数。
+
+前四个仿射函数的雅可比行列式绝对值为 $60$，且四者在 $t=\varepsilon(0,1,2,3)/15$ 处同时为零。
+在该点，$X_v$ 的表达式中 $X_e$ 的系数非零。
+因此，$(X_a,X_c,X_b,X_v)$ 的导数矩阵也非奇异。
+由逆函数定理及各归一化因子为正，$(A,B,U,V)$ 的像包含原点的一个邻域。
+故任一给定方向都能以某个非零振幅实现，尽管这一振幅可能很小。
+
+\subsection{指定均值的界}
+我们只需要
+\begin{equation}\label{eq:targets}
+ 0.0700<m_1<0.0984,\qquad m_2>0.0352,\qquad K>1.72 .
+\end{equation}
+最后一个不等式由 \eqref{eq:normv} 直接代入得到。
+一旦知道 $m_2$ 的下界，由 $m_1+m_2/(4\gamma)=\bB<0.12762$ 即得 $m_1$ 的上界。
+下面说明两个下界的求和方法。
+
+在端点参数下的第三层上，由第~\ref{s:abs} 节的论证可知，两个非负函数 $\sqrt G=A\sqrt{h(B/A)}$ 和 $Ah(B/A)$ 在每个三角形上均为凹函数。
+取 $D=500$ 的网格，先将三个顶点值的下界取平均，再用 \eqref{eq:lowercell}。
+具体地，置
+\[
+ \psi(u)=\frac{2}{s_0+\sqrt{s_0^2+u/\gamma}}\quad(u\ge0).
+\]
+则 $h(u)=u\psi(u)$。在端点参数下，对非负有理数 $u$，有 $\psi(u)=150/(146+\sqrt{146^2+18750u})$。
+将分母中的平方根向上舍入，再将商向下舍入到步长为 $10^{-12}$ 的网格上，即得下界。
+在满足 $x=DX_a>0$ 和 $y=DX_b>0$ 的顶点处，两个振幅乘以 $D$ 后分别为
+$\sqrt{10xy\psi(y/x)}$ 和 $\sqrt{10}\,y\psi(y/x)$。
+将这些平方根向下舍入。若任一坐标为零，两个下界都可取零。
+
+在 $k\ge5$ 的各层上，对每个四面体使用 \eqref{eq:split} 中按奇偶性分开的两个矩阵。
+先将 $W/s$ 减小为第~\ref{s:abs} 节中的非负仿射函数 $g_T$。
+能在估计之前这样处理，是因为两项代价均非负。
+记由此得到的 $A^2,AB,B^2$ 在一个单元及一个子空间上的积分依次为 $q,b_0,d$。
+它们是矩阵函数 $g_T sQ^\star$ 的积分的各个分量。该函数的次数至多为三，可按 \eqref{eq:bary} 计算积分。
+若 $b_0\le0$，两个下界均取零。否则有 $q,d>0$，对这些受限积分可取
+\begin{equation}\label{eq:twojensen}
+ \int G\ge b_0\psi(d/b_0),\qquad
+ \int A^2 h^2\ge q\,h(b_0/q)^2
+\end{equation}
+事实上，$\psi$ 是一个正的单调递增凹函数的倒数乘以正常数，因而递减且为凸函数。
+在以 $(AB)_+$ 为权的测度下，总质量 $b_+$ 不小于 $b_0$，且因 $(AB)_+r\le B^2$，$r$ 的均值至多为 $d/b_+$。
+由 Jensen 不等式得到下界 $b_+\psi(d/b_+)\ge b_0\psi(d/b_0)$。
+对于第二个不等式，由 $h(u)^2=4\gamma(u-s_0 h(u))$ 及 $h$ 的单调性可知，函数 $u\mapsto h(u)^2$ 在 $u\ge0$ 上凸且递增。
+对函数 $u\mapsto h(u_+)^2$ 应用 Jensen 不等式，权取 $A^2$，自变量取 $B/A$，并在 $A=0$ 时将后者规定为零。
+这个自变量的加权均值为 $b_0/q$。这就证明了 \eqref{eq:twojensen}。
+
+合并程序 \code{low} 和 \code{high} 给出的三角形与四面体上的下界，端点参数下的两个和分别超过 $0.070038$ 和 $0.035231$。
+对 $m_1$，由第~\ref{s:abs} 节知内移误差小于 $2\cdot10^{-7}$。
+对 $m_2$，用 $A^2 h^2=4\gamma(J_+-s_0G)$、$\|F-F^0\|_1\le\sqrt{\varepsilon/a}$ 及 $\int G\dd\la\le\int |AB|\dd\la\le2$。
+内移误差至多为
+\[
+ 4\gamma\left(\sqrt{\varepsilon/a}
+       +2\cdot2\cdot10^{-7}+2\alpha\varepsilon/c\right)<6\cdot10^{-7}.
+\]
+这些余量足以推出 \eqref{eq:targets}。
+
+\subsection{有限支撑的耦合}
+先考虑有向点对。以概率 $\rho$ 记录各点对在 $A(x)^2U(y)^2$ 中所占的份额。
+第一个坐标取满足 $U(x)=V(x)=0$，$A(x)\ne0$ 的八因子形状，并要求
+\[
+ B(x)/A(x)=s_0 z+z^2/(4\gamma),\qquad z\ge0 .
+\]
+于是 $h(r(x))=z$。第二个坐标取单因子形状，或取满足 $A(y)=B(y)=0$，$U(y)\ne0$ 的八因子形状。
+记 $w=V(y)/U(y)-1$。由 \eqref{eq:eight} 所给出的开邻域，缩放振幅后，八因子形状可以实现任意这样的有限 $z,w$。
+给该点对及其转置点对各赋予质量 $\rho/(A(x)^2 U(y)^2)$。
+因 $U(x)=V(x)=P(x)=0$，转置后的各项对 \eqref{eq:totaltest} 都没有贡献。
+素数列上也没有满足两类表示要求的点对。
+
+置
+\[
+ z_0=h(1),\quad w_0=s_0-1,\quad v_0=cz_0,\quad
+ t=m_1-v_0,\quad u=m_2-cz_0^2,\quad p=t^2/u,\quad d=1-c-p .
+\]
+先取以下三组，
+\[
+ \begin{array}{c|ccc}
+ y &\rho &z&w\\ \hline
+ o &c&z_0&w_0\\
+ k=8&p&u/t&-w_0v_0/t\\
+ k=8&d&0&-w_0(c-v_0t/u)/d .
+ \end{array}
+\]
+可直接核对 $\EE z=cz_0+t=m_1$，$\EE z^2=cz_0^2+u=m_2$，$\EE w=0$ 以及 $\EE zw=0$。
+为核验正性及二阶矩，在 \eqref{eq:calibration} 中取 $r=1$，分别代入 $0.4333,0.43334$，可知所求根介于二者之间。
+于是
+\[
+ 0.06499<v_0<0.06501,\quad cz_0^2<0.02817,\quad
+ 0<t<0.0335,\quad u>0.007 .
+\]
+由此得到 $d>1-c-0.0335^2/0.007>0.689$ 且 $|c-v_0t/u|<0.162$。因此
+\[
+ \EE(1+w)^2
+ =1+w_0^2\left(c+\frac{v_0^2}u+\frac{(c-v_0t/u)^2}d\right)
+ <1.711<K ,
+\]
+这里用了 $w_0<0.947$。所有这些比较只用到根的上下界及有理数不等式。
+
+与 $\xi(G_2,UV)$ 对应的约束 $\EE z^2w=0$ 仍须满足。
+引入第四组，取充分大的实数 $R$，该组的概率为 $R^{-3}$，且 $z=R$。
+在第二组的概率及 $z$ 值中，将 $t,u$ 换为 $t'=t-R^{-2}$，$u'=u-R^{-1}$，
+并将第三组的概率取为 $1-c-(t')^2/u'-R^{-3}$。
+当 $R$ 充分大时，各组概率均为正。这样调整保持了 $z$ 的两个矩。
+记 $z'=u'/t'$，将第四组的 $w$ 值选为
+\[
+ w_{\rm new}=\frac{c z_0 w_0(z'-z_0)}{R^{-3} R(R-z')} .
+\]
+事实上，此时 $\EE z^2w-z'\EE zw$ 中只剩第一组和第四组的项，上述选法使其和为零。
+从 $\EE zw=0$ 解出第二组的 $w$，即用 $-c z_0 w_0-R^{-3}R w_{\rm new}$ 除以 $((t')^2/u')z'=t'$。
+再从 $\EE w=0$ 解出第三组的 $w$，即取其余三组加权和的相反数，除以第三组的概率。
+于是所需的 $\EE z^2 w=0$ 也成立。新增的 $w$ 值为 $O(R)$，故它对 $w$ 的二阶矩的贡献为 $O(1/R)$，
+其余各组的值则趋于原值。因此，对某个有限的 $R$，仍有 $\EE(1+w)^2<K$。
+
+最后，将概率为 $d'>0$ 且 $z=0$ 的第三组等分成两组，
+将其原来的 $w$ 值分别加上和减去 $\sqrt{(K-\EE(1+w)^2)/d'}$。
+这样恰好补足所缺的方差，同时保持一阶矩及一切含 $z$ 的混合矩不变。于是 $\EE(1+w)^2=K$。
+
+对所得的对称测度，在有向点对的计算中，素数列所占的概率为 $c$，且 $U(o)^2=c$，在这一列上 $B(x)/A(x)=1$。
+因此 $\xi(F,P)=\xi(A^2,P)=1$。
+当 $J=A^2,G,G_2$ 时，比值 $J(x)/A(x)^2$ 依次为 $1,z,z^2/(4\gamma)$，均值依次为 $1,m_1,m_2/(4\gamma)$。
+它们与 $w$ 的混合矩都为零，因而 \eqref{eq:totaltest} 中间的六个等式均成立。
+总范数平方为 $K$，其中素数列占 $c(1+w_0)^2=cs_0^2$。
+余下能量全部落在八因子列上。因 $K>1.72$ 且 $s_0<2$，这部分能量超过一。
+命题~\ref{prop:totaltest} 得证。
+
+\section{整数反射图上的双边约数截断}\label{s:rectangle}
+\subsection{用第二个坐标的因子个数奇偶性作检验}
+式 \eqref{eq:completion} 中的投影能量用到了列端的实际因子个数。
+下面考察若以两端约数都受到截断的和来控制这项能量，至少需要付出多少代价。
+允许系数任取正负，并同时依赖两个约数及 $N$。记 $\ell(n)=(-1)^{\Omega(n)}$，并置
+\[
+ \ip{Z}{1}_N=\frac1H\sum_{m\in\mathcal I_N}Z(m,N-m).
+\]
+这里 $\ell$ 表示完全乘性的 Liouville 函数。与反射图上的函数相乘时，我们显式写出其自变量 $y$。
+
+\begin{theorem}[矩形区域上的正交性]\label{thm:rectangle}
+给定 $J\ge0$ 和 $B_0>0$，存在 $C_0=C_0(J,B_0)>0$，使得当 $Q\le\sqrt N/L^{C_0}$ 且
+\begin{equation}\label{eq:rectangle}
+ W_N(m,y)=\sum_{\substack{q\mid m,\ q\le Q\\d\mid y,\ d\le\sqrt N}}
+        c_N(q,d),\qquad |c_N(q,d)|\le L^J\tau_2(qd)^J ,
+\end{equation}
+时，关于系数和偶数 $N$ 一致地有
+\begin{equation}\label{eq:invisible}
+ \left|\sum_{m\in\mathcal I_N}\ell(N-m)W_N(m,N-m)\right|
+           \ll_{J,B_0} N L^{-B_0}.
+\end{equation}
+特别地，对任意固定的 $\rho>0$，当 $Q\le N^{1/2-\rho}$ 时，$\ip{\ell(y)W_N}{1}_N=o(1)$。
+\end{theorem}
+
+固定一个较大的 $d$ 时，商 $y/d$ 所在的区间长度可以只有 $\sqrt N$ 的常数倍。
+若仅对该区间应用分布估计，则 $q$ 的允许范围会小得多。
+我们的证明保留剩余类对 $d$ 的依赖。在大导子范围内，对 $d$ 使用特征标正交性，对 $y/d$ 使用采样估计。
+这里不需要模数指数超过二分之一的算术级数分布定理。
+第~\ref{s:return} 节的主计数结论独立于本节补充的各项估计。
+
+\subsection{排除本节检验中的例外频率}
+对第~\ref{s:kernel} 节的核，利用 \eqref{eq:star} 即可使例外项的贡献足够小。
+式 \eqref{eq:rectangle} 中的系数没有这样的指定局部因子。
+我们先证明，对每个固定的 $0<\xi<1$ 及导子为 $r$ 的本原非主实特征标 $\chi$，有
+\begin{equation}\label{eq:weak}
+ L(1,\chi)\gg_\xi r^{-\xi}
+\end{equation}
+其中常数可依赖于证明中选定的一个特征标。
+
+先设所有这些函数在 $(1-\xi/100,1)$ 内均无实零点。
+置 $J_1=C\log(3r)$。当 $|s-1|\le1/J_1$ 时，在 \eqref{eq:periodic} 中取截点 $\lceil(3r)^4\rceil$，按 \eqref{eq:deriv} 的论证得到 $|L''(s,\chi)|\ll J_1^3$。
+若 $0<b_1=L(1,\chi)<J_1^{-10}$，令 $\delta=J_1^{-5}$。
+在 $\sigma=1+\delta$ 处，每个 Euler 局部因子不小于 $(1+p^{-\sigma})^{-1}$，故
+\[
+ L(1+\delta,\chi)\ge\frac{\zeta(2+2\delta)}{\zeta(1+\delta)}
+                         \gg\delta .
+\]
+因 $b_1+\delta^2J_1^3=o(\delta)$，在 $s=1$ 处应用 Taylor 公式可知，当 $r$ 充分大时有 $a_1=L'(1,\chi)\gg1$。
+在 $1-2b_1/a_1$ 处，函数值为 $-b_1+O(b_1^2 J_1^3)<0$，从而在假定无零点的区间内必有一个零点。
+因此当 $r$ 充分大时，$b_1\ge J_1^{-10}$。其余有限多个值由第~\ref{s:small} 节知均为正数。
+这就证明了第一种情形下的 \eqref{eq:weak}。
+
+若存在上述实零点，则固定其中一个，记作 $\beta_1$，相应的特征标 $\chi_1$ 的导子为 $r_1$。
+对 \eqref{eq:weak} 中其余任一特征标 $\chi$，考察
+\[
+ Z_1(s)=\zeta(s)L(s,\chi_1)L(s,\chi)L(s,\chi_1\chi).
+\]
+乘积特征标为非主特征标。同第~\ref{s:small} 节，Euler 乘积的对数所对应的级数具有非负系数。
+对这个绝对收敛的级数取指数可知，$Z_1$ 的 Dirichlet 系数 $a_n$ 非负，且 $a_1=1$。
+取 $T_1=(C r_1 r)^{40}$，在 $\Re z=2$ 上反演 $\Gamma(z)T_1^z Z_1(\beta_1+z)$，再移线至 $\Re z=1/2-\beta_1$。
+因 $Z_1(\beta_1)=0$，$\Gamma$ 在 $z=0$ 处的极点被消去。移线时只越过 $1-\beta_1$ 处的极点。于是
+\begin{equation}\label{eq:fixedzero}
+ \begin{aligned}
+ \exp(-1/T_1)&\le\sum_n a_n n^{-\beta_1}\exp(-n/T_1)\\
+  &=\Gamma(1-\beta_1)T_1^{1-\beta_1}
+     L(1,\chi_1)L(1,\chi)L(1,\chi_1\chi)\\
+  &\quad+O((r_1r)^2 T_1^{1/2-\beta_1}).
+ \end{aligned}
+\end{equation}
+事实上，在 \eqref{eq:periodic} 中取截点一，利用周期和的界可得
+$Z_1(1/2+it)\ll(r_1 r)^2(1+|t|)^4$，且在带内远离极点处至多按多项式增长。
+再用 $\Gamma(z)=\Gamma(z+1)/z$ 及已证的 Fourier 衰减估计。
+取充分大的 $C$ 就能使 \eqref{eq:fixedzero} 中的误差小于 $1/4$。
+在 $s=1$ 处应用周期和公式，取截点 $r_1r$，得到 $|L(1,\chi_1\chi)|\ll\log(3r_1r)$。
+因 $40(1-\beta_1)<0.4\xi$，将固定特征标的影响并入常数，即得 \eqref{eq:weak}。
+
+\subsection{商变量上的小导子和中等导子}
+取二进区间 $D\le d<2D$，保留 $d\le\sqrt N$ 的条件，置 $X=N/D$，则 $\sqrt N\le X\le N$。
+对每个 $d$，商 $n=y/d$ 落在 $I/d\subset[X/8,3X/4]$ 中。
+下述估计将用于这个较大区间内的任意子区间 $I'$，其中常数与 $D$ 无关。
+
+设 $q=r h$，$\chi$ 是模 $r$ 的本原特征标，定义
+\[
+ T(\chi,h;I')=
+ \sum_{\substack{n\in I'\\(n,Nh)=1}}\ell(n)\chi(n).
+\]
+给定任意 $A>0$，可选取 $B>0$，使得取 $R_0=\sqrt X/L^B$ 时，对任意 $Q\le\sqrt N$ 都有
+\begin{equation}\label{eq:lowr}
+ \sum_{q\le Q}\frac1{\varphi(q)}
+  \sum_{\substack{r\mid q\\r\le R_0}}\sum_{\chi\bmod r}^{*}
+       \sup_{I'}|T(\chi,q/r;I')|
+              \ll_A X L^{-A}.
+\end{equation}
+这里的截断施加于本原特征标的导子。与 $Nh$ 的其他素因子互素的条件仍保留在系数中。
+
+先取 $r\le L^C$，其中固定常数 $C$ 稍后选定。
+在 \eqref{eq:weak} 中选取 $\xi$ 使 $C\xi<1/5$。
+因 $J_0\sim L^{1/50}$，当 $N$ 充分大时，所得下界超过第~\ref{s:small} 节中的 $J_0^{-10}$。
+于是该节的矩形区域中已无例外特征标。相应求和项的 Mellin 级数为
+\begin{equation}\label{eq:liouvilleseries}
+ \frac{L(2s,\chi^2)}{L(s,\chi)}
+          \prod_{p\mid Nh}(1+\chi(p)p^{-s}).
+\end{equation}
+这是在每个素数处对 $(-\chi(p)p^{-s})^\nu$ 求和得到的。
+在该矩形中，分子有绝对常数上界。由 \eqref{eq:strip} 的证明，分母的倒数有关于 $J_0$ 的多项式上界，且在主特征标的情形下于 $s=1$ 处取零值。
+当 $\sigma\ge1-\eta_0$ 时，有限乘积的模至多为
+\[
+ \exp\left(\sum_{p\mid Nh}p^{-1+\eta_0}\right)
+           \ll(1+\log L)^{O(1)}.
+\]
+事实上，对 $p\le L^2$，当 $N$ 充分大时有 $p^{\eta_0}\le2$，可应用第~\ref{s:kernel} 节的素数倒数和估计。
+因 $Nh\le N^{3/2}$，更大的素因子只有 $O(L)$ 个，它们对和的贡献为 $O(L^{-1+2\eta_0})$。
+于是由 \eqref{eq:cutkernel} 反演，再同 \eqref{eq:sharpinvert} 一样移线，利用系数的模至多为一，得到
+\[
+ \sup_{I'}|T(\chi,h;I')|\ll X\exp(-L^{1/50}/5).
+\]
+两个端点均至少为 $N$ 的某个固定正次幂，移线不产生留数。
+由 $1/\varphi(rh)\le1/(\varphi(r)\varphi(h))$，此处各特征标的权之和为 $O(L^{C+2})$。
+
+对其余导子，记 $S_\square$ 为平方数的示性函数。
+在同一素数的各次幂处，$\mu*S_\square$ 的系数交替取 $1$ 和 $-1$。
+取 $u=L^E$，则有精确恒等式
+\begin{equation}\label{eq:liouvillesplit}
+ \ell=\big(2\mu_{\le u}-\mu_{\le u}*\mu_{\le u}*1+
+                     \mu_{>u}*\mu_{>u}*1\big)*S_\square
+\end{equation}
+展开 $\mu_{>u}=\mu-\mu_{\le u}$ 并用 $\mu*1=\epsilon_1$ 即可得到此式。
+在特征标加权和中，乘子 $\chi(n)\one_{(n,Nh)=1}$ 可以分配到每个因子上。
+对每个 $h$，导子不超过 $R_0$ 的特征标总权至多为 $R_0/\varphi(h)$。
+下面逐项估计 \eqref{eq:liouvillesplit} 中的各个部分。
+\begin{enumerate}
+\item 对每个特征标，第一项的项数至多为 $\sum_{m\le u}\sqrt{X/m}\ll\sqrt{Xu}$ 的常数倍。
+总贡献为 $O(L^2R_0\sqrt{Xu})$。
+\item 第二项的变量为 $m_1m_2 n k^2$，其中 $m_1,m_2\le u$。
+当 $k\le u$ 时，对 $n$ 应用 \eqref{eq:interval}，用约数展开处理条件 $(n,Nh)=1$。
+由此至多多出一个因子 $\tau_2(Nh)=X^{o(1)}$。
+所考虑的导子超过 $L^C$，故相应特征标均非主。总贡献为 $O(R_0^{3/2}u^3 X^{o(1)})$，得到幂次节省。
+当 $k>u$ 且 $n\le u$ 时，先数 $k$，再对 $m_1,m_2,n$ 求和，每个特征标的贡献为 $O(\sqrt X\,u^{3/2})$，总贡献为 $O(L^2R_0\sqrt X\,u^{3/2})$。
+\item 当 $k>u$ 且 $n>u$ 时，将 $k^2$ 与 $m_1m_2 n$ 分开。
+对最后一个卷积项，将第一个大于 $u$ 的因子与余下乘积分开，后者也大于 $u$。
+在两种情形下，两个系数列均可用固定阶的约数函数控制。
+固定 $h$ 后，附加的互素限制只会减小它们的范数平方。
+在 $L^C<r\le R_0$ 上，以 $X$ 代替 $N$，应用 \eqref{eq:bilin} 的第一行。
+其中的证明直接适用于两个变量均以 $u$ 为下界的情形。对 $h$ 和各二进分块求和后，得到的三项为
+\[
+ \ll L^{C_1}\left(X/L^C+X/\sqrt u+R_0\sqrt X\right).
+\]
+指数 $C_1$ 只依赖于所用的固定阶约数函数界及分块方式。
+对 $[X/8,3X/4]$ 内的区间作变量分离时，仍可沿用原来的周期，并在 $N^5$ 处截断。
+\end{enumerate}
+先取充分大的 $C,E$ 以控制上式中的前两项，再取 $B>A+C_1+2+2E$。这就证明了 \eqref{eq:lowr}。
+
+\subsection{另一约数提供的正交性}
+将 \eqref{eq:rectangle} 代入 \eqref{eq:invisible} 左端并展开。
+由单位条件必有 $(dq,N)=1$，由同余条件必有 $(d,q)=1$。
+写 $y=dn$。由完全乘性可提出模为一的因子 $\ell(d)$。此时内和的条件为
+\[
+ n\in I/d,\qquad (n,N)=1,\qquad n\equiv N d^{-1}\pmod q .
+\]
+可先略去满足 $\tau_2(q)>L^{J_1}$ 的 $q$，其中 $J_1$ 是充分大的固定常数。
+事实上，因 $dq\le N$，上述算术级数内至多有 $N/(dq)+1\le2N/(dq)$ 个点。
+利用 $\tau_2(qd)\le\tau_2(q)\tau_2(d)$，略去这些模数的总代价至多为
+\[
+ 2 N L^{J-J_1}
+      \left(\sum_{q\le Q}\frac{\tau_2(q)^{J+1}}q\right)
+      \left(\sum_{d\le\sqrt N}\frac{\tau_2(d)^J}d\right).
+\]
+必要时将 $J$ 向上取整，由 \eqref{eq:divisor} 选取 $J_1$ 使此界为 $O(N L^{-B_0-1})$。
+对其余模数代入 \eqref{eq:orthchi}。
+当 $r\le R_0$ 时，对分块中每个固定的 $d$ 应用 \eqref{eq:lowr}。
+乘以 $L^{J+JJ_1}\tau_2(d)^J$ 并对 $d$ 求和，取充分大的 $A$ 即可使这一分块的代价为 $O(NL^{-B_0-2})$。
+这里用了 $DX=N$ 和 $\sum_{d<2D}\tau_2(d)^J\ll D L^{O_J(1)}$。
+这些选择在选取 $C_0$ 之前就已确定了 $R_0$ 中的 $B$。
+
+对其余导子取二进区间 $q\asymp Q_1$ 和 $r\asymp R$，保留限制 $R_0<r\le q\le Q$。
+第一个导子分块可从 $R_0$ 开始，在该分块上仍要求 $r>R_0$，故 $R\ge R_0$。
+固定 $q$，所有这些本原特征标所诱导的特征标构成同一个单位群上的正交基的一个子集。
+对变量 $n$ 的固定区间 $J'$，置
+\[
+ Z_q(d;J')=\frac1{\varphi(q)}
+  \sum_{\substack{r\mid q\\r\asymp R}}\sum_{\chi\bmod r}^{*}
+       \overline{\chi(N)}\,\chi(d)\,T(\chi,q/r;J')
+     \qquad ((d,q)=1).
+\]
+由 $\overline{\chi(Nd^{-1})}=\overline{\chi(N)}\chi(d)$，当 $J'=I/d$ 时，这正是所求的贡献。
+估计其二阶矩时，可将 $d$ 的范围扩展到整个二进区间，并去掉 $(d,N)=1$ 的限制。
+每个可逆剩余类至多出现 $1+D/q$ 次。由正交性得
+\begin{equation}\label{eq:dparseval}
+ \sum_{\substack{D\le d<2D\\(d,q)=1}} |Z_q(d;J')|^2
+ \le\left(1+\frac Dq\right)\frac1{\varphi(q)}
+  \sum_{\substack{r\mid q\\r\asymp R}}\sum_{\chi\bmod r}^{*}
+                         |T(\chi,q/r;J')|^2 .
+\end{equation}
+特别地，这里保留了各剩余类之间的正交性，无须对每个剩余类分别估计导子和。
+
+为处理变动区间，取介于 $X$ 与 $2X$ 之间的二的幂，以该数为长度的初始区间覆盖不超过 $X$ 的所有正整数。
+将区间逐次平分，得到一棵树，每一层的各区间两两不交。
+对 $I/d$ 内的整数，取所含的极大节点，即可将这些整数表示成若干节点的不交并，其中每一层至多取两个节点。
+由 Cauchy--Schwarz 不等式，$|Z_q(d;I/d)|^2$ 至多为相应各项模平方之和的 $O(L)$ 倍。
+把这个和扩展到全部节点，对每个节点 $J'$ 都沿用 $T(\chi,h;J')$ 的同一求和公式。
+固定一个节点 $J'$，在 $q$ 所在分块上对 \eqref{eq:dparseval} 的最后一个因子求和。
+写 $q=r h$，得到
+\begin{align*}
+ &\sum_{q\asymp Q_1}\frac1{\varphi(q)}
+    \sum_{\substack{r\mid q\\r\asymp R}}\sum_{\chi\bmod r}^{*}
+                        |T(\chi,q/r;J')|^2\\
+ &\quad\le\frac1R\sum_{h\le2Q_1/R}\frac1{\varphi(h)}
+     \sum_{r\asymp R}\frac r{\varphi(r)}
+        \sum_{\chi\bmod r}^{*}
+  \left|\sum_{n\in J'}\ell(n)\one_{(n,Nh)=1}\chi(n)\right|^2\\
+ &\quad\ll L^2\,\frac{X+R^2}{R}\,\#J'.
+\end{align*}
+最后一行是先对每个 $h$ 应用 \eqref{eq:multLS}，再用 \eqref{eq:divisor} 得到的。
+其中系数的模均至多为一。每层各节点的长度之和至多为 $2X$。
+对各层求和，并计入 Cauchy--Schwarz 不等式所产生的因子，得到
+\begin{equation}\label{eq:rectmoment}
+ \sum_{q\asymp Q_1}\sum_{\substack{d\asymp D\\(d,q)=1}}
+       |Z_q(d;I/d)|^2
+ \ll L^4(1+D/Q_1)\frac{X+R^2}{R}\,X .
+\end{equation}
+对固定的 $h$，同一节点内各个 $d$ 所用的系数列完全相同，这正是上述估计的关键。
+
+由 \eqref{eq:divisor}，在此分块上有 $\sum_{q,d}|c_N(q,d)|^2\ll Q_1D L^{O_J(1)}$。
+结合这个平方和与 \eqref{eq:rectmoment}，应用 Cauchy--Schwarz 不等式。
+除以 $N=DX$ 后，所得贡献的上界为
+\begin{equation}\label{eq:lastblock}
+ L^{O_J(1)}
+ \left((1+Q_1/D)(1/R+R/X)\right)^{1/2}.
+\end{equation}
+具体地，根号下展开所得的四项满足
+\[
+ \begin{array}{ll}
+ 1/R\le L^B N^{-1/4},&
+ Q_1/(DR)\le L^{B-C_0}/\sqrt D,\\
+ R/X\le L^{-C_0},&
+ Q_1 R/(DX)\le L^{-2C_0}.
+ \end{array}
+\]
+这是因为 $X\ge\sqrt N$，$Q_1,R\le Q$，且 $R\ge\sqrt X/L^B$。
+增大 $C_0$，即可吸收固定的对数幂及 $O(L^3)$ 个二进分块所带来的因子。
+结合 \eqref{eq:lowr}，定理~\ref{thm:rectangle} 得证。
+较大范围内的导子估计来自变量对 $d,n$ 上的算子范数。
+
+\subsection{两个截点同时取到端点的情形}
+对任意选取的系数，矩形顶角附近的损失不可避免。
+若两个截点都恰为 $\sqrt N$，则对无穷多个偶数 $N$，存在模至多为一的系数，使 \eqref{eq:invisible} 中的和 $\gg N$。
+下面给出构造，以说明 \eqref{eq:lastblock} 中所留间隙的作用。
+
+对充分大的 $X$，选取四个两两互素的奇数，满足
+\[
+ 0.90\sqrt X\le q,d\le0.92\sqrt X,\qquad
+ 0.60\sqrt X\le u,k\le0.62\sqrt X .
+\]
+这样的选择有 $\gg X^2$ 种。
+事实上，固定充分大的常数 $P_0$，要求每个数模 $M=\prod_{p\le P_0}p$ 都与一同余，仍有 $\gg_M X^2$ 种选择。
+对任一素数 $p>P_0$，沿该算术级数计数可知，在任一给定区间的候选数中，能被 $p$ 整除的比例至多为 $1/p+O_M(X^{-1/2})$。
+因此，因某两个数含公共素因子而舍去的比例至多为
+\[
+ 6\sum_{P_0<p\le\sqrt X}(1/p+O_M(X^{-1/2}))^2
+       \le 6\sum_{n>P_0}n^{-2}+o_M(1)<1/2
+\]
+这里先固定充分大的 $P_0$，再令 $X$ 增大。
+
+置 $N=qu+dk$，$m=qu$，$y=dk$。则 $1.08X\le N<1.15X$，
+$m,y\in I$，$(m,N)=1$，且 $q,d\le\sqrt N$。还有 $qd>N/2$。
+固定 $N,q,d$，在 $I$ 内至多有一个 $m$ 满足 $q\mid m$ 和 $d\mid N-m$，因为这两个条件的公共周期为 $qd>|I|$。
+每出现一个上述四元组，就取 $c_N(q,d)=\ell(y)$，其余系数取零。
+每组选中的约数给带符号和恰好贡献一，且不会有两个四元组对应同样的 $N,q,d$。
+对可能出现的 $O(X)$ 个偶数取平均，即得所述结论。
+这个例子区分了两个截点都取到端点的情形与定理~\ref{thm:rectangle} 中留有对数间隙的情形。
+
+\subsection{上界函数必须承担的能量}
+$V$ 的轮廓函数在 $[0,1]$ 上反射后，支集包含于 $[1-e,1]$，除零测集外与原支集不交。
+因此由 \eqref{eq:parity} 有 $\int(-1)^k V^2\dd\la=0$。
+在推论~\ref{cor:limits} 的证明中，将 $V^2$ 乘以任意有界的因子层函数，得到
+\[
+ [A^2,f(\Omega)V^2]_N\longrightarrow\int f(k)V^2\dd\la .
+\]
+事实上，紧支集极限仍由支集长度之和为 $2a$ 的一端提供模数，舍去的和的绝对值至多为 $\sup |f|$ 乘以 $Y_{j,N}$。
+对特定的乘子 $1-\ell(y)$，得到
+\begin{equation}\label{eq:odd}
+ [A^2,(1-\ell)V^2\one_{\Omega\ge4}]_N
+    \longrightarrow \mM_{\rm odd}
+    =2\int_{\substack{k\ge5\\k\ {\rm odd}}}V^2\dd\la=K-2M_1-2M_3 ,
+\end{equation}
+这里 $K,M_1,M_3$ 均按内移后的参数计算。
+
+为给出这个量的下界，还需要在端点参数下作一次计算。
+在 $D=500$ 的三角形网格上，以 $\sqrt c\,V$ 代替 $U-\tau\Delta$ 应用 \eqref{eq:bernstein}，再除以 $c$。
+由 \eqref{eq:Vramps} 和 \eqref{eq:Xthree} 可得各顶点与棱中点的取值。
+在第三层的边界上，$0\le\sqrt c\,V\le\alpha\min(x,y,z)$。
+上界由 $\sqrt c\,V=(\alpha-\beta e)X_e+\beta\int_0^e X_t\dd t-jX_c$ 和 $0\le X_t\le\min(x,y,z)$ 得到。
+将引理~\ref{lem:sign} 的论证用于总长为一的形状即得下界。
+故可沿用第三层的边界估计，只需将 $10$ 换为 $\alpha^2/c$。
+程序 \code{Vupper} 给出 $M_3^0<0.25283$。
+从 $K^0-2M_1^0$ 中扣除该有理数上界的两倍，即使再预留 $4\cdot10^{-7}$ 的内移误差，所得值仍超过 $0.07916$。
+这项误差界来自将 \eqref{eq:stablecost} 用于尾部中奇数层贡献的两倍。因此
+\begin{equation}\label{eq:oddgap}
+ \mM_{\rm odd}>0.07916,\qquad \mM<0.06926 .
+\end{equation}
+
+现设 \eqref{eq:rectangle} 中的实值函数 $W_N$ 满足 $Q\le N^{1/2-\rho}$，并在实际反射图上处处不小于 $A(m)^2V(y)^2\one_{\Omega(y)\ge4}$。
+由定理~\ref{thm:rectangle} 及 $1-\ell\ge0$，有
+\[
+ \ip{W_N}{1}_N=\ip{(1-\ell(y))W_N}{1}_N+o(1)
+    \ge [A^2,(1-\ell)V^2\one_{\Omega\ge4}]_N+o(1).
+\]
+若只要求不足部分的正部经归一化求和后趋于零，由 $1-\ell\le2$ 可知同一下极限估计仍然成立。
+因此，所有这类替换所得代价的下极限都大于 $0.07916$。
+沿用第~\ref{s:certificate} 节表中的 $U_B$ 及误差限 $\delta_0=2\cdot10^{-7}$，所得两个差额满足
+\begin{equation}\label{eq:lastcomparison}
+ c-U_B-\delta_0-\gamma\mM>0.00162,\qquad
+ c-U_B+\delta_0-\gamma\mM_{\rm odd}<-0.00134 .
+\end{equation}
+第一个不等式用 $U_M+\delta_0$ 及 \eqref{eq:splitgain} 即得。
+对第二个不等式，由表中区间的左端点得 $U_B>0.127594084$。
+故相应表达式小于
+\[
+ 0.15-0.127594084+0.0000002-0.3\cdot0.07916=-0.001341884 .
+\]
+在 \eqref{eq:net} 中，高层能量的上界函数前的系数为负，因而这里正需要其代价的下界。
+上述比较对每个充分大的偶数均成立，也包括已存在素数配对的情形。
+
+\begin{thebibliography}{9}
+\bibitem{Chen}
+J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes,
+\emph{Sci. Sinica} \textbf{16} (1973), 157--176.
+\bibitem{GY}
+D. A. Goldston and C. Y. Y{\i}ld{\i}r{\i}m,
+Higher correlations of divisor sums related to primes I. Triple correlations,
+\href{https://arxiv.org/abs/math/0111212}{arXiv:math/0111212}.
+\bibitem{MV}
+H. L. Montgomery and R. C. Vaughan,
+\emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.
+\end{thebibliography}
+\par\nobreak\medskip\noindent{\footnotesize 本文由作者与 GPT-6.3 协作完成。\par}
+\end{document}
