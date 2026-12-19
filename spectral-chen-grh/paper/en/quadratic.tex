@@ -1,0 +1,237 @@
+\section{The quadratic window on the prime variable}\label{sec:quadratic}
+
+Put \(L=\log N\), \(X=N/6\), and let \(w(x)=x(1-x)\) for
+\(0\le x\le1\), extended by zero. The first estimate acts on the
+von Mangoldt function. It will be useful to remove entire sequences
+\(p,p^2,\ldots\) before projecting onto residue classes.
+
+\begin{proposition}\label{prop:quadratic}
+Assume the zero conditions in the open critical strip for \(\zeta\)
+and for primitive nonprincipal Dirichlet characters. For a primitive
+character \(\chi\) of conductor \(f\), including \(f=1\), put
+\[
+ Q_\chi(N)=\sum_{1\le n<N}\Lambda(n)\chi(n)w(n/N),\qquad
+ \delta_f=\one_{f=1},\qquad
+ C_f=\frac{50}{193}\log f-\frac1{16}+\frac35\delta_f.
+\]
+For every positive integer \(N\),
+\begin{equation}\label{eq:quadratic-primitive}
+ \left|Q_\chi(N)-\delta_f X\right|
+ \le C_f\sqrt N+\frac12+(\log f+70)N^{-1/4}.
+\end{equation}
+\end{proposition}
+
+\subsection{The zero measure}
+
+The primitive principal character has conductor one. A character
+induced from \(\chi\) has the additional Euler factors
+\(1-\chi(p)p^{-s}\) at the omitted primes. They are nonzero for
+\(\Re s>0\), since \(|\chi(p)p^{-s}|<1\). Together with Dirichlet
+nonvanishing on \(\Re s=1\) and the Euler product to its right,
+the hypotheses therefore give nonvanishing for all characters
+on \(\Re s>1/2\), with the principal pole excluded. This is the
+passage in \code{RightHalf.lean}, \code{GRH.complete}.
+
+First take \(f>1\). Write \(\rho=1/2+i\gamma\) for a nontrivial
+zero of \(L(s,\chi)\). Every sum over zeros includes multiplicities.
+The count \(n_\chi(T)\) with \(|\gamma|\le T\) satisfies
+\[
+ \left|n_\chi(T)-\frac T\pi\log\frac{fT}{2\pi e}\right|
+ \le 0.35\log(fT)+6.5\qquad(T\ge2).
+\]
+We use the proved bound \code{GmDirichletZeroCount}. In particular
+the Poisson sum
+\[
+ M_\chi(a)=\sum_\rho\frac{a}{a^2+\gamma^2}\qquad(a>0)
+\]
+converges. For fixed \(f\), partial summation gives
+\(M_\chi(a)=\tfrac12\log(fa/(2\pi))+o(1)\) as \(a\to\infty\).
+Indeed, substituting \(T=au\) in the integral against the derivative
+of the main term gives this value by
+\(\int_0^\infty\log u\,\dd u/(1+u^2)=0\).
+The error in the count contributes \(O_f((1+\log a)/a)\) for
+\(a\ge2\), by integration against \(2aT/(a^2+T^2)^2\).
+This argument includes a possible zero at ordinate zero.
+
+For a continuous function \(H\) supported on a compact subinterval of
+\((0,\infty)\), write \(\mathcal H(s)=\int_{\RR}H(u)e^{su}\dd u\).
+If \(\sum_\rho|\mathcal H(\rho)|<\infty\), the explicit formula gives
+\begin{equation}\label{eq:quadratic-formula}
+ \sum_{n\ge1}\Lambda(n)\chi(n)H(\log n)
+ =-\sum_\rho\mathcal H(\rho)
+  -\sum_{j\ge0}\mathcal H(-\kappa-2j),
+\end{equation}
+where \(\chi(-1)=(-1)^\kappa\), \(\kappa\in\{0,1\}\).
+For smooth real tests this is the explicit formula proved in
+\code{GmSmoothedExplicitFormula.lean}. Extend by linearity and
+convolve \(H\) with smooth nonnegative functions of
+integral one supported on intervals shrinking to zero. On the critical
+line their Laplace transforms are uniformly bounded and tend to one.
+The support stays away from zero, so the trivial-zero terms have a
+common geometric majorant. This proves the continuous version
+in \code{BetaSharp.lean}.
+
+For real \(\sigma>1\), the corresponding Poisson identity is
+\begin{equation}\label{eq:quadratic-poisson}
+ M_\chi(\sigma-1/2)
+ =\frac12\log\frac f\pi
+  +\frac12\psi\left(\frac{\sigma+\kappa}{2}\right)
+  +\Re\frac{L'}{L}(\sigma,\chi),
+\end{equation}
+where \(\psi=\Gamma'/\Gamma\). To see how the constant is fixed,
+apply the explicit formula with cutoffs to
+\(e^{-\sigma u}-e^{-Ru}\) on \(u>0\), with \(R>\sigma\).
+Its limiting transform is
+\(1/(\sigma-s)-1/(R-s)\).
+The difference makes the critical sum absolutely convergent.
+The trivial-zero sum is a difference of digamma values by the
+partial fraction series for \(\psi\). Taking real parts gives
+the difference of \eqref{eq:quadratic-poisson} at \(\sigma\)
+and \(R\). The cutoff limit is proved in \code{poisson\_difference}.
+Letting \(R\to\infty\) and using the asymptotic for \(M_\chi\),
+\(\psi(x)=\log x+o(1)\) and \(L'/L(R,\chi)\to0\) proves
+\eqref{eq:quadratic-poisson}.
+
+Take \(\sigma=2.43\) and \(a=\sigma-1/2=1.93\). For either parity
+the gamma contribution including \(-\tfrac12\log\pi\) is at most
+\(-0.448\). The Euler term in absolute value is bounded by
+\[
+ \sum_{n\le48}\frac{\Lambda(n)}{n^\sigma}
+ +\int_{48}^\infty\frac{\log t}{t^\sigma}\dd t
+ \le 0.3120548703+0.0126023887<0.3246573 .
+\]
+The integral bounds the tail since its integrand is decreasing.
+The numerical inequalities are certified in \code{BetaSharp.lean}
+by \code{digamma\_gammaFee\_character} and
+\code{eulersharp\_vonMangoldt\_tsum\_le}. Thus
+\begin{equation}\label{eq:quadratic-mass}
+ M_\chi(a)\le \tfrac12\log f-a/16 .
+\end{equation}
+
+\subsection{The Mellin multiplier and the two endpoints}
+
+For \(N\ge2\) put \(b_v(u)=w(e^u/v)\). The combination
+\[
+ H(u)=b_N(u)-A b_{4/3}(u)-B_0 b_2(u),\qquad
+ A=\frac{8(2-N)}{3N^2},\qquad B_0=\frac{6(N-4/3)}{N^2}
+\]
+vanishes for \(e^u\le4/3\). On \(4/3\le x=e^u\le2\) it equals
+\((N-2)x(3x-4)/(2N^2)\). For \(x\ge2\) it equals \(b_N(u)\).
+Consequently \(0\le H\le b_N\), the support lies in
+\([\log(4/3),\log N]\), and the prime-power sum in
+\eqref{eq:quadratic-formula} is exactly \(Q_\chi(N)\).
+For \(\Re s>-1\) direct integration gives
+\[
+ \mathcal H(s)=
+ \frac{N^s-A(4/3)^s-B_0\,2^s}{(s+1)(s+2)} .
+\]
+On the critical line the numerator has modulus at most
+\(\sqrt N+12/N\), since
+\((8/3)\sqrt{4/3}+6\sqrt2<12\). Also
+\[
+ (a^2+\gamma^2)^2
+ \le (9/4+\gamma^2)(25/4+\gamma^2).
+\]
+Thus the absolute critical sum is at most
+\((\sqrt N+12/N)M_\chi(a)/a\). The first trivial zero costs at
+most \(\int_{\RR} b_N(u)\dd u=1/2\). For the remaining zeros use
+\(H(u)\le e^u/N\) on its support. The term at
+\(-\kappa-2(j+1)\) is bounded by
+\(3(9/16)^j/(4N)\), so their sum is at most \(12/(7N)\).
+Equations \eqref{eq:quadratic-formula} and
+\eqref{eq:quadratic-mass} now give
+\[
+ |Q_\chi(N)|\le C_f(\sqrt N+12/N)+1/2+12/(7N)
+ \qquad(f>1).
+\]
+For \(N\ge16\), use \(12C_f\le4\log f\) and
+\(4/N\le N^{-1/4}\). For \(N\le16\) the trivial bound
+\(|Q_\chi(N)|\le16\) suffices since \(70N^{-1/4}\ge35\).
+This proves the nonprincipal part of
+\eqref{eq:quadratic-primitive}.
+
+\subsection{Conductor one}
+
+Here the pole contributes \(X\). Put
+\(U(t)=\sum_{n\le t}(t-n)\Lambda(n)\).
+For \(t\ge2\) the integrated zeta formula gives
+\[
+ \left|U(t)-\frac{t^2}{2}
+       +\sum_{\rho_\zeta}\frac{t^{\rho_\zeta+1}}
+                                  {\rho_\zeta(\rho_\zeta+1)}\right|
+ \le4t .
+\]
+This is the integrated formula of \code{GoldbachRealPsi}.
+Under RH the zero sum in \code{SchoenfeldRH} satisfies
+\(\sum_{\rho_\zeta}|\rho_\zeta|^{-2}\le1/20\). Since
+\(|\rho_\zeta+1|\ge|\rho_\zeta|\) and \(|t^{\rho_\zeta+1}|=t^{3/2}\),
+we obtain \(|U(t)-t^2/2|\le t(\sqrt t/20+4)\).
+Summing the integral of each linear term in \(U\) gives
+\[
+ Q_1(N)=\frac{U(N)}N-\frac2{N^2}\int_2^N U(t)\dd t
+ \qquad(N\ge2).
+\]
+The contribution of \(t^2/2\) is \(X+8/(3N^2)\), so
+\(|Q_1(N)-X|\le\sqrt N/10+9\).
+For \(2\le N\le7^4\) we have \(70N^{-1/4}\ge10\).
+Above this point \(\sqrt N\ge49\), and the constant 9 can be
+absorbed by increasing the coefficient of \(\sqrt N\) to
+\(3/5-115/386\). This coefficient is less than \(C_1\).
+The case \(N=1\) is immediate. This explains the common allowance
+\(70N^{-1/4}\) in \eqref{eq:quadratic-primitive}.
+The conductor-one argument is recorded in \code{PrincipalFrozen.lean}.
+The two cases meet in \code{TrueWindow.lean}, \code{GRH.quadratic}.
+
+\subsection{Removal of prime powers and projection onto one class}
+
+For an optional prime \(q\), taking \(q=1\) to omit it, let
+\[
+ E=\{p\in\PP:p\le z\ \text{or}\ p\mid N\ \text{or}\ p=q\}.
+\]
+Let \(a_E(n)\) be \(\Lambda(n)w(n/N)\) with all the terms
+\(n=p^k\), \(p\in E\), \(k\ge1\), set to zero. Write
+\(Q_{\chi,E}=\sum_{1\le n<N} a_E(n)\chi(n)\).
+The removed weight at one prime is bounded by
+\[
+ \min\left\{\frac L4,\ \log p\left(\frac14+\frac1{p-1}\right)\right\}.
+\]
+Indeed the number of powers is at most \(L/\log p\).
+Alternatively the last power has weight at most \((\log p)/4\),
+and for the others one sums \(w(p^k/N)\le p^k/N\) geometrically.
+
+Suppose \(L\ge42\), \(z\le e^{L/10}\) and \(f\le\sqrt N\).
+Writing \(x=e^{L/10}\), one has
+\(|E|\le x+2L+1\le23x\) because \(N\) has at most
+\(L/\log 2\) distinct prime factors and \(L\le10x\).
+Thus
+\[
+ |E|\,L/4+1/2+(\log f+70)N^{-1/4}
+ \le134x^2\le0.001\sqrt N.
+\]
+The last step uses \(e^{3L/10}\ge e^{12}>134000\).
+This is the calculation in \code{GlobalStarBudget.lean},
+\code{star\_cost\_budget}. For a primitive character it gives
+\begin{equation}\label{eq:quadratic-deleted}
+ |Q_{\chi,E}-\delta_f X|\le(C_f+0.001)\sqrt N.
+\end{equation}
+
+Let \(d\le\sqrt N\) be a positive integer with \((N,d)=1\)
+and every prime divisor of \(d\) in \(E\). Every nonzero summand
+of \(Q_{\chi,E}\) is supported on a unit modulo \(d\). For each
+character modulo \(d\), passing to its primitive representative
+therefore preserves this sum. By orthogonality,
+\[
+ \sum_{\substack{1\le n<N\\ n\equiv N\bmod d}}a_E(n)
+ =\frac1{\varphi(d)}\sum_{\chi\bmod d}\overline{\chi(N)}Q_{\chi,E}.
+\]
+Only the principal character contributes \(X/\varphi(d)\).
+Every conductor \(f\mid d\) satisfies \(C_f+0.001\le L/6\).
+Applying \eqref{eq:quadratic-deleted} on this single group gives
+\begin{equation}\label{eq:quadratic-ap}
+ \left|\frac1X\sum_{\substack{1\le n<N\\n\equiv N\bmod d}}a_E(n)
+      -\frac1{\varphi(d)}\right|\le\frac L{\sqrt N}.
+\end{equation}
+This is \code{GRH.ap\_star} in \code{TrueProgression.lean}.
+The sample still contains powers of the primes outside \(E\).
+Passing to a lower bound for prime rows requires charging these
+remaining higher powers separately.

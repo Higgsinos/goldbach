@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.lean text eol=lf
+lake-manifest.json -text
+Proof/Conjectures/** -text
+Proof/BetaSharp.lean -text
+Proof/OnePlusTwoGRH/** -text
+third-party/NOTICE -text
+*.pdf binary

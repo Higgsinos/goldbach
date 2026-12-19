@@ -1,0 +1,447 @@
+\section{\texorpdfstring{\(L=42.28\)}{L = 42.28} 以下的短区间}\label{sec:early}
+
+设 \(N\) 为偶数，\(L=\log N\)，且 \(14\le L<42.28\)。本节始终采用二次权 \(w(x)=x(1-x)\)，并要求 \(t>53\)。
+对包含 \(L\) 的单元 \([a,b]\)，置 \(z=e^Z,\ y=e^Y\)，将不超过 \(z\) 的奇素数按降序排成表 \(P\)。
+对任一子表 \(I\)，置
+\[
+ d_I=\prod_{p\in I}p,\qquad
+ v_I=\prod_{p\in I}\frac{p-2}{p-1},\qquad
+ V_I=\prod_{\substack{p\in I\\p\nmid N}}\frac{p-2}{p-1}.
+\]
+于是 \(X=N/6,\ V=V_P,\ C=V/v_P,\ B=XV\)。以 \(S_Q\) 表示在 (P1) 中满足 \(Q\mid N-t\) 的素数行上对 \(w(t/N)\log t\) 求得的和。
+这些行满足 \((t,N)=1,\ N-t>1\)，且 \(N-t\) 的每个素因子都大于 \(z\)。
+当另一加数无平方因子且恰有一个或两个素因子时，所保留的总权记为 \(W_*\)。
+用上述记号，(P1) 给出
+\[
+ W_*\ \ge\ S_1-\mathcal D-T_3,\qquad
+ \mathcal D=\frac12\sum_{z<p\le y}(S_p+S_{p^2})
+                  +\sum_{p>y} S_{p^2}.
+\]
+本节中对 \(p\) 的求和均遍及素数。若三个不同素数的乘积恰有 \(j\) 个因子不超过 \(y\)，
+则它对 \(T_3\) 的贡献为其权重的 \(\max(2-j,0)/2\) 倍。
+
+\begin{proposition}\label{prop:early}
+在 GRH 下，采用下列有限表中的截断参数，
+当 \(14\le L\le21\) 时有 \(W_*\ge 0.004B\)，当 \(21\le L<42.28\) 时有 \(W_*\ge 0.001B\)。
+在公共端点 \(21\) 处，两条不等式各自采用相应区间的截断参数。
+\end{proposition}
+
+\subsection{对标记模数取特征平均所得的改进}
+
+标记 \(Q\) 取 \(1\)、\(p\) 或 \(p^2\)，其中 \(p>z\)。
+可设 \((N,Q)=1\)，否则 \(S_Q=0\)。在 \(1\le n<N\) 上取权 \(\Lambda(n)w(n/N)\)，
+删去底数不超过 \(z\) 或整除 \(NQ\) 的所有素数幂，所得权记作 \(u_Q(n)\)。
+由 \((N,Q)=1\)，底数整除 \(Q\) 的幂不属于同余类 \(n\equiv N\bmod Q\)。底数整除 \(N\) 的幂则计入删项误差。
+对 \(d\mid d_P\)、\(Qd\le\sqrt N\) 及任一特征 \(\chi\bmod d\)，所用变换满足
+\begin{equation}\label{eq:early-transform}
+ \left|\sum_{n\equiv N\bmod Q}u_Q(n)\chi(n)
+      -\frac X{\varphi(Q)}\one_{\chi=\chi_0}\right|
+ \le \sqrt N\bigl(\eta\log(Qd)+c_Q\bigr),\qquad
+ \eta=\frac{50}{193}.
+\end{equation}
+这里及下文均将上端放宽至 \(43\)，以容纳跨过最后一个端点的单元。
+两段所用常数如下。
+\[
+\begin{array}{c|c|cc|cc}
+ L & z & c_1 & c_{p},c_{p^2}&\varepsilon& K\\ \hline
+ [14,21]&e^{38/16}&0.558&-0.205&0.020&0.45\\
+ {[21,43]}&12\le z\le240&0.542&-0.207&0.004&0.42
+\end{array}
+\]
+
+下面推导此式，并说明在舍去欧拉项之前取平均所带来的改进。
+由于已删去底数为 \(Qd\) 的素因子的各项，在余下各项上可用相应的本原特征代替模 \(Qd\) 的特征。
+当导子为 \(f\) 时，在二次权公式的误差中，除与 \(\sqrt N\) 成正比的项外，其余部分至多为 \(1/2+(\log f+70)N^{-1/4}\)。
+对每个删去的底数 \(r\)，单独估计最大幂，再对其余各幂求几何级数，所得损失至多为 \(\log r\,(1/4+1/(r-1))\)。
+在第一段，\(r\le10\) 和 \(r>10\) 两部分的总损失分别不超过 \(6.4\) 和 \(11.025\)。
+在第二段，以 \(240\) 为界，相应上界为 \(123.5\) 和 \(16.575\)。
+这是因为较大底数的对数之和至多为 \(L+\log Q\le 3L/2\)，而第二段中不超过 \(240\) 的素数仅有 \(52\) 个。
+加上公式本身的误差后，两段的总误差各自不超过 \(\varepsilon\sqrt N\)。
+对 \(Q=1\)，采用常数项为 \(-1/16+0.60\one_{f=1}\) 的二次权估计即得 \eqref{eq:early-transform}。
+
+当 \(Q>1\) 时，令 \(\xi\) 为 \(\psi\chi\) 所对应的本原特征，其中 \(\psi\bmod Q\)。置
+\[
+ A(\xi)=-0.5635-0.1165\Re\xi(-1)+0.325
+  -\sum_{n=2}^{11}\frac{\Lambda(n)}{n^{2.43}}(1+\Re\xi(n)).
+\]
+当 \(f>1\) 时，参数 \(1.93\) 处的泊松核总量至多为 \(\tfrac12\log f+A(\xi)\)。
+在 \(2.43\) 处的对数导数公式中，偶特征和奇特征的伽马项分别不超过 \(-0.680\) 和 \(-0.447\)。
+用 \(0.325\) 控制 \(\sum_{n\ge2}\Lambda(n)n^{-2.43}\) 后，仍可保留上式中的有限减项。
+因此，二次权变换经中心化再除以 \(\sqrt N\) 后，其绝对值至多为
+\[
+ \eta\log(Qd)+\frac{100}{193}A(\xi)+\varepsilon
+                  +K\one_{f=1}.
+\]
+由于 \(A(\xi)\ge-1.005\) 且 \(\eta\log(Qd)+K\ge1.06\)，此式也适用于 \(f=1\)。
+上述精确估计见 \texttt{GlobalOrderedArchEuler}、\texttt{GlobalOrderedArchSum}、\texttt{GlobalOrderedArchGamma} 和 \texttt{GlobalOrderedArchStar}。
+
+第一段在减项中保留 \(2\le n\le10\)，第二段保留 \(2\le n\le11\)。
+两段所保留的整数都是模 \(Q\) 的单位，且不属于 \(1\bmod Q\) 这一剩余类。
+对这些整数有 \(\xi(n)=\psi(n)\chi^*(n)\)，其中 \(\chi^*\) 是 \(\chi\) 所对应的本原特征。
+对 \(\psi\) 取平均，这些特征值及奇偶性项均相消。
+所保留的 \(\Lambda(n)n^{-2.43}\) 之和分别至少为 \(0.285\) 和 \(0.292\)，
+故 \(A\) 的平均值分别至多为 \(-0.5235\) 和 \(-0.5305\)。
+导子为一的项至多出现一次。因此在 \(N\bmod Q\) 处应用正交关系及三角不等式，
+两段分别用 \(\varphi(Q)\ge10\) 和更强的下界 \(12\)，即得表中有标记一列的常数。
+整个相消过程都在固定 \(N\) 和给定的实际标记下进行。
+
+\subsection{三个小素数与全部平方标记}
+
+先设 \(14\le L\le21\)。此时 \(P=(7,5,3)\)，\(v_P=5/16\)。
+设 \(I\) 为 \(P\) 的后缀，以 \(U_Q(I)\) 表示在 \(n\equiv N\bmod Q\) 上排除
+所有 \(p\in I\) 对应的同余类 \(n\equiv N\bmod p\) 后所得的 \(u_Q(n)\) 之和。
+若 \(Qd_I\le\sqrt N\)，则
+\[
+ \left|U_Q(I)-XV_I/\varphi(Q)\right|
+ \le Xv_I\,\frac{6\cdot2^{|I|}}{\sqrt N}
+       \left\{\eta(\log Q+\tfrac12\log d_I)+c_Q\right\}.
+\]
+事实上，对每个有效素数，排除相应同余类的指示函数展开后，
+常数项系数和非常数项系数的绝对值之和均为 \((p-2)/(p-1)\)。
+因此在 \eqref{eq:early-transform} 中，恰有一半的系数总量带有 \(\log p\)。
+对整除 \(N\) 的素数，只有常数 \(1\)，其上界为 \(2(p-2)/(p-1)\)。
+
+写成 \(a=i/16,\ b=(i+1)/16,\ 224\le i<336\)。表中给出整数 \(r\le e^{a/2}\)、\(H\ge\lfloor e^{b/2}\rfloor\)，
+并给出满足 \(b\le3Y\) 的 \(Y=j/16\)，且 \(11\le\lfloor y\rfloor\le\min(r,1500)\)。
+当 \(Q=1\) 时取整个表为后缀，得到
+\[
+ S_1\ge B(1-56/r)-(\pi(\lfloor\sqrt N\rfloor)+55)L/4.
+\]
+最后一项用于扣除高次幂、\(t\le53\) 以及 \(t=N-1\)。
+每个底数的高次幂合计损失至多为 \(L/4\)。
+对标记 \(1<Q\le r\)，\(S_Q/B\) 的上界可取为
+\[
+ F_Q=\min_{\substack{I\text{ 为 }P\text{ 的后缀}\\ Qd_I\le r}}
+ \frac{v_I}{5/16}\left[
+ \frac1{\varphi(Q)}+
+ \frac{6\cdot2^{|I|}}r
+ \left\{\eta(\log Q+\tfrac12\log d_I)-0.205\right\}\right].
+\]
+少排除一些同余类只会增大和，且 \(V_I/V\le v_I/v_P\)。
+这里利用了 \(z<11<53\)，因而上述删项没有删去原样本中满足该标记的任何素数。
+
+对平方标记，两段还有共同的估计
+\begin{equation}\label{eq:early-six}
+ S_{p^2}\le B\,\frac{b}{4v_Pp(p-1)}+2L/4 .
+\end{equation}
+事实上，\(m=(N-t)/p^2\) 为奇数，且 \(t\) 是模 \(3\) 的单位。
+当 \(3\nmid N\) 时，由最小素因子的限制得 \(3\nmid m\)，而 \(3\nmid t\) 又排除了模 \(3\) 的一个剩余类。
+故模 \(6\) 至多剩下一个剩余类。当 \(3\mid N\) 时，只需计入两个剩余类，且 \(V\ge2v_P\)。
+计数至 \(N/p^2\)，再用 \(w\le1/4\) 即得所述估计。
+
+当 \(Q>r\) 时置 \(F_Q=+\infty\)。再令
+\[
+ \begin{aligned}
+ O&=\sum_{11\le p\le y}F_p,\\
+ D_2&=\sum_{11\le p\le1500}(1+\one_{p>y})
+       \min\{F_{p^2},\, b/(4v_Pp(p-1))\},\\
+ c&=\pi(\min(H,1500))+\max(H-1500,0).
+ \end{aligned}
+\]
+以素数计数函数的上界代替 \(\pi\) 即可。可能有贡献的平方标记至多有 \(c\) 个。
+除以 \(B\) 后，端点损失至多为 \((3c+55)3(i+1)/(10r^2)\)。
+若 \(H>1500\)，则在 \(1500\) 以上，对所有整数作裂项求和可知，
+\eqref{eq:early-six} 中余项的总损失至多为 \((i+1)/30000\)。
+
+记该单元中 \(T_3/B\) 的经核验上界为 \(\rho\)，其证明见下文。
+\texttt{GlobalOrderedEarlyStage} 所检验的不等式为
+\begin{equation}\label{eq:early-first}
+ \frac{56}{r}+\frac{3(3c+55)(i+1)}{10r^2}
+ +\one_{H>1500}\frac{i+1}{30000}
+ +\frac{O+D_2}{2}+\rho+0.004\le1 .
+\end{equation}
+先将各个上界以 \(10^{-10}\) 为单位向上舍入，再取和的一半。
+例如 \(i=224\) 时取 \((j,r,H,c)=(75,1096,1131,189)\)。
+\((O,D_2,\rho)\) 的上界舍入后为
+\[
+ (1.4063685410,\ 0.2630766309,\ 0.0705401858).
+\]
+计入预留量后左端为 \(0.99530974425\)。全部 \(112\) 项检验见 \texttt{GlobalOrderedEarlyTable}。
+反射数据由 \texttt{GlobalOrderedEarlyJoin} 中的定理 \texttt{match\_rows} 逐个单元核对，其中包括两个截断参数。
+
+\subsection{从 \(L=21\) 起的两项素数估计}
+
+\texttt{S03Check} 中的 \(195\) 个单元由整数参数给出，形式为
+\((a,b,Z,Y)=(l/400,h'/400,i/16,j/16)\)。它们从 \(8400/400\) 连续覆盖至 \(16950/400\)。本节只用其中 \(L<42.28\) 的部分。
+逐项检验的条件包括
+\[
+ 40\le i\le69,\quad Z\le T:=\min(13,Y),\quad
+ 6.25\le T,\quad Y+Z\le a/2,\quad b\le Z+3Y,\quad 21v_P\ge3 .
+\]
+特别地，\(N\le zy^3\)，满足 (P1) 的要求。
+对 \(Q=1\)，采用第~\ref{sec:transfer}~节带符号估计中的下界。
+所有 \(Q>1\) 的标记共用同一个上界。
+
+有限计算采用如下归一化。对 \(p\nmid N\) 令 \(x_p=\one_{n\equiv N\bmod p}\)，其余情形令 \(x_p=0\)。
+记 \(M_I=\prod_{p\in I}(1-x_p)\)。设 \(A\) 由一组有效素数按降序排成，其中每个素数都大于 \(I\) 中的所有素数。
+置 \(g_p=1/(p-1),\ \lambda_j=1/(2^j1000L^2)\)，并令
+\[
+ H_A=\prod_{p_j\in A}\big((1+g_{p_j}\lambda_j)x_{p_j}
+                            -g_{p_j}\lambda_j\big)
+ \qquad(j=1,\ldots,|A|).
+\]
+令 \(\Delta\) 为标记同余类中按 \(u_Q/X\) 加权的和，减去独立模型下期望值的 \(1/\varphi(Q)\) 倍，
+其中各有效素数的命中概率为 \(g_p\)。按下列指标给出正负误差的界。
+\[
+ E(I,A)=
+ \frac{\varphi(Q)\prod_{p\in A}(p-1)}{C v_I}\,\Delta(M_I H_A)
+ \quad\text{其中指标 }k\text{ 满足}\quad
+ x=k/64\le L/2-\log(Qd_A).
+\]
+若在 \(I\) 的首位加入有效素数 \(p\)，则更新式的分子为 \(E(I,A)-g_p E(I,A\cup\{p\})\)，
+其中 \(p\) 追加在已选素数表的末尾。分母为 \((1-g_p)(1+g_p\lambda_{|A|+1})\)。
+因此，求上界时要用移位项的下界，求下界时则要用移位项的上界。
+若 \(p\mid N\)，则排除该同余类不改变归一化前的和，只有 \(v_I\) 发生变化。
+
+具体地，以 \(2b,1.001\) 分别作为正负误差上界 \(U,D\) 的初值。
+每处理一个素数，置 \(r_p=1/(p-2)\)，并取表中移位量 \(j_p\ge64\log p\)。
+当 \(k\ge j_p\) 时，按下式递推。
+\[
+ \begin{aligned}
+ U'_k&=U_k+r_p(U_k+D_{k-j_p}),\\
+ D'_k&=\min\{1.001,D_k+r_p(D_k+U_{k-j_p})\}.
+ \end{aligned}
+\]
+若指标小于移位量，则缺失的 \(D\) 和新值 \(D'_k\) 均取 \(1.001\)。
+这一上限来自带符号扰动前归一化联合质量的初等上界 \(1.5L\prod_{p\in A}g_p/\varphi(Q)\)。
+事实上，这些命中条件确定了模 \(Qd_A\) 的一个剩余类。
+通过计数可能的正倍数 \(N-n\) 可知，项数至多为 \(N/(Qd_A)\)。
+扰动引起的损失至多是上述界的 \(4\lambda_1\) 倍，且 \(4\lambda_1(1.5L)\le0.001v_P\)。
+
+对长度不超过八的每个后缀 \(I\)，包括空后缀，
+将正负两侧的上界分别与下式向上舍入后的值取较小者。
+\begin{equation}\label{eq:early-price}
+ 6(1.00001)2^{|I|}e^{-x}
+ \left[\eta(b/2-x+\ell_I/2)+c_Q\right],
+ \qquad x\ge\ell_I .
+\end{equation}
+这里 \(64\ell_I\) 为表中 \(64\log d_I\) 的整数上界。
+为证明此式，将 \(H_A\) 展成由 \(J\subseteq A\) 中各素数的命中指示函数构成的乘积之和。
+对每个乘积，在原排除条件上再加同余条件 \(n\equiv N\bmod d_J\)。
+用正交关系展开这个附加条件，所得系数的绝对值之和为一。
+此时与估计 \(U_Q(I)\) 时相同，只需利用 \(\log(Qd_J)\le b/2-x\) 以及 \(Qd_Jd_I\le\sqrt N\)。
+\(H_A\) 的系数绝对值之和以 \(\prod_j(1+2g_{p_j}\lambda_j)\le1.00001\) 为界。
+最后，由 \(\varphi(Q)\prod_{p\in A}(p-1)/\sqrt N\le e^{-x}\) 即得 \eqref{eq:early-price}。
+表中按比例因子 \(2^{52}\) 向上舍入，有标记时用 \(\max(1,b/2-x)\) 代替 \(b/2-x\)。
+精确的递推关系及其有效性证明见 \texttt{GlobalResolventMicroTable}、\texttt{GlobalResolventMicroRates} 和 \texttt{GlobalResolventMicroReading}。
+
+置 \(k_0=\lfloor32a\rfloor\)。无标记时取最终值 \(D=D_{k_0}\)，有标记时取最终值 \(F_j=1+U_{k_0-j}\)。
+已对完整数组核验后者随 \(j\) 单调不减。
+记 \(j(p)=\lceil64\log p\rceil\)，所得估计为
+\[
+ \begin{aligned}
+ S_1&\ge B(1-D)-(\sqrt N+56)L/4,\\
+ S_p&\le B F_{j(p)}/(p-1)+(z+1)L/4 && (z<p\le y),\\
+ S_{p^2}&\le B F^{(2)}_{j(p)}/(p(p-1))+(z+1)L/4
+                                      && (z<p\le e^T).
+ \end{aligned}
+\]
+其中 \(R\) 是将 \(b/(4v_P)\) 按比例因子 \(2^{52}\) 向上舍入所得的值。
+由 \eqref{eq:early-six}，若 \(2j\le k_0\) 则 \(F^{(2)}_j=\min(R,F_{2j})\)，否则取 \(R\)。
+各加性误差涵盖从素数幂回到原素数行时的损失。
+
+现以 \(O,D_2\) 分别表示表中 \(F_{j(p)}/(p-1)\) 和 \(F^{(2)}_{j(p)}/(p(p-1))\) 在各自范围内求和的上界。
+直至 \(j=832\)，对第 \(j\) 个分箱中 \(\sum 1/p\) 的上界分别乘以 \(1+1/m\) 和 \(1/m\)，
+其中 \(1\le m\le p-1\) 由分箱的下端点确定。对 \(832<j\le J=64Y\)，只需估计 \(O\)。
+令 \([u]^+=2^{-52}\lceil2^{52}u\rceil\)，\(e_j=[(832/j)^5/1000]^+\)。对单调不减的 \(F_j\) 作阿贝尔求和，得这部分的上界
+\[
+ \sum_{j=833}^{J} F_j
+  \left(\left[\frac1{j-1}-\frac1{2(j-1)^2}
+                      +\frac1{3(j-1)^3}\right]^+
+         +e_{j-1}-e_j\right)+2e_JF_J
+ \qquad(J>832).
+\]
+此处的后缀估计针对 \(1/(p-2)\)，它支配 \(1/(p-1)\)。详见 \texttt{GlobalFineBox} 和 \texttt{GlobalFineSum}。
+
+对余下的平方标记，置 \(A(t)=\sum_{e^T<p\le e^t}1/(p-1)\)，\(t\ge T\)。
+在步长为 \(1/32\)、满足 \(6.25\le T<9.875\) 的网格点上，
+\texttt{ReciprocalSmallCapData} 给出相应的 \(1/p\) 之和的上界 \(\log(t/T)+0.006\)。
+检验从倒数和估计的适用区间开始，沿奇数候选值递减。
+除非给出真因子，否则计入 \(1/n\)，同时利用
+\[
+ \log\log n-\log\log(n-2)\ge\frac{2}{(n-1)\log(n-1)}.
+\]
+此式由 \(1/(x\log x)\) 的凸性得到。
+以 \(1/(p-1)\) 代替素数倒数，裂项求和给出的损失至多为 \(1/255\)。
+当 \(T\ge9.875\) 时，\texttt{GlobalOrderedGridTail} 给出的原误差为 \(0.002\)，改换分母的损失至多为 \(1/1000\)。
+因此，两种情形均有 \(A(t)\le(t-T)/T+0.02\)。按 \texttt{GlobalMiddleAbel} 中的方法作分部求和，得到
+\[
+ \sum_{e^T<p<N}\frac1{p(p-1)}
+ \le \int_T^\infty e^{-t}\left(\frac{t-T}{T}+0.02\right)\dd t
+ = (1/T+0.02)e^{-T}\le0.18e^{-T}.
+\]
+计数 \(p^2\) 的倍数，再按完整权重计入这些标记，所得总损失至多为 \(B(1.5b/v_P)0.18e^{-T}\le 1.1BR e^{-T}\)。
+又因 \((y+1)(z+1)\le4\sqrt N\) 且 \(56\le\sqrt N\)，全部加性误差合计至多为 \(36BR/\sqrt N\)。
+取上界 \(u\ge e^{-a/2},\ v\ge e^{-T}\)，\texttt{S03Run} 和 \texttt{S03Check} 所检验的不等式为
+\begin{equation}\label{eq:early-second}
+ D+\frac{O+D_2}{2}+R(36u+1.1v)+\rho\le0.999 .
+\end{equation}
+两个和共用同一个标记数组。
+\texttt{S03Bounds} 将整数不等式转化为实数估计，其中包括将 \(\rho\) 按比例因子 \(10^{10}\) 舍入的步骤。
+
+\subsection{反射项上界的计算}
+
+现在证明两条比较式中 \(\rho\) 的取值确实给出上界。
+采用第~\ref{sec:triple}~节的有序和 \(\mathcal L_0(F)\)，要求 \(q\nmid N\)，取 \(Q_0=\lfloor e^{b-2Y}\rfloor\)、\(U=b-Z-Y\)，
+并在 \(N-qrs\) 处计算 \(F\)。令 \(x=qrs/N\)，将和式中的一项写为
+\[
+ \frac{bN}{4qrs}G(\log r)G(\log s)\,xW(x)F(N-qrs).
+\]
+这样两部分计算就可共用同一组素数倒数和数据。
+
+\paragraph{倒数和。}
+以 \(n(p)=\lceil64\log p\rceil-1\) 为分箱编号，各箱的下端点均为开端点。置 \(E_0=10^{10}\)。
+当 \(96\le i<834\) 时，\texttt{ReciprocalMicroBoxes} 对 \(105\) 个剩余类逐一给出第 \(i\) 箱内 \(E_0\sum 1/p\) 的上界。
+检验时用对数的上下界确定端点，对略去的奇数候选值则要求给出因子证书。
+在这些分箱以上，以 \(\lceil E_0/i\rceil\) 作为各箱的替代质量。
+由 \texttt{ReciprocalMicroBand} 中的 \texttt{tail\_mass}，尾部任意连续一段中，实际质量超过替代质量的部分至多为 \(18000000\)。
+这里用到了 GRH 下误差为 \(0.0018\) 的倒数和估计，以及 \(\log((i+1)/i)\le1/i\)。
+
+为在卷积中应用后一估计，从长和的起点开始编号，记各箱的超额为 \(d_i\)，
+尾部之前的分箱数为 \(J\)。若 \(f\ge0,\ f(0)=0\)，且将函数在负指标处延拓为零，则
+\[
+ \sum_{i\ge0}d_i f(k-i)
+ \le 18000000\sum_{0\le j<k-J}(f(j+1)-f(j))_+ .
+\]
+事实上，\(B_0=0,\ B_{i+1}=\max(0,B_i+d_i)\) 给出各步的最大后缀超额。
+在指标不超过 \(J\) 时其上界为零，之后上界为 \(18000000\)。
+代入 \(d_i\le B_{i+1}-B_i\)，裂项相消即得上式。若尾部带有重数，此误差也要乘以相同的重数。
+
+窗函数表在指标 \(k=D-n(q)-n(r)-n(s)\) 处给出 \(E_0 xW(x)\) 的上界，其中 \(64L\le D\le64L+\delta\)。
+当 \(k\le0\) 时，该项为零。否则
+\[
+ e^{-k/64}<x\le e^{(3+\delta-k)/64}.
+\]
+在此区间与 \([0,1]\) 的交集上，利用两个端点及 \(2/3\) 处的最大值估计 \(x^2(1-x)\)，
+并将 \(x\) 的下界代入单调递减的修正因子。表中修正项采用 \(b\) 的上界。
+包括舍入在内的这些估计由 \texttt{ReciprocalMicroWindow} 和 \texttt{ReciprocalMicroGeometry} 核验。
+
+\paragraph{截至 \(L=29.125\) 的模 \(105\) 检验。}
+第一段的全部 \(112\) 个单元以及从 \(21\) 起的前 \(89\) 个单元，
+均取窗肩宽度 \(h=1/64\) 和 \(F(t)=\one_{(t,105)=1}\)。有序和比较给出 \(T_3\le7b+\mathcal L_0(F)\)。
+固定 \(q,r\) 后，\(s\) 的容许剩余类须分别在模 \(3,5,7\) 下避开 \(N(qr)^{-1}\)。
+定义
+\[
+ \sigma(N)=\prod_{p\in\{3,5,7\}}
+       \frac{p-2+\one_{p\mid N}}{p-2}.
+\]
+则 \(\sigma(N)\ge1\)，\(V\ge v_P\sigma(N)\)，且以 \(N(qr)^{-1}\bmod105\) 代替原剩余类时，相应的比值不变。
+
+记 \(y_0=64(Y-h)\)。由各行参数与窗函数的支集得
+\[
+ 64Z\le n(q)<64b-128Y\le834,\qquad
+ y_0\le n(r),n(s)<64b-64Z-y_0 .
+\]
+因此只有长窗可能超出分箱表。这里 \(64b\le64Z+1668\)。若两个长窗素数所在的分箱编号均至少为 \(834\)，则相应项为零。
+由对称性，可令 \(s\) 落在已列表的分箱中，并在 \(n(r)\ge834\) 时赋予 \(r\) 重数二。
+对禁用剩余类 \(t\)，以 \(m_i(t)\) 表示第 \(i\) 箱中各容许剩余类上界之和，
+以 \(w_k\) 表示窗函数上界，约定 \(j\le0\) 时 \(w_j=0\)。在 \(0\le k\le D-64Z-2y_0\) 内，证书 \texttt{ReciprocalMicroCurve} 对每个 \(t\bmod105\) 检验整数序列 \(H_k\) 满足
+\[
+ \sum_{0\le j<834-y_0}m_{y_0+j}(t)w_{k-j}
+                 \le E_0\,\sigma(t) H_k .
+\]
+先用一控制两个 \(G\)，再将 \(H\) 与其余两个质量数组作卷积，
+并计入上文对 \(r\) 所得的变差误差。记所得整数为 \(P_D\)，则
+\[
+ \mathcal L_0(F)\le\frac{bN}{4E_0^3}\sigma(N)P_D .
+\]
+窗参数取 \((b_{\max},\delta)=(24,2)\) 或 \((30,4)\)。分别检验 \(D=64b\) 和 \(D=64b-\delta\) 两种取值，
+其中 \(64(b-a)\le2\delta\)。对整数下界 \(n_0\le e^a\) 和经舍入的下界 \(v_0\le v_P\)，\texttt{ReciprocalMicroPackets} 检验
+\[
+ 7b/n_0+bP_D/(4E_0^3)\le v_0\rho/6.
+\]
+两边乘以 \(N\sigma(N)\) 即得 \(T_3\le B\rho\)。这就是 \texttt{ReciprocalMicroFact} 中的比较式 \texttt{for\_packet}。
+
+\paragraph{最后 \(106\) 个单元。}
+从 \(11650/400=29.125\) 起取 \(h=1/16\)。
+先以 \(\mathcal H\) 控制 \(\mathcal L_0(1)/X\)，其中前者为整数 \texttt{highM} 除以 \(2^{52}\) 所得的值。
+取 \(b_{\max}=43,\ \delta=2\)，检验 \(D=64b,64b-2,64b-4,64b-6\)。
+在各个长和中，对编号为 \(y_0+j<834\) 的分箱，\(4G\) 的乘子取 \(\min(4,j+1)\)，之后取 \(4\)。
+此时两个长窗素数都有尾部。将上述卷积估计应用两次，得上界 \(bN P_D/(64 E_0^4)\)，
+其中 \(P_D\) 即 \texttt{ReciprocalHighActual} 中的整数 \texttt{upperPay}。因子 \(64\) 已包含两个窗肩各自引入的因子四。
+\texttt{ReciprocalHighFact} 的检验表明，对每个单元这一上界均不超过 \(X\mathcal H\)。
+
+对于非主特征项，令 \(S_0,W_0,J_0,B_0\) 为 \texttt{GlobalOrderedMicroRows} 相应行的最后四项分别除以 \(10^9\) 所得的数。
+对实际的短窗素数集和长窗，有
+\[
+ \begin{aligned}
+ \sum_q1/q&\le S_0,\qquad
+ 2\sum_q(\sqrt{Q_0/q}-1)\le W_0 e^{b-2Y},\\
+ \left|\sum_r G(\log r)\chi(r)r^{-1/2-i\tau}\right|
+ &\le B_0+J_0\log(f(4+|\tau|))
+ \end{aligned}
+\]
+其中 \(\chi\) 为导子 \(f>1\) 的本原特征。
+这里下端点 \(u=Y-h\) 只需满足 \(u\ge7.18\)，同时要求 \(U+h\le1.7u\)。
+对这一较短的窗口，临界线上的估计用两个泊松核，
+其一的宽度为 \(1.33\)，另一个的宽度取自 \(20.7,23.7,27.5,29.9,32\)。
+若系数为 \(\alpha,\beta\)，则临界线上零点的贡献至多为
+\[
+ \frac{\alpha+\beta}{2}\log(f(4+|\tau|))
+       +0.606\alpha+0.21\beta .
+\]
+平凡零点的贡献至多为 \(0.0625\)，指数至少为三的素数幂贡献至多为 \(0.182\)，
+平方项的贡献至多为 \((e^{u/2},e^{(U+h)/2}]\) 上倒数和上界的一半。
+将这些贡献加到长窗零点和的上界上，就得到 \texttt{GlobalOrderedMicroBand} 中的估计
+\texttt{T5'}。同一组单元上的短窗素数和由该模块的 \texttt{T9} 控制。
+
+对于模 \(d\mid d_P\) 的一个单位剩余类，从其质量中减去单位总质量的均匀份额。
+由第~\ref{sec:triple}~节，所得偏差的绝对值除以 \(X\) 后至多为
+\[
+ \frac{3b}{2\sqrt N}\sqrt{S_0+W_0e^{b-2Y}/d}\ \mathcal P(\log d),
+ \quad
+ \mathcal P(t)=0.259(B_0+J_0t)^2+
+    1.296(B_0+J_0t)J_0+1.884J_0^2 .
+\]
+这里减去的份额按实际总质量计算。
+特别地，带符号递推所用的参照量为独立模型的期望乘以 \(\mathcal L_0(1)/X\)，
+因为 \(Z\le Y-h\) 保证三个因子对 \(P\) 中的每个素数均为单位。
+
+仍用上述归一化的 \(E(I,A)\)，取 \(Q=1\)，将素数测度换成反射测度除以 \(X\) 所得的测度，
+并将 \(E\) 再除以 \(\mathcal H\)。此时 \(x=k/64\le a/2-\log d_A\)。
+取初值 \(20b,1.015\)，负误差绝对值的上限取 \(1.015\)。
+在指定剩余类内计数乘积，每个乘积至多有六种次序，再由 \(\mathcal H\ge1/8\)，
+可知联合质量至多为 \(18b\mathcal H\prod_{p\in A}g_p\)。
+与上文相同，利用 \(b\le1.05L\)，由 \(4\lambda_1(18b)\le0.015v_P\) 即得所述上限。
+对于长度不超过八的后缀，直接估计时令 \(g=a/2-b+2Y\ge0,\ u'=b/2-x\)，
+若 \(3\in I\) 则令 \(e_*=3\)，否则令 \(e_*=1\)。
+仍在 \(x\ge\ell_I\) 时将 \eqref{eq:early-price} 换成下式向上舍入所得的界。
+\[
+ \frac{1.00001\cdot 3b}{2v_I\mathcal H}
+ \sum_{\substack{i\mid d_I\\e_*\mid i}}
+ \mathcal P(u'+\log i)
+ \left(\sqrt{S_0}\,e^{-x}
+    +\sqrt{\frac{W_0}{i}}\,e^{-(g+x)/2}\right).
+\]
+事实上，可将 \(3\) 以外各素数的排除条件分别展开。
+若 \(3\nmid N\)，则避开 \(N\) 所在的模 \(3\) 剩余类恰好选出另一个单位剩余类。
+若 \(3\mid N\)，则排除条件不起作用，而 \(C\ge2\) 足以补偿将间距项分母中的 \(i\) 换成 \(3i\) 所需的因子。
+对 \(d_A\) 的子乘积 \(d\)，将 \(\log d\) 放大至 \(u'\) 后，所得上界形如 \(a_1+a_2/\sqrt d\)，两个系数均非负。
+将 \(d\) 乘以 \(p\) 后，新上界与原上界之比介于 \(g_p\) 与 \(1\) 之间。
+因此，略去 \(p_j\) 的系数 \(g_{p_j}\lambda_j\) 在补回该素数后至多带来 \(\lambda_j\) 倍的开销。
+相对于 \(d_A\) 处的上界，整个展开的乘数至多为
+\[
+ \prod_j\big(1+(1+g_{p_j})\lambda_j\big)
+ \le e^{3\lambda_1}<1.00001 \qquad (L\ge29.125).
+\]
+最后有 \(d_A/\sqrt N\le e^{-x}\) 和 \(\sqrt{d_A e^{b-2Y}/N}\le e^{-(g+x)/2}\)。
+分开计算的约数和及其中两个二次多项式的舍入依据见 \texttt{GlobalResolventMicroAmplitude} 和 \texttt{GlobalResolventMicroReady}。
+
+在 \(k_0\) 处取反射项最终上界 \(U^{\rm r}_{k_0}\)，得到
+\[
+ T_3/B\le10^{-8}+\mathcal H(1+U^{\rm r}_{k_0})\le\rho.
+\]
+第一项涵盖 \(t\le z\) 的贡献。若 \(z\le53\)，则无需此项。
+否则，由 \(L\ge33,\ V\ge1/7,\ z\le240\) 得 \(bz/B\le10^{-8}\)。详见 \texttt{GlobalResolventMicroFinal} 和 \texttt{S03Upper}。
+
+\paragraph{证明的完成。}
+\texttt{S03Match} 检验各区间的排列次序，并核对两个端点、两个截断参数及反射项上界。
+因此 \eqref{eq:early-first} 和 \eqref{eq:early-second} 在各自的完整区间上都成立，包括公共端点。
+代入 (P1) 即证得命题~\ref{prop:early}。
+第一段有 \(LV\ge14\cdot5/16\)，第二段有 \(LV\ge3\)。
+由于每个作为第一加数的素数至多贡献 \(L/4\)，故
+\[
+ R_*(N)\ge 4W_*/L\ge
+ \frac{4\cdot0.001\,LV}{6}\frac{N}{L^2}>
+ \frac{N}{1000L^2}.
+\]

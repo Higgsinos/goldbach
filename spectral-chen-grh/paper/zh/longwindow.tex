@@ -1,0 +1,306 @@
+\section{临界线上的长窗素数和}\label{sec:longwindow}
+
+本节沿用前述零点假设。设 \(\chi\) 为导子 \(f\) 的本原非主特征。记 \(u=Y-h,\ v=U+h,\ U=b-Z-Y\)，并令 \(D_\tau=\log(f(4+|\tau|))\)。使用长窗估计的每个单元均满足 \(0<u<Y\le U<v\)。
+以下证明上一节所用的估计
+\[
+ |R_\chi(\tau)|\le J D_\tau+B_1
+\]
+两个长窗素数和均采用这一估计。证明中仅从 \(L=11650/400\) 起才需要此界。这里及下文均记 \(L=\log N\)。
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\(L\) 的范围&\(h\)&\(u\) 的下界&\(v/u\) 的上界&\(J\)&\(B_1\)\\
+\midrule
+\([29.125,42.28)\)&\(1/16\)&7.18&1.70&按单元取值&按单元取值\\
+\([42.28,56)\)&\(1/64\)&15.2&1.58&按单元取值&0.961\\
+\([56,67)\)&\(1/64\)&19.79&1.599&0.465&0.962\\
+\([67,106)\)&\(1/64\)&23.4&1.605&0.446&0.962\\
+\([106,4600)\)&\(1/64\)&35.8&1.81&0.5&0.60\\
+\([4600,\infty)\)&1&1500&2&1&30\\
+\bottomrule
+\end{tabular}
+\end{center}
+此外，第二行满足 \(v\ge23\)，接下来的两行满足 \(v\ge24\)，最后一行满足 \(v/u\ge3/2\)。
+取 \(J=0.465\) 的估计在分界点 \(62\) 两侧均适用。
+
+\subsection{平移后的显式公式}
+
+在 \([u,v]\) 上令 \(\phi(x)=G(x)/x\)，在区间外取零，并记 \(\Phi(t)=\int_u^v\phi(x)e^{itx}\dd x\)。
+在 \eqref{eq:quadratic-formula} 中取 \(H(x)=\phi(x)e^{-(1/2+i\tau)x}\)，得
+\begin{equation}\label{eq:long-explicit}
+ \begin{aligned}
+ \sum_{n\ge2}\frac{\Lambda(n)\chi(n)G(\log n)}
+                      {n^{1/2+i\tau}\log n}
+   &=-\sum_\rho\Phi(\gamma-\tau)\\
+   &\quad-\sum_{j\ge0}\int_u^v
+        \phi(x)e^{-(1/2+\kappa+2j+i\tau)x}\dd x .
+ \end{aligned}
+\end{equation}
+每个零点 \(\rho=1/2+i\gamma\) 均计重数。若 \(r=|t|\)，\(w=|\Phi(t)|\)，则
+\begin{equation}\label{eq:long-envelope}
+ w\le H_0=\log(v/u),\qquad rw\le d=2/u,\qquad
+ r^2w\le H_2=4/(hu)+5/u^2.
+\end{equation}
+事实上，\(\phi\) 先增至 \(1/Y\)，随后递减。其导数各处跳跃量的绝对值之和至多为 \(4/(hu)\)。
+在窗函数的上升段和下降段，\(\phi\) 的导数分别为 \(u/(hx^2)\) 和 \(-v/(hx^2)\)，各段上导数的变差均至多为 \(2/u^2\)。
+中间段的变差至多为 \(1/u^2\)。分部积分两次即得 \eqref{eq:long-envelope}，再由第~\ref{sec:quadratic} 节的零点计数可知零点和绝对收敛。
+这些估计见 \code{BetaSharp.lean} 中的 \code{smoothlimit\_window\_envelopes} 和 \code{smoothlimit\_gm\_window\_formula}。
+平凡零点的贡献至多为
+\[
+ \frac{(v/u-1)e^{-u/2}}{1-e^{-2u}} .
+\]
+对上表六行，依次取 \(0.0625,0.002,0.002, 0.002,0.001,2\) 作为此式的上界。
+
+\subsection{任意高度处的泊松和}
+
+对 \(a>0\)，记 \(P_a(r)=a/(a^2+r^2)\)，\(M_a(t)=\sum_\rho P_a(\gamma-t)\)。
+对 \(\sigma\ge1.83\)，令 \(E_\sigma(t)=\sum_{n\ge2}\Lambda(n)\chi(n)n^{-\sigma-it}\)。以下使用估计
+\begin{equation}\label{eq:long-poisson}
+ M_{\sigma-1/2}(t)\le
+ \frac{\log f-\log(2\pi)}2+
+ \frac12\log(\sigma+C+|t|)+|E_\sigma(t)|,
+\end{equation}
+其中对 \(\sigma\ge1.83,1.9,2\) 三种情形，分别可取 \(C=2.5,2.3,2\)。
+
+下面推导此界对高度的依赖关系。对 \(B\ge\sigma\)，将 \eqref{eq:quadratic-poisson} 所用的两个指数函数之差乘以 \(e^{-itx}\)，第二个实部参数取 \(B+2\)。
+记 \(T=|t|\)，\(g(x)=x/(x^2+T^2)\)，\(a_0=\sigma+\kappa\)，则
+\[
+ \begin{aligned}
+ M_{\sigma-1/2}(t)-M_{B+3/2}(t)
+ &=\Re(E_{B+2}(t)-E_\sigma(t))\\
+ &\quad-\sum_{j\ge0}\bigl(g(a_0+2j)-g(B+2+\kappa+2j)\bigr).
+ \end{aligned}
+\]
+截断和取极限的步骤见 \code{GlobalOrderedPoisson.lean} 和 \code{GlobalOrderedLimit.lean}。
+特别地，由于 \(P_A(\gamma-t)/P_A(\gamma)=1+O_t(1/A)\) 对 \(\gamma\) 一致成立，故固定 \(t\) 且 \(B\to\infty\) 时，仍可沿用以原点为中心的泊松和渐近公式。
+
+最后一个和式中的修正项也可直接估计。在网格 \(a_0+2j\)，\(0\le j<n\) 上，\(g\) 的左端点取值之和至少为
+\[
+ \tfrac14\log\frac{(a_0+2n)^2+T^2}{a_0^2+T^2}
+ -\begin{cases}0&T\le a_0,\\1/(2T)&T>a_0.\end{cases}
+\]
+其中误差至多为 \(g\) 在达到最大值之前的总增量。
+当 \(T>a_0\) 时，比较平方得 \(\sqrt{T^2+a_0^2}\le T+5a_0/12\)，两边的平方至少相差 \(a_0^2/144\)。
+在 \(\log(1+x)\ge 2x/(2+x)\) 中取 \(x=(12+7a_0)/(12T+5a_0)\)，得到
+\[
+ \log\frac{T+a_0+1}{\sqrt{T^2+a_0^2}}
+ \ \ge\ \frac{2(7a_0+12)}{24T+17a_0+12}\ \ge\ \frac1T .
+\]
+末步用到 \(T>a_0\ge1.83\) 时 \(14a_0T\ge17a_0+12\)。
+从而上式至少为 \(\tfrac12\log((a_0+2n)/(a_0+1+T))\)。
+第二项求和至 \(n-1\) 的上界为 \(\sum_{j<n}1/(B+2+2j)\le\tfrac12\log((B+2n)/B)\)。
+先令 \(n\to\infty\)，再令 \(B\to\infty\)，即得 \(C=2\) 时的 \eqref{eq:long-poisson}，因而上述放宽后的常数也适用。
+形式化证明采用 \code{GlobalOrderedHeight.lean}、\code{GlobalOrderedLowerHeight.lean} 和 \code{GlobalOrderedMicroHeight.lean} 中的分步估计。
+
+欧拉级数在 \(1.83,1.9,2\) 处的上界分别为 \(1.474,1.24,0.85\)。
+对前两者，与实部为 \(2\) 时的和比较，求和至 \(9\) 的上界分别为 \(0.50\) 乘以 \(1.46,1.25\)。对 \(n\ge10\) 使用
+\[
+ \frac{\log n}{n^\sigma}\le c_\sigma
+        \left(\frac1{\sqrt{n-1}}-\frac1{\sqrt n}\right),
+ \qquad (c_{1.83},c_{1.9})=(2.23,1.84).
+\]
+此式可由求 \((\log x)x^{3/2-\sigma}\) 的最大值得到。在实部为 \(2\) 时，以积分估计尾和得 \((\log9+1)/9\)。
+这三组欧拉和的估计分别见反射模块中的 \code{GlobalOrderedMicroEuler}、
+\code{GlobalOrderedLowerEuler} 及 \code{GlobalOrderedEuler}。
+对 \(\sigma\ge20.7\)，与实部为 \(2\) 时的和比较，得到 \(0.85\cdot2^{2-\sigma}\le0.02\)。
+
+\subsection{有限区间上的双泊松核}
+
+用 \(\alpha P_a(r)+\beta P_\ell(r)\) 控制 \eqref{eq:long-envelope} 中的 \(w\)，则临界线上零点的贡献至多为 \(\alpha M_a(\tau)+\beta M_\ell(\tau)\)。
+具体参数如下表所示。前两行的系数按单元选取。\(M\) 列给出 \(H_0\) 的上界。
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\(L\) 的下端点&\(a\)&\(\ell\)&\(M\)&\(\alpha\)&\(\beta\)&
+\shortstack{超出 \((\alpha+\beta)D_\tau/2\)\\部分的上界}\\
+\midrule
+29.125&1.33&\(20.7\)--32&\(\ge0.455\)&按单元&按单元&
+\(0.606\alpha+0.21\beta\)\\
+42.28&1.4&\(58.5\)--70&\(\ge0.41\)&\(\le0.66\)&\(\le0.34\)&0.432\\
+56&1.5&78&0.4695&0.720&0.210&0.21\\
+67&1.5&88&0.4734&0.726&0.166&0.21\\
+106&1.5&128&0.594&0.9&0.1&0.04\\
+\bottomrule
+\end{tabular}
+\end{center}
+计算最后一列时，分别取 \(\sigma=a+1/2,\ell+1/2\) 代入 \eqref{eq:long-poisson}，并使用
+\((\sigma+C+|t|)/(4+|t|)\le\max(1,(\sigma+C)/4)\) 和 \(\log(2\pi)\ge1.82\)。
+第二行两个泊松和各自超出 \(D_\tau/2\) 的部分至多为 \(0.355,0.58\)，随后两行分别至多为 \(0,0.85\)。
+最后一行对宽度 \(1.5\) 保留负修正量 \(-0.06\)，对宽度 \(128\) 取 \(0.86\)。
+\code{mass\_pair} 的四个版本分别见 \code{GlobalOrderedMicroMass.lean}、\code{GlobalOrderedLowerMass.lean}、\code{GlobalOrderedMiddleHeight.lean} 和 \code{GlobalOrderedHeight.lean}。
+
+\subsection{逐点上界的验证}
+
+下面给出选取核参数所依据的数值不等式。前四行取 \(d=2/u\)，第五行将 \(d\) 换成 \(0.056\)。
+第一行取 \(H=32\)，其余各行取 \(H=128\)。于是 \(r^2w\le Dd\)，其中五个 \(D\) 依次为
+\[
+ 32.36,\quad128.17,\quad128.14,\quad128.14,\quad128 .
+\]
+这由 \eqref{eq:long-envelope} 得到，最后一个有限区间上用到 \(H_2\le7.16\)。
+按下表选取 \(R,c,\ell,\rho_0\)。前三组中的 \(c\) 均为表中所列的 \(\alpha\) 的倍数。
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\(a\)&\(\ell\)&\(R\)&\(c\)&\(\rho_0\)&\(m\)\\
+\midrule
+1.33&20.7&2.8&\(1.08\alpha\)&2.8&14.59\\
+&23.7&3.5&\(1.13\alpha\)&3.5&15.30\\
+&27.5&4.4&\(1.16\alpha\)&4.4&15.81\\
+&29.9&5&\(1.18\alpha\)&5&15.96\\
+&32&5.5&\(1.19\alpha\)&5.5&16\\
+\midrule
+1.4&58.5&6&\(1.327\alpha\)&6.07&48.39\\
+&61.5&6&\(1.327\alpha\)&6.65&49.96\\
+&64&6&\(1.327\alpha\)&7.14&51.20\\
+&67&6&\(1.327\alpha\)&7.74&52.59\\
+&70&6&\(1.327\alpha\)&8.37&53.88\\
+\midrule
+1.5&78&10&\(1.46\alpha\)&10.2&56.8\\
+&88&10&\(1.46\alpha\)&12.4&59.7\\
+&128&20&1.33&23.75&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+对于按单元选取的参数，令 \([x]_6=10^{-6}\lceil10^6x\rceil\)，\(d_*=[d]_6\)，\(z_*=[v/u]_6\)。
+将 \(\log z\le z-1\) 应用于 \(z_*^3/4\)，得 \(\log z_*\le(z_*^3+1.545177448)/12\)。
+用 \([\ ]_6\) 将右端向上取整得到 \(M\)。第一组若所得值小于 \(0.455\)，则改取 \(0.455\)。第二组各单元已满足 \(M\ge0.41\)。
+取
+\[
+ \alpha=[aM+C_0d_*^2]_6,\qquad
+ C_0=\begin{cases}1.66&a=1.33,\\1.75&a=1.4.\end{cases}
+\]
+在同一组内选取满足 \(\rho_0d_*\le c\) 的最后一行，再令 \(\beta=[\max(0,Dd_*-c)/m]_6\)。
+两个区间分别使用 \code{GlobalOrderedMicroTable} 和 \code{GlobalOrderedLowerTable} 的定理
+\code{verified\_price}。逐个单元检验可知，符合条件的行存在，且给出的 \(\alpha,\beta\) 满足所需的界。
+其余各行直接使用表中的固定系数。
+
+下面统一验证所需的代数不等式。令 \(r_0=d/M\)。每行均满足
+\[
+ M(a^2+r_0^2)\le a\alpha,\qquad
+ (R+r_0)d\le a\alpha,\qquad
+ c(a^2+R^2)\le a\alpha R^2 .
+\]
+第一式在前两组中用到 \(C_0\ge1/(aM)\)。
+第二式在前三组中依次用到 \(d\le0.279,0.132,0.106\) 以及 \(c\ge\rho_0d\)。
+由此可知，当 \(r\le R\) 时有 \(w\le\alpha P_a(r)\)。
+事实上，在 \(r\le r_0\) 时用 \(w\le M\)，随后用 \(rw\le d\) 和
+\[
+ d(r^2-r_0^2)\le a\alpha(r-r_0).
+\]
+当 \(r\ge R\) 时，窄核满足 \(r^2\alpha P_a(r)\ge c\)。为估计剩余部分，注意到
+\[
+ (Dd-c)(\ell^2+H^2)\le\beta\ell H^2,\qquad
+ (H-\rho_0)^2\ell^2\le4\rho_0 H^3 .
+\]
+第一式由 \(Dd\le c+m\beta\) 和 \(m\le\ell H^2/(\ell^2+H^2)\) 得出，第二式逐行用有理数运算验证。
+当 \(r\ge H\) 时，第一式直接给出 \(r^2w\le c+\beta\ell r^2/(\ell^2+r^2)\)。
+当 \(R\le r\le H\) 时，使用 \(r^2w\le dr\) 及
+\[
+ \begin{aligned}
+ &(c-dr)(\ell^2+r^2)+\beta\ell r^2\\
+ &\quad\ge (H-r)
+ \left(dr^2+\frac{(c-Hd)\ell^2}{H^2}r+\frac{c\ell^2}{H}\right)
+ \ge0.
+ \end{aligned}
+\]
+最后一个不等号可由括号内以 \(\rho_0d\) 代替 \(c\) 后的判别式估计得到。
+至此，所需上界对所有频率均成立。
+上述比较见文件名以 \code{GlobalOrdered} 开头、分别以 \code{MicroKernel.lean}、\code{LowerKernel.lean} 和 \code{MiddleKernel.lean} 结尾的三个文件，最后一个有限区间的证明见 \code{GlobalOrderedDualKernel.lean}。
+
+\subsection{扣除高次素数幂}
+
+\eqref{eq:long-explicit} 的左端与 \(R_\chi(\tau)\) 相差若干项，其绝对值之和至多为
+\[
+ \sum_{\substack{k\ge2,\ p\in\PP\\u<k\log p\le v}}
+       \frac1{k p^{k/2}}.
+\]
+第一组中令 \(i=16u,\ j=16v\)，二者在该组网格上均为整数。
+平方项的贡献至多为 \(M_{ij}/(2\cdot10^9)\)，其中 \(M_{ij}=\code{Shell.M}(i,j)\) 是在 \(i/32<\log p\le j/32\) 上对 \(1/p\) 求和后乘以 \(10^9\) 所得数值的上界。
+\code{GlobalOrderedLowerCost.lean} 中的 \code{mass} 将各小区间上界之和乘以 \(2^{-52}\)，向上取整到 \(10^{-9}\) 的整数倍，并在 \(j>416\) 时另加 \(0.00201\)。
+对 \(p\le1024\)，在除以 \(k\) 之前，\(k\ge3\) 各项之和可用首项为 \(\min(1/32,p^{-3/2})\)、公比为 \(p^{-1/2}\) 的几何级数估计。
+将 \(\sqrt p\) 向下舍入至小数点后四位后，对这些素数求和得上界 \(0.481\)，见 \code{check\_fees} 和 \code{GlobalOrderedMicroAverage.lean}。
+对 \(p>1024\)，每个素数的贡献至多为 \(2.08((p-1)^{-1/2}-p^{-1/2})\)，将此式对所有大于 \(1024\) 的整数求和得 \(0.065\)。
+将两部分之和除以 \(3\)，得 \(0.182\)。因此第一组取
+\[
+ J=(\alpha+\beta)/2,\qquad
+ B_1=0.606\alpha+0.21\beta+0.2445+
+          10^{-9}\lceil M_{ij}/2\rceil .
+\]
+其中 \(0.2445=0.0625+0.182\)。由 \code{GlobalOrderedMicroBand} 中的等式，此值与表内的整数记录相符。
+
+随后四组中，平方项的贡献至多为
+\[
+ \frac1u\sum_{e^{u/2}<n\le e^{v/2}}\frac{\Lambda(n)}n
+ \le\frac{(v-u)/2+1.9}{u}.
+\]
+事实上，\(\sum_{n\le m}\Lambda(n)/n\) 介于 \(\log m-1\) 和 \(\log m+0.8\) 之间，其中仅上界需要 \(m\ge65536\)。
+这些估计可由比较 \(m\sum_{n\le m}\Lambda(n)/n\) 与 \(\log(m!)=\sum_{n\le m}\lfloor m/n\rfloor\Lambda(n)\) 得到。
+估计上界时，舍去小数部分引入的误差至多为 \(\Psi(m)\le1.6m\)，见 \code{ReciprocalMangoldt.lean}。
+将 \(e^{u/2}\) 向下取整使其对数至多减小 \(0.1\)。
+
+当 \(u\ge15.2,\ v/u\le1.58\) 时，平方项的上界为 \(0.415\)。在除以 \(3\) 之前，素数 \(p\) 的更高次幂的贡献至多为
+\[
+ 0.00224\one_{p<17}+0.00075\one_{p<145}
+    +1.1p^{-3/2}\one_{p\ge145}.
+\]
+为此使用几何级数，当 \(p<145\) 时，其首项至多为 \(0.00056\)，否则至多为 \(p^{-3/2}\)。
+即使小整数部分从零开始求和，这些上界之和也至多为 \(17\cdot0.00224+145\cdot0.00075+2.2/\sqrt{144}<0.336\)。
+故所有高次素数幂的总贡献至多为 \(0.527\)。
+再加上 \(0.432+0.002\) 即得 \(B_1=0.961\)，此处仍取 \(J=(\alpha+\beta)/2\)。
+
+当 \(u\ge19\) 且 \(k\ge3\) 时，使用
+\[
+ \frac{\log p}{p^{k/2}}
+ \le e^{-u/6}\frac{\log p}{p}\,0.8^{k-3}
+ \qquad(k\log p>u).
+\]
+这里 \(p^{-1/3}<0.8\)。
+在 \(m!\) 中计数 \(p\) 的倍数，并利用 \(\lfloor m/p\rfloor\ge m/(2p)\)，可得 \(\sum_{p\le m}(\log p)/p\le2\log m\)。
+对 \(p\le e^{v/3}\) 的各个几何级数求和并除以 \(u\)，在 \(u\ge19\) 时得到上界 \(0.17v/u\)，在 \(u\ge35.8\) 时得到上界 \(0.01v/u\)，这里分别用到 \(e^{-u/6}\le0.05\) 和 \(0.003\)。
+计入平方项后，若 \(v/u\le1.7\)，则上界为 \(0.75\)，若 \(u\ge35.8,\ v/u\le1.81\)，则上界为 \(0.53\)。
+因此 \(0.21+0.002+0.75=0.962\)，\(0.04+0.001+0.53\le0.60\)。
+有限区间上四类窗的估计汇总于 \code{micro\_T5}、\code{lower\_T5}、\code{middle\_T5} 和 \code{finite\_T5}。
+
+\subsection{无界区间}
+
+此时 \(h=1,\ Z=0.089L,\ Y=L/3\)，故 \(u=L/3-1\)，\(v=L-Z-Y+1\)。
+当 \(L\ge4600\) 时，有 \(u\ge1500\) 且 \(3/2\le v/u\le2\)。
+对这一较长的窗，直接将 \eqref{eq:long-envelope} 与下列局部零点计数估计结合求和
+\[
+ n_\tau(t)=\#\{\rho:|\gamma-\tau|\le t\}
+ \le(0.637t+1)(D_\tau+\log(1+t/4))+13 .
+\]
+这里 \code{BetaSharp.lean} 中的 \code{spectrum\_window\_count} 在 \(|\gamma|\) 所在区间的上、下端点分别使用以原点为中心的零点计数。
+所得估计中的对数因子为 \(\log(f(4+|\tau|+t))\)。
+由 \(4+|\tau|+t\le(4+|\tau|)(1+t/4)\) 可将该因子放大至上式中的形式。
+求上界时可将纵坐标为正和为负的零点一并计入。
+
+记 \(x=d/H_0\)，\(y=H_2/d=2+5/(2u)\)，则 \(0<x<y\le3\)。
+单调不增的控制函数 \(m(t)=\min(H_0,d/t,H_2/t^2)\) 在原点取 \(m(0)=H_0\)，其在正半轴上的积分为
+\[
+ I=H_0x+d\log(y/x)+H_2/y.
+\]
+将零点计数关于 \(-m'(t)\dd t\) 积分，得
+\[
+ \sum_\rho|\Phi(\gamma-\tau)|
+ \le (0.637 I+H_0)D_\tau+13H_0+0.887I
+       +0.637\left(I\log(1+y/4)+H_2/y\right).
+\]
+事实上，\((0.637t+1)\log(1+t/4)\) 的导数至多为 \(0.637\log(1+t/4)+0.887\)。
+计算对数因子与 \(m\) 的乘积的积分时，在 \(y\) 以内将对数因子放大至 \(\log(1+y/4)\)，超过 \(y\) 后再加上 \(\log(t/y)\)。
+后一项与 \(m\) 的乘积的积分为 \(H_2/y\)。
+
+由 \(1/4\le H_0\le3/4,\ d\le1/750\) 及 \(\log(y/x)\le y/(32x)+4\)，得
+\(d\log(y/x)\le yH_0/32+4d\le0.085\)。
+故 \(I\le0.1\)，上式右端至多为 \(D_\tau+11\)。
+平凡零点另贡献至多 \(2\)。对所有指数至少为二的素数幂，使用
+\[
+ \sum_{p^k\le e^v,\ k\ge2}\frac{\log p}{p^{k/2}}
+ \le4\sum_{p\le e^v}\frac{\log p}{p}\le8v .
+\]
+除以 \(u\) 后，贡献至多为 \(16\)。由此即得 \(|R_\chi(\tau)|\le D_\tau+30\)。
+相关估计见 \code{GlobalOrderedZeros.lean} 中的 \code{critical} 和 \code{window}、\code{GlobalOrderedPowers.lean} 中的 \code{sum\_error} 以及 \code{GlobalOrderedPrime.lean} 中的 \code{tail\_T5}。

@@ -1,0 +1,420 @@
+\section{The long prime sum on the critical line}\label{sec:longwindow}
+
+Assume the stated zero hypotheses. Let \(\chi\) be primitive and
+nonprincipal of conductor \(f\). Put \(u=Y-h,\ v=U+h,\ U=b-Z-Y\)
+and \(D_\tau=\log(f(4+|\tau|))\). Every cell in which we use the
+long window satisfies \(0<u<Y\le U<v\). We prove the bound
+\[
+ |R_\chi(\tau)|\le J D_\tau+B_1
+\]
+used in the preceding section. Both copies of the long sum use
+the same estimate. Only the part of the proof starting at
+\(L=11650/400\) needs this bound. Here and below \(L=\log N\).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Range of \(L\)&\(h\)&lower bound on \(u\)&upper bound on \(v/u\)&\(J\)&\(B_1\)\\
+\midrule
+\([29.125,42.28)\)&\(1/16\)&7.18&1.70&cell value&cell value\\
+\([42.28,56)\)&\(1/64\)&15.2&1.58&cell value&0.961\\
+\([56,67)\)&\(1/64\)&19.79&1.599&0.465&0.962\\
+\([67,106)\)&\(1/64\)&23.4&1.605&0.446&0.962\\
+\([106,4600)\)&\(1/64\)&35.8&1.81&0.5&0.60\\
+\([4600,\infty)\)&1&1500&2&1&30\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row also has \(v\ge23\), the next two have \(v\ge24\),
+and the last has \(v/u\ge3/2\). The estimate with \(J=0.465\)
+applies across the split at \(62\).
+
+\subsection{The translated explicit formula}
+
+Set \(\phi(x)=G(x)/x\) on \([u,v]\), zero elsewhere, and put
+\(\Phi(t)=\int_u^v\phi(x)e^{itx}\dd x\).
+Apply \eqref{eq:quadratic-formula} with
+\(H(x)=\phi(x)e^{-(1/2+i\tau)x}\). This gives
+\begin{equation}\label{eq:long-explicit}
+ \begin{aligned}
+ \sum_{n\ge2}\frac{\Lambda(n)\chi(n)G(\log n)}
+                      {n^{1/2+i\tau}\log n}
+   &=-\sum_\rho\Phi(\gamma-\tau)\\
+   &\quad-\sum_{j\ge0}\int_u^v
+        \phi(x)e^{-(1/2+\kappa+2j+i\tau)x}\dd x .
+ \end{aligned}
+\end{equation}
+Each \(\rho=1/2+i\gamma\) occurs with its multiplicity.
+For \(r=|t|\) and \(w=|\Phi(t)|\),
+\begin{equation}\label{eq:long-envelope}
+ w\le H_0=\log(v/u),\qquad rw\le d=2/u,\qquad
+ r^2w\le H_2=4/(hu)+5/u^2.
+\end{equation}
+Indeed \(\phi\) rises to \(1/Y\) and decreases thereafter.
+Its derivative has jumps of total size at most \(4/(hu)\).
+On the rising and falling pieces the derivatives are respectively
+\(u/(hx^2)\) and \(-v/(hx^2)\), each varying by at most
+\(2/u^2\). The middle piece adds at most \(1/u^2\).
+Two integrations by parts prove \eqref{eq:long-envelope} and
+the zero count in Section~\ref{sec:quadratic} gives absolute
+convergence. These are the estimates in
+\code{smoothlimit\_window\_envelopes} and
+\code{smoothlimit\_gm\_window\_formula} of \code{BetaSharp.lean}.
+The trivial zeros contribute at most
+\[
+ \frac{(v/u-1)e^{-u/2}}{1-e^{-2u}} .
+\]
+In the six rows above we use respectively \(0.0625,0.002,0.002,
+0.002,0.001,2\), each an upper bound for this expression.
+
+\subsection{Poisson sums at arbitrary height}
+
+For \(a>0\) write \(P_a(r)=a/(a^2+r^2)\) and
+\(M_a(t)=\sum_\rho P_a(\gamma-t)\).
+For \(\sigma\ge1.83\) put
+\(E_\sigma(t)=\sum_{n\ge2}\Lambda(n)\chi(n)n^{-\sigma-it}\).
+We use
+\begin{equation}\label{eq:long-poisson}
+ M_{\sigma-1/2}(t)\le
+ \frac{\log f-\log(2\pi)}2+
+ \frac12\log(\sigma+C+|t|)+|E_\sigma(t)|,
+\end{equation}
+where \(C=2.5,2.3,2\) suffice for
+\(\sigma\ge1.83,1.9,2\), respectively.
+
+Here is a derivation of the height dependence. For \(B\ge\sigma\)
+use the difference of exponentials from
+\eqref{eq:quadratic-poisson}, now multiplied by \(e^{-itx}\),
+with the second real part \(B+2\). Writing \(T=|t|\),
+\(g(x)=x/(x^2+T^2)\) and \(a_0=\sigma+\kappa\), one obtains
+\[
+ \begin{aligned}
+ M_{\sigma-1/2}(t)-M_{B+3/2}(t)
+ &=\Re(E_{B+2}(t)-E_\sigma(t))\\
+ &\quad-\sum_{j\ge0}\bigl(g(a_0+2j)-g(B+2+\kappa+2j)\bigr).
+ \end{aligned}
+\]
+The cutoff and limiting steps are in
+\code{GlobalOrderedPoisson.lean} and \code{GlobalOrderedLimit.lean}.
+In particular the centered Poisson asymptotic applies at fixed \(t\)
+as \(B\to\infty\), since
+\(P_A(\gamma-t)/P_A(\gamma)=1+O_t(1/A)\) uniformly in \(\gamma\).
+
+For clarity, the correction in the last sum can also be bounded
+directly. The left sum of \(g\) on the mesh \(a_0+2j\), \(0\le j<n\),
+is at least
+\[
+ \tfrac14\log\frac{(a_0+2n)^2+T^2}{a_0^2+T^2}
+ -\begin{cases}0&T\le a_0,\\1/(2T)&T>a_0.\end{cases}
+\]
+The loss is bounded by the total increase up to the maximum of
+\(g\). For \(T>a_0\), squaring gives
+\(\sqrt{T^2+a_0^2}\le T+5a_0/12\), with a gap of at least
+\(a_0^2/144\) between the squares. Apply \(\log(1+x)\ge 2x/(2+x)\)
+with \(x=(12+7a_0)/(12T+5a_0)\). Then
+\[
+ \log\frac{T+a_0+1}{\sqrt{T^2+a_0^2}}
+ \ \ge\ \frac{2(7a_0+12)}{24T+17a_0+12}\ \ge\ \frac1T,
+\]
+since \(14a_0T\ge17a_0+12\) for \(T>a_0\ge1.83\).
+Thus the displayed lower bound is at least
+\(\tfrac12\log((a_0+2n)/(a_0+1+T))\).
+The second sum through \(n-1\) is at most
+\(\sum_{j<n}1/(B+2+2j)\le\tfrac12\log((B+2n)/B)\).
+Let \(n\to\infty\) and then \(B\to\infty\).
+This gives \eqref{eq:long-poisson} with \(C=2\), hence also
+the rounded allowances above. The formal proof uses the stepwise
+bounds in the three files \code{GlobalOrderedHeight.lean},
+\code{GlobalOrderedLowerHeight.lean} and
+\code{GlobalOrderedMicroHeight.lean}.
+
+The Euler bounds at \(1.83,1.9,2\) are \(1.474,1.24,0.85\).
+For the first two, the sum through \(9\) is at most \(0.50\)
+times \(1.46,1.25\), respectively, by comparison with the
+sum at \(2\). For \(n\ge10\) use
+\[
+ \frac{\log n}{n^\sigma}\le c_\sigma
+        \left(\frac1{\sqrt{n-1}}-\frac1{\sqrt n}\right),
+ \qquad (c_{1.83},c_{1.9})=(2.23,1.84).
+\]
+This follows by maximizing \((\log x)x^{3/2-\sigma}\).
+At \(2\) the integral tail is \((\log9+1)/9\).
+The upper bounds for the finite sums and tails are verified in
+\code{GlobalOrderedMicroEuler.lean},
+\code{GlobalOrderedLowerEuler.lean} and \code{GlobalOrderedEuler.lean}.
+For \(\sigma\ge20.7\) comparison with the sum at \(2\)
+gives \(0.85\cdot2^{2-\sigma}\le0.02\).
+
+\subsection{Two kernels for each finite window}
+
+We bound \(w\) in \eqref{eq:long-envelope} by
+\(\alpha P_a(r)+\beta P_\ell(r)\). Thus the critical zeros cost
+\(\alpha M_a(\tau)+\beta M_\ell(\tau)\).
+The following numbers specify the choices. In the first two
+rows the coefficients depend on the cell. The column \(M\)
+bounds \(H_0\).
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Lower end of \(L\)&\(a\)&\(\ell\)&\(M\)&\(\alpha\)&\(\beta\)&
+excess above \((\alpha+\beta)D_\tau/2\)\\
+\midrule
+29.125&1.33&\(20.7\)--32&\(\ge0.455\)&cell&cell&
+\(0.606\alpha+0.21\beta\)\\
+42.28&1.4&\(58.5\)--70&\(\ge0.41\)&\(\le0.66\)&\(\le0.34\)&0.432\\
+56&1.5&78&0.4695&0.720&0.210&0.21\\
+67&1.5&88&0.4734&0.726&0.166&0.21\\
+106&1.5&128&0.594&0.9&0.1&0.04\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last column, insert \(\sigma=a+1/2,\ell+1/2\)
+in \eqref{eq:long-poisson}. Use
+\((\sigma+C+|t|)/(4+|t|)\le\max(1,(\sigma+C)/4)\)
+and \(\log(2\pi)\ge1.82\).
+The two separate excesses in the second row are at most
+\(0.355,0.58\), and in the next two rows at most \(0,0.85\).
+In the last row keep the saving \(-0.06\) at width \(1.5\)
+and use \(0.86\) at width \(128\).
+The four versions of \code{mass\_pair} are in
+\code{GlobalOrderedMicroMass.lean}, \code{GlobalOrderedLowerMass.lean},
+\code{GlobalOrderedMiddleHeight.lean} and \code{GlobalOrderedHeight.lean}.
+
+\subsection{Verification of the pointwise majorants}
+
+Here are the scalar checks behind the kernel choices. In the first
+four rows use \(d=2/u\). In the fifth row replace \(d\) by \(0.056\).
+Set \(H=32\) in the first row and \(H=128\) elsewhere.
+Then \(r^2w\le Dd\), where the successive values of \(D\) are
+\(32.36,128.17,128.14,128.14,128\).
+This follows from \eqref{eq:long-envelope}, using \(H_2\le7.16\)
+in the last finite row. Choose \(R,c,\ell,\rho_0\) from the
+following table. For the first three groups \(c\) is the stated
+multiple of \(\alpha\).
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\(a\)&\(\ell\)&\(R\)&\(c\)&\(\rho_0\)&\(m\)\\
+\midrule
+1.33&20.7&2.8&\(1.08\alpha\)&2.8&14.59\\
+&23.7&3.5&\(1.13\alpha\)&3.5&15.30\\
+&27.5&4.4&\(1.16\alpha\)&4.4&15.81\\
+&29.9&5&\(1.18\alpha\)&5&15.96\\
+&32&5.5&\(1.19\alpha\)&5.5&16\\
+\midrule
+1.4&58.5&6&\(1.327\alpha\)&6.07&48.39\\
+&61.5&6&\(1.327\alpha\)&6.65&49.96\\
+&64&6&\(1.327\alpha\)&7.14&51.20\\
+&67&6&\(1.327\alpha\)&7.74&52.59\\
+&70&6&\(1.327\alpha\)&8.37&53.88\\
+\midrule
+1.5&78&10&\(1.46\alpha\)&10.2&56.8\\
+&88&10&\(1.46\alpha\)&12.4&59.7\\
+&128&20&1.33&23.75&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the cell-dependent choices let \([x]_6=10^{-6}\lceil10^6x\rceil\),
+\(d_*=[d]_6\) and \(z_*=[v/u]_6\).
+The bound \(\log z_*\le(z_*^3+1.545177448)/12\) follows by
+applying \(\log z\le z-1\) to \(z_*^3/4\).
+Round the right side up with \([\ ]_6\) to get \(M\), raising
+it to \(0.455\) if smaller in the first group.
+In the second group the cells already give \(M\ge0.41\).
+Take
+\[
+ \alpha=[aM+C_0d_*^2]_6,\qquad
+ C_0=\begin{cases}1.66&a=1.33,\\1.75&a=1.4.\end{cases}
+\]
+Within the group take the last entry satisfying
+\(\rho_0d_*\le c\), then set
+\(\beta=[\max(0,Dd_*-c)/m]_6\).
+Existence and the bounds on \(\alpha,\beta\) are checked by
+\code{verified\_price} in the two files
+\code{GlobalOrderedMicroTable.lean} and
+\code{GlobalOrderedLowerTable.lean}, applied to the current lists
+in \code{GlobalOrderedMicroRows.lean} and
+\code{GlobalOrderedLowerPacket.lean}.
+In the fixed rows use the displayed coefficients directly.
+
+We give a common algebraic verification. Put \(r_0=d/M\).
+In each line
+\[
+ M(a^2+r_0^2)\le a\alpha,\qquad
+ (R+r_0)d\le a\alpha,\qquad
+ c(a^2+R^2)\le a\alpha R^2 .
+\]
+For the first inequality use \(C_0\ge1/(aM)\) in the first two
+groups. For the second use \(d\le0.279,0.132,0.106\), respectively,
+in the first three groups, together with \(c\ge\rho_0d\).
+These inequalities give \(w\le\alpha P_a(r)\) up to \(r=R\).
+Indeed use \(w\le M\) up to \(r_0\), then \(rw\le d\) and
+\[
+ d(r^2-r_0^2)\le a\alpha(r-r_0).
+\]
+For \(r\ge R\) the narrow kernel supplies
+\(r^2\alpha P_a(r)\ge c\). To treat the rest note that
+\[
+ (Dd-c)(\ell^2+H^2)\le\beta\ell H^2,\qquad
+ (H-\rho_0)^2\ell^2\le4\rho_0 H^3 .
+\]
+The first follows from \(Dd\le c+m\beta\) and
+\(m\le\ell H^2/(\ell^2+H^2)\), and the second is a rational
+check in each line. For \(r\ge H\) the first inequality gives
+\(r^2w\le c+\beta\ell r^2/(\ell^2+r^2)\) immediately.
+For \(R\le r\le H\) use \(r^2w\le dr\) and
+\[
+ \begin{aligned}
+ &(c-dr)(\ell^2+r^2)+\beta\ell r^2\\
+ &\quad\ge (H-r)
+ \left(dr^2+\frac{(c-Hd)\ell^2}{H^2}r+\frac{c\ell^2}{H}\right)
+ \ge0.
+ \end{aligned}
+\]
+For the last sign replace \(c\) by \(\rho_0d\) in the parentheses
+and use the discriminant bound. This proves the required domination
+at every frequency. The same comparisons are formalized in the
+three \code{GlobalOrdered} files ending in \code{MicroKernel.lean},
+\code{LowerKernel.lean}, \code{MiddleKernel.lean}, and in
+\code{GlobalOrderedDualKernel.lean} for the final finite range.
+
+\subsection{Removing higher powers}
+
+The left side of \eqref{eq:long-explicit} differs from
+\(R_\chi(\tau)\) by terms of total absolute value at most
+\[
+ \sum_{\substack{k\ge2,\ p\in\PP\\u<k\log p\le v}}
+       \frac1{k p^{k/2}}.
+\]
+For the first group put \(i=16u,\ j=16v\), integers on its grid.
+The squares cost at most \(M_{ij}/(2\cdot10^9)\), where
+\(M_{ij}=\code{Shell.M}(i,j)\) bounds \(10^9\) times the sum
+of \(1/p\) for \(i/32<\log p\le j/32\).
+In \code{GlobalOrderedLowerCost.lean}, \code{mass} uses the
+sum of the individual bin bounds scaled by \(2^{-52}\), rounded
+up in billionths, with an additional \(0.00201\) when \(j>416\).
+For \(p\le1024\) the sum over \(k\ge3\) before division by \(k\)
+is bounded by the geometric sum with first term
+\(\min(1/32,p^{-3/2})\) and ratio \(p^{-1/2}\).
+Rounding \(\sqrt p\) down to four decimals gives a total at most
+\(0.481\) over these primes, verified by \code{check\_fees}
+and \code{GlobalOrderedMicroAverage.lean}.
+For \(p>1024\) the bound per prime is at most
+\(2.08((p-1)^{-1/2}-p^{-1/2})\), whose sum over all integers
+above \(1024\) is \(0.065\). Division by \(3\) gives \(0.182\).
+Thus the first group uses
+\[
+ J=(\alpha+\beta)/2,\qquad
+ B_1=0.606\alpha+0.21\beta+0.2445+
+          10^{-9}\lceil M_{ij}/2\rceil .
+\]
+Here \(0.2445=0.0625+0.182\). The identity with the recorded
+integer fields is checked in \code{GlobalOrderedMicroBand.lean}.
+
+In the next four groups the squares contribute at most
+\[
+ \frac1u\sum_{e^{u/2}<n\le e^{v/2}}\frac{\Lambda(n)}n
+ \le\frac{(v-u)/2+1.9}{u}.
+\]
+Indeed \(\sum_{n\le m}\Lambda(n)/n\) lies between
+\(\log m-1\) and \(\log m+0.8\), with \(m\ge65536\)
+needed only for the upper bound. The estimates follow by comparing
+\(m\sum_{n\le m}\Lambda(n)/n\) with
+\(\log(m!)=\sum_{n\le m}\lfloor m/n\rfloor\Lambda(n)\).
+For the upper bound the discarded fractions cost at most
+\(\Psi(m)\le1.6m\), as in \code{ReciprocalMangoldt.lean}.
+Rounding \(e^{u/2}\) down costs at most \(0.1\) in the logarithm.
+
+For \(u\ge15.2,\ v/u\le1.58\) the square bound is \(0.415\).
+Before division by \(3\), the higher powers at \(p\) cost at most
+\[
+ 0.00224\one_{p<17}+0.00075\one_{p<145}
+    +1.1p^{-3/2}\one_{p\ge145}.
+\]
+Use a geometric series with initial term at most \(0.00056\)
+when \(p<145\), and at most \(p^{-3/2}\) otherwise.
+The sum of these bounds, even including the small integer indices
+from zero, is at most
+\(17\cdot0.00224+145\cdot0.00075+2.2/\sqrt{144}<0.336\).
+Hence the total for powers is at most \(0.527\).
+Adding \(0.432+0.002\) gives \(B_1=0.961\), again with
+\(J=(\alpha+\beta)/2\).
+
+For \(u\ge19\) and \(k\ge3\) use
+\[
+ \frac{\log p}{p^{k/2}}
+ \le e^{-u/6}\frac{\log p}{p}\,0.8^{k-3}
+ \qquad(k\log p>u).
+\]
+Here \(p^{-1/3}<0.8\). The inequality
+\(\sum_{p\le m}(\log p)/p\le2\log m\) follows by counting
+multiples in \(m!\) and using \(\lfloor m/p\rfloor\ge m/(2p)\).
+Summing the geometric series with \(p\le e^{v/3}\)
+and dividing by \(u\) gives \(0.17v/u\) for \(u\ge19\)
+and \(0.01v/u\) for \(u\ge35.8\), using \(e^{-u/6}\le0.05\)
+and \(0.003\), respectively. Together with squares the bounds
+are \(0.75\) for \(v/u\le1.7\) and \(0.53\) for
+\(u\ge35.8,\ v/u\le1.81\).
+Thus \(0.21+0.002+0.75=0.962\) and
+\(0.04+0.001+0.53\le0.60\).
+The estimates for the four types of finite window are assembled
+in \code{micro\_T5}, \code{lower\_T5}, \code{middle\_T5} and
+\code{finite\_T5}.
+
+\subsection{The unbounded range}
+
+Now \(h=1,\ Z=0.089L,\ Y=L/3\), so \(u=L/3-1\) and
+\(v=L-Z-Y+1\). At \(L\ge4600\) these satisfy
+\(u\ge1500\) and \(3/2\le v/u\le2\).
+For this longer window sum \eqref{eq:long-envelope} directly
+against the local zero count
+\[
+ n_\tau(t)=\#\{\rho:|\gamma-\tau|\le t\}
+ \le(0.637t+1)(D_\tau+\log(1+t/4))+13 .
+\]
+Here \code{spectrum\_window\_count} in \code{BetaSharp.lean}
+uses the centered counts at the upper and lower heights of the
+interval in \(|\gamma|\). It gives \(\log(f(4+|\tau|+t))\)
+in place of the logarithmic factor above. The larger factor
+follows from \(4+|\tau|+t\le(4+|\tau|)(1+t/4)\).
+Counting both signs of the ordinate is permitted in this upper
+bound.
+
+Write \(x=d/H_0\), \(y=H_2/d=2+5/(2u)\). Then \(0<x<y\le3\).
+The decreasing majorant
+\(m(t)=\min(H_0,d/t,H_2/t^2)\), with \(m(0)=H_0\),
+has integral
+\[
+ I=H_0x+d\log(y/x)+H_2/y.
+\]
+Integrating the count against \(-m'(t)\dd t\) gives
+\[
+ \sum_\rho|\Phi(\gamma-\tau)|
+ \le (0.637 I+H_0)D_\tau+13H_0+0.887I
+       +0.637\left(I\log(1+y/4)+H_2/y\right).
+\]
+Indeed the derivative of \((0.637t+1)\log(1+t/4)\)
+is bounded by \(0.637\log(1+t/4)+0.887\).
+To integrate the logarithm against \(m\), bound it by
+\(\log(1+y/4)\) up to \(y\) and add \(\log(t/y)\) beyond \(y\).
+The latter integral is \(H_2/y\).
+
+We have \(1/4\le H_0\le3/4,\ d\le1/750\).
+From \(\log(y/x)\le y/(32x)+4\) we get
+\(d\log(y/x)\le yH_0/32+4d\le0.085\).
+Hence \(I\le0.1\), and the last display is bounded by
+\(D_\tau+11\). The trivial zeros add at most \(2\).
+For all prime powers of exponent at least two use
+\[
+ \sum_{p^k\le e^v,\ k\ge2}\frac{\log p}{p^{k/2}}
+ \le4\sum_{p\le e^v}\frac{\log p}{p}\le8v .
+\]
+Division by \(u\) costs at most \(16\).
+This proves \(|R_\chi(\tau)|\le D_\tau+30\).
+The bounds are \code{critical} and \code{window} in
+\code{GlobalOrderedZeros.lean}, \code{sum\_error} in
+\code{GlobalOrderedPowers.lean}, and \code{tail\_T5} in
+\code{GlobalOrderedPrime.lean}.

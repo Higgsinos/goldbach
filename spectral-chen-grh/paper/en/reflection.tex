@@ -1,0 +1,84 @@
+\section{What must be reflected}\label{sec:problem}
+
+Fix \(N\) throughout. In the analytic part of the proof, \(L\ge14\).
+A compact interval has endpoints \(a\le L\le b\). For \(L\ge4600\)
+we use \(a=b=L\). Choose logarithmic cutoffs \(Z,Y\) with
+\[
+ z=e^Z,\qquad y=e^Y,\qquad 2\le z\le y,\qquad Z+3Y\ge b .
+\]
+Write \(w(x)=x(1-x)\) on \([0,1]\), extended by zero. A prime row
+is a prime \(53<t<N\) for which
+\[
+ (t,N)=1,\qquad n=N-t\ge2,\qquad P^-(n)>z .
+\]
+Here \(P^-\) is the least prime factor. Give this row weight
+\(w(t/N)\log t\). Let \(S_d\) be the sum of the weights over rows
+with \(d\mid n\), and \(W_*\) the sum over rows with \(n\) prime
+or a product of two distinct primes.
+
+\subsection{The extra factor and the count}
+A prime divisor \(q\in(z,y]\) of \(n\) is called a mark. Define
+\[
+ \mathcal D=\frac12\sum_{z<q\le y}(S_q+S_{q^2})
+                +\sum_{q>y}S_{q^2}.
+\]
+All these sums are over primes. Let \(T_3\) count the weight of
+rows with \(n\) a product of three distinct primes, with coefficient
+\(1\) for no marks, \(1/2\) for one mark, and zero otherwise.
+
+\begin{lemma}\label{lem:debit}
+For each choice of cutoffs as above,
+\begin{equation}\tag{P1}\label{eq:count}
+ \frac L4 R_*(N)\ \ge\ W_*\ \ge\ S_1-\mathcal D-T_3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \(q^2\mid n\), the two charges at \(q\le y\) or the one at
+\(q>y\) subtract at least the full weight. On a squarefree row
+with \(j\) marks the remainder before \(T_3\) is \(1-j/2\).
+With at least four prime factors and at most one mark, three
+factors exceed \(y\) and another exceeds \(z\). Their product
+would exceed \(zy^3\ge N\). With exactly three factors the
+positive remainders are precisely the charges in \(T_3\).
+All other positive rows contribute to \(W_*\) with coefficient
+at most one. Finally \(w(t/N)\log t\le L/4\).
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Squarefree partner & no marks & one mark & two marks\\
+\midrule
+Prime & \(1\) & \(1/2\) & ---\\
+Two primes & \(1\) & \(1/2\) & \(0\)\\
+Three primes, before \(T_3\) & \(1\) & \(1/2\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The middle row of the table locates the use of the second prime
+factor. Its two positive entries may stay in the count. If we
+required a prime partner, we would have to subtract those entries
+as well. Here the first unwanted positive row is a product of
+\emph{three} primes. Its multiplicative convolution supplies two
+identical long transforms and a third transform on which to take
+a second moment. This is the connection between (P1) and
+Section~\ref{sec:triple}.
+
+\subsection{The constant term}
+For an odd prime \(p\), a specified unit class occupies a fraction
+\(g_p=1/(p-1)\) of the unit group. The orthogonal projection of its
+indicator onto the constants is \(g_p\). Put
+\[
+ v(u)=\prod_{3\le p\le e^u}(1-g_p),\qquad
+ V_N(z)=\prod_{\substack{3\le p\le z\\p\nmid N}}(1-g_p),
+ \qquad C=\frac{V_N(z)}{v(Z)} .
+\]
+The local restriction at a prime dividing \(N\) is automatic for a
+unit row. The pole of the principal prime transform has mass
+\(X=N\int_0^1w(x)\dd x=N/6\), hence the common scale
+\(B=XV_N(z)\). For short lists we also use \(v_I=\prod_{p\in I}(1-g_p)\).
+All bounds are taken for the same \(N\), with its divisors fixed.
+The product gives a reference mass. Controlling the difference of
+the actual and reference measures will require both signs of the
+error in Section~\ref{sec:transfer}.

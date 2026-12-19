@@ -1,0 +1,588 @@
+\section{The short intervals below \texorpdfstring{\(L=42.28\)}{L = 42.28}}\label{sec:early}
+
+Let \(N\) be even, \(L=\log N\) and \(14\le L<42.28\). We use the
+quadratic weight \(w(x)=x(1-x)\) and the restriction \(t>53\)
+throughout this section. For a cell \([a,b]\) containing \(L\), put
+\(z=e^Z,\ y=e^Y\), and write \(P\) for the list of odd primes up to
+\(z\), in decreasing order. For a sublist \(I\), set
+\[
+ d_I=\prod_{p\in I}p,\qquad
+ v_I=\prod_{p\in I}\frac{p-2}{p-1},\qquad
+ V_I=\prod_{\substack{p\in I\\p\nmid N}}\frac{p-2}{p-1}.
+\]
+Thus \(X=N/6,\ V=V_P,\ C=V/v_P,\ B=XV\). Write \(S_Q\) for
+the sum of \(w(t/N)\log t\) on the prime rows of (P1) with
+\(Q\mid N-t\). These rows have \((t,N)=1,\ N-t>1\) and every
+prime factor of \(N-t\) exceeds \(z\). Denote the weight retained
+on squarefree partners with one or two factors by \(W_*\).
+In this notation (P1) gives
+\[
+ W_*\ \ge\ S_1-\mathcal D-T_3,\qquad
+ \mathcal D=\frac12\sum_{z<p\le y}(S_p+S_{p^2})
+                  +\sum_{p>y} S_{p^2}.
+\]
+All sums over \(p\) in this section are over primes. A squarefree
+triple with \(j\) factors at most \(y\) contributes
+\(\max(2-j,0)/2\) times its weight to \(T_3\).
+
+\begin{proposition}\label{prop:early}
+Under GRH the cutoffs in the finite tables below give
+\(W_*\ge 0.004B\) for \(14\le L\le21\) and
+\(W_*\ge 0.001B\) for \(21\le L<42.28\), with the respective
+choices of cutoffs at \(21\).
+\end{proposition}
+
+\subsection{A saving in the average over a mark}
+
+A mark \(Q\) is \(1\), \(p\) or \(p^2\) with \(p>z\).
+We may assume \((N,Q)=1\), since otherwise \(S_Q=0\).
+Start with \(\Lambda(n)w(n/N)\) on \(1\le n<N\), deleting
+all powers whose prime base either is at most \(z\) or divides
+\(NQ\). Call the resulting weight \(u_Q(n)\). A base dividing
+\(Q\) cannot contribute in the class \(n\equiv N\bmod Q\), since
+\((N,Q)=1\). We charge the powers with base dividing \(N\) to the
+deletion cost.
+For \(d\mid d_P\), \(Qd\le\sqrt N\) and any character \(\chi\bmod d\),
+the transform used here satisfies
+\begin{equation}\label{eq:early-transform}
+ \left|\sum_{n\equiv N\bmod Q}u_Q(n)\chi(n)
+      -\frac X{\varphi(Q)}\one_{\chi=\chi_0}\right|
+ \le \sqrt N\bigl(\eta\log(Qd)+c_Q\bigr),\qquad
+ \eta=\frac{50}{193}.
+\end{equation}
+Here and below the upper bound \(43\) allows cells that straddle
+the last endpoint. The constants in the two applications are
+\[
+\begin{array}{c|c|cc|cc}
+ L & z & c_1 & c_{p},c_{p^2}&\varepsilon& K\\ \hline
+ [14,21]&e^{38/16}&0.558&-0.205&0.020&0.45\\
+ {[21,43]}&12\le z\le240&0.542&-0.207&0.004&0.42
+\end{array}
+\]
+
+Here is the derivation, including the gain from averaging before
+discarding the Euler terms. All prime bases of \(Qd\) have been
+deleted, so a character modulo \(Qd\) can be replaced by its
+primitive associate on the remaining terms. For conductor \(f\),
+the error in the quadratic formula, apart from the multiple of
+\(\sqrt N\), is bounded by
+\(1/2+(\log f+70)N^{-1/4}\). A deleted base \(r\) costs at most
+\(\log r\,(1/4+1/(r-1))\), by separating the largest power and
+summing a geometric series. The totals for \(r\le10\) and
+\(r>10\) in the first range are bounded by \(6.4\) and \(11.025\).
+For the second range split at \(240\), with bounds \(123.5\) and
+\(16.575\). Indeed the larger bases have total logarithm at most
+\(L+\log Q\le 3L/2\), and in the second range there are only
+\(52\) primes through \(240\). Adding the formula error gives
+at most \(\varepsilon\sqrt N\) in each case. For \(Q=1\) the
+quadratic bound with constant \(-1/16+0.60\one_{f=1}\) now
+gives \eqref{eq:early-transform}.
+
+For \(Q>1\), let \(\xi\) be the primitive associate of
+\(\psi\chi\), with \(\psi\bmod Q\). Put
+\[
+ A(\xi)=-0.5635-0.1165\Re\xi(-1)+0.325
+  -\sum_{n=2}^{11}\frac{\Lambda(n)}{n^{2.43}}(1+\Re\xi(n)).
+\]
+For \(f>1\) the Poisson mass at \(1.93\) is at most
+\(\tfrac12\log f+A(\xi)\). In the logarithmic derivative at
+\(2.43\) the even and odd gamma terms are at most \(-0.680\)
+and \(-0.447\), respectively. Bounding
+\(\sum_{n\ge2}\Lambda(n)n^{-2.43}\) by \(0.325\) leaves the
+displayed finite subtraction. Thus the quadratic transform
+after centering and division by \(\sqrt N\) has modulus at most
+\[
+ \eta\log(Qd)+\frac{100}{193}A(\xi)+\varepsilon
+                  +K\one_{f=1}.
+\]
+This also covers \(f=1\), since \(A(\xi)\ge-1.005\) and
+\(\eta\log(Qd)+K\ge1.06\).
+The exact bounds are proved in \texttt{GlobalOrderedArchEuler},
+\texttt{GlobalOrderedArchSum}, \texttt{GlobalOrderedArchGamma} and \texttt{GlobalOrderedArchStar}.
+
+In the first range retain \(2\le n\le10\) in the subtraction,
+and in the second retain \(2\le n\le11\). In either case these
+integers are units modulo \(Q\) and differ from \(1\bmod Q\).
+For them \(\xi(n)=\psi(n)\chi^*(n)\), where \(\chi^*\) is the
+primitive associate of \(\chi\). Averaging over \(\psi\) kills
+these character values and the parity term. The retained sums
+of \(\Lambda(n)n^{-2.43}\) are at least \(0.285\) and \(0.292\),
+so the means of \(A\) are at most \(-0.5235\) and \(-0.5305\).
+The conductor-one term occurs at most once. Orthogonality at
+\(N\bmod Q\) and the triangle inequality therefore give the marked
+column of the table, using \(\varphi(Q)\ge10\) and \(12\),
+respectively. This cancellation takes place for the actual mark
+with \(N\) fixed.
+
+\subsection{Three small primes and all the square marks}
+
+First take \(14\le L\le21\). Here \(P=(7,5,3)\), \(v_P=5/16\).
+For \(I\) a suffix of \(P\) let \(U_Q(I)\) denote the sum of
+\(u_Q(n)\) on \(n\equiv N\bmod Q\) after excluding
+\(n\equiv N\bmod p\) for \(p\in I\). If \(Qd_I\le\sqrt N\),
+then
+\[
+ \left|U_Q(I)-XV_I/\varphi(Q)\right|
+ \le Xv_I\,\frac{6\cdot2^{|I|}}{\sqrt N}
+       \left\{\eta(\log Q+\tfrac12\log d_I)+c_Q\right\}.
+\]
+Indeed, at an active prime the constant coefficient of the
+exclusion and the total absolute mass of its nonconstant
+coefficients both equal \((p-2)/(p-1)\). Thus half the mass
+carries \(\log p\) in \eqref{eq:early-transform}. At a prime
+dividing \(N\) there is just the constant \(1\), bounded by
+\(2(p-2)/(p-1)\).
+
+Write \(a=i/16,\ b=(i+1)/16,\ 224\le i<336\). The table gives
+integers \(r\le e^{a/2}\), \(H\ge\lfloor e^{b/2}\rfloor\),
+\(Y=j/16\) with \(b\le3Y\), and
+\(11\le\lfloor y\rfloor\le\min(r,1500)\).
+The full suffix for \(Q=1\) gives
+\[
+ S_1\ge B(1-56/r)-(\pi(\lfloor\sqrt N\rfloor)+55)L/4.
+\]
+The last term removes higher powers, \(t\le53\) and \(t=N-1\).
+For each base the higher powers cost at most \(L/4\) in total.
+For a mark \(1<Q\le r\), the following number bounds \(S_Q/B\):
+\[
+ F_Q=\min_{\substack{I\text{ suffix of }P\\ Qd_I\le r}}
+ \frac{v_I}{5/16}\left[
+ \frac1{\varphi(Q)}+
+ \frac{6\cdot2^{|I|}}r
+ \left\{\eta(\log Q+\tfrac12\log d_I)-0.205\right\}\right].
+\]
+Dropping exclusions increases the sum and
+\(V_I/V\le v_I/v_P\). These upper bounds use \(z<11<53\),
+so no prime of the original sample satisfying the mark was lost to the deletion.
+
+For a square mark one also has, in both ranges,
+\begin{equation}\label{eq:early-six}
+ S_{p^2}\le B\,\frac{b}{4v_Pp(p-1)}+2L/4 .
+\end{equation}
+Indeed \(m=(N-t)/p^2\) is odd and \(t\) is a unit modulo \(3\).
+If \(3\nmid N\), then \(3\nmid m\) by roughness and one more
+class modulo \(3\) is excluded by \(3\nmid t\). At most one
+class modulo \(6\) remains. If \(3\mid N\), two classes suffice
+and \(V\ge2v_P\). Counting up to \(N/p^2\) and using
+\(w\le1/4\) proves the bound.
+
+Set \(F_Q=+\infty\) for \(Q>r\). Put
+\[
+ \begin{aligned}
+ O&=\sum_{11\le p\le y}F_p,\\
+ D_2&=\sum_{11\le p\le1500}(1+\one_{p>y})
+       \min\{F_{p^2},\, b/(4v_Pp(p-1))\},\\
+ c&=\pi(\min(H,1500))+\max(H-1500,0).
+ \end{aligned}
+\]
+An upper count in place of \(\pi\) is sufficient. At most \(c\)
+square marks can contribute. After division by \(B\), the
+endpoint losses are at most
+\((3c+55)3(i+1)/(10r^2)\). Beyond \(1500\) the remaining
+term of \eqref{eq:early-six} costs at most
+\((i+1)/30000\) if \(H>1500\), by telescoping over integers.
+
+Let \(\rho\) denote the cell's certified upper bound on \(T_3/B\),
+proved below. The test in \texttt{GlobalOrderedEarlyStage} is
+\begin{equation}\label{eq:early-first}
+ \frac{56}{r}+\frac{3(3c+55)(i+1)}{10r^2}
+ +\one_{H>1500}\frac{i+1}{30000}
+ +\frac{O+D_2}{2}+\rho+0.004\le1 .
+\end{equation}
+Individual bounds are rounded upwards in units of \(10^{-10}\)
+before taking the half sum.
+For example \(i=224\) uses \((j,r,H,c)=(75,1096,1131,189)\).
+The rounded bounds on \((O,D_2,\rho)\) are
+\((1.4063685410,0.2630766309,0.0705401858)\), giving
+\(0.99530974425\) on the left including the reserve.
+The \(112\) tests are in \texttt{GlobalOrderedEarlyTable}.
+The theorem \texttt{match\_rows} in \texttt{GlobalOrderedEarlyJoin}
+identifies the reflection data, including both cutoffs, on every cell.
+
+\subsection{The two ordinary estimates from \(L=21\)}
+
+The \(195\) cells in \texttt{S03Check} have
+\((a,b,Z,Y)=(l/400,h'/400,i/16,j/16)\) with integer entries.
+They run consecutively from \(8400/400\) through \(16950/400\).
+We use only the portion \(L<42.28\). The checks include
+\[
+ 40\le i\le69,\quad Z\le T:=\min(13,Y),\quad
+ 6.25\le T,\quad Y+Z\le a/2,\quad b\le Z+3Y,\quad 21v_P\ge3 .
+\]
+In particular \(N\le zy^3\) as required by (P1).
+The choice of \(Q=1\) uses the lower side of the signed estimate
+in Section~\ref{sec:transfer}. All the marks \(Q>1\) share a
+single upper estimate.
+
+Here are the normalizations for the finite calculation. Let
+\(x_p=\one_{n\equiv N\bmod p}\) for \(p\nmid N\), and set
+\(x_p=0\) otherwise. Write \(M_I=\prod_{p\in I}(1-x_p)\).
+For a descending list \(A\) of active primes larger than the primes
+in \(I\), put \(g_p=1/(p-1),\ \lambda_j=1/(2^j1000L^2)\) and
+\[
+ H_A=\prod_{p_j\in A}\big((1+g_{p_j}\lambda_j)x_{p_j}
+                            -g_{p_j}\lambda_j\big)
+ \qquad(j=1,\ldots,|A|).
+\]
+Let \(\Delta\) be the sum with weights \(u_Q/X\) in the marked
+class minus \(1/\varphi(Q)\) times the independent expectation
+with hit probabilities \(g_p\) on active primes. Enclose
+\[
+ E(I,A)=
+ \frac{\varphi(Q)\prod_{p\in A}(p-1)}{C v_I}\,\Delta(M_I H_A)
+ \quad\text{at indices }k\text{ with }\quad
+ x=k/64\le L/2-\log(Qd_A).
+\]
+When an active prime \(p\) is added at the front of \(I\), the numerator of the
+update is \(E(I,A)-g_p E(I,A\cup\{p\})\), with \(p\) appended
+last in the selected list. The denominator is
+\((1-g_p)(1+g_p\lambda_{|A|+1})\). Hence the upper estimate
+uses the lower estimate of the shifted term and conversely.
+If \(p\mid N\), the unnormalized exclusion does nothing and
+only \(v_I\) changes.
+
+For clarity, start the upper and negative-side bounds \(U,D\)
+at \(2b,1.001\). Passing a prime, put
+\(r_p=1/(p-2)\) and choose the table shift \(j_p\ge64\log p\).
+For \(k\ge j_p\) update by
+\[
+ \begin{aligned}
+ U'_k&=U_k+r_p(U_k+D_{k-j_p}),\\
+ D'_k&=\min\{1.001,D_k+r_p(D_k+U_{k-j_p})\}.
+ \end{aligned}
+\]
+Below the shift use \(1.001\) for both the missing \(D\)
+and the new \(D'_k\). The cap follows from the elementary bound
+\(1.5L\prod_{p\in A}g_p/\varphi(Q)\) on the normalized
+joint mass before the signed perturbation. Indeed the hits
+specify one class modulo \(Qd_A\), with at most \(N/(Qd_A)\)
+terms by counting the possible positive multiples \(N-n\).
+The perturbation costs at most \(4\lambda_1\) times this bound,
+and \(4\lambda_1(1.5L)\le0.001v_P\).
+
+At each suffix \(I\) of length at most eight, including the
+empty suffix, take the minimum on both sides with the rounded
+upper bound for
+\begin{equation}\label{eq:early-price}
+ 6(1.00001)2^{|I|}e^{-x}
+ \left[\eta(b/2-x+\ell_I/2)+c_Q\right],
+ \qquad x\ge\ell_I .
+\end{equation}
+Here \(64\ell_I\) is the tabulated integer upper bound for
+\(64\log d_I\). To see this, expand \(H_A\) into products of
+hits on \(J\subseteq A\). For each such product intersect
+the mask with \(n\equiv N\bmod d_J\). Orthogonality costs
+total coefficient mass one for this additional class.
+The same calculation as for \(U_Q(I)\) now uses
+\(\log(Qd_J)\le b/2-x\), and \(Qd_Jd_I\le\sqrt N\).
+The sum of the absolute coefficients of \(H_A\) is bounded by
+\(\prod_j(1+2g_{p_j}\lambda_j)\le1.00001\).
+Finally \(\varphi(Q)\prod_{p\in A}(p-1)/\sqrt N\le e^{-x}\).
+This proves \eqref{eq:early-price}. The tables round upwards
+with scale \(2^{52}\), using \(\max(1,b/2-x)\) in place of
+\(b/2-x\) for the marked bound. The precise recursions and the
+proof of their validity are in \texttt{GlobalResolventMicroTable},
+\texttt{GlobalResolventMicroRates} and
+\texttt{GlobalResolventMicroReading}.
+
+Set \(k_0=\lfloor32a\rfloor\). Use the final unmarked
+\(D=D_{k_0}\) and the final marked \(F_j=1+U_{k_0-j}\).
+The latter is nondecreasing in \(j\), as checked on the full
+array. With \(j(p)=\lceil64\log p\rceil\) the estimates are
+\[
+ \begin{aligned}
+ S_1&\ge B(1-D)-(\sqrt N+56)L/4,\\
+ S_p&\le B F_{j(p)}/(p-1)+(z+1)L/4 && (z<p\le y),\\
+ S_{p^2}&\le B F^{(2)}_{j(p)}/(p(p-1))+(z+1)L/4
+                                      && (z<p\le e^T).
+ \end{aligned}
+\]
+Here \(R\) is \(b/(4v_P)\) rounded up at scale \(2^{52}\) and
+\(F^{(2)}_j=\min(R,F_{2j})\) if \(2j\le k_0\), or \(R\)
+otherwise, by \eqref{eq:early-six}. The additive errors cover
+the passage from prime powers to the original rows.
+
+Write \(O,D_2\) now for the tabulated upper bounds on the sums
+of \(F_{j(p)}/(p-1)\) and \(F^{(2)}_{j(p)}/(p(p-1))\) over
+their respective ranges. Through \(j=832\), a bound on
+\(\sum 1/p\) in bin \(j\) is multiplied by \(1+1/m\) and
+\(1/m\), respectively, with \(1\le m\le p-1\) from the lower
+endpoint. For \(832<j\le J=64Y\), only \(O\) remains.
+Put \([u]^+=2^{-52}\lceil2^{52}u\rceil\) and
+\(e_j=[(832/j)^5/1000]^+\). Abel summation on the increasing
+\(F_j\) gives the additional bound
+\[
+ \sum_{j=833}^{J} F_j
+  \left(\left[\frac1{j-1}-\frac1{2(j-1)^2}
+                      +\frac1{3(j-1)^3}\right]^+
+         +e_{j-1}-e_j\right)+2e_JF_J
+ \qquad(J>832).
+\]
+The suffix estimates here are for \(1/(p-2)\), which dominates
+\(1/(p-1)\). See \texttt{GlobalFineBox} and \texttt{GlobalFineSum}.
+
+For the remaining squares put
+\(A(t)=\sum_{e^T<p\le e^t}1/(p-1)\), \(t\ge T\).
+At the \(1/32\)-mesh points \(6.25\le T<9.875\),
+\texttt{ReciprocalSmallCapData} bounds the corresponding sum
+of \(1/p\) by \(\log(t/T)+0.006\). The check descends through
+odd candidates from the range of the reciprocal estimate,
+charging \(1/n\) unless a proper factor is supplied and using
+\[
+ \log\log n-\log\log(n-2)\ge\frac{2}{(n-1)\log(n-1)}.
+\]
+This follows by convexity of \(1/(x\log x)\).
+The shift to \(1/(p-1)\) costs at most \(1/255\) by telescoping.
+For \(T\ge9.875\), \texttt{GlobalOrderedGridTail} gives error
+\(0.002\) before shifting and the shift costs at most \(1/1000\).
+Thus \(A(t)\le(t-T)/T+0.02\) in both cases. Partial summation
+as in \texttt{GlobalMiddleAbel} gives
+\[
+ \sum_{e^T<p<N}\frac1{p(p-1)}
+ \le \int_T^\infty e^{-t}\left(\frac{t-T}{T}+0.02\right)\dd t
+ = (1/T+0.02)e^{-T}\le0.18e^{-T}.
+\]
+Counting multiples of \(p^2\) bounds their full cost
+by \(B(1.5b/v_P)0.18e^{-T}\le 1.1BR e^{-T}\).
+Also \((y+1)(z+1)\le4\sqrt N\) and \(56\le\sqrt N\),
+so the additive errors together are at most \(36BR/\sqrt N\).
+With upward enclosures \(u\ge e^{-a/2},\ v\ge e^{-T}\), the
+comparison checked in \texttt{S03Run} and \texttt{S03Check} is
+\begin{equation}\label{eq:early-second}
+ D+\frac{O+D_2}{2}+R(36u+1.1v)+\rho\le0.999 .
+\end{equation}
+Both sums use the same marked array. The integer inequality,
+including the rounding of \(\rho\) at scale \(10^{10}\), is
+converted to the real bound in \texttt{S03Bounds}.
+
+\subsection{Computing the reflected bound}
+
+It remains to justify the number \(\rho\) in the two comparisons.
+Use the ordered sum \(\mathcal L_0(F)\) of Section~\ref{sec:triple}
+with \(q\nmid N\), \(Q_0=\lfloor e^{b-2Y}\rfloor\),
+\(U=b-Z-Y\), and \(F\) evaluated at \(N-qrs\).
+For \(x=qrs/N\) write its summand as
+\[
+ \frac{bN}{4qrs}G(\log r)G(\log s)\,xW(x)F(N-qrs).
+\]
+This allows the same reciprocal-prime data to be used in both
+parts of the calculation.
+
+\paragraph{The reciprocal sums.}
+Number the bins by \(n(p)=\lceil64\log p\rceil-1\), so the
+lower endpoint is open. Put \(E_0=10^{10}\).
+For \(96\le i<834\), \texttt{ReciprocalMicroBoxes} bounds
+\(E_0\sum 1/p\) in bin \(i\) separately for each of the \(105\)
+residue classes. The audit encloses the endpoints by logarithm
+bounds and requires a factor certificate for omitted odd
+candidates. Above these bins the replacement mass is
+\(\lceil E_0/i\rceil\). On every consecutive interval in the
+tail the excess of the true mass over this replacement is at most
+\(18000000\), by \texttt{tail\_mass} in
+\texttt{ReciprocalMicroBand}. This uses the GRH reciprocal sum
+estimate with error \(0.0018\), and
+\(\log((i+1)/i)\le1/i\).
+
+To apply the latter estimate inside a convolution, let \(d_i\)
+denote the excess for bins indexed from the start of a long sum,
+and let \(J\) be the number of bins before the tail.
+For \(f\ge0,\ f(0)=0\), extended by zero to negative indices,
+\[
+ \sum_{i\ge0}d_i f(k-i)
+ \le 18000000\sum_{0\le j<k-J}(f(j+1)-f(j))_+ .
+\]
+Indeed \(B_0=0,\ B_{i+1}=\max(0,B_i+d_i)\) is the maximal
+suffix excess, bounded by zero through \(J\) and \(18000000\)
+afterwards. Substitute \(d_i\le B_{i+1}-B_i\) and telescope.
+Multiplicities on the tail multiply this error as well.
+
+The window tables bound \(E_0 xW(x)\) at index
+\(k=D-n(q)-n(r)-n(s)\), where \(64L\le D\le64L+\delta\).
+For \(k\le0\) the summand vanishes. Otherwise
+\[
+ e^{-k/64}<x\le e^{(3+\delta-k)/64}.
+\]
+On the intersection with \([0,1]\) one bounds \(x^2(1-x)\)
+using the endpoints and its maximum at \(2/3\), and evaluates
+the decreasing correction factor at a lower enclosure for \(x\).
+The tables use an upper bound for \(b\) in the correction.
+These bounds, including the rounding, are checked by
+\texttt{ReciprocalMicroWindow} and \texttt{ReciprocalMicroGeometry}.
+
+\paragraph{A test modulo \(105\) up to \(L=29.125\).}
+All \(112\) first cells and the first \(89\) cells starting at
+\(21\) use shoulder \(h=1/64\) and \(F(t)=\one_{(t,105)=1}\).
+The ordered comparison gives \(T_3\le7b+\mathcal L_0(F)\).
+For fixed \(q,r\), the allowed classes of \(s\) avoid
+\(N(qr)^{-1}\) modulo each of \(3,5,7\). Define
+\[
+ \sigma(N)=\prod_{p\in\{3,5,7\}}
+       \frac{p-2+\one_{p\mid N}}{p-2}.
+\]
+Then \(\sigma(N)\ge1\), \(V\ge v_P\sigma(N)\), and the
+corresponding ratio for \(N(qr)^{-1}\bmod105\) is unchanged.
+
+Put \(y_0=64(Y-h)\). The row parameters and the support give
+\[
+ 64Z\le n(q)<64b-128Y\le834,\qquad
+ y_0\le n(r),n(s)<64b-64Z-y_0 .
+\]
+Only the long sums can reach the tail.
+Here \(64b\le64Z+1668\). Two long primes in bins numbered
+at least \(834\) give zero. By symmetry put \(s\) in the
+tabulated bins and give \(r\) multiplicity two if \(n(r)\ge834\).
+Let \(m_i(t)\) be the sum of the allowed
+residue bounds in bin \(i\) for forbidden residue \(t\), and
+write \(w_k\) for the window bound, with \(w_j=0\) for \(j\le0\).
+For \(0\le k\le D-64Z-2y_0\) the certificate
+\texttt{ReciprocalMicroCurve} checks, for every \(t\bmod105\),
+an integer sequence \(H_k\) satisfying
+\[
+ \sum_{0\le j<834-y_0}m_{y_0+j}(t)w_{k-j}
+                 \le E_0\,\sigma(t) H_k .
+\]
+We majorize both \(G\)'s by one. Convolve \(H\) with the
+remaining two mass arrays, including the preceding variation
+error for \(r\). For the resulting integer \(P_D\) this gives
+\[
+ \mathcal L_0(F)\le\frac{bN}{4E_0^3}\sigma(N)P_D .
+\]
+The window choices are \((b_{\max},\delta)=(24,2)\) or
+\((30,4)\). Both \(D=64b\) and \(D=64b-\delta\) are checked,
+with \(64(b-a)\le2\delta\).
+For an integer lower bound \(n_0\le e^a\) and a rounded lower
+bound \(v_0\le v_P\), \texttt{ReciprocalMicroPackets} verifies
+\[
+ 7b/n_0+bP_D/(4E_0^3)\le v_0\rho/6.
+\]
+Multiplication by \(N\sigma(N)\) now gives \(T_3\le B\rho\),
+as proved in \texttt{ReciprocalMicroFact}.
+
+\paragraph{The last \(106\) cells.}
+From \(11650/400=29.125\) use \(h=1/16\).
+First bound \(\mathcal L_0(1)/X\) by \(\mathcal H\), the
+integer \texttt{highM} divided by \(2^{52}\).
+Use \(b_{\max}=43,\ \delta=2\), testing
+\(D=64b,64b-2,64b-4,64b-6\). In each long sum bin
+\(y_0+j<834\) the multiplier for \(4G\) is
+\(\min(4,j+1)\), and beyond this use \(4\).
+Applying the preceding convolution twice, now with both long
+prime tails, gives the bound \(bN P_D/(64 E_0^4)\), with
+\(P_D\) the integer \texttt{upperPay} in
+\texttt{ReciprocalHighActual}. The factor \(64\) includes both
+factors of four from the shoulders. The checks in
+\texttt{ReciprocalHighFact} show that this is at most
+\(X\mathcal H\) on every cell.
+
+For the nonprincipal terms let \(S_0,W_0,J_0,B_0\) be the
+last four entries of the corresponding row in
+\texttt{GlobalOrderedMicroRows}, divided by \(10^9\).
+For the actual short set and the long window they give
+\[
+ \begin{aligned}
+ \sum_q1/q&\le S_0,\qquad
+ 2\sum_q(\sqrt{Q_0/q}-1)\le W_0 e^{b-2Y},\\
+ \left|\sum_r G(\log r)\chi(r)r^{-1/2-i\tau}\right|
+ &\le B_0+J_0\log(f(4+|\tau|))
+ \end{aligned}
+\]
+for primitive \(\chi\) of conductor \(f>1\).
+Here the lower endpoint \(u=Y-h\) need only satisfy
+\(u\ge7.18\), with \(U+h\le1.7u\). For this shorter window
+the bound on the critical line uses two Poisson kernels, of
+widths \(1.33\) and one of \(20.7,23.7,27.5,29.9,32\).
+For coefficients \(\alpha,\beta\) the critical zeros cost
+\[
+ \frac{\alpha+\beta}{2}\log(f(4+|\tau|))
+       +0.606\alpha+0.21\beta .
+\]
+The trivial zeros cost \(0.0625\), powers of exponent at least
+three cost \(0.182\), and squares cost half the reciprocal
+mass bound on \((e^{u/2},e^{(U+h)/2}]\).
+The majorant and these terms are proved in
+\texttt{GlobalOrderedMicroWindow} and \texttt{GlobalOrderedMicro}.
+The two inequalities \texttt{T5'} and \texttt{T9} in
+\texttt{GlobalOrderedMicroBand} check their application and
+the short-prime sums on the same rows.
+
+For a unit class modulo \(d\mid d_P\), subtract its uniform
+share of the unit mass. By Section~\ref{sec:triple}, the
+absolute discrepancy divided by \(X\) is bounded by
+\[
+ \frac{3b}{2\sqrt N}\sqrt{S_0+W_0e^{b-2Y}/d}\ \mathcal P(\log d),
+ \quad
+ \mathcal P(t)=0.259(B_0+J_0t)^2+
+    1.296(B_0+J_0t)J_0+1.884J_0^2 .
+\]
+The subtraction uses the actual total mass. In particular the
+reference for the signed recursion is the independent expectation
+times \(\mathcal L_0(1)/X\), since \(Z\le Y-h\) makes all
+three factors units at the primes in \(P\).
+
+Use the same normalized \(E(I,A)\) with \(Q=1\), replacing
+the prime measure by the reflected measure divided by \(X\),
+and dividing \(E\) by the additional factor \(\mathcal H\).
+Now \(x=k/64\le a/2-\log d_A\). Start at \(20b,1.015\) and
+use cap \(1.015\). The joint mass is at most
+\(18b\mathcal H\prod_{p\in A}g_p\), by counting products in
+the specified class with at most six orders and using
+\(\mathcal H\ge1/8\). The cap follows as before from
+\(4\lambda_1(18b)\le0.015v_P\), using \(b\le1.05L\).
+For the direct bound at a suffix of length at most eight put
+\(g=a/2-b+2Y\ge0,\ u'=b/2-x\) and let \(e_*=3\) if
+\(3\in I\), \(e_*=1\) otherwise. The replacement for
+\eqref{eq:early-price}, again available for \(x\ge\ell_I\), is an
+upward enclosure of
+\[
+ \frac{1.00001\cdot 3b}{2v_I\mathcal H}
+ \sum_{\substack{i\mid d_I\\e_*\mid i}}
+ \mathcal P(u'+\log i)
+ \left(\sqrt{S_0}\,e^{-x}
+    +\sqrt{\frac{W_0}{i}}\,e^{-(g+x)/2}\right).
+\]
+Indeed, expand the exclusions other than \(3\) separately.
+When \(3\nmid N\), missing the class of \(N\) modulo \(3\)
+selects the other unit class exactly. When \(3\mid N\), the
+mask does nothing and \(C\ge2\) pays for replacing \(i\) by
+\(3i\) in the spacing denominator. For a subproduct \(d\) of
+\(d_A\) the bound with \(\log d\) enlarged to \(u'\) has
+the form \(a_1+a_2/\sqrt d\), with nonnegative coefficients.
+Multiplying \(d\) by \(p\) decreases this bound by a factor
+between \(g_p\) and \(1\). Thus the coefficient \(g_{p_j}\lambda_j\)
+for omitting \(p_j\) costs at most \(\lambda_j\) relative to the
+bound with that prime restored. Relative to the bound at \(d_A\)
+the whole expansion costs at most
+\[
+ \prod_j\big(1+(1+g_{p_j})\lambda_j\big)
+ \le e^{3\lambda_1}<1.00001 \qquad (L\ge29.125).
+\]
+Finally
+\(d_A/\sqrt N\le e^{-x}\) and
+\(\sqrt{d_A e^{b-2Y}/N}\le e^{-(g+x)/2}\).
+The separate divisor sum and the rounding of its two quadratic
+polynomials are justified in \texttt{GlobalResolventMicroAmplitude}
+and \texttt{GlobalResolventMicroReady}.
+
+At \(k_0\), with final reflected upper bound \(U^{\rm r}_{k_0}\),
+the resulting inequality is
+\[
+ T_3/B\le10^{-8}+\mathcal H(1+U^{\rm r}_{k_0})\le\rho.
+\]
+The first term covers \(t\le z\). It is unnecessary for
+\(z\le53\), and otherwise \(L\ge33,\ V\ge1/7,\ z\le240\)
+give \(bz/B\le10^{-8}\). See \texttt{GlobalResolventMicroFinal}
+and \texttt{S03Upper}.
+
+\paragraph{Conclusion of the proof.}
+The ordered interval check and the matching of both endpoints,
+both cutoffs and the reflected bounds are in \texttt{S03Match}.
+Thus \eqref{eq:early-first} and \eqref{eq:early-second} apply
+to complete intervals, including their shared endpoints.
+Substitution in (P1) proves Proposition~\ref{prop:early}.
+In the first range \(LV\ge14\cdot5/16\), and in the second
+\(LV\ge3\). Since each first prime contributes at most \(L/4\),
+\[
+ R_*(N)\ge 4W_*/L\ge
+ \frac{4\cdot0.001\,LV}{6}\frac{N}{L^2}>
+ \frac{N}{1000L^2}.
+\]

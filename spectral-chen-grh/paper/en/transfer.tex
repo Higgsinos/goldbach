@@ -1,0 +1,288 @@
+\section{Divisibility tests and the two signs of the error}\label{sec:transfer}
+
+Fix the even integer \(N\) with \(L\ge14\). We give the common argument
+that passes from character sums in residue classes to the three
+quantities in (P1). The signs required there are different. A
+lower estimate is needed for the full row with no prescribed mark
+and upper estimates for the marked and reflected rows. Even if only one
+sign is required at the end, both signs occur at intermediate steps.
+
+\subsection{Two positive measures}
+
+For the prime sample let \(Q\) be \(1\), a prime \(q>z\), or
+\(q^2\), with \((Q,N)=1\). Retain the condition \(Q\mid N-n\)
+in every sum. The weight is \(\Lambda(n)w(n/N)/X\) with the
+specified prime powers removed for the character estimates.
+For the reflected sample put \(Q=1\), let \(n=qrs\), and give
+each ordered triple its weight in \(\mathcal L_0(1)/X\).
+Thus in both samples the divisibility tests are on \(N-n\).
+In the second, this difference is the candidate first prime.
+
+Let \(P\) be the list of odd primes up to the chosen cutoff,
+in decreasing order. For any sublist \(I\) put
+\[
+ d_I=\prod_{p\in I}p,\qquad g_p=\frac1{p-1},\qquad
+ g_I=\prod_{p\in I}g_p,\qquad v_I=\prod_{p\in I}(1-g_p).
+\]
+Write \(x_p(n)=\one_{p\nmid N}\one_{n\equiv N\bmod p}\).
+A prime with \(p\nmid N\) is called active. The two basic products
+are \(M_I=\prod_{p\in I}(1-x_p)\) and \(X_A=\prod_{p\in A}x_p\).
+For active \(A\), \(X_A\) is one congruence modulo \(d_A\).
+In particular the prime sample with this additional test is still
+a sum on one class, now modulo \(Qd_A\).
+
+Denote the positive measure in either case by \(\mu\).
+For the prime sample its reference \(\mu_0\) has mass
+\(m_0=1/\varphi(Q)\). Take independent hit indicators of
+probability \(g_p\) on active coordinates and zero elsewhere.
+For the reflected sample keep the weight of each triple.
+Conditionally on \(n=qrs\), take independent hit indicators of
+probability \(g_p\) if \(p\nmid Nn\), zero otherwise. Here \(m_0\)
+is any specified positive upper bound for \(\mathcal L_0(1)/X\).
+For active \(A\) this gives the exact difference
+\[
+ \Delta(X_A)=\frac1X\sum_{\text{ordered triples}}\!
+   \text{weight}\,
+   \left(\one_{n\equiv N\bmod d_A}
+      -\frac{\one_{(n,d_A)=1}}{\varphi(d_A)}\right),
+ \qquad \Delta=\mu-\mu_0 ,
+\]
+where the weight in the sum is that of \(\mathcal L_0\).
+The subtracted term is precisely the principal character at the
+actual modulus. In particular the character estimate is applied
+before discarding the dependence of the reference on \(qrs\).
+
+Choose \(C_0\ge1\) so that the reference probability of avoiding
+all of \(P\) is at most \(C_0v_P\), conditionally for every
+triple of positive weight in the reflected case. The same bound
+\(C_0v_I\) holds on every sublist, since the multiplier over \(v_I\)
+is a product of \((1-g_p)^{-1}\) over the omitted coordinates.
+For primes the cutoff is \(z\), \(C_0=C=V_N(z)/v(Z)\), and
+\(\mu_0(M_P)=m_0V_N(z)\). In the reflected case
+\(\mu_0(M_P)\le m_0 C_0v_P\).
+
+These final tests are nonnegative. On the prime sample the
+deletions at primes dividing \(N\) force misses there, and parity
+removes the coordinate 2. The comparison with \(S_Q\) then
+requires the stated corrections for deleted primes, higher powers
+and the unit complement. In the reflected sum \(M_P(qrs)=1\)
+whenever \(N-qrs\) is a prime larger than the cutoff. The ordered
+comparison therefore gives \(T_3\le X\mu(M_P)\) plus the
+allowance for smaller first primes. The signed tests below are
+used only to estimate differences of measures.
+
+\subsection{Selected primes and the error at a prefix}
+
+Let \(I\) consist of the smallest primes of \(P\), so \(I\)
+is a suffix in the decreasing list. Select a decreasing list
+\(A=(p_1,\ldots,p_h)\) of active primes from the remaining part.
+Define
+\[
+ \lambda_j=\frac1{2^j1000L^2},\quad
+ H_A=\prod_{j=1}^h
+ \big((1+g_{p_j}\lambda_j)x_{p_j}-g_{p_j}\lambda_j\big),\qquad
+ E(I,A)=\frac{\Delta(M_IH_A)}{C_0m_0v_Ig_A}.
+\]
+Each factor is one on a hit and \(-g_{p_j}\lambda_j\) on a miss.
+Appending a smaller prime leaves every previous coefficient
+unchanged. At \(A=\varnothing,\ I=P\), a bound
+\(-D\le E(P,\varnothing)\le U\) gives
+\[
+ \frac{B}{\varphi(Q)}(1-D)\le X\mu(M_P)
+ \le\frac{B}{\varphi(Q)}(1+U)
+ \quad\text{on the prime sample}.
+\]
+On the reflected sample \(X\mu(M_P)\le XC_0m_0v_P(1+U)\).
+
+Here are two ways to bound the same error. The first uses
+character sums. Suppose that for the required subproducts
+\(\lvert\Delta(X_J)\rvert\le F(d_J)\), where
+\[
+ 0\le g_pF(d)\le F(pd)\le F(d).
+\]
+Inactive hits give zero. Expanding the avoidance factors costs
+at most \(2^{|I|}\) since adding a modulus factor decreases \(F\).
+In the selected product a missing \(p_j\) contributes
+\(g_{p_j}\lambda_j\), and the first inequality pays for the
+change from \(F(d)\) to \(F(p_jd)\). Thus
+\begin{equation}\label{transfer:amplitude}
+ |\Delta(M_IH_A)|\le
+ 2^{|I|} F(d_A)\prod_{j=1}^h(1+(1+g_{p_j})\lambda_j)
+ \le 2^{|I|} F(d_A)(1+4\lambda_1).
+\end{equation}
+Indeed the product is at most \(\exp(3\lambda_1)\).
+This applies, for example, to \(F(d)=c_1+c_2/\sqrt d\)
+with nonnegative coefficients, since \(g_p\le p^{-1/2}\).
+Such a bound results from the diagonal and the spacing terms of
+the character average once the long sums are bounded on the
+available modulus range. On the prime sample the avoidance
+indicators can instead be expanded directly on the unit groups
+to retain the factors \(1-g_p\).
+
+The second bound applies even when no character estimate is
+available. Suppose for every allowed \(I\) and every sublist
+\(J\) of the selected primes that
+\[
+  0\le\mu(M_IX_J)\le K_0m_0g_J,\qquad K_0\ge1 .
+\]
+The reference is between zero and
+\(m_0g_J\min(1,C_0v_I)\) by conditional independence.
+Consequently \(\lvert\Delta(M_IX_J)\rvert\le K_0m_0g_J\).
+Expand \(H_A-X_A\). The absolute sum of coefficients, weighting
+the monomial \(X_J\) by \(g_J/g_A\), is
+\(\prod_j(1+(1+g_{p_j})\lambda_j)-1\le4\lambda_1\).
+The coefficient of \(X_A\) before subtraction is at least one,
+which justifies subtracting one here. Keeping the nonnegative
+actual mass in the unsigned term gives
+\begin{equation}\label{transfer:cap}
+ -E(I,A)\le1+\frac{4\lambda_1K_0}{v_I},\qquad
+ E(I,A)\le\frac{(1+4\lambda_1)K_0}{v_I}.
+\end{equation}
+Thus a uniform bound \(D_{\rm cap}\) on the deficit uses only
+the small perturbation of the integer count, even for large
+\(d_A\). The sharper bounds from characters can be imposed
+by taking minima wherever their hypotheses hold.
+
+\subsection{One prime at a time}
+
+Let \(p\) be the next prime above \(I\). In forming a new
+selection from primes larger than \(p\), write \(A p\) for
+appending \(p\) last. For active \(p\), subtracting the last
+factor of \(H_{A p}\) from one gives
+\((1+g_p\lambda_{h+1})(1-x_p)\). Linearity yields
+\begin{equation}\label{transfer:step}
+ (1+g_p\lambda_{h+1}) E(pI,A)
+  = E(I,A)+r_p\big(E(I,A)-E(I,A p)\big),
+ \qquad r_p=\frac{g_p}{1-g_p}=\frac1{p-2}.
+\end{equation}
+If \(p\mid N\), then \(E(pI,A)=(1+r_p)E(I,A)\), since only the
+normalizing product changes. These are the two identities used
+in \code{GlobalSignedStep} and \code{GlobalResolventFinite}.
+
+Let \(\tau\le L/2\) be the available log height. On a mesh
+\(1/K\), an array \(P_0=(U_i,D_i)_{i\ge0}\) encloses the errors
+if \(U_i,D_i\ge0,\ D_i\le D_{\rm cap}\), and
+\[
+ -D_i\le E(I,A)\le U_i
+ \quad\text{whenever}\quad i/K\le\tau-\log(Qd_A).
+\]
+At \(i/K\ge\log d_I\) even the full modulus \(Qd_Ad_I\)
+lies below \(\sqrt N\) or equals it. This explains why the
+character bounds can improve both entries at these indices.
+Only indices \(0\le i\le\lfloor K\tau\rfloor\) can occur.
+The shifted index \(i-j\), when nonnegative, stays within this
+range. Bounds outside this range need no arithmetic verification.
+The precise restriction is implemented in \code{Guarded.paid}.
+
+Take \(j/K\ge\log p\). When \(i\ge j\), the appended selection
+is covered at \(i-j\). Applying \eqref{transfer:step} with each
+sign gives the operation \(\mathcal T_{r_p,j}\) on arrays,
+\[
+ \begin{aligned}
+ U_i'&=U_i+r_p(U_i+D_{i-j}),\\
+ D_i'&=\min\{D_{\rm cap},D_i+r_p(D_i+U_{i-j})\}.
+ \end{aligned}
+\]
+The right sides before capping are nonnegative, so dropping the
+divisor \(1+g_p\lambda_{h+1}\) in the upper bounds is legitimate.
+For \(i<j\), use \(D_{\rm cap}\) in place of \(D_{i-j}\)
+and put \(D'_i=D_{\rm cap}\) by \eqref{transfer:cap}.
+The same inequalities include the inactive case.
+The induction is simultaneous over all remaining selections,
+so the appended term always refers to an already bounded error.
+
+\subsection{Grouping the prime shifts}
+
+We record why bounds on terminal sums of prime masses suffice.
+Suppose both input arrays decrease weakly with \(i\). For a
+nonnegative mass \(r\), use the preceding operation
+\(\mathcal T_{r,j}\) with \(r\) in place of \(r_p\).
+It preserves this monotonicity, increases the input weakly, and is
+order preserving in the input. Increasing \(j\) increases the
+output weakly, including at the boundary \(i=j\).
+Furthermore, for \(r,s\ge0\),
+\[
+ \mathcal T_{r+s,j}P_0
+ \le\mathcal T_{s,j}\bigl(\mathcal T_{r,j}P_0\bigr)
+\]
+componentwise. For either entry the coefficient of \(s\) on the
+right has only increased. If the deficit already attained the
+cap, it stays there.
+
+Suppose each prime has shift \(j_p=\lceil K\log p\rceil\), and
+the proposed masses \(m_j\ge0\) satisfy
+\begin{equation}\label{transfer:clock}
+ \sum_{p:\,j_p\ge u}r_p\le\sum_{j\ge u}m_j
+ \qquad\text{for every integer }u .
+\end{equation}
+Assign the largest prime shifts first to the largest available
+\(j\), splitting a mass at a boundary if necessary. No piece
+moves to a smaller shift. Indeed after filling the largest bin
+of size \(m\), the unassigned mass above any threshold \(u\)
+is the positive part of the previous mass there minus \(m\),
+unless the bin lies below \(u\), in which case there was no
+mass there. Thus \eqref{transfer:clock} persists. In the update
+order, from smallest to largest prime, the assigned pieces remain
+ordered. Splitting and enlarging shifts can only enlarge the
+bounds by the properties just proved. This comparison applies
+to the exact updates on decreasing inputs. Rounded bounds for
+their outputs need only dominate them.
+
+It remains to cover every possible subdivision of one bin.
+For two arrays \(P_0,R\), let
+\(\mathcal B_{\alpha,j}(P_0,R)\) be the same update with
+unshifted entries from \(P_0\), shifted entries from \(R\)
+and coefficient \(\alpha\). For a bin of mass \(m\), it suffices
+to certify
+\begin{equation}\label{transfer:block}
+ \mathcal B_{\alpha,j}(P_0,R)\le R,\qquad \alpha\ge e^m-1 .
+\end{equation}
+After any partial mass \(t\le m\), the output is bounded by
+\(\mathcal B_{e^t-1,j}(P_0,R)\) and hence by \(R\).
+For the induction, if an entry is bounded by
+\(a+(e^t-1)(a+b)\) and the shifted opposite entry by \(b\),
+an additional piece \(s\) gives at most
+\[
+ a+\big((1+s)e^t-1\big)(a+b)
+ \le a+(e^{t+s}-1)(a+b).
+\]
+The cap and the rule below the shift preserve this inequality.
+At \(t=0\) the claimed bound contains the input. This proves
+the induction and explains the finite tests in
+\code{GlobalResolventBins} and \code{GlobalResolventTransport}.
+For ordinary marked sums the same terminal inequalities apply
+by partial summation against the nonnegative increasing weights
+\(1+U_{k-j}\).
+
+\subsection{Reading the final estimates}
+
+For a closed cell \(a\le L\le b\), use a root index \(k\)
+with \(k/K\le\tau\) throughout the cell. At \(Q=1\) the empty
+selection uses index \(k\). For a prime or square mark use \(k-j\)
+when \(j/K\ge\log Q\) and \(j\le k\). A mark outside this
+range needs a separate bound. Thus a calculation on an entire
+interval requires a uniform bound for the moduli, a uniform
+deficit cap and a check on both endpoints for the chosen cutoffs.
+No interpolation of prime counts is involved.
+
+On the half-line the same identity has a continuous scale.
+Take \((R,\tau)=(0.089L,0.496L)\) on the prime sample and
+\((0.19L,0.485L)\) on the reflected sample, with \(R\) the log
+cutoff for \(P\). Put \(\kappa=1.005R v_P\) and
+\(T=\tau-\log(Qd_A)\). In the notation
+\[
+ \begin{gathered}
+ t=Tv_I/\kappa,\qquad s=(1-g_p)t,\qquad
+ u=(T-\log p)v_I/\kappa,\\
+ (a_0,e,c)=\frac1{1.005}\big(E(I,A),E(pI,A),E(I,A p)\big),
+ \end{gathered}
+\]
+equation~\eqref{transfer:step} becomes
+\[
+ (1+\rho)se=ta_0-(t-s)c,\qquad \rho=g_p\lambda_{h+1}.
+\]
+Take \(c=\rho=0\) at an inactive prime. The clock inequality
+\(\log p\le\kappa/v_I\) gives \(u\ge t-1\), and the corresponding
+integer estimate gives \(-c\le1\) at the steps where it is needed.
+This is the form used to pass from the seven initial primes to
+the bounds on the unbounded range.

@@ -1,0 +1,93 @@
+\begin{abstract}
+Assuming the generalized Riemann hypothesis for Dirichlet
+\(L\)-functions, we give a quantitative Chen representation for
+each even integer \(N\ge4\). More than \(N/(1000\log^2 N)\)
+primes \(t\) have a partner \(N-t\) which is prime or a product of
+two distinct primes. The main spectral estimate concerns the
+reflection \(t=N-qrs\). On the critical Mellin line the product
+becomes a short character sum times the square of a long one.
+We project the short sum off the constants at the actual modulus
+and estimate the two long sums at their primitive conductors.
+A signed comparison transfers these estimates to the weighted
+count. The proof in Lean includes the finite verification, the
+bounds on compact intervals and the unbounded range.
+\end{abstract}
+
+Let \(\PP\) denote the primes and let \(\Omega\) count prime factors
+with multiplicity. Write \(L=\log N\), and set
+\[
+ \begin{aligned}
+ R_j(N)&=\#\{t<N:t\in\PP,\ N-t\ge2,\ \Omega(N-t)=j\},\\
+ R_*(N)&=\#\{t<N:t\in\PP,\ (N-t\in\PP
+          \text{ or } \exists\,q,r\in\PP,\ q<r,\ N-t=qr)\}.
+ \end{aligned}
+\]
+A first prime is counted once. Write GRH for the assertion that
+every zero in \(0<\Re s<1\) of \(\zeta(s)\) or of \(L(s,\chi)\)
+for a primitive nonprincipal Dirichlet character has real part
+\(1/2\).
+
+\begin{theorem}\label{thm:main}
+Assume GRH. For every even integer \(N\ge4\),
+\[
+ \boxed{\displaystyle
+ R_1(N)+R_2(N)\ \ge\ R_*(N)>\frac{N}{1000\,L^2}.}
+\]
+For \(L\ge4600\) the denominator \(1000\,L^2\) can be replaced
+by \(20\,L^2\).
+\end{theorem}
+
+\begin{corollary}
+If an even \(N\ge4\) has no representation as a sum of two primes,
+then, under GRH, more than \(N/(1000L^2)\) primes \(t\) admit
+\(N=t+qr\) with primes \(q<r\).
+\end{corollary}
+
+Indeed, under this additional restriction only the product alternative
+in \(R_*(N)\) remains. In the general case both alternatives contribute
+to the same lower bound. Prime squares are recovered by the identity
+\[
+ R_1(N)+R_2(N)=R_*(N)+
+ \#\{t<N:t\in\PP,\ N-t=q^2\text{ for some }q\in\PP\}.
+\]
+
+\paragraph{The reflected coefficient.}
+With two prime factors allowed, the first unwanted squarefree
+partners of positive weight have the form \(qrs\). At Mellin
+height \(\tau\), collect the short
+prime sum in a vector \(H_d\) on the units modulo \(d\). Let \(C_\tau\)
+be convolution with one long prime sum and \(\Pi\) projection onto the
+constants. The fluctuation at a unit class \(c\) is
+\[
+ \big\langle C_\tau^2(I-\Pi)H_d,\ (I-\Pi)\delta_c\big\rangle .
+\]
+The two long primes give the square of one multiplier. The third
+prime supplies an input whose energy can be measured before taking
+absolute values.
+\clearpage
+\tableofcontents
+
+\medskip
+\paragraph{The two levels of a character.}
+For a unit target the congruence \(qrs\equiv N\bmod d\) is diagonal
+in the characters modulo \(d\). A character induced from conductor
+\(f\mid d\) has the same values as its primitive character at all
+the long primes \(r,s\) used at that modulus. At a short prime
+\(q\mid d\), the two values may differ.
+
+We estimate the multiplier at the primitive conductor and count
+collisions of short primes modulo \(d\) itself.
+Section~\ref{sec:triple} estimates this coefficient and
+Section~\ref{sec:tail} uses its dependence on \(d\) to control an
+entire family of signed divisibility tests.
+
+\paragraph{Counting and verification.}
+The pointwise comparison and change of order are in the tradition
+of Chen's weighted argument \cite{Chen}. Related explicit work on
+the global problem includes \cite{OurProof}. For the analytic
+formalization we use the explicit-formula developments of
+\cite{CoB,GoldbachProofs}. We give the fixed-\(N\) estimates and the
+passage to the count below. Integer inequalities on the intervals are
+proved in Lean, with all table entries included in the source.
+Section~\ref{sec:assembly} gives the correspondence between the proof
+and the theorem statements.

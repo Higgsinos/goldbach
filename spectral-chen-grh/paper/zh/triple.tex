@@ -1,0 +1,181 @@
+\section{实际模数下的特征群反射}\label{sec:triple}
+
+\subsection{有序的三因子乘积}
+
+记 \(U=b-Z-Y\)，\(Q_0=\lfloor e^{b-2Y}\rfloor\)，选取窗两端的过渡带宽度 \(h>0\)。令
+\[
+ \begin{aligned}
+ G(v)&=\max\bigl(0,\min(1,(v-Y+h)/h,(U-v+h)/h)\bigr),\\
+ W(x)&=w(x)\left(1-\frac1b\sum_{j=1}^4\frac{x^j}{j}\right).
+ \end{aligned}
+\]
+于是在 \([Y,U]\) 上有 \(G=1\)。由于 \(b>25/12\)，上述权重均非负。
+若 \(x=(N-t)/N\)，则 \(\log t=L+\log(1-x)\le b-\sum_{j=1}^4 x^j/j\)。
+由 \(w\) 的对称性得 \(w(t/N)\log t\le bW(x)\)。
+
+令 \(\mathcal Q=\{q\in\PP:z<q\le Q_0,\ q\nmid N\}\)。
+在含 \(G\) 的和式中，素数 \(r,s\) 遍历满足 \(Y-h<\log r,\log s<U+h\) 的取值。
+对实值检验函数 \(F\)，令
+\[
+ \mathcal L_0(F)=\frac b4\sum_{q\in\mathcal Q}\sum_{r,s}
+       G(\log r)G(\log s)W(qrs/N)F(N-qrs).
+\]
+只有 \(qrs<N\) 的项才可能有贡献。形式化证明以 \(u=qrs\) 为检验函数的自变量，因而与 \(F\) 对应的检验函数为 \(u\mapsto F(N-u)\)。
+记 \(\mathcal H\) 为给定的 \(\mathcal L_0(1)/X\) 的任一上界。
+
+设 \(D\ge0\)，并且对 \(T_3\) 中所有满足 \(t>D\) 的素数行均有 \(F(t)=1\)。
+记 \(F_-=\max(0,-F)\)，则
+\begin{equation}\tag{T1}\label{eq:ordered}
+ T_3\le bD+\mathcal L_0(F)+\mathcal L_0(F_-).
+\end{equation}
+事实上，素数 \(t\le D\) 的总贡献至多为 \(bD\)。
+若恰有一个标记，则将它置于 \(q\) 的位置。其余两个素数均大于 \(y\)，故 \(q\le Q_0\)，且两个长窗素数均小于 \(N/(zy)\le e^U\)。
+它们按两种次序出现，且均满足 \(G=1\)。
+若没有标记，则三个素数均可选作 \(q\)。在这两种情形下，由 \((t,N)=1\) 均可知 \(q\nmid N\)。
+由此得到的系数分别为 \(2/4=1/2\) 和 \(6/4\ge1\)。
+不同的 \(t\) 对应不同的乘积。加上检验函数的负部后，每个额外的求和项均非负，其中也包括含有重复因子的项。
+这就证明了 \eqref{eq:ordered}。
+
+\subsection{一个同余条件与两次投影}
+
+取奇数 \(d\)，设 \(c\) 为模 \(d\) 的单位，并假定 \(d\) 的每个素因子均不超过 \(e^{Y-h}\)。
+记 \(\phi=\varphi(d)\)，\(G_d=(\mathbb Z/d\mathbb Z)^\times\)。
+空间 \(\ell^2(G_d)\) 采用计数测度，内积对第一变量线性。特征群上每点的测度为 \(1/\phi\)。
+将各特征在非单位处延拓为零。固定 \(\tau\in\RR\)，令 \(\nu=1/2+i\tau\)，并记
+\[
+ P_\chi=\sum_{q\in\mathcal Q}\chi(q)q^{-\nu},\qquad
+ R_\chi=\sum_r G(\log r)\chi(r)r^{-\nu},\qquad
+ H_d(a)=\sum_{\substack{q\in\mathcal Q\\q\equiv a\bmod d}}q^{-\nu}
+ \quad(a\in G_d).
+\]
+引言中的卷积算子为
+\[
+ (C_\tau F)(c)=\sum_r G(\log r)r^{-\nu}F(cr^{-1}).
+\]
+在变换式 \(\sum_c(C_\tau F)(c)\chi(c)\) 中换元 \(c=ar\)，得到 \(R_\chi\sum_a F(a)\chi(a)\)。
+于是 \(C_\tau^2\) 作用于短窗向量 \(H_d\) 时的特征乘子为 \(R_\chi^2\)。
+记 \(\Pi H_d\) 为短窗函数在常数空间上的投影，其值为 \(P_{\chi_0}/\phi\)。
+由特征正交性得
+\begin{align}
+ \frac1\phi\sum_{\chi\bmod d}|P_\chi|^2
+   &=\sum_{a\in G_d}|H_d(a)|^2,\label{eq:gram}\\
+ E_d(\tau):=\frac1\phi\sum_{\chi\ne\chi_0}|P_\chi|^2
+   &=\|(I-\Pi)H_d\|_2^2
+    =\sum_{a\in G_d}|H_d(a)|^2-\frac{|P_{\chi_0}|^2}{\phi}.
+    \label{eq:center}
+\end{align}
+事实上，第一个二次型在 \(q,q'\) 处的矩阵元为 \(\one_{(q,d)=1}\one_{q\equiv q'\bmod d}\)。
+因而不同单位类之间没有交叉项，整除 \(d\) 的素数也不产生对角项。
+
+定义
+\[
+ \mathcal E_d(c)=\frac b4\sum_{q\in\mathcal Q}\sum_{r,s}
+ G(\log r)G(\log s)W(qrs/N)
+ \left(\one_{qrs\equiv c\bmod d}
+       -\frac{\one_{(qrs,d)=1}}{\phi}\right).
+\]
+当 \((N,d)=1\) 时，需要取 \(c=N\bmod d\)。此外，还需要考虑由中国剩余定理给出的其他目标单位类。
+括号中的第二项是\emph{在模 \(d\) 下}的主特征项。
+长窗中的素数都是单位，故该项中的单位条件归结为 \((q,d)=1\)。
+先作有限特征展开，再用梅林反演，得
+\begin{equation}\label{eq:reflect}
+ \mathcal E_d(c)=\frac b4\int_{\RR}N^\nu\widehat W(\nu)
+ \left(\frac1\phi\sum_{\chi\ne\chi_0}\overline{\chi(c)}
+                     P_\chi R_\chi^2\right)\frac{\dd\tau}{2\pi}.
+\end{equation}
+这里 \(\widehat W(\nu)=\int_0^1 W(x)x^{\nu-1}\dd x\)。
+函数 \(W\) 具有紧支集且在 \(1\) 处连续，结合下文给出的可积上界，可知上述反演以及积分与有限求和的交换均成立。
+
+假定对每个 \(f\mid d\)，本原非主特征 \(\psi\bmod f\) 均满足
+\begin{equation}\tag{T5}\label{eq:long}
+ |R_\psi(\tau)|\le J\log(f(4+|\tau|))+B_1,\qquad J,B_1\ge0 .
+\end{equation}
+第~\ref{sec:longwindow} 节将分别对各区间所需的参数证明此式。
+令 \(C_d=B_1+J\log d\)，\(K_d(\tau)=C_d+J\log(4+|\tau|)\)。
+对于任一非主特征 \(\chi\bmod d\)，其长窗素数和与相应本原特征的长窗素数和相等。
+故 \(|R_\chi|\le K_d(\tau)\)。
+在常数空间的正交补上应用柯西--施瓦茨不等式，得
+\begin{equation}\label{eq:projected}
+ \boxed{\displaystyle
+ \left|\frac1\phi\sum_{\chi\ne\chi_0}\overline{\chi(c)}
+                         P_\chi R_\chi^2\right|
+ \le K_d(\tau)^2\sqrt{(1-\phi^{-1})E_d(\tau)} .}
+\end{equation}
+因子 \(1-\phi^{-1}\) 是非主特征子空间的维数占总维数的比例。
+第二笔节省来自 \eqref{eq:center} 中投影所扣除的能量。
+当 \(d=1\) 时，左端为空和。
+Lean 证明先用 \code{nonprincipal\_parseval} 与 \code{Rectangle.centered\_bound} 得到上述估计，再将其放宽为下面的统一上界。
+
+\subsection{间距估计}
+
+记
+\[
+ S=\sum_{q\in\mathcal Q}\frac1q,\qquad
+ D'=2\sum_{q\in\mathcal Q}(\sqrt{Q_0/q}-1).
+\]
+则有
+\begin{equation}\tag{T9}\label{eq:spacing}
+ (1-\phi^{-1})E_d(\tau)
+ \le \frac1\phi\sum_{\chi\bmod d}|P_\chi|^2
+ \le S+D'/d .
+\end{equation}
+利用 \eqref{eq:gram}，在各剩余类内分别展开平方。对角项之和至多为 \(S\)。
+固定 \(q\)，考虑同一剩余类中大于 \(q\) 的素数 \(q'\)。
+由于这些素数及模数均为奇数，它们与 \(q\) 的间距及彼此之间的间距都至少为 \(2d\)。
+因此，这些素数的平方根的倒数之和至多为 \((2d)^{-1}\int_q^{Q_0}x^{-1/2}\dd x\)。
+为计入两种次序，将此界乘以 \(2/\sqrt q\)，再对 \(q\) 求和，即得 \eqref{eq:spacing}。
+限制在任一子表上求和，或将系数换成绝对值至多为 \(q^{-1/2}\) 的系数，此界仍然成立。
+即使特征由 \(d\) 的真因子诱导，计入两种次序后，间距项中的因子仍为 \(1/d\)。
+
+\subsection{乘子的积分}
+
+令 \(K_j(\nu)=1/((\nu+j+1)(\nu+j+2))\)。则
+\[
+ |\widehat W(\nu)|=
+ \left|K_0(\nu)-\sum_{j=1}^4\frac{K_j(\nu)}{bj}\right|
+ \le |K_0(\nu)|\le(\tau^2+15/4)^{-1}.
+\]
+事实上，令 \(z_j=K_j(\nu)/K_0(\nu)\)。
+将 \(\Re z_j-|z_j|^2\) 乘以 \(|(\nu+j+1)(\nu+j+2)|^2\)，得 \(15j(4+j)/4+j(4-j)\tau^2\ge0\)。
+对 \(z_*=\sum_{j=1}^4 z_j/(bj)\)，由 \(25/(12b)<1\) 和加权柯西不等式得 \(|z_*|^2\le\Re z_*\)。
+故 \(|1-z_*|\le1\)。比较分母的平方即得最后一个不等式。
+
+测度 \(\dd\tau/(2\pi(\tau^2+15/4))\) 的总质量为 \(1/\sqrt{15}\)。
+将其沿原点折叠至正半轴并归一化，再作代换 \(\tau=\sqrt{15/4}\tan(\pi u/2)\)，即得 \([0,1]\) 上的测度 \(\dd u\)。
+记 \(\theta=\pi u/2\)，则
+\(4\cos\theta+\sqrt{15/4}\sin\theta\le\sqrt{19.75}<e^{1.5}\)，且 \(\cos\theta\ge1-u\)。
+由此可知 \(\log(4+|\tau|)\le1.5-\log(1-u)\)。
+\(-\log(1-u)\) 的一阶矩和二阶矩分别为 \(1\) 和 \(2\)。
+恢复原测度的总质量后，\(\log(4+|\tau|)\) 的 \(0,1,2\) 阶矩分别至多为 \(0.259,0.648,1.884\)。
+因此
+\begin{equation}\tag{T8}\label{eq:moment}
+ \int_{\RR}|\widehat W(\nu)|K_d(\tau)^2\frac{\dd\tau}{2\pi}
+ \le T(d):=0.259C_d^2+1.296C_dJ+1.884J^2 .
+\end{equation}
+结合 \eqref{eq:reflect}、\eqref{eq:projected}、\eqref{eq:spacing} 和 \eqref{eq:moment}，即得带符号比较中所用的估计。
+
+\begin{proposition}\label{prop:fixed}
+在上述假设下，对所有单位 \(c\bmod d\)，一致地有
+\begin{equation}\label{eq:fixed}
+ \frac{|\mathcal E_d(c)|}{X}
+ \le \frac{3b}{2\sqrt N}\,T(d)\sqrt{S+D'/d}.
+\end{equation}
+\end{proposition}
+
+在无界区间上取
+\[
+ b=L,\quad Z=0.089L,\quad Y=L/3,\quad h=1,\quad
+ J=1,\quad B_1=30,\quad L\ge4600.
+\]
+设 \(d\le\sqrt N\) 为奇数，且其素因子均不超过 \(e^{0.19L}\)。
+此时 \(C_d\le0.51L\)，故 \(T(d)\le L^2/10\)。
+将求和范围扩大到不超过 \(Q_0\) 的所有正整数，又得 \(D'\le4Q_0\)。
+对整数 \(M\ge1\)，由 \(p\le M\) 时的 \(\lfloor M/p\rfloor\ge M/(2p)\) 及 \(\sum_{p\mid n}\log p\le\log n\)，得 \(\sum_{p\le M}(\log p)/p\le2\log M\)。
+故 \(S\le2\log Q_0/Z\le8\)。
+代入 \eqref{eq:fixed}，得到便于统一使用的上界
+\begin{equation}\label{eq:infinite}
+ \frac{|\mathcal E_d(c)|}{X}
+ \le\frac{3L^3}{2\sqrt N}\left(1.16+2\sqrt{e^{L/3}/d}\right).
+\end{equation}
+当 \(c=N\bmod d\) 时，这就是 \code{Cell.infinite\_error} 中的估计。
+此处常数留有余量。特别地，后文计算数值余量时使用 \eqref{eq:spacing}，未将 \eqref{eq:projected} 中两处扣减所带来的改进另行计入。

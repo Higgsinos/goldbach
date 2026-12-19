@@ -1,0 +1,411 @@
+\section{The infinite range \texorpdfstring{\(L\ge4600\)}{L at least 4600}}\label{sec:tail}
+
+\begin{proposition}\label{prop:tail}
+Assume GRH. For each even \(N\) with \(L=\log N\ge4600\),
+\[
+ R_*(N)>\frac{N}{20L^2}.
+\]
+\end{proposition}
+
+Use the same quadratic rows as in (P1), including \(t>53\), and
+put
+\[
+ \begin{gathered}
+ Z=0.089L,\qquad Y=L/3,\qquad z=e^Z,\qquad y=e^Y,\\
+ X=N/6,\qquad V=V_N(z),\qquad B=XV .
+ \end{gathered}
+\]
+Thus \(N\le zy^3\). For the reflected product we shall impose
+congruences up to \(e^R\), where \(R=0.19L\), while the original
+roughness cutoff stays at \(z\). This longer list of congruences
+is used to bound the weight of the unwanted triples.
+We write \(v(r)=\prod_{3\le p\le e^r}(1-g_p)\), where the
+product is over primes and \(g_p=1/(p-1)\).
+Section~\ref{sec:primecontrol} gives \(v(r)\ge0.738/r\) for
+\(r\ge15\).
+
+\subsection{The mass before congruence restrictions}
+
+Use the ordered reflection of Section~\ref{sec:triple} with
+\(b=L,\ h=1,\ Q_0=\lfloor e^Y\rfloor\), omitting \(q\mid N\).
+We first prove
+\begin{equation}\label{eq:tail-mass}
+ \mathcal L_0(1)\le0.2814 X .
+\end{equation}
+Set \(A=Y-1\), and for fixed \(q\) put \(b_q=L-\log q\).
+In this subsection all sums over \(p,q,r,s\) are over primes.
+Both long primes \(r,s\) have logarithm greater than \(A>1500\).
+For \(x=qrs/N\le1\), use
+\(b_q=\log r+\log s-\log x\) and \(-x\log x\le1/2\) to obtain
+\[
+ b_q G(\log r)G(\log s)W(x)
+ \le (\log r+\log s)(x+1/6000)(1-x).
+\]
+For \(x>1\) use zero. By symmetry one may sum the term
+containing \(\log s\) and double it.
+
+For \(D>e^A\) partial summation gives
+\begin{equation}\label{eq:tail-poly}
+ \sum_{e^A<p\le D}(\log p)(p/D+1/6000)(1-p/D)
+ \le (1.00052/6)D .
+\end{equation}
+Indeed, writing \(\vartheta(t)=\sum_{p\le t}\log p\), we have
+\(|\vartheta(t)-t|\le10^{-6}t\) for \(t\ge e^{400}\).
+This follows from the GRH bound
+\(|\psi(t)-t|\le0.0398\sqrt t\log^2t\) in
+\texttt{ReciprocalPsi} and
+\(0\le\psi(t)-\vartheta(t)\le\sqrt t\log t\), counting higher
+powers by their bases. The relative errors decrease in this
+range. For \(P_D(t)=(t/D+1/6000)(1-t/D)\),
+\(|P_D'|\le2/D\), the upper endpoint is zero, and
+\(0\le P_D\le1\) on \([0,D]\). Replacing \(\vartheta(t)\) by
+\(t\) costs at most \(3\cdot10^{-6}D\) including the lower
+endpoint. The integral over \([0,D]\) is
+\(D(1/6+1/12000)\), proving \eqref{eq:tail-poly}.
+The formal estimate in \texttt{ReciprocalPolynomial} combines
+the lower endpoint with the integrated derivative.
+
+Apply \eqref{eq:tail-poly} with \(D=N/(qr)\). There is no
+contribution if \(\log r>b_q-A\). Summing \(1/r\) over the
+remaining interval by Section~\ref{sec:primecontrol} gives
+\[
+ \frac{\mathcal L_0(1)}{X}
+ \le\frac{1.00052}{2}
+ \sum_{z<q\le y}
+ \frac{L}{q b_q}
+ \left(\log\frac{b_q-A}{A}+10^{-9}\right).
+\]
+Here \(A/L\ge c=4597/13800\). To reproduce the bound for this
+sum put \(x_i=i/42000\), \(3738\le i<14000\), and use the
+interval \(x_i<\log q/L\le x_{i+1}\). Its reciprocal mass
+is at most \(1/i+10^{-12}\), since \(x_iL\ge400\).
+The entry \(z_i\) in \texttt{ReciprocalMainData} satisfies,
+with \(\ell_i=z_i/10^7\),
+\[
+ \frac{1-x_i}{c}-1\le\sum_{k=0}^6\frac{\ell_i^k}{k!}
+ \le e^{\ell_i}.
+\]
+The upper charge for this interval, in units of \(10^{-12}\),
+is
+\[
+ 1+\left\lfloor10^{12}
+ \frac{\ell_i+10^{-9}}{1-x_{i+1}}\left(\frac1i+10^{-12}\right)
+ \right\rfloor .
+\]
+The \(10262\) integer charges sum to \(562467465328\), below
+the certified limit \(562470000000\). Thus the right side is at
+most \(1.00052\cdot0.56247/2=0.2813812422\).
+This proves \eqref{eq:tail-mass}.
+
+\subsection{The two reference measures}
+
+Normalize the prime-power measure and the ordered triple measure
+by \(X\). In either measure a hit at \(p\nmid N\) is
+\(n\equiv N\bmod p\), where \(n\) is a prime power or \(qrs\).
+At \(p\mid N\) set the hit to zero. Use the parameters
+\[
+\begin{array}{c|cccc}
+ &\text{upper log cutoff }r & \text{parameter }H & M & C\\ \hline
+ \text{prime powers}& Z&0.496L&1&V/v(Z)\\
+ \text{triples}& R&0.485L&0.2814&1.001V/v(Z)
+\end{array}
+\]
+The prime measure uses \(Q=1\) or a prime \(z<Q\le y\)
+coprime to \(N\), the deletions defining \(u_Q\) in
+Section~\ref{sec:early}, and \(Q\mid N-n\). Its reference
+is the independent expectation with probabilities \(g_p\)
+at active primes, multiplied by \(1/\varphi(Q)\).
+
+For triples \(Q=1\). Each product \(n=qrs<N\) carries its own
+reference expectation, weighted by its actual normalized
+mass. Use independent hits of probability \(g_p\) only at
+\(p\nmid Nn\). In particular, for a prescribed active set of
+hits of product \(d\), the reference for this product is
+\(\one_{(n,d)=1}/\varphi(d)\). This is exactly the principal
+character subtracted at modulus \(d\).
+
+For every suffix \(I\) of the descending list up to \(e^r\),
+let \(v_I=\prod_{p\in I}(1-g_p)\). The reference probability
+of no hits on \(I\), before multiplying by the row mass, is
+at most \(Cv_I\). For triples all factors exceed \(z\).
+The extra primes deleted above \(z\) divide \(Nn\), so there
+are at most \(4L\) of them. Since \(z\ge5000L+1\), the product
+of their factors \(1-g_p\) is at least \(1-4/5000=0.9992\).
+Its reciprocal is at most \(1.001\). The primes deleted
+through \(z\) contribute a ratio at most \(V/v(Z)\).
+This proves the assertion, including for partial lists.
+
+For the complete lists we need the comparison
+\begin{equation}\label{eq:tail-ratio}
+ 1.001\cdot0.2814\,v(R)\le0.134\,v(Z).
+\end{equation}
+Partial summation of \(\vartheta\) against
+\(1/(t\log t)\), using the preceding relative error, gives
+\[
+ \sum_{e^Z<p\le e^R}1/p\ge
+ 0.999999\log(R/Z)-0.000002/Z .
+\]
+Consequently \(\log(v(R)/v(Z))+\log(R/Z)\le0.001\),
+using \(\log(1-g_p)\le-1/p\) and \(R/Z<3\).
+Since \(e^{0.001}\le1.002<0.743/0.738\), this proves
+\eqref{eq:tail-ratio}. Here it suffices to use the full prime
+product, as in \texttt{ReciprocalRatio} with the integer \(1\).
+
+\subsection{Initial estimates for the signed recursion}
+
+Keep the seven primes \(3,5,7,11,13,17,19\) in every suffix.
+Write \(P_7\) for their product and \(v_7=935/4096\) for their
+density. Let \(I\) be the current suffix and \(A'\) a descending
+selection of active primes from the part already removed.
+Put \(d=\prod_{p\in A'}p,\ m=Qd\), and
+\[
+ K=1.005\,r\,v(r),\qquad
+ s=(H-\log m)v_I/K,\qquad
+ E=\frac{\varphi(Q)\prod_{p\in A'}(p-1)}
+           {C M\,1.005v_I}\ \Delta(M_I H_{A'}).
+\]
+Here \(\Delta\) is the normalized actual measure minus its
+reference, \(M_I\) is the indicator of no hits on \(I\),
+and \(H_{A'}\) is the signed product of
+Section~\ref{sec:transfer}, with \(\lambda_j=1/(2^j1000L^2)\).
+We have \(K>3v_7\), \(Lv_I\ge Lv(r)\ge3\), and the prime
+clock bound of Section~\ref{sec:primecontrol} gives
+\(\log p\le K/v_{I\setminus\{p\}}\) when removing the
+largest prime \(p>19\) of \(I\).
+
+\paragraph{A uniform lower bound.}
+For any subset of the selected hits of product \(d'\), the
+actual mass with the mask is at most
+\(9L(M/\varphi(Q))\prod_{p\mid d'}g_p\).
+For prime powers count positive multiples of \(Qd'\) among
+\(N-n\) and use weight at most \(L/4\). For triples there are
+at most six orders per integer, of weight at most \(L/16\)
+each. Thus their normalized mass is at most \(2.25L/d'\)
+and \(2.25<9\cdot0.2814\).
+The reference satisfies the same bound with \(9L\) replaced
+by either \(1\) or \(Cv_I\), by independence conditional
+on the row and \eqref{eq:tail-mass}.
+
+Replacing pure hits by the signed product costs at most
+\(2.5\lambda_1\) times the first bound for the complete
+selection. Indeed \(g_p\le1/8\) and the sum of absolute
+coefficients of the difference, weighted by the corresponding
+hit probabilities and divided by \(\prod_{p\mid d}g_p\), is
+at most
+\[
+ \prod_j(1+(1+g_{p_j})\lambda_j)-1
+ \le e^{2.25\lambda_1}-1\le2.5\lambda_1 .
+\]
+Both masses are nonnegative before the signed expansion, hence
+the larger bound controls the absolute discrepancy.
+As \(2.5\lambda_1\cdot9L\le0.005v_I\) and \(C\ge1\), the
+reference bound for the pure hits gives \(E\ge-1\).
+
+\paragraph{The estimate on the seven remaining primes.}
+Suppose \(s\ge1\) and \(v_I=v_7\). Then \(3s\le H-\log m\)
+and \(mP_7\le\sqrt N\), since
+\(P_7\le260000000\le e^{19.4}\le e^{0.004L+3s}\).
+Expand the seven exclusions into at most \(128\) terms.
+For prime powers the quadratic formula gives error at most
+\(L/\sqrt N\) for any subproduct of active hits, since the
+modulus divides \(mP_7\) and all its prime bases were deleted
+(\texttt{TrueProgression}, \texttt{joint\_hits}).
+For triples every prime divisor of \(b'\) is at most
+\(e^R<e^{Y-1}\), so the long primes are units modulo \(b'\).
+The short prime can divide \(b'\). This accounts for the factor
+\(\one_{(n,b')=1}\) in the reference measure.
+The bound of Section~\ref{sec:triple} at the
+actual modulus \(b'\) is
+\[
+ D(b')=\frac{3L^3}{2\sqrt N}
+        \left(1.16+2\sqrt{e^{L/3}/b'}\right).
+\]
+For \(p\ge3\) we have \(g_p D(b')\le D(pb')\le D(b')\).
+Thus each missing selected hit can be restored in the cost
+using its factor \(g_p\). The absolute expansion of all selected
+coordinates costs at most \(1.001\) times \(D(d)\), since
+\(\prod_j(1+(1+g_{p_j})\lambda_j)\le1.001\).
+Adding factors from the seven exclusions only decreases the
+cost. The same argument applies to the constant prime bound.
+
+In both cases this proves
+\begin{equation}\label{eq:tail-start}
+ |E|\le0.01e^{-2s}.
+\end{equation}
+For prime powers the required inequality reduces to
+\[
+ 128\cdot1.001L\le0.01(1.005v_7)e^{0.004L+s}.
+\]
+Use \(e^{0.004L+s}\ge260000000(1+0.004L+s-19.4)\).
+For triples \(m=d\), and both
+\[
+ m/\sqrt N,\qquad (m/\sqrt N)\sqrt{e^{L/3}/m}
+\]
+are at most \(e^{-0.01L-2s}\). For the second expression
+take logarithms and use
+\(\tfrac12\log m+2s\le\tfrac23(\log m+3s)\le\tfrac23(0.485L)\).
+Moreover \(e^{0.01L}\ge10^6L^3\), by cubing
+\(e^{L/300}\ge10^6(1+L/300-15)\ge100L\).
+The remaining coefficient is
+\[
+ \frac{128\cdot1.001\cdot1.5(1.16+2)}
+      {10^6\cdot0.2814\cdot1.005v_7}<0.009408 .
+\]
+These are the bounds in \texttt{GlobalSevenScale} and
+\texttt{GlobalSpacingPrice}.
+
+\subsection{A single bound on the whole half-line}
+
+There are finitely many states \((s,E)\) for fixed \(N,Q\).
+Let \(F_+(x)\) and \(F_-(x)\) be the maxima of \(0\) and all
+values \(E\) and \(-E\), respectively, in states with \(s\ge x\).
+These functions are decreasing in the weak sense and vanish
+for large \(x\). For any state above the seven-prime suffix,
+remove its largest prime \(p\). The state without selecting
+\(p\) has coordinates \((t,a)\), with \(t=s/(1-g_p)>s\)
+when \(s\ge1\). The state selecting it has coordinates
+\((u,c)\), with \(u=t-v_{I\setminus\{p\}}\log p/K\ge t-1\).
+For \(p\mid N\) take \(c=0\). The signed identity gives
+\[
+ (1+\rho)sE=ta-(t-s)c,\qquad
+ \rho=g_p\lambda_{1+|A'|}\quad(p\nmid N),
+\]
+and \(\rho=0\) otherwise. In particular the term entering with
+the opposite sign is evaluated at a scale at least \(t-1\).
+
+Follow the unselected branch until the seven-prime suffix.
+On each interval of scales \([s,t]\) the term \(-c\) is at
+most \(1\) and, for \(w\ge3\) in this interval, at most
+\(F_-(w-1)\). For the opposite inequality \(c\le F_+(w-1)\)
+when \(w\ge2\). Iterate backwards from the seven-prime suffix.
+First replace \(ta\) or \(-ta\) by its nonnegative continuation
+bound and bound the other term from above as just described.
+The resulting numerator is nonnegative, so we can now drop the
+denominator \(1+\rho\). Adding the interval integrals and using
+that \(w e^{-2w}\) decreases for \(w\ge1\) gives, by
+\eqref{eq:tail-start},
+\[
+ \begin{aligned}
+ F_+(s)&\le0.01e^{-2s}+
+ \frac{(3-s)_++\int_{\max(2,s-1)}^\infty F_-(w)\dd w}{s}
+      &&(s\ge1),\\
+ F_-(s)&\le0.01e^{-2s}+
+ \frac{\int_{s-1}^\infty F_+(w)\dd w}{s}
+      &&(s\ge2).
+ \end{aligned}
+\]
+Indeed both right sides decrease with \(s\), so each bound on
+individual states extends to the maximum defining its left side.
+
+For the comparison on a rational grid set \(r_0=32/33\), \(i_+=32\),
+\(i_-=64\), \(j_\pm(i)=\max(i_\mp,i-32)\),
+\(b_+(i)=(96-i)_+\), \(b_-(i)=0\).
+Use \(A_\pm(i)=10^{-9}a_\pm(i)r_0^i\) and
+\(w_\pm(i)=A_\pm(i)-A_\pm(i+1)\).
+The integers \(a_\pm(i)\) in \texttt{GlobalResolventCheck}
+satisfy, for \(i\ge i_\pm\),
+\begin{equation}\label{eq:tail-comparison}
+ w_\pm(i)\ge \frac{r_0^i}{100}+
+   \frac{b_\pm(i)+A_\mp(j_\pm(i))}{i}.
+\end{equation}
+Here the positive sign is encoded by \texttt{false}.
+For \(i<288\) this is an integer comparison after clearing
+denominators. For \(i\ge256\) both numerators are \(640000000\).
+Thus for \(i\ge288\) all three terms involving \(A\) have
+the geometric form, and \eqref{eq:tail-comparison} follows from
+\[
+ r_0^{-32}\le3,\qquad 0.01+0.64\cdot3/288\le0.64/33 .
+\]
+In particular all \(w_\pm(i)>0\) on their respective domains.
+
+We claim \(F_\pm(i/32)\le w_\pm(i)\).
+Otherwise the maximum ratio \(D>1\) is attained, since both
+functions have bounded support on the right. Upper rectangles
+and telescoping give
+\(32\int_{j/32}^\infty F_\mp(w)\dd w\le D A_\mp(j)\)
+for \(j\ge i_\mp\). Substitution at a maximizing index gives a
+strict upper bound \(D w_\pm(i)\) by
+\eqref{eq:tail-comparison}, since \(e^{-2i/32}\le r_0^i\)
+and the positive forcing term has not been multiplied by \(D\).
+This contradiction proves the claim for every scale on the grid.
+For \(i_\pm\le i\le180\) an additional integer check gives
+\(w_\pm(i)\le10^{-9}p_\pm(i)\), using the entries in
+\texttt{GlobalResolventPoints}. This argument, formalized in
+\texttt{GlobalResolvent} and \texttt{GlobalResolventData},
+requires no truncation of the integrals.
+
+\subsection{Evaluation on the prime rows}
+
+For the full suffix and empty selection the scale is
+\((H-\log Q)/(1.005r)\). For \(Q=1\) on the prime sample
+this is at least \(177/32\), where \(p_-(177)=612550\).
+Thus the normalized loss in units of \(B\) before removal
+of higher powers is at most \(1.005\cdot0.000612550\).
+For the marked samples split \(\log Q/L\) at
+\[
+ n_j=17088+733j,\qquad u_j=n_j/192000\quad(0\le j\le64).
+\]
+These endpoints run from \(0.089\) to \(1/3\).
+In \(u_j<\log Q/L\le u_{j+1}\), let
+\[
+ k_j=\left\lfloor\frac{32(0.496-u_{j+1})}{1.005\cdot0.089}
+                  \right\rfloor .
+\]
+The sum of \(1/(Q-1)\) over this interval is at most
+\(\log(u_{j+1}/u_j)+10^{-12}\le733/n_j+10^{-12}\)
+by Section~\ref{sec:primecontrol}.
+Therefore half the weight of the marked prime-power rows,
+in units of \(B\), is bounded by
+\[
+ \sum_{j=0}^{63}
+ \frac{1+1.005\cdot10^{-9}p_+(k_j)}{2}
+ \left(\frac{733}{n_j}+10^{-12}\right)
+ \le 0.797726086 .
+\]
+The certificate \texttt{GlobalResolventPrices} checks
+\(32\le k_j\le180\) and sums one plus the integer part of
+each summand multiplied by \(10^9\), obtaining \(797726086\).
+The intervals are disjoint and include their upper endpoints.
+
+Set \(E_0=NL/z\). We have \(z\ge10^{12}L^2\), by multiplying
+\(e^{0.049L}\ge2^{60}\) by \(e^{0.04L}\ge(0.02L)^2\).
+Hence \(E_0\le10^{-9}B\) by \(V\ge0.738/Z\).
+The unmarked excess from higher powers and the unit endpoint
+is at most \((\lfloor\sqrt N\rfloor+2)L/4\le E_0\).
+In the marked sums the possible loss from deleting small
+bases is at most \((y+1)(z+1)L/4\le E_0\) before halving,
+since \(yz\le\sqrt N\le N/z\).
+All square marks at full weight cost at most
+\[
+ \frac{NL}{4}\sum_{p>z}\frac1{p(p-1)}
+ \le E_0/2
+\]
+by telescoping over integers. These estimates give
+\[
+ S_1\ge(1-0.000616)B,\qquad
+ \mathcal D\le0.797727 B .
+\]
+
+Finally the scale for triples is \(0.485/(1.005\cdot0.19)\ge81/32\),
+where \(p_+(81)=434008401\). The actual mass with the full
+mask, divided by \(B\), is at most
+\[
+ 0.134(1+1.005\cdot0.434008401)\le0.192448
+\]
+by \eqref{eq:tail-ratio} and the conditional reference bound.
+Every target triple with \(t>e^R\) passes this mask since
+\(t=N-qrs\) is prime. The remaining endpoint costs at most
+\(Le^R\le10^{-6}B\), using \(V\ge1/z\) and
+\(e^{0.721L}\ge6\cdot10^6 L\).
+Thus \(T_3\le0.192449B\). Substitution in (P1) leaves
+\[
+ W_*\ge(1-0.000616-0.797727-0.192449)B=0.009208B.
+\]
+Since each first prime has weight at most \(L/4\),
+\[
+ R_*(N)\ge\frac{4W_*}{L}
+ \ge\frac{4\cdot0.009208\cdot0.738}{6\cdot0.089}
+          \frac{N}{L^2}>\frac{N}{20L^2}.
+\]
+This proves Proposition~\ref{prop:tail}. The three estimates
+on the same prime rows are combined in \texttt{HalfLine}.

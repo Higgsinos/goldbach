@@ -1,0 +1,189 @@
+\section{素数变量上的二次窗}\label{sec:quadratic}
+
+记 \(L=\log N\)，\(X=N/6\)。令 \(w(x)=x(1-x)\)（\(0\le x\le1\)），在区间外取零。
+先估计冯·曼戈尔特函数的加权和。投影到剩余类之前，将指定素数的全部正整数次幂 \(p,p^2,\ldots\) 一并删去，便于随后将特征归约到本原导子。
+
+\begin{proposition}\label{prop:quadratic}
+假设 \(\zeta\) 函数与所有本原非主狄利克雷特征的 \(L\) 函数在开临界带内的零点均位于临界线上。
+设 \(\chi\) 为导子 \(f\) 的本原特征，允许 \(f=1\)。记
+\[
+ Q_\chi(N)=\sum_{1\le n<N}\Lambda(n)\chi(n)w(n/N),\qquad
+ \delta_f=\one_{f=1},\qquad
+ C_f=\frac{50}{193}\log f-\frac1{16}+\frac35\delta_f.
+\]
+则对每个正整数 \(N\)，有
+\begin{equation}\label{eq:quadratic-primitive}
+ \left|Q_\chi(N)-\delta_f X\right|
+ \le C_f\sqrt N+\frac12+(\log f+70)N^{-1/4}.
+\end{equation}
+\end{proposition}
+
+\subsection{零点测度}
+
+本原主特征的导子为一。对于由 \(\chi\) 诱导的特征，其 \(L\) 函数在略去的素数处多出欧拉因子 \(1-\chi(p)p^{-s}\)。
+当 \(\Re s>0\) 时，\(|\chi(p)p^{-s}|<1\)，故这些因子均不为零。
+结合 \(\Re s=1\) 上的狄利克雷非消失定理和该直线右侧的欧拉乘积，由假设可知，除主特征的极点外，所有特征的 \(L\) 函数在 \(\Re s>1/2\) 上均不为零。
+这一步见 \code{RightHalf.lean} 中的 \code{GRH.complete}。
+
+先设 \(f>1\)。将 \(L(s,\chi)\) 的非平凡零点写作 \(\rho=1/2+i\gamma\)。以下对零点求和均计重数。
+满足 \(|\gamma|\le T\) 的零点数 \(n_\chi(T)\) 满足
+\[
+ \left|n_\chi(T)-\frac T\pi\log\frac{fT}{2\pi e}\right|
+ \le 0.35\log(fT)+6.5\qquad(T\ge2).
+\]
+此处采用 \code{GmDirichletZeroCount} 已证明的估计。特别地，泊松和
+\[
+ M_\chi(a)=\sum_\rho\frac{a}{a^2+\gamma^2}\qquad(a>0)
+\]
+收敛。固定 \(f\)，由分部求和知，当 \(a\to\infty\) 时，
+\(M_\chi(a)=\tfrac12\log(fa/(2\pi))+o(1)\)。
+事实上，对主项的导数积分，作代换 \(T=au\)，再用
+\(\int_0^\infty\log u\,\dd u/(1+u^2)=0\)，即得上述主项。
+将零点计数的误差与 \(2aT/(a^2+T^2)^2\) 相乘后积分，其贡献在 \(a\ge2\) 时为 \(O_f((1+\log a)/a)\)。
+这一推导也包含可能出现的虚部为零的零点。
+
+设连续函数 \(H\) 的支集包含于 \((0,\infty)\) 的某个紧子区间，记
+\(\mathcal H(s)=\int_{\RR}H(u)e^{su}\dd u\)。
+若 \(\sum_\rho|\mathcal H(\rho)|<\infty\)，则显式公式给出
+\begin{equation}\label{eq:quadratic-formula}
+ \sum_{n\ge1}\Lambda(n)\chi(n)H(\log n)
+ =-\sum_\rho\mathcal H(\rho)
+  -\sum_{j\ge0}\mathcal H(-\kappa-2j),
+\end{equation}
+其中 \(\chi(-1)=(-1)^\kappa\)，\(\kappa\in\{0,1\}\)。
+光滑实值情形见 \code{GmSmoothedExplicitFormula}。
+利用线性推广至复值情形后，将 \(H\) 与一列积分为一、支集收缩到原点的非负光滑函数卷积。
+这些光滑函数的拉普拉斯变换在临界线上一致有界且逐点趋于一。
+卷积的支集与原点保持正距离，故平凡零点项有共同的几何级数上界。
+由此得到 \code{BetaSharp.lean} 中连续检验函数的显式公式。
+
+对实数 \(\sigma>1\)，相应的泊松恒等式为
+\begin{equation}\label{eq:quadratic-poisson}
+ M_\chi(\sigma-1/2)
+ =\frac12\log\frac f\pi
+  +\frac12\psi\left(\frac{\sigma+\kappa}{2}\right)
+  +\Re\frac{L'}{L}(\sigma,\chi),
+\end{equation}
+其中 \(\psi=\Gamma'/\Gamma\)。为确定常数项，取 \(R>\sigma\)，在 \(u>0\) 上对
+\(e^{-\sigma u}-e^{-Ru}\) 作截断，应用显式公式。
+去掉截断后，变换为 \(1/(\sigma-s)-1/(R-s)\)。
+取差保证临界线上的零点和绝对收敛。由 \(\psi\) 的部分分式展开，平凡零点和可写为两个双伽马函数值之差。
+取实部，便得到式 \eqref{eq:quadratic-poisson} 分别在 \(\sigma\) 和 \(R\) 处取值之差。
+截断极限见 \code{poisson\_difference}。
+令 \(R\to\infty\)，利用 \(M_\chi\) 的渐近式、\(\psi(x)=\log x+o(1)\) 及
+\(L'/L(R,\chi)\to0\)，即得式 \eqref{eq:quadratic-poisson}。
+
+取 \(\sigma=2.43\)，\(a=\sigma-1/2=1.93\)。
+无论特征的奇偶性如何，伽马因子项连同 \(-\tfrac12\log\pi\) 在内至多为 \(-0.448\)。
+欧拉项的绝对值满足上界
+\[
+ \sum_{n\le48}\frac{\Lambda(n)}{n^\sigma}
+ +\int_{48}^\infty\frac{\log t}{t^\sigma}\dd t
+ \le 0.3120548703+0.0126023887<0.3246573 .
+\]
+由于被积函数递减，积分给出了尾和的上界。
+伽马项与欧拉和的数值界均在 \code{BetaSharp.lean} 中证明。于是
+\begin{equation}\label{eq:quadratic-mass}
+ M_\chi(a)\le \tfrac12\log f-a/16 .
+\end{equation}
+
+\subsection{梅林乘子与两个端点}
+
+当 \(N\ge2\) 时，令 \(b_v(u)=w(e^u/v)\)。线性组合
+\[
+ H(u)=b_N(u)-A b_{4/3}(u)-B_0 b_2(u),\qquad
+ A=\frac{8(2-N)}{3N^2},\qquad B_0=\frac{6(N-4/3)}{N^2}
+\]
+在 \(e^u\le4/3\) 上恒为零，在 \(4/3\le x=e^u\le2\) 上等于 \((N-2)x(3x-4)/(2N^2)\)，在 \(x\ge2\) 上等于 \(b_N(u)\)。
+因此 \(0\le H\le b_N\)，其支集包含于 \([\log(4/3),\log N]\)，而式 \eqref{eq:quadratic-formula} 的素数幂和恰为 \(Q_\chi(N)\)。
+对 \(\Re s>-1\) 直接积分得
+\[
+ \mathcal H(s)=
+ \frac{N^s-A(4/3)^s-B_0\,2^s}{(s+1)(s+2)} .
+\]
+在临界线上，由 \((8/3)\sqrt{4/3}+6\sqrt2<12\)，分子的模至多为 \(\sqrt N+12/N\)。又有
+\[
+ (a^2+\gamma^2)^2
+ \le (9/4+\gamma^2)(25/4+\gamma^2).
+\]
+故临界线上各零点项的绝对值之和至多为 \((\sqrt N+12/N)M_\chi(a)/a\)。
+首个平凡零点的贡献至多为 \(\int_{\RR} b_N(u)\dd u=1/2\)。
+对其余平凡零点，在支集内使用 \(H(u)\le e^u/N\)。
+位于 \(-\kappa-2(j+1)\) 的项的模至多为 \(3(9/16)^j/(4N)\)，故总和至多为 \(12/(7N)\)。
+由式 \eqref{eq:quadratic-formula} 和 \eqref{eq:quadratic-mass} 得
+\[
+ |Q_\chi(N)|\le C_f(\sqrt N+12/N)+1/2+12/(7N)
+ \qquad(f>1).
+\]
+若 \(N\ge16\)，使用 \(12C_f\le4\log f\) 及 \(4/N\le N^{-1/4}\)。
+若 \(N\le16\)，则 \(70N^{-1/4}\ge35\)，直接估计 \(|Q_\chi(N)|\le16\) 即可。
+这就证明了式 \eqref{eq:quadratic-primitive} 的非主特征情形。
+
+\subsection{导子为一的情形}
+
+此时极点贡献为 \(X\)。令 \(U(t)=\sum_{n\le t}(t-n)\Lambda(n)\)。
+当 \(t\ge2\) 时，\(\zeta\) 函数的积分型显式公式给出
+\[
+ \left|U(t)-\frac{t^2}{2}
+       +\sum_{\rho_\zeta}\frac{t^{\rho_\zeta+1}}
+                                  {\rho_\zeta(\rho_\zeta+1)}\right|
+ \le4t .
+\]
+这是 \code{GoldbachRealPsi} 中的积分公式。在黎曼假设下，\code{SchoenfeldRH} 中的零点和满足
+\(\sum_{\rho_\zeta}|\rho_\zeta|^{-2}\le1/20\)。由 \(|\rho_\zeta+1|\ge|\rho_\zeta|\)
+及 \(|t^{\rho_\zeta+1}|=t^{3/2}\) 得 \(|U(t)-t^2/2|\le t(\sqrt t/20+4)\)。
+对 \(U\) 中的各个线性项逐项积分再求和，得
+\[
+ Q_1(N)=\frac{U(N)}N-\frac2{N^2}\int_2^N U(t)\dd t
+ \qquad(N\ge2).
+\]
+其中 \(t^2/2\) 的贡献为 \(X+8/(3N^2)\)，故 \(|Q_1(N)-X|\le\sqrt N/10+9\)。
+当 \(2\le N\le7^4\) 时，\(70N^{-1/4}\ge10\)。
+超过这一范围后，\(\sqrt N\ge49\)，将 \(\sqrt N\) 的系数增大至 \(3/5-115/386\) 即可吸收常数 \(9\)。
+该系数小于 \(C_1\)。\(N=1\) 的情形显然成立。
+这说明了式 \eqref{eq:quadratic-primitive} 中统一余项 \(70N^{-1/4}\) 的来源。
+导子为一的论证见 \code{PrincipalFrozen.lean}，两种情形在 \code{TrueWindow.lean} 的 \code{GRH.quadratic} 中合并。
+
+\subsection{删去素数幂并投影到单个剩余类}
+
+可另指定一个素数 \(q\)，若不指定则取 \(q=1\)。令
+\[
+ E=\{p\in\PP:p\le z\ \text{或}\ p\mid N\ \text{或}\ p=q\}.
+\]
+将 \(\Lambda(n)w(n/N)\) 在所有 \(n=p^k\)、\(p\in E\)、\(k\ge1\) 处置零，所得权记为 \(a_E(n)\)。
+记 \(Q_{\chi,E}=\sum_{1\le n<N} a_E(n)\chi(n)\)。对每个素数，删去的总权至多为
+\[
+ \min\left\{\frac L4,\ \log p\left(\frac14+\frac1{p-1}\right)\right\}.
+\]
+第一个上界来自素数幂的项数至多为 \(L/\log p\)。
+第二个上界将最后一项以 \((\log p)/4\) 估计，其余各项利用 \(w(p^k/N)\le p^k/N\) 按几何级数求和。
+
+设 \(L\ge42\)，\(z\le e^{L/10}\)，\(f\le\sqrt N\)。
+记 \(x=e^{L/10}\)。由于 \(N\) 的不同素因子至多有 \(L/\log 2\) 个，且 \(L\le10x\)，故 \(|E|\le x+2L+1\le23x\)。于是
+\[
+ |E|\,L/4+1/2+(\log f+70)N^{-1/4}
+ \le134x^2\le0.001\sqrt N.
+\]
+最后一步用了 \(e^{3L/10}\ge e^{12}>134000\)。
+该计算见 \code{GlobalStarBudget.lean} 中的 \code{star\_cost\_budget}。
+由此，对本原特征有
+\begin{equation}\label{eq:quadratic-deleted}
+ |Q_{\chi,E}-\delta_f X|\le(C_f+0.001)\sqrt N.
+\end{equation}
+
+设正整数 \(d\le\sqrt N\) 满足 \((N,d)=1\)，且 \(d\) 的所有素因子均在 \(E\) 中。
+\(Q_{\chi,E}\) 的非零项只出现在模 \(d\) 的可逆剩余类上，因此将任一模 \(d\) 的特征换成诱导它的本原特征，和的值保持不变。
+由正交性，
+\[
+ \sum_{\substack{1\le n<N\\ n\equiv N\bmod d}}a_E(n)
+ =\frac1{\varphi(d)}\sum_{\chi\bmod d}\overline{\chi(N)}Q_{\chi,E}.
+\]
+只有主特征给出主项 \(X/\varphi(d)\)。
+对每个导子 \(f\mid d\)，均有 \(C_f+0.001\le L/6\)。
+在这个固定的特征群上应用式 \eqref{eq:quadratic-deleted}，得到
+\begin{equation}\label{eq:quadratic-ap}
+ \left|\frac1X\sum_{\substack{1\le n<N\\n\equiv N\bmod d}}a_E(n)
+      -\frac1{\varphi(d)}\right|\le\frac L{\sqrt N}.
+\end{equation}
+这就是 \code{TrueProgression.lean} 中的 \code{GRH.ap\_star}。
+样本仍包含底数不在 \(E\) 中的素数幂。转为素数行的下界时，还需单独扣除其中的高次幂。

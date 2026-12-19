@@ -1,0 +1,209 @@
+\section{Reflection on the character group of the actual modulus}\label{sec:triple}
+
+\subsection{An ordered product}
+Write \(U=b-Z-Y\), \(Q_0=\lfloor e^{b-2Y}\rfloor\), and choose a
+shoulder width \(h>0\). Put
+\[
+ \begin{aligned}
+ G(v)&=\max\bigl(0,\min(1,(v-Y+h)/h,(U-v+h)/h)\bigr),\\
+ W(x)&=w(x)\left(1-\frac1b\sum_{j=1}^4\frac{x^j}{j}\right).
+ \end{aligned}
+\]
+Thus \(G=1\) on \([Y,U]\). The weights are nonnegative since
+\(b>25/12\). If \(x=(N-t)/N\) then
+\(\log t=L+\log(1-x)\le b-\sum_{j=1}^4 x^j/j\).
+The symmetry of \(w\) gives \(w(t/N)\log t\le bW(x)\).
+
+Let \(\mathcal Q=\{q\in\PP:z<q\le Q_0,\ q\nmid N\}\). In sums
+involving \(G\), the primes \(r,s\) range over
+\(Y-h<\log r,\log s<U+h\). For a real test \(F\) put
+\[
+ \mathcal L_0(F)=\frac b4\sum_{q\in\mathcal Q}\sum_{r,s}
+       G(\log r)G(\log s)W(qrs/N)F(N-qrs).
+\]
+Only \(qrs<N\) can contribute. In the formalization the argument
+of the test is \(u=qrs\), so that the test corresponding to \(F\)
+is \(u\mapsto F(N-u)\). Let \(\mathcal H\) be any specified upper
+bound for \(\mathcal L_0(1)/X\).
+
+If \(D\ge0\) and \(F(t)=1\) on the prime rows of \(T_3\) with
+\(t>D\), then, with \(F_-=\max(0,-F)\),
+\begin{equation}\tag{T1}\label{eq:ordered}
+ T_3\le bD+\mathcal L_0(F)+\mathcal L_0(F_-).
+\end{equation}
+Indeed, the primes \(t\le D\) cost at most \(bD\).
+If there is one mark, put it in the \(q\) position. The other two
+primes exceed \(y\), so \(q\le Q_0\), and both long primes are less
+than \(N/(zy)\le e^U\). They occur in both orders with \(G=1\).
+If there are no marks, all three choices of \(q\) work. In both
+cases \(q\nmid N\) since \((t,N)=1\). Thus the coefficients obtained
+are \(2/4=1/2\) and \(6/4\ge1\), respectively. Distinct \(t\)'s have
+distinct products. Every extra summand, including one with repeated
+factors, is nonnegative after adding the negative part of the test.
+This proves \eqref{eq:ordered}.
+
+\subsection{One congruence, two projections}
+Take \(d\) odd, \(c\) a unit modulo \(d\), and assume that every
+prime dividing \(d\) is at most \(e^{Y-h}\). Let
+\(\phi=\varphi(d)\), \(G_d=(\mathbb Z/d\mathbb Z)^\times\).
+The space \(\ell^2(G_d)\) has counting measure, its inner product
+is linear in the first argument, and its character
+space has measure \(1/\phi\) at each point. Extend characters by
+zero on nonunits. For fixed \(\tau\in\RR\), put \(\nu=1/2+i\tau\)
+and
+\[
+ P_\chi=\sum_{q\in\mathcal Q}\chi(q)q^{-\nu},\qquad
+ R_\chi=\sum_r G(\log r)\chi(r)r^{-\nu},\qquad
+ H_d(a)=\sum_{\substack{q\in\mathcal Q\\q\equiv a\bmod d}}q^{-\nu}
+ \quad(a\in G_d).
+\]
+The operator in the introduction is
+\[
+ (C_\tau F)(c)=\sum_r G(\log r)r^{-\nu}F(cr^{-1}).
+\]
+Changing variables \(c=ar\) in the transform
+\(\sum_c(C_\tau F)(c)\chi(c)\) gives \(R_\chi\sum_a F(a)\chi(a)\).
+Thus \(C_\tau^2\) acts on the short signal \(H_d\) by the multiplier
+\(R_\chi^2\). Write
+\(\Pi H_d\) for its projection onto the constants, whose value is
+\(P_{\chi_0}/\phi\). By orthogonality,
+\begin{align}
+ \frac1\phi\sum_{\chi\bmod d}|P_\chi|^2
+   &=\sum_{a\in G_d}|H_d(a)|^2,\label{eq:gram}\\
+ E_d(\tau):=\frac1\phi\sum_{\chi\ne\chi_0}|P_\chi|^2
+   &=\|(I-\Pi)H_d\|_2^2
+    =\sum_{a\in G_d}|H_d(a)|^2-\frac{|P_{\chi_0}|^2}{\phi}.
+    \label{eq:center}
+\end{align}
+In fact the matrix entry of the first quadratic form at \(q,q'\)
+is \(\one_{(q,d)=1}\one_{q\equiv q'\bmod d}\). Thus two distinct
+unit classes contribute no cross term, and a prime dividing \(d\)
+contributes no diagonal term either.
+
+Define
+\[
+ \mathcal E_d(c)=\frac b4\sum_{q\in\mathcal Q}\sum_{r,s}
+ G(\log r)G(\log s)W(qrs/N)
+ \left(\one_{qrs\equiv c\bmod d}
+       -\frac{\one_{(qrs,d)=1}}{\phi}\right).
+\]
+We need \(c=N\bmod d\) when \((N,d)=1\), as well as unit targets
+arising from the Chinese remainder theorem. The second term is
+the constant character \emph{at modulus \(d\)}. The long primes
+are units. Consequently the unit test there is just \((q,d)=1\).
+The finite character expansion followed by Mellin inversion gives
+\begin{equation}\label{eq:reflect}
+ \mathcal E_d(c)=\frac b4\int_{\RR}N^\nu\widehat W(\nu)
+ \left(\frac1\phi\sum_{\chi\ne\chi_0}\overline{\chi(c)}
+                     P_\chi R_\chi^2\right)\frac{\dd\tau}{2\pi}.
+\end{equation}
+Here \(\widehat W(\nu)=\int_0^1 W(x)x^{\nu-1}\dd x\). The compact
+support and continuity at \(1\), together with the integrable bound
+below, justify the inversion and interchange with the finite sums.
+
+Suppose the primitive nonprincipal characters \(\psi\bmod f\),
+\(f\mid d\), satisfy
+\begin{equation}\tag{T5}\label{eq:long}
+ |R_\psi(\tau)|\le J\log(f(4+|\tau|))+B_1,\qquad J,B_1\ge0 .
+\end{equation}
+Section~\ref{sec:longwindow} proves this with the parameters needed
+in each range. Put \(C_d=B_1+J\log d\) and
+\(K_d(\tau)=C_d+J\log(4+|\tau|)\).
+Each long sum for a nonprincipal \(\chi\bmod d\) equals that for its
+primitive character. Therefore \(|R_\chi|\le K_d(\tau)\).
+Cauchy--Schwarz on the orthogonal complement of the constants now gives
+\begin{equation}\label{eq:projected}
+ \boxed{\displaystyle
+ \left|\frac1\phi\sum_{\chi\ne\chi_0}\overline{\chi(c)}
+                         P_\chi R_\chi^2\right|
+ \le K_d(\tau)^2\sqrt{(1-\phi^{-1})E_d(\tau)} .}
+\end{equation}
+The factor \(1-\phi^{-1}\) records the dimension of the nonprincipal
+subspace as a fraction of the total dimension. The second saving comes
+from the energy removed in \eqref{eq:center}. For \(d=1\) the sum is
+empty. In Lean, \code{nonprincipal\_parseval} gives the exact energy.
+The estimate \code{Rectangle.centered\_bound} then precedes the uniform
+bound below.
+
+\subsection{The spacing estimate}
+Let
+\[
+ S=\sum_{q\in\mathcal Q}\frac1q,\qquad
+ D'=2\sum_{q\in\mathcal Q}(\sqrt{Q_0/q}-1).
+\]
+We have
+\begin{equation}\tag{T9}\label{eq:spacing}
+ (1-\phi^{-1})E_d(\tau)
+ \le \frac1\phi\sum_{\chi\bmod d}|P_\chi|^2
+ \le S+D'/d .
+\end{equation}
+Use \eqref{eq:gram} and expand within each residue class. The
+diagonal is at most \(S\). For fixed \(q\), larger primes \(q'\)
+in its class are separated from \(q\) and from one another by at
+least \(2d\), by oddness. Their reciprocal square roots sum to at most
+\((2d)^{-1}\int_q^{Q_0}x^{-1/2}\dd x\). Multiply by \(2/\sqrt q\)
+for both orders and sum over \(q\). This proves \eqref{eq:spacing}.
+It remains valid for a sublist or for coefficients of absolute
+value at most \(q^{-1/2}\). After both orders are included, the
+spacing term carries a factor \(1/d\) even for characters induced
+from a proper divisor of \(d\).
+
+\subsection{Integration of the multiplier}
+Put \(K_j(\nu)=1/((\nu+j+1)(\nu+j+2))\). Then
+\[
+ |\widehat W(\nu)|=
+ \left|K_0(\nu)-\sum_{j=1}^4\frac{K_j(\nu)}{bj}\right|
+ \le |K_0(\nu)|\le(\tau^2+15/4)^{-1}.
+\]
+Indeed put \(z_j=K_j(\nu)/K_0(\nu)\). Multiplying
+\(\Re z_j-|z_j|^2\) by \(|(\nu+j+1)(\nu+j+2)|^2\) gives
+\(15j(4+j)/4+j(4-j)\tau^2\ge0\). For \(z_*=\sum_{j=1}^4 z_j/(bj)\)
+weighted Cauchy gives \(|z_*|^2\le\Re z_*\) since \(25/(12b)<1\).
+Hence \(|1-z_*|\le1\). Squaring the denominator proves the last bound.
+
+The measure \(\dd\tau/(2\pi(\tau^2+15/4))\) has mass \(1/\sqrt{15}\).
+Fold it onto the positive half-line and normalize. The substitution
+\(\tau=\sqrt{15/4}\tan(\pi u/2)\) turns it into \(\dd u\) on \([0,1]\).
+For \(\theta=\pi u/2\),
+\(4\cos\theta+\sqrt{15/4}\sin\theta\le\sqrt{19.75}<e^{1.5}\)
+and \(\cos\theta\ge1-u\). Thus
+\(\log(4+|\tau|)\le1.5-\log(1-u)\).
+The first two moments of \(-\log(1-u)\) are \(1\) and \(2\).
+After restoring the mass, the moments of orders \(0,1,2\) of
+\(\log(4+|\tau|)\) are at most \(0.259,0.648,1.884\). This gives
+\begin{equation}\tag{T8}\label{eq:moment}
+ \int_{\RR}|\widehat W(\nu)|K_d(\tau)^2\frac{\dd\tau}{2\pi}
+ \le T(d):=0.259C_d^2+1.296C_dJ+1.884J^2 .
+\end{equation}
+Combining \eqref{eq:reflect}, \eqref{eq:projected}, \eqref{eq:spacing}
+and \eqref{eq:moment} proves the estimate used in the signed comparison.
+
+\begin{proposition}\label{prop:fixed}
+Under the hypotheses above, uniformly in the unit \(c\bmod d\),
+\begin{equation}\label{eq:fixed}
+ \frac{|\mathcal E_d(c)|}{X}
+ \le \frac{3b}{2\sqrt N}\,T(d)\sqrt{S+D'/d}.
+\end{equation}
+\end{proposition}
+
+For the half-line choose
+\[
+ b=L,\quad Z=0.089L,\quad Y=L/3,\quad h=1,\quad
+ J=1,\quad B_1=30,\quad L\ge4600.
+\]
+Let \(d\le\sqrt N\) be odd with all prime divisors at most \(e^{0.19L}\).
+Then \(C_d\le0.51L\), so \(T(d)\le L^2/10\).
+Also \(D'\le4Q_0\), by summing over integers.
+For \(M\ge1\) integral, \(\lfloor M/p\rfloor\ge M/(2p)\) for \(p\le M\)
+and \(\sum_{p\mid n}\log p\le\log n\) give
+\(\sum_{p\le M}(\log p)/p\le2\log M\). Hence
+\(S\le2\log Q_0/Z\le8\). Substitution in \eqref{eq:fixed} gives
+the convenient common bound
+\begin{equation}\label{eq:infinite}
+ \frac{|\mathcal E_d(c)|}{X}
+ \le\frac{3L^3}{2\sqrt N}\left(1.16+2\sqrt{e^{L/3}/d}\right).
+\end{equation}
+This is the estimate \code{Cell.infinite\_error} for \(c=N\bmod d\).
+The constants here include slack. In particular the later numerical
+margins use \eqref{eq:spacing}, with neither subtraction in
+\eqref{eq:projected} booked as an additional gain.

@@ -1,0 +1,163 @@
+\section{The size of the spectral saving}\label{sec:saving}
+
+We compare two ways to estimate the same nonprincipal sum in
+\eqref{eq:reflect}, keeping the long-window constants, the test and
+the normalization fixed. This comparison explains the role of the
+character average in the proof of \eqref{eq:tail-start}.
+
+Let \(I\) consist of the seven smallest odd primes. In the reflected
+sample choose \(24\) distinct primes in
+\([N^{3/200},2N^{3/200}]\) coprime to \(N\), put them in decreasing
+order in \(A'\) and let \(d\) be their product. All statements in
+this comparison hold for every sufficiently large \(N\). The estimate
+for \(\Psi\) in Section~\ref{sec:primecontrol} gives
+\(\gg x/\log x\) primes in \([x,2x]\), since the proper prime powers
+up to \(2x\) carry total weight \(O(\sqrt{x}\log^2 x)\). Only
+\(O(1)\) prime divisors of \(N\) can be in either of the power-sized
+intervals used here. Thus the selection exists and
+\[
+ N^{9/25}\le d\le 2^{24}N^{9/25},\qquad dP_7\le\sqrt N .
+\]
+We verify that the signed recursion reaches this scale. Let \(R=0.19L\).
+By expanding the finite Euler product,
+\[
+ v(R)\le2\prod_{p\le e^R}(1-1/p)
+ \le2\left(\sum_{n\le e^R}1/n\right)^{-1}\le 2/R .
+\]
+Thus \(K=1.005R\,v(R)\le2.01\). Just after each selection the
+remaining primes are at most \(2N^{3/200}\). The product bound
+of Section~\ref{sec:primecontrol} gives a lower bound for the new scale,
+\[
+ \frac{(0.125L-24\log 2)\,0.738}{2.01(0.015L+\log 2)}
+ \ \longrightarrow\ \frac{0.125\cdot0.738}{2.01\cdot0.015}>3 .
+\]
+Each unselected step increases the scale. In particular none of the
+selected steps calls for the coarse bound at small scales.
+At the seven remaining primes the scale is
+\(s=(0.485L-\log d)v_7/K\). It tends to infinity and
+\(3s\le0.125L\) since \(K>3v_7\).
+
+The coefficient of the pure hit monomial \(X_{A'}\) in
+\(M_I H_{A'}\) is \(\prod_{j=1}^{24}(1+g_{p_j}\lambda_j)\ge1\).
+Consider its charge in the sum of absolute bounds. If the triangle
+inequality is applied to the short sum \emph{inside each character},
+the factor \(\sqrt{S+D'/d}\) in \eqref{eq:fixed} is replaced by
+\[
+ U_d=(1-\varphi(d)^{-1})
+        \sum_{\substack{q\in\mathcal Q\\(q,d)=1}}q^{-1/2}.
+\]
+Already the interval \([N^{1/3}/2,N^{1/3}]\) gives
+\(U_d\gg N^{1/6}/L\). The same \(T(d)\) as in \eqref{eq:moment}
+satisfies \(T(d)\gg L^2\). Here \(\varphi(d)\gg d\) and
+\(C=1.001V/v(Z)\ll L\). Consequently the single normalized
+charge obtained this way is at least
+\[
+ \frac{\varphi(d)}{1.005 C M v_7}\,
+ \frac{3L}{2\sqrt N}T(d)U_d\ \gg\
+ L N^{2/75}.
+\]
+This tends to infinity while the required bound \(0.01 e^{-2s}\) tends to zero.
+
+With the character projection, \eqref{eq:infinite} instead charges
+\(O(L^3 N^{-7/50})\) after the same normalization, since
+\(d/\sqrt N\ll N^{-7/50}\) and \(e^{L/3}/d\le1\).
+This quantity is \(o(e^{-2s})\), since \(2s\le L/12\).
+Section~\ref{sec:tail} gives the uniform finite constants for all
+states. The comparison concerns the cost of these two estimates.
+The cancellation used here is the vanishing of the off-class
+entries in \eqref{eq:gram}. The additional principal subtraction
+in \eqref{eq:center} is available even though the quoted margins
+do not require its numerical size.
+
+\section{The finite certificate and the complete count}\label{sec:assembly}
+
+\subsection{Eight disjoint sets of first primes}
+Let \(M=1\,210\,000=1100^2\), so \(e^{14}<M\).
+Represent a finite set of integers by a bit vector with the bit
+of index \(n\) representing \(n\). Starting with the bits \(0\)
+through \(M\), clear \(0,1\), and clear every proper multiple
+\(2d,3d,\ldots\) for \(2\le d\le1100\) having no divisor
+\(j\) with \(2\le j<d\) and \(j\le33\). Denote the resulting
+vector, restricted to these indices, by \(B_0\). Every prime up
+to \(1100\) occurs among the tested \(d\)'s. A composite \(n\le M\)
+has a proper prime divisor at most \(1100\). Hence each set bit
+of \(B_0\) represents a prime.
+
+For a finite list \(J\) of set bits put
+\(B_J=\bigvee_{t\in J}(B_0\ll t)\), where \(\ll\) denotes a
+left shift. The bit \(N\) is set precisely when one of the
+chosen \(t\)'s has \(N-t\) set in \(B_0\), for \(N\le M\).
+The intervals containing the eight lists are
+\[
+ \begin{array}{rrrr}
+ [2,601]&[602,1489]&[1490,2251]&[2252,3169]\\
+ {[3170,4001]}&[4002,4759]&[4760,5527]&[5528,6379].
+ \end{array}
+\]
+For \(a\) even let \(G_a\) be the even bits from \(a\) through
+\(M\). The kernel verifies \(B_J\mathbin{\&}G_a=G_a\) for
+\(a=4\) in the first list and \(a=100000\) in the other seven.
+All intervals are disjoint. This proves at least one binary representation
+throughout, and at least eight distinct first primes from
+\(100000\) through \(M\). The precise lists and the reduction are
+in \code{BinaryBits}. The bit implications and the passage to
+cardinality are in \code{BitSound}, \code{BitPrime} and
+\code{BinaryQuant}.
+
+For each interval in the table, \(e^k\le N<1000 k^2c\) and
+\(c\le R_*(N)\). This proves the claimed strict inequality
+throughout the finite range.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Interval for \(N\)&\(k\)&\(c\)&\(1000 k^2c\)\\
+\midrule
+\([4,1000)\)         &1 &1&\(1000\)\\
+\([1000,30000)\)     &6 &1&\(36000\)\\
+\([30000,100000)\)   &10&1&\(100000\)\\
+\([100000,900000)\)  &11&8&\(968000\)\\
+\([900000,1210000]\) &13&8&\(1352000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Joining the estimates}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(L<14\) apply the finite certificate. In all other ranges
+use \(R_*\ge4W_*/L\) from \eqref{eq:count}. The following entries
+are lower bounds, with \(V=V_N(z)\) evaluated at the cutoff of
+the indicated interval.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Interval for \(L\)& \(W_*/B\) & \(LV\)& Estimate\\
+\midrule
+\([14,21)\)        &0.004 &\(14\cdot5/16\)& Proposition~\ref{prop:early}\\
+\([21,42.28)\)     &0.001 &3    & Proposition~\ref{prop:early}\\
+\([42.28,106)\)    &0.0009&6    & Proposition~\ref{up:bound}\\
+\([106,4600)\)     &0.002 &7.38 & Proposition~\ref{up:bound}\\
+\([4600,\infty)\)  &0.009208&\(0.738/0.089\)& Proposition~\ref{prop:tail}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The product of the two numerical columns times \(2/3\) bounds
+\(L^2 R_*(N)/N\) from below. It is greater than \(1/1000\)
+in every row and greater than \(1/20\) in the last. The exact
+square correction at the beginning of the paper completes the proof.
+\end{proof}
+
+\paragraph{Formal statements.}
+In the namespace \code{SignedReflection}, the theorem
+\code{quantitative\_all} proves the bound for \(R_*\).
+The separate interval assembly \code{by\_intervals} uses the
+eight ranges with consecutive endpoints
+\[
+ 14,\ 21,\ 42.28,\ 50,\ 56,\ 62,\ 67,\ 106,\ 4600 .
+\]
+The identity \code{counts\_exact} adds the squares and
+\code{chen\_omega} gives the bound using Mathlib's \(\Omega\).
+The type of \code{chen\_statement} lists the two zero conditions and
+the representation explicitly. Its proof uses the finite certificate,
+the character estimates and the signed comparisons above. The
+included replay checks the transitive proof dependencies starting
+from an empty kernel environment.
