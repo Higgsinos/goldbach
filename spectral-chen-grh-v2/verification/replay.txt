@@ -1,0 +1,1387 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) 
+Mathlib: $LIBRARIES\mathlib-fc4f59e-v4.36.0\.lake\packages\mathlib\.lake\build\lib\lean
+Reading imports [1] Second.Statement
+Reading imports [50] SpectralChen.Clocks.GlobalLanes
+Reading imports [100] SpectralChen.Reflection.GlobalOrderedTest
+Reading imports [150] SpectralChen.Transfer.GlobalResolventFiniteSurvival
+Reading imports [200] SpectralChen.Reflection.GlobalOrderedArchGamma
+Reading imports [250] Second.Rows.StarMarks
+Reading imports [300] Second.Early.Cert02.G3
+Reading imports [350] SpectralChen.Clocks.GlobalLaneSplit
+Reading imports [400] Second.Early.FortyFinalCredit
+Reading imports [450] Second.Flow.AtomData14
+Reading imports [500] Second.Frames.BaseSpectrum
+Reading imports [550] Second.Frames.WideLong
+Reading imports [600] Second.Early.Cert03.G21
+Reading imports [650] Second.Early.ShortBesselCert.G2
+Reading imports [700] SpectralChen.Reflection.GlobalOrderedMiddlePrice
+Reading imports [750] Chen.Estimates.Common.ReciprocalRamp
+Reading imports [800] Chen.Estimates.Middle.ReciprocalTinyTail
+Reading imports [850] Second.Flow.CompactShort
+Reading imports [900] Second.Frames.MiddlePrefixHighData23
+Reading imports [950] Second.Flow.ProfileData13
+Reading imports [1000] Second.Flow.ProfileData04Part06Sub06
+Reading imports [1050] Second.Flow.ProfileData06Part04
+Reading imports [1100] Second.Flow.ProfileData08Core
+Reading imports [1150] Second.Flow.ProfileData09WeightsR0P03
+Checking 1177 modules in $CACHE
+[37/1177] SpectralChen.Count.Basic
+[67/1177] SpectralChen.Characters.GlobalCharacterSpacing
+[38/1177] SpectralChen.Count.FactorCount
+[39/1177] SpectralChen.Count.Intervals
+[68/1177] SpectralChen.Characters.GlobalCharacterMoment
+[40/1177] SpectralChen.Count.GlobalRows
+[69/1177] SpectralChen.Characters.GlobalCharacterConductor
+[41/1177] SpectralChen.Count.GlobalCoverage
+[70/1177] SpectralChen.Characters.GlobalCharacterSigned
+[42/1177] SpectralChen.Count.GlobalTriples
+[71/1177] SpectralChen.Characters.GlobalCharacterRectangle
+Verified 10/1177 in 42.1 s
+[73/1177] SpectralChen.Characters.GlobalCharacterPlancherel
+[63/1177] SpectralChen.Reflection.GlobalOrderedWindow
+[72/1177] SpectralChen.Characters.GlobalCharacterCoefficient
+[74/1177] SpectralChen.Characters.GlobalCharacterMellin
+[64/1177] SpectralChen.Reflection.GlobalOrderedCover
+[75/1177] SpectralChen.Characters.GlobalCharacterBound
+[65/1177] SpectralChen.Reflection.GlobalOrderedReflection
+[76/1177] SpectralChen.Characters.GlobalCharacterProjection
+[43/1177] SpectralChen.Samples.GlobalRecursion
+[66/1177] SpectralChen.Reflection.GlobalOrderedMultiplicity
+Verified 20/1177 in 84.9 s
+[77/1177] SpectralChen.Reflection.GlobalOrderedTest
+[44/1177] SpectralChen.Prime.GlobalWindow
+[78/1177] SpectralChen.Reflection.GlobalOrderedLattice
+[104/1177] Conjectures.Goldbach.GmDirichletZeroCount
+[45/1177] SpectralChen.Prime.GlobalWindowProgression
+[79/1177] SpectralChen.Reflection.GlobalOrderedEndpoint
+[30/1177] SpectralChen.Transfer.GlobalResolvent
+[31/1177] SpectralChen.Transfer.GlobalResolventPoints
+[46/1177] SpectralChen.Prime.GlobalWindowAverage
+[84/1177] SpectralChen.Reflection.GlobalOrderedMellin
+Verified 30/1177 in 153.5 s
+[102/1177] Conjectures.Goldbach.GmSmoothingKernelMellin
+[32/1177] SpectralChen.Transfer.GlobalResolventCheck
+[47/1177] SpectralChen.Prime.GlobalWindowDeletion
+[85/1177] SpectralChen.Reflection.GlobalOrderedProjection
+[103/1177] Conjectures.Goldbach.GmSmoothedExplicitFormula
+Finished Conjectures.Goldbach.GmSmoothedExplicitFormula in 61.9 s
+[33/1177] SpectralChen.Transfer.GlobalResolventData
+[48/1177] SpectralChen.Prime.GlobalStarChain
+[86/1177] SpectralChen.Reflection.GlobalOrderedBasis
+Finished Conjectures.Goldbach.GmDirichletZeroCount in 204.0 s
+[34/1177] SpectralChen.Transfer.GlobalResolventStates
+[35/1177] SpectralChen.Samples.GlobalSignedStep
+Verified 40/1177 in 313.4 s
+[49/1177] SpectralChen.Prime.GlobalStarBudget
+[87/1177] SpectralChen.Reflection.GlobalOrderedSpectrum
+[36/1177] SpectralChen.Transfer.GlobalResolventSample
+[50/1177] SpectralChen.Prime.GlobalStarSample
+[88/1177] SpectralChen.Reflection.GlobalOrderedActual
+[51/1177] SpectralChen.Transfer.GlobalResolventPrime
+[91/1177] SpectralChen.Reflection.GlobalOrderedIntegrated
+[105/1177] BetaSharp
+[136/1177] Conjectures.Goldbach.RhSchoenfeldPsi
+Finished BetaSharp in 48.0 s
+[52/1177] SpectralChen.Transfer.GlobalResolventReference
+Verified 50/1177 in 398.2 s
+[92/1177] SpectralChen.Reflection.GlobalOrderedKernel
+[53/1177] SpectralChen.Transfer.GlobalResolventLattice
+[56/1177] SpectralChen.Prime.GlobalStarRows
+[93/1177] SpectralChen.Reflection.GlobalOrderedTransform
+[1/1177] Second.Flow.Tensor
+Finished Conjectures.Goldbach.RhSchoenfeldPsi in 93.1 s
+[54/1177] SpectralChen.Transfer.GlobalResolventMixed
+[57/1177] SpectralChen.Prime.GlobalStarCosts
+[94/1177] SpectralChen.Reflection.GlobalOrderedTail
+[108/1177] SpectralChen.Reflection.GlobalOrderedShift
+[2/1177] Second.Flow.Box
+Verified 60/1177 in 469.0 s
+[3/1177] Second.Flow.Polynomial
+[4/1177] Second.Flow.Comparison
+[55/1177] SpectralChen.Transfer.GlobalResolventCap
+[58/1177] SpectralChen.Prime.GlobalPrimeHits
+[95/1177] SpectralChen.Reflection.GlobalOrderedMoment
+[109/1177] SpectralChen.Reflection.GlobalOrderedPoisson
+[5/1177] Second.Flow.Support
+[59/1177] SpectralChen.Transfer.GlobalResolventPrimeCap
+[60/1177] SpectralChen.Samples.GlobalProductAmplitude
+[61/1177] SpectralChen.Samples.GlobalSevenScale
+Verified 70/1177 in 513.4 s
+[96/1177] SpectralChen.Reflection.GlobalOrderedBound
+[111/1177] SpectralChen.Reflection.GlobalOrderedTrivial
+[6/1177] Second.Flow.Bounds
+[62/1177] SpectralChen.Transfer.GlobalResolventFinite
+[80/1177] SpectralChen.Transfer.GlobalResolventReflect
+[97/1177] SpectralChen.Reflection.GlobalOrderedPacket
+[112/1177] SpectralChen.Reflection.GlobalOrderedProgression
+[132/1177] Chen.Count.Quantitative
+[8/1177] Second.Flow.Singleton
+[81/1177] SpectralChen.Transfer.GlobalResolventFiniteCap
+Verified 80/1177 in 570.9 s
+[98/1177] SpectralChen.Reflection.GlobalOrderedPowers
+[99/1177] SpectralChen.Reflection.GlobalOrderedInfinite
+[106/1177] SpectralChen.Reflection.GlobalOrderedZeros
+[110/1177] SpectralChen.Reflection.GlobalOrderedLimit
+[113/1177] SpectralChen.Reflection.GlobalOrderedCorrection
+[114/1177] SpectralChen.Reflection.GlobalOrderedEuler
+[118/1177] Chen.Estimates.Common.ReciprocalMangoldt
+[133/1177] Chen.GRH.CriticalStrip
+[134/1177] OnePlusTwoGRH.Release.IndependentAnalytic
+[137/1177] Conjectures.Goldbach.ZetaTruncatedExplicitPsi
+Verified 90/1177 in 638.7 s
+[138/1177] OnePlusTwoGRH.Release.PrincipalQuadratic
+[142/1177] SpectralChen.Samples.GlobalLocalTwist
+[11/1177] Second.Flow.Infinite
+[82/1177] SpectralChen.Transfer.GlobalResolventFiniteReflect
+[100/1177] SpectralChen.Reflection.GlobalOrderedSpacing
+[107/1177] SpectralChen.Reflection.GlobalOrderedPrime
+[115/1177] SpectralChen.Reflection.GlobalOrderedHeight
+[116/1177] SpectralChen.Reflection.GlobalOrderedDualKernel
+[117/1177] SpectralChen.Reflection.GlobalOrderedTrivialCost
+[119/1177] Chen.Estimates.Common.ReciprocalPowers
+Verified 100/1177 in 703.6 s
+[124/1177] SpectralChen.Transfer.GlobalResolventReflectCap
+[135/1177] Chen.GRH.RightHalf
+[139/1177] OnePlusTwoGRH.Release.PrincipalFrozen
+[143/1177] SpectralChen.Samples.GlobalLocalBand
+[12/1177] Second.Flow.Source
+[18/1177] Second.Rows.Response
+[23/1177] SpectralChen.Clocks.GlobalLanes
+[83/1177] SpectralChen.Transfer.GlobalResolventFiniteSpectrum
+[89/1177] SpectralChen.Transfer.GlobalResolventTrace
+[90/1177] SpectralChen.Samples.GlobalSpacingPrice
+Verified 110/1177 in 751.1 s
+[101/1177] SpectralChen.Reflection.GlobalOrderedFiniteSpacing
+[120/1177] SpectralChen.Reflection.GlobalOrderedFinite
+[122/1177] SpectralChen.Transfer.GlobalResolventFinitePrime
+[125/1177] SpectralChen.Transfer.GlobalResolventSurvival
+[127/1177] SpectralChen.Transfer.GlobalResolventBins
+[140/1177] Chen.GRH.TrueWindow
+[144/1177] SpectralChen.Samples.GlobalLocalMask
+[240/1177] Chen.Estimates.Common.ReciprocalPsi
+[241/1177] Chen.Estimates.Common.ReciprocalKernel
+[13/1177] Second.Flow.Interpolation
+Verified 120/1177 in 815.5 s
+[24/1177] SpectralChen.Clocks.GlobalLaneBits
+[121/1177] SpectralChen.Transfer.GlobalResolventFiniteCost
+[123/1177] SpectralChen.Transfer.GlobalResolventFiniteRoot
+[126/1177] SpectralChen.Transfer.GlobalResolventFiniteSurvival
+[128/1177] SpectralChen.Transfer.GlobalResolventTransport
+[141/1177] Chen.GRH.TrueProgression
+[145/1177] SpectralChen.Samples.GlobalLocalSample
+[162/1177] Second.Operators.Polar
+[163/1177] Second.Operators.Pencil
+[164/1177] Second.Rows.Traces
+Verified 130/1177 in 859.4 s
+[242/1177] Chen.Estimates.Common.ReciprocalAbel
+[267/1177] SpectralChen.Reflection.GlobalOrderedGridData
+[14/1177] Second.Flow.Damping
+[25/1177] SpectralChen.Clocks.GlobalLaneChoice
+[129/1177] SpectralChen.Transfer.GlobalResolventFiniteRows
+[146/1177] Chen.Estimates.Common.FinitePrimeSlice
+[147/1177] SpectralChen.Samples.GlobalLocalPrice
+[161/1177] Second.Rows.Factors
+[165/1177] Second.Operators.PairTrace
+[243/1177] Chen.Estimates.Common.Reciprocal
+Verified 140/1177 in 919.5 s
+[270/1177] Chen.Estimates.Common.ReciprocalClockData
+[15/1177] Second.Flow.Approximation
+[26/1177] SpectralChen.Clocks.GlobalLaneRound
+[130/1177] SpectralChen.Transfer.GlobalResolventHead
+[148/1177] Chen.Estimates.Common.FinitePrimeCover
+[166/1177] Second.Rows.Geometry
+[262/1177] Chen.Estimates.Common.ReciprocalShift
+[16/1177] Second.Flow.DifferenceNorm
+[27/1177] SpectralChen.Clocks.GlobalLaneRun
+[131/1177] SpectralChen.Transfer.GlobalResolventExpTable
+Verified 150/1177 in 964.9 s
+[149/1177] SpectralChen.Transfer.GlobalResolventHeadPrime
+[167/1177] Second.Rows.Classification
+[168/1177] Chen.Count.OmegaCount
+[176/1177] SpectralChen.Reflection.GlobalOrderedArchEuler
+[269/1177] Chen.Estimates.Common.ReciprocalClockTail
+[271/1177] Chen.Estimates.Common.ReciprocalClockSmall
+[278/1177] SpectralChen.Reflection.GlobalOrderedTicksData
+[17/1177] Second.Flow.Seminorm
+[28/1177] SpectralChen.Clocks.GlobalLaneQuote
+[150/1177] SpectralChen.Transfer.GlobalResolventRates
+Verified 160/1177 in 1045.3 s
+[169/1177] Second.Rows.Counting
+[177/1177] SpectralChen.Reflection.GlobalOrderedArchSum
+[178/1177] Chen.GRH.TrueMicro
+[268/1177] Chen.Estimates.Common.ReciprocalProductData
+[272/1177] Chen.Estimates.Common.ReciprocalClock
+[19/1177] Second.Flow.Rational
+[20/1177] Second.Flow.AnalyticBounds
+[29/1177] SpectralChen.Clocks.GlobalLaneSeries
+[151/1177] SpectralChen.Transfer.GlobalResolventQuote
+[170/1177] Second.Rows.Marks
+Verified 170/1177 in 1115.2 s
+[179/1177] SpectralChen.Reflection.GlobalOrderedArchGamma
+[273/1177] Chen.Estimates.Common.ReciprocalProduct
+[21/1177] Second.Flow.Symbols
+[152/1177] SpectralChen.Clocks.GlobalLaneTables
+[171/1177] Second.Rows.Restoration
+[180/1177] SpectralChen.Reflection.GlobalOrderedArchPrimitive
+[274/1177] SpectralChen.Reflection.GlobalOrderedGridStep
+[22/1177] Second.Flow.ParameterBounds
+[172/1177] Second.Rows.Density
+[181/1177] SpectralChen.Reflection.GlobalOrderedArchStar
+Verified 180/1177 in 1193.1 s
+[182/1177] SpectralChen.Reflection.GlobalOrderedArchOrthogonal
+[197/1177] SpectralChen.Transfer.GlobalResolventGuarded
+[275/1177] SpectralChen.Reflection.GlobalOrderedGridState
+[442/1177] Second.Flow.FastWords
+[7/1177] Second.Flow.GridPrice
+[173/1177] Second.Rows.CharacterModes
+[183/1177] SpectralChen.Reflection.GlobalOrderedArchAverage
+[198/1177] SpectralChen.Clocks.GlobalLaneView
+Finished Second.Flow.FastWords in 57.6 s
+[276/1177] SpectralChen.Reflection.GlobalOrderedGridTail
+[433/1177] Second.Flow.Halfline
+Verified 190/1177 in 1287.1 s
+[9/1177] Second.Flow.ClockBlock
+[174/1177] Second.Rows.ActualDensity
+[175/1177] Second.Flow.Actual
+[184/1177] SpectralChen.Reflection.GlobalOrderedArchHit
+[199/1177] SpectralChen.Transfer.GlobalResolventReceipt
+[277/1177] SpectralChen.Reflection.GlobalOrderedFar
+[279/1177] SpectralChen.Reflection.GlobalOrderedTicks
+[335/1177] SpectralChen.Clocks.GlobalLaneOrder
+[434/1177] Second.Flow.InfiniteTree
+[10/1177] Second.Early.Grid
+Verified 200/1177 in 1351.7 s
+[185/1177] Second.Rows.ActualArithmetic
+[200/1177] SpectralChen.Transfer.GlobalResolventOpening
+[224/1177] Second.Rows.Majorant
+[225/1177] Second.Rows.Ordered
+[280/1177] SpectralChen.Reflection.GlobalOrderedBinCost
+[336/1177] SpectralChen.Clocks.GlobalLaneGuard
+[340/1177] SpectralChen.Reflection.GlobalOrderedGridProductData
+[342/1177] Chen.Estimates.Common.ReciprocalSample
+[384/1177] Second.Flow.AtomCore
+[435/1177] Second.Flow.InfiniteSupport
+Verified 210/1177 in 1427.1 s
+[153/1177] Second.Early.Profile
+[159/1177] Second.Early.Packed
+[201/1177] SpectralChen.Transfer.GlobalResolventGroups
+[202/1177] SpectralChen.Transfer.GlobalResolventAntitone
+[223/1177] Second.Rows.ActualCap
+[226/1177] Second.Rows.CommonTransfer
+[338/1177] SpectralChen.Reflection.GlobalOrderedBinFine
+[341/1177] SpectralChen.Reflection.GlobalOrderedGridProduct
+[343/1177] Chen.Estimates.Common.ReciprocalPrimes
+[383/1177] Second.Flow.PriceTable
+Verified 220/1177 in 1503.7 s
+[385/1177] Second.Flow.AtomTable
+[386/1177] Second.Flow.SlotPrice
+[436/1177] Second.Flow.InfiniteSource
+[155/1177] Second.Early.ProfileSound
+[186/1177] Second.Rows.ActualBand
+[203/1177] SpectralChen.Transfer.GlobalResolventOpeningCheck
+[219/1177] Second.Early.PackedBuild
+[227/1177] Second.Rows.Activation
+[337/1177] SpectralChen.Clocks.GlobalLanePlan
+[339/1177] SpectralChen.Reflection.GlobalOrderedBins
+Verified 230/1177 in 1573.1 s
+[344/1177] SpectralChen.Reflection.GlobalOrderedGridClock
+[387/1177] Second.Flow.CompactCompute
+[429/1177] Second.Flow.AtomData14
+[430/1177] Second.Flow.AtomData15
+[431/1177] Second.Flow.AtomData16
+[437/1177] Second.Flow.InfiniteRoot
+[220/1177] Second.Early.PackedGrid
+[221/1177] Second.Early.Schedule
+[345/1177] SpectralChen.Clocks.GlobalLaneSplit
+[388/1177] Second.Flow.CompactSource
+Verified 240/1177 in 1639.1 s
+[408/1177] Second.Flow.PackedBlock
+[415/1177] Second.Flow.AtomData00
+[416/1177] Second.Flow.AtomData01
+[417/1177] Second.Flow.AtomData02
+[418/1177] Second.Flow.AtomData03
+[419/1177] Second.Flow.AtomData04
+[420/1177] Second.Flow.AtomData05
+[421/1177] Second.Flow.AtomData06
+[422/1177] Second.Flow.AtomData07
+[423/1177] Second.Flow.AtomData08
+Verified 250/1177 in 1680.6 s
+[424/1177] Second.Flow.AtomData09
+[425/1177] Second.Flow.AtomData10
+[426/1177] Second.Flow.AtomData11
+[427/1177] Second.Flow.AtomData12
+[428/1177] Second.Flow.AtomData13
+[438/1177] Second.Flow.ActualInterface
+[446/1177] Second.Flow.PriceValidity
+[222/1177] Second.Early.PackedSource
+[346/1177] SpectralChen.Clocks.GlobalLaneMass
+[409/1177] Second.Flow.PackedBlockSound
+Verified 260/1177 in 1737.8 s
+[412/1177] Second.Flow.Transport
+[414/1177] Second.Flow.AtomBasis
+[432/1177] Second.Flow.AtomCertificate
+[439/1177] Second.Flow.ActualClock
+[443/1177] Second.Flow.FastSound
+[447/1177] Second.Flow.CompactSlot
+[410/1177] Second.Flow.PackedPrefix
+[413/1177] Second.Flow.TransportFinite
+[440/1177] Second.Flow.FineSlots
+[444/1177] Second.Flow.CompactPackedHead
+Verified 270/1177 in 1822.6 s
+[448/1177] Second.Flow.PackedSlot
+[228/1177] Second.Rows.ActivationRead
+[441/1177] Second.Flow.HighSlots
+[445/1177] Second.Flow.HeadGeometry
+[449/1177] Second.Flow.PackedReplay
+[451/1177] Second.Flow.ActualCompact
+[450/1177] Second.Flow.CompactPlan
+[399/1177] Second.Early.PackedCertificate
+[452/1177] Second.Flow.CompactProfile
+[411/1177] Second.Flow.PackedMonotone
+Verified 280/1177 in 1941.5 s
+[453/1177] Second.Flow.StreamCheck
+[400/1177] Second.Flow.PackedLiteral
+[347/1177] SpectralChen.Clocks.GlobalLaneTransfer
+[454/1177] Second.Flow.StreamCertificate
+[348/1177] SpectralChen.Clocks.GlobalLaneCharge
+[455/1177] Second.Flow.PackedDot
+[1031/1177] Second.Flow.HeadCertificate
+[1062/1177] Second.Flow.PackedDotFast
+[1053/1177] Second.Flow.HeadFastRead
+[1069/1177] Second.Flow.CommonTickWord
+Verified 290/1177 in 2012.0 s
+[1103/1177] Second.Flow.ProfileData09Core
+[1070/1177] Second.Flow.PackedDotWide
+[1104/1177] Second.Flow.ProfileData09Part00Sub02
+[1108/1177] Second.Flow.ProfileData09WeightsCore
+[1105/1177] Second.Flow.ProfileData09Part00Sub05
+[1109/1177] Second.Flow.ProfileData09WeightsR0P00
+[1106/1177] Second.Flow.ProfileData09Part00Sub06
+[1110/1177] Second.Flow.ProfileData09WeightsR0P01
+[941/1177] Second.Flow.RawTerminal
+[1111/1177] Second.Flow.ProfileData09WeightsR0P02
+Verified 300/1177 in 2100.0 s
+[1063/1177] Second.Flow.FixedBlockCertificate
+[1064/1177] Second.Flow.RegularComposition
+[1112/1177] Second.Flow.ProfileData09WeightsR0P03
+[1107/1177] Second.Flow.ProfileData09Part00
+[1113/1177] Second.Flow.ProfileData09WeightsR0P04
+[983/1177] Second.Flow.ProfileData04Core
+[984/1177] Second.Flow.ProfileData04Part00
+[1114/1177] Second.Flow.ProfileData09WeightsR1P00
+[1115/1177] Second.Flow.ProfileData09WeightsR1P01
+[985/1177] Second.Flow.WindowRead
+Verified 310/1177 in 2217.0 s
+[1116/1177] Second.Flow.ProfileData09WeightsR1P02
+[986/1177] Second.Flow.ProfileData04Part01
+[1117/1177] Second.Flow.ProfileData09WeightsR1P03
+[987/1177] Second.Flow.ProfileData04Part02
+[1118/1177] Second.Flow.ProfileData09WeightsR1P04
+[988/1177] Second.Flow.ProfileData04Part03Sub00
+[989/1177] Second.Flow.ProfileData04Part03Sub01
+[1119/1177] Second.Flow.ProfileData09Weights
+[1120/1177] Second.Flow.ProfileData09Part01
+[990/1177] Second.Flow.ProfileData04Part03Sub02
+Verified 320/1177 in 2362.7 s
+[1121/1177] Second.Flow.ProfileData09Part02
+[991/1177] Second.Flow.ProfileData04Part03Sub03
+[1122/1177] Second.Flow.ProfileData09Part05Sub00
+[992/1177] Second.Flow.ProfileData04Part03Sub04
+[1123/1177] Second.Flow.ProfileData09Part05Sub01
+[1124/1177] Second.Flow.ProfileData09Part05Sub02
+[993/1177] Second.Flow.ProfileData04Part03Sub05
+[1125/1177] Second.Flow.ProfileData09Part05Sub03
+[482/1177] Second.Frames.Gram
+[1126/1177] Second.Flow.ProfileData09Part05Sub04
+Verified 330/1177 in 2470.9 s
+[722/1177] Chen.Estimates.Common.ReciprocalDerivatives
+[1127/1177] Second.Flow.ProfileData09Part05Sub05
+[723/1177] Chen.Estimates.Common.ReciprocalTwice
+[483/1177] Second.Frames.Inverse
+[1128/1177] Second.Flow.ProfileData09Part05
+[724/1177] Chen.Estimates.Common.ReciprocalDerivativeBounds
+[1129/1177] Second.Flow.ProfileData09Part08
+[994/1177] Second.Flow.ProfileData04Part03
+[1130/1177] Second.Flow.ProfileData09Part11
+[484/1177] Second.Frames.Columns
+Verified 340/1177 in 2588.2 s
+[725/1177] Chen.Estimates.Common.ReciprocalRamp
+[1131/1177] Second.Flow.ProfileData09Part12
+[995/1177] Second.Flow.ProfileData04Part04Sub00
+[1132/1177] Second.Flow.ProfileData09Part13
+[492/1177] Second.Frames.LocalSpectrum
+[1133/1177] Second.Flow.ProfileData09Part14
+[726/1177] Chen.Estimates.Common.ReciprocalEdge
+[1134/1177] Second.Flow.ProfileData09Part15
+[522/1177] Second.Frames.ArithmeticSpectrum
+[727/1177] Chen.Estimates.Common.ReciprocalWindow
+Verified 350/1177 in 2681.3 s
+[1135/1177] Second.Flow.ProfileData09Part16
+[485/1177] Second.Frames.HilbertSchmidt
+[1136/1177] Second.Flow.ProfileData09Part17
+[523/1177] Second.Frames.TensorSpectrum
+[728/1177] Chen.Estimates.Common.ReciprocalSections
+[1137/1177] Second.Flow.ProfileData09Part18
+[486/1177] Second.Frames.Physical
+[1138/1177] Second.Flow.ProfileData09Part19
+[493/1177] Second.Frames.BaseSpectrum
+[524/1177] Second.Frames.CRT
+Verified 360/1177 in 2794.8 s
+[526/1177] Second.Frames.GramSpectrum
+[729/1177] Chen.Estimates.Common.ReciprocalDouble
+[487/1177] Second.Frames.Ordered
+[525/1177] Second.Frames.BaseTensor
+[528/1177] Second.Frames.MellinSource
+[730/1177] Chen.Estimates.Common.ReciprocalTriangle
+[731/1177] Chen.Estimates.Common.ReciprocalLogKernel
+[527/1177] Second.Frames.JointGram
+[529/1177] Second.Frames.TwistedSource
+[551/1177] Second.Frames.HSTrace
+Verified 370/1177 in 2864.7 s
+[732/1177] Chen.Estimates.Common.ReciprocalFinite
+[996/1177] Second.Flow.ProfileData04Part04Sub01
+[530/1177] Second.Frames.MatrixSource
+[544/1177] Chen.Estimates.Common.ReciprocalMainData
+[552/1177] Second.Frames.InnerTrace
+[733/1177] Chen.Estimates.Common.ReciprocalShiftKernel
+[531/1177] Second.Frames.AsymFrame
+[542/1177] Chen.Estimates.Common.ReciprocalTheta
+[545/1177] Chen.Estimates.Common.ReciprocalMainPrice
+[558/1177] Second.Frames.CoprimeHarmonic
+Verified 380/1177 in 2942.5 s
+[734/1177] Chen.Estimates.Common.ReciprocalMoment
+[997/1177] Second.Flow.ProfileData04Part04Sub02
+[1139/1177] Second.Flow.ProfileData09Part20
+[532/1177] Second.Frames.AsymGram
+[533/1177] Second.Frames.AsymSource
+[543/1177] Chen.Estimates.Common.ReciprocalPolynomial
+[546/1177] Chen.Estimates.Common.ReciprocalMainGrid
+[559/1177] Second.Frames.RadicalMass
+[735/1177] Chen.Estimates.Common.ReciprocalT16
+[534/1177] Second.Frames.AsymMatrix
+Verified 390/1177 in 3023.0 s
+[535/1177] Second.Frames.AsymInduced
+[537/1177] Second.Frames.UniformPhysical
+[539/1177] Second.Frames.WideLong
+[547/1177] Chen.Estimates.Common.ReciprocalSymmetry
+[553/1177] Second.Frames.TraceConstants
+[560/1177] Second.Frames.ColumnConvolution
+[736/1177] Chen.Estimates.Common.ReciprocalGrid
+[998/1177] Second.Flow.ProfileData04Part04Sub03
+[354/1177] Chen.Estimates.Upper.ReciprocalFastNat
+[536/1177] Second.Frames.AsymMatrixAll
+Verified 400/1177 in 3095.2 s
+[538/1177] Second.Frames.AsymPhysical
+[540/1177] Second.Frames.WidePrime
+[541/1177] Second.Frames.InducedLoss
+[548/1177] Chen.Estimates.Common.ReciprocalMain
+[549/1177] SpectralChen.Reflection.GlobalOrderedGRH
+[561/1177] Second.Frames.TraceLogMoment
+[737/1177] Chen.Estimates.Common.ReciprocalTransfer
+[189/1177] SpectralChen.Transfer.GlobalResolventMiddleInput
+[190/1177] SpectralChen.Transfer.GlobalResolventMiddleTarget
+[355/1177] Chen.Estimates.Upper.ReciprocalFastLog
+Verified 410/1177 in 3162.7 s
+[550/1177] Second.Frames.HalfRectangles
+[562/1177] Second.Frames.TraceLower
+[563/1177] Chen.Estimates.Common.ReciprocalRatio
+[633/1177] Second.Frames.CoprimeHExact
+[738/1177] Chen.Estimates.Upper.ReciprocalFastSlice
+[999/1177] Second.Flow.ProfileData04Part04Sub04
+[191/1177] SpectralChen.Transfer.GlobalResolventMiddleThree
+[192/1177] SpectralChen.Transfer.GlobalResolventMiddleCost
+[245/1177] Second.Frequencies.Kernel
+[246/1177] Second.Frequencies.Abel
+Verified 420/1177 in 3238.8 s
+[564/1177] Second.Frames.TraceNormalize
+[631/1177] Second.Frames.CompactEuler
+[634/1177] Second.Frames.Harmonic30
+[739/1177] Chen.Estimates.Upper.ReciprocalFastBranch
+[742/1177] Chen.Estimates.Upper.ReciprocalS09Price
+[193/1177] SpectralChen.Transfer.GlobalResolventMiddleRows
+[244/1177] Second.Frequencies.Discrepancy
+[247/1177] Second.Frequencies.Waves
+[356/1177] Chen.Estimates.Middle.ReciprocalSmallState
+[628/1177] Second.Frames.Count30
+Verified 430/1177 in 3374.2 s
+[629/1177] Second.Frames.HSTracePower
+[635/1177] Second.Frames.CompactTrace
+[740/1177] Chen.Estimates.Upper.ReciprocalFastGeometry
+[743/1177] Chen.Estimates.Upper.ReciprocalS09
+Finished Second.Frames.CompactEuler in 184.7 s
+[632/1177] Second.Frames.CompactTail
+[1000/1177] Second.Flow.ProfileData04Part04Sub05
+[1083/1177] Second.Flow.ProfileData08Core
+[194/1177] SpectralChen.Transfer.GlobalResolventMiddleSpectrum
+[204/1177] SpectralChen.Transfer.GlobalResolventMiddleOpening
+[248/1177] Second.Frequencies.Windows
+Verified 440/1177 in 3475.3 s
+[357/1177] Chen.Estimates.Middle.ReciprocalSmallLog
+[630/1177] Second.Frames.CompactCount
+[636/1177] Second.Frames.CompactProducts
+[741/1177] Chen.Estimates.Upper.ReciprocalFastPanels
+[744/1177] Chen.Estimates.Upper.ReciprocalS09Main
+[779/1177] Chen.Estimates.Middle.ReciprocalSmallMoment
+[1084/1177] Second.Flow.ProfileData08Part00Sub03
+[1140/1177] Second.Flow.ProfileData09Part21
+[205/1177] SpectralChen.Transfer.GlobalResolventMiddleRates
+[249/1177] Second.Frequencies.Powers
+Verified 450/1177 in 3563.7 s
+[358/1177] Chen.Estimates.Middle.ReciprocalSmallDebit
+[554/1177] Second.Frames.HalfMatrix
+[565/1177] Second.Frames.TraceCancellation
+[637/1177] Second.Frames.CompactHarmonicNorm
+[704/1177] Second.Frames.WeightedJoint
+[745/1177] Chen.Estimates.Upper.ReciprocalFastCell
+[746/1177] Chen.Estimates.Upper.ReciprocalFastRows
+[750/1177] SpectralChen.Reflection.GlobalOrderedShortGrid
+[780/1177] Chen.Estimates.Middle.ReciprocalSmallT16
+[786/1177] Chen.Estimates.Middle.ReciprocalSmallGeometry
+Verified 460/1177 in 3643.9 s
+[1001/1177] Second.Flow.ProfileData04Part04Sub06
+[1052/1177] Second.Flow.ProfileData07Core
+[1087/1177] Second.Flow.ProfileData08WeightsCore
+[206/1177] SpectralChen.Transfer.GlobalResolventMiddleCheck
+[250/1177] Second.Frequencies.Deletion
+[251/1177] Second.Frequencies.Pairs
+[566/1177] Second.Frames.HalfTrace
+[638/1177] Second.Frames.MiddleInteger
+[706/1177] Second.Frames.GroupedSource
+[707/1177] Second.Frames.PairCharacters
+Verified 470/1177 in 3724.2 s
+[709/1177] Second.Frames.BaseBlocks
+[716/1177] Second.Frames.CompactSquareNorm
+[747/1177] Chen.Estimates.Upper.ReciprocalFastMain
+[751/1177] SpectralChen.Reflection.GlobalOrderedShortTheta
+[752/1177] SpectralChen.Reflection.GlobalOrderedShortFee
+[757/1177] Second.Frames.DiagonalAggregate
+[781/1177] Chen.Estimates.Middle.ReciprocalSmallPrice
+[783/1177] Chen.Estimates.Middle.ReciprocalTinyBin
+[787/1177] Chen.Estimates.Middle.ReciprocalSmallPanels
+[789/1177] Chen.Estimates.Middle.ReciprocalSmallCapData
+Verified 480/1177 in 3805.4 s
+[1054/1177] Second.Flow.ProfileData07Part00Sub00
+[1085/1177] Second.Flow.ProfileData08Part00Sub06
+[1088/1177] Second.Flow.ProfileData08WeightsR0P00
+[207/1177] SpectralChen.Transfer.GlobalResolventMiddleReplay
+[252/1177] Second.Frequencies.Measurement
+[263/1177] SpectralChen.Transfer.GlobalResolventSquare
+[639/1177] Second.Frames.MiddleLog
+[708/1177] Second.Frames.GroupedMoments
+[710/1177] Second.Frames.ConductorBlocks
+[713/1177] Second.Frames.BlockTransport
+Verified 490/1177 in 3888.3 s
+[717/1177] Second.Frames.CompactGram
+[718/1177] Second.Frames.CompactInner
+[719/1177] Second.Frames.CompactNormalize
+[748/1177] Second.Frames.CompactPrincipal256
+[753/1177] SpectralChen.Reflection.GlobalOrderedShortRun
+[758/1177] Second.Frames.MiddleTriple
+[763/1177] Second.Frames.MiddlePrefix
+[784/1177] Chen.Estimates.Middle.ReciprocalTinyBinData
+[790/1177] Chen.Estimates.Middle.ReciprocalSmallCell
+[825/1177] SpectralChen.Transfer.GlobalResolventMiddleCert
+Verified 500/1177 in 3988.2 s
+[1002/1177] Second.Flow.ProfileData04Part04
+[1030/1177] Second.Flow.ProfileData05Core
+[1055/1177] Second.Flow.ProfileData07Part00Sub01
+[1089/1177] Second.Flow.ProfileData08WeightsR0P01
+[253/1177] Second.Frequencies.Coordinates
+[488/1177] Second.Rows.Reflection
+[666/1177] SpectralChen.Reflection.GlobalOrderedLowerEuler
+[679/1177] SpectralChen.Reflection.GlobalOrderedLowerHeight
+[681/1177] SpectralChen.Reflection.GlobalOrderedMiddleTrivial
+[685/1177] SpectralChen.Reflection.GlobalOrderedMiddleKernel
+Verified 510/1177 in 4090.8 s
+[686/1177] SpectralChen.Reflection.GlobalOrderedMiddleHeight
+[711/1177] Second.Frames.GroupedPairBound
+[714/1177] Second.Frames.BlockJoint
+[720/1177] Second.Frames.CompactPhysical
+[721/1177] Second.Frames.CompactFWindow
+[749/1177] Second.Frames.CompactCells
+[754/1177] SpectralChen.Reflection.GlobalOrderedShort
+[764/1177] Second.Frames.MiddleMomentProduct
+[765/1177] Second.Frames.MiddleTripleInteger
+[766/1177] Second.Frames.MiddlePrefixCert
+Verified 520/1177 in 4190.6 s
+[785/1177] Chen.Estimates.Middle.ReciprocalTinyBands
+[788/1177] Chen.Estimates.Middle.ReciprocalTinyTail
+[791/1177] Chen.Estimates.Middle.ReciprocalSmallScale
+[822/1177] SpectralChen.Prime.GlobalMiddleAbel
+[823/1177] Chen.Estimates.Middle.ReciprocalSmallShift
+[826/1177] SpectralChen.Transfer.GlobalResolventMiddleInitial
+[1003/1177] Second.Flow.ProfileData04Part05Sub00
+[1032/1177] Second.Flow.ProfileData05Part00
+[1056/1177] Second.Flow.ProfileData07Part00Sub02
+[1090/1177] Second.Flow.ProfileData08WeightsR0P02
+Verified 530/1177 in 4296.4 s
+[233/1177] Second.Rows.StarMarks
+[238/1177] Second.Rows.Residues
+[254/1177] Second.Rows.Assembly
+[349/1177] SpectralChen.Reflection.GlobalOrderedMarked
+[667/1177] SpectralChen.Reflection.GlobalOrderedLowerCubes
+[678/1177] SpectralChen.Reflection.GlobalOrderedLowerKernel
+[680/1177] SpectralChen.Reflection.GlobalOrderedLowerMass
+[683/1177] SpectralChen.Reflection.GlobalOrderedFiniteF1
+[687/1177] SpectralChen.Reflection.GlobalOrderedMiddleWindow
+[688/1177] SpectralChen.Reflection.GlobalOrderedMiddlePower
+Verified 540/1177 in 4386.9 s
+[712/1177] Second.Frames.BaseMoments15
+[715/1177] Second.Frames.HalfBlocks15
+[755/1177] Second.Frames.CompactFActual
+[767/1177] Second.Frames.MiddleQuotient
+[792/1177] Chen.Estimates.Middle.ReciprocalTinyPrice
+[824/1177] SpectralChen.Prime.GlobalMiddleSquare
+[827/1177] SpectralChen.Prime.GlobalMiddleTransfer
+[829/1177] SpectralChen.Prime.GlobalMiddleOmit
+[1057/1177] Second.Flow.ProfileData07Part00Sub03
+Verified 550/1177 in 4467.6 s
+[1091/1177] Second.Flow.ProfileData08WeightsR0P03
+[237/1177] Second.Rows.ShortCount
+[239/1177] Second.Rows.ResidueRows
+[255/1177] Second.Rows.EarlyRestore
+[659/1177] SpectralChen.Reflection.GlobalOrderedLowerNear
+[660/1177] SpectralChen.Reflection.GlobalOrderedLowerAbel
+[670/1177] SpectralChen.Reflection.GlobalOrderedLowerPower
+[682/1177] SpectralChen.Reflection.GlobalOrderedLowerWindow
+[689/1177] SpectralChen.Reflection.GlobalOrderedMiddle
+[705/1177] Second.Frames.OrderedPhysicalDiagonal
+Verified 560/1177 in 4561.5 s
+[756/1177] Second.Frames.MiddleMatrix
+[768/1177] Second.Frames.MiddlePrefixIndex
+[782/1177] Second.Frames.MiddlePrincipal
+[793/1177] Chen.Estimates.Middle.ReciprocalTinyCell
+[828/1177] SpectralChen.Prime.GlobalMiddleGeometry
+[830/1177] SpectralChen.Transfer.GlobalResolventMiddleRebate
+[1058/1177] Second.Flow.ProfileData07Part00Sub04
+[1092/1177] Second.Flow.ProfileData08Weights
+[256/1177] Second.Early.Cell
+Verified 570/1177 in 4651.9 s
+[661/1177] SpectralChen.Reflection.GlobalOrderedLowerCharge
+[684/1177] SpectralChen.Reflection.GlobalOrderedLower
+[690/1177] SpectralChen.Reflection.GlobalOrderedMiddlePrice
+[759/1177] Second.Frames.MiddleDelta
+[769/1177] Second.Frames.MiddleQuotientPrefix
+[770/1177] Second.Frames.MiddleQuotientPolynomial
+[772/1177] Second.Frames.MiddleConstants
+[794/1177] Second.Frames.MiddlePrincipalGrid
+[796/1177] Chen.Estimates.Middle.ReciprocalSmallRows
+Verified 580/1177 in 4754.9 s
+[798/1177] Chen.Estimates.Middle.ReciprocalTinyScale
+[799/1177] Chen.Estimates.Middle.ReciprocalTinyRows
+[831/1177] SpectralChen.Prime.GlobalMiddleReading
+[1059/1177] Second.Flow.ProfileData07Part00Sub05
+[1093/1177] Second.Flow.ProfileData08Part01
+[395/1177] Second.Early.InactiveCredit
+[662/1177] SpectralChen.Reflection.GlobalOrderedLowerInterval
+[663/1177] SpectralChen.Reflection.GlobalOrderedLowerWeight
+[692/1177] SpectralChen.Reflection.GlobalOrderedLowerPrice
+Verified 590/1177 in 4852.7 s
+[760/1177] Second.Frames.MiddleRemoval
+Finished Second.Frames.MiddleRemoval in 79.5 s
+[771/1177] Second.Frames.MiddleQuotientRead
+Finished SpectralChen.Reflection.GlobalOrderedLowerPrice in 83.2 s
+[773/1177] Second.Frames.MiddleFActual
+Finished Second.Frames.MiddleQuotientRead in 45.0 s
+[775/1177] Second.Frames.MiddleTracePrefix
+[795/1177] Second.Frames.MiddlePrincipalRat
+[797/1177] Chen.Estimates.Middle.ReciprocalSmallMain
+[800/1177] Chen.Estimates.Middle.ReciprocalTinyMain
+[832/1177] SpectralChen.Prime.GlobalMiddleCredit
+[833/1177] Chen.Estimates.Middle.ReciprocalSmallShiftLow
+[848/1177] Second.Frames.MiddlePrefixFast
+Verified 600/1177 in 5047.8 s
+[518/1177] Second.Flow.ActualInfinite
+[519/1177] SpectralChen.Transfer.GlobalResolventPrices
+[664/1177] SpectralChen.Reflection.GlobalOrderedLowerCost
+[693/1177] SpectralChen.Reflection.GlobalOrderedLowerTable
+Finished SpectralChen.Reflection.GlobalOrderedLowerCost in 57.1 s
+[761/1177] Second.Frames.MiddleNormalize
+[774/1177] Second.Frames.MiddleMomentDelta
+[776/1177] Second.Frames.MiddlePrefixRead
+Finished Second.Frames.MiddleNormalize in 47.3 s
+[801/1177] Second.Frames.MiddlePrincipalGridRead
+[834/1177] SpectralChen.Prime.GlobalEarlierSquare
+Verified 610/1177 in 5208.1 s
+[849/1177] Second.Frames.MiddlePrefixVector
+[1060/1177] Second.Flow.ProfileData07Part00Sub06
+Finished Second.Frames.MiddlePrefixVector in 56.2 s
+[520/1177] Second.Flow.InfiniteMarks
+Finished Second.Flow.ProfileData07Part00Sub06 in 47.7 s
+[694/1177] SpectralChen.Reflection.GlobalOrderedLowerSpacing
+Finished Second.Flow.InfiniteMarks in 50.6 s
+[777/1177] Second.Frames.MiddleCoeffRead
+[802/1177] Second.Frames.MiddlePrincipalFee
+Finished Second.Frames.MiddleCoeffRead in 58.1 s
+[803/1177] Second.Frames.MiddleDivisorBudget
+[835/1177] Second.Flow.CompactSquare
+Finished Second.Frames.MiddleDivisorBudget in 47.0 s
+[837/1177] Chen.Estimates.Middle.ReciprocalSmallEuler
+Finished Second.Flow.CompactSquare in 49.9 s
+Verified 620/1177 in 5429.8 s
+[841/1177] Second.Flow.CompactAssembly
+[867/1177] Second.Frames.MiddlePrefixVectorFast
+[1061/1177] Second.Flow.ProfileData07Part00
+[695/1177] SpectralChen.Reflection.GlobalOrderedLowerFees
+[804/1177] Second.Frames.MiddleExactTicket
+[806/1177] Second.Frames.MiddleCredit
+Finished SpectralChen.Reflection.GlobalOrderedLowerFees in 59.8 s
+[838/1177] Second.Flow.CompactBudget
+[839/1177] Second.Flow.CompactCharge
+Finished Second.Flow.CompactBudget in 63.1 s
+[842/1177] Second.Flow.CompactShort
+Verified 630/1177 in 5635.6 s
+[900/1177] Second.Frames.MiddlePrefixHighData00
+[901/1177] Second.Frames.MiddlePrefixHighData01
+Finished Second.Frames.MiddlePrefixHighData00 in 65.4 s
+[902/1177] Second.Frames.MiddlePrefixHighData02
+Finished Second.Frames.MiddlePrefixHighData01 in 69.6 s
+[903/1177] Second.Frames.MiddlePrefixHighData03
+Finished Second.Frames.MiddlePrefixHighData02 in 53.6 s
+[1065/1177] Second.Flow.ProfileData07Part01
+[696/1177] SpectralChen.Reflection.GlobalOrderedLowerPacket
+Finished Second.Frames.MiddlePrefixHighData03 in 57.3 s
+[805/1177] Second.Frames.MiddleExactRead
+[807/1177] Second.Frames.MiddleRowPrice
+[840/1177] Second.Flow.CompactCredit
+Verified 640/1177 in 5873.3 s
+[843/1177] Second.Flow.CompactOrdinary
+[904/1177] Second.Frames.MiddlePrefixHighData04
+[1005/1177] Second.Flow.ProfileData04Part05Sub02
+Finished Second.Flow.ProfileData04Part05Sub02 in 71.3 s
+[808/1177] Second.Frames.MiddleExactNormalize
+Finished Second.Frames.MiddlePrefixHighData04 in 112.0 s
+[819/1177] Chen.Estimates.Middle.ReciprocalSmallLowRows
+Finished Second.Frames.MiddleExactNormalize in 47.2 s
+[820/1177] Second.Frames.MiddleInputs
+Finished Chen.Estimates.Middle.ReciprocalSmallLowRows in 48.7 s
+[844/1177] Second.Flow.CompactCreditBudget
+[905/1177] Second.Frames.MiddlePrefixHighData05
+[906/1177] Second.Frames.MiddlePrefixHighData06
+Finished Second.Frames.MiddlePrefixHighData05 in 108.8 s
+[907/1177] Second.Frames.MiddlePrefixHighData07
+Finished Second.Frames.MiddlePrefixHighData06 in 110.3 s
+Verified 650/1177 in 6191.5 s
+[818/1177] Second.Frames.MiddleExactFinal
+[821/1177] Second.Frames.MiddleSource
+[845/1177] Second.Frames.MiddleVRead
+Finished Second.Frames.MiddlePrefixHighData07 in 90.2 s
+[892/1177] Second.Frames.MiddlePrefixHighData08
+[893/1177] Second.Frames.MiddlePrefixHighData09
+Finished Second.Frames.MiddlePrefixHighData08 in 115.5 s
+[894/1177] Second.Frames.MiddlePrefixHighData10
+Finished Second.Frames.MiddlePrefixHighData09 in 114.3 s
+[895/1177] Second.Frames.MiddlePrefixHighData11
+Finished Second.Frames.MiddlePrefixHighData10 in 110.0 s
+[896/1177] Second.Frames.MiddlePrefixHighData12
+Finished Second.Frames.MiddlePrefixHighData11 in 109.6 s
+[897/1177] Second.Frames.MiddlePrefixHighData13
+Finished Second.Frames.MiddlePrefixHighData12 in 111.4 s
+[898/1177] Second.Frames.MiddlePrefixHighData14
+Finished Second.Frames.MiddlePrefixHighData13 in 113.0 s
+Verified 660/1177 in 6641.7 s
+[899/1177] Second.Frames.MiddlePrefixHighData15
+Finished Second.Frames.MiddlePrefixHighData14 in 121.7 s
+[908/1177] Second.Frames.MiddlePrefixHighReadBundle00
+Finished Second.Frames.MiddlePrefixHighData15 in 121.9 s
+[1006/1177] Second.Flow.ProfileData04Part05Sub03
+Finished Second.Frames.MiddlePrefixHighReadBundle00 in 48.3 s
+[1066/1177] Second.Flow.ProfileData07Part04
+Finished Second.Flow.ProfileData04Part05Sub03 in 68.6 s
+[846/1177] Second.Frames.MiddleExactAdapter
+Finished Second.Flow.ProfileData07Part04 in 57.6 s
+[884/1177] Second.Frames.MiddlePrefixHighData16
+[885/1177] Second.Frames.MiddlePrefixHighData17
+Finished Second.Frames.MiddlePrefixHighData16 in 127.8 s
+[886/1177] Second.Frames.MiddlePrefixHighData18
+Finished Second.Frames.MiddlePrefixHighData17 in 130.9 s
+Verified 670/1177 in 7000.4 s
+[887/1177] Second.Frames.MiddlePrefixHighData19
+Finished Second.Frames.MiddlePrefixHighData18 in 130.8 s
+[888/1177] Second.Frames.MiddlePrefixHighData20
+Finished Second.Frames.MiddlePrefixHighData19 in 128.0 s
+[889/1177] Second.Frames.MiddlePrefixHighData21
+Finished Second.Frames.MiddlePrefixHighData20 in 129.2 s
+[890/1177] Second.Frames.MiddlePrefixHighData22
+Finished Second.Frames.MiddlePrefixHighData21 in 131.1 s
+[891/1177] Second.Frames.MiddlePrefixHighData23
+Finished Second.Frames.MiddlePrefixHighData22 in 125.2 s
+[909/1177] Second.Frames.MiddlePrefixHighReadBundle01
+Finished Second.Frames.MiddlePrefixHighData23 in 127.8 s
+[860/1177] Second.Frames.MiddleFrameCheck
+[876/1177] Second.Frames.MiddlePrefixHighData24
+[877/1177] Second.Frames.MiddlePrefixHighData25
+Finished Second.Frames.MiddlePrefixHighData24 in 144.7 s
+[878/1177] Second.Frames.MiddlePrefixHighData26
+Finished Second.Frames.MiddlePrefixHighData25 in 140.0 s
+Verified 680/1177 in 7567.1 s
+[879/1177] Second.Frames.MiddlePrefixHighData27
+Finished Second.Frames.MiddlePrefixHighData26 in 107.2 s
+[880/1177] Second.Frames.MiddlePrefixHighData28
+Finished Second.Frames.MiddlePrefixHighData27 in 101.2 s
+[881/1177] Second.Frames.MiddlePrefixHighData29
+Finished Second.Frames.MiddlePrefixHighData28 in 89.0 s
+[882/1177] Second.Frames.MiddlePrefixHighData30
+Finished Second.Frames.MiddlePrefixHighData29 in 87.9 s
+[883/1177] Second.Frames.MiddlePrefixHighData31
+Finished Second.Frames.MiddlePrefixHighData30 in 86.1 s
+[910/1177] Second.Frames.MiddlePrefixHighReadBundle02
+Finished Second.Frames.MiddlePrefixHighData31 in 85.0 s
+[1007/1177] Second.Flow.ProfileData04Part05Sub04
+[864/1177] Second.Frames.MiddleIndexedPrice
+[868/1177] Second.Frames.MiddlePrefixHighData32
+Verified 690/1177 in 7879.7 s
+[870/1177] Second.Frames.MiddlePrefixHighData34
+Finished Second.Frames.MiddlePrefixHighData32 in 85.0 s
+[872/1177] Second.Frames.MiddlePrefixHighData36
+Finished Second.Frames.MiddlePrefixHighData34 in 84.9 s
+[874/1177] Second.Frames.MiddlePrefixHighData38
+Finished Second.Frames.MiddlePrefixHighData36 in 81.1 s
+[911/1177] Second.Frames.MiddlePrefixHighReadBundle03
+Finished Second.Frames.MiddlePrefixHighData38 in 82.5 s
+[865/1177] Second.Frames.MiddleFourModes
+[912/1177] Second.Frames.MiddlePrefixHighReadBundle04
+[1008/1177] Second.Flow.ProfileData04Part05Sub05
+Verified 700/1177 in 8086.7 s
+[866/1177] Second.Frames.MiddleBlockSums
+[913/1177] Second.Frames.MiddlePrefixHighRead
+[1009/1177] Second.Flow.ProfileData04Part05
+[920/1177] Second.Frames.MiddleExactBundle106
+[1010/1177] Second.Flow.ProfileData04Part06Sub00
+Verified 710/1177 in 8148.2 s
+[855/1177] Second.Frames.MiddlePrefixLowRead
+[1011/1177] Second.Flow.ProfileData04Part06Sub01
+Verified 720/1177 in 8193.3 s
+[1068/1177] Second.Flow.ProfileData07Part10
+[1012/1177] Second.Flow.ProfileData04Part06Sub02
+[1013/1177] Second.Flow.ProfileData04Part06Sub03
+Verified 730/1177 in 8267.1 s
+[1014/1177] Second.Flow.ProfileData04Part06Sub04
+[1076/1177] Second.Flow.ProfileData07Weights
+[1015/1177] Second.Flow.ProfileData04Part06Sub05
+[1077/1177] Second.Flow.ProfileData07Part13
+[1097/1177] Second.Flow.ProfileData08Part12
+[1016/1177] Second.Flow.ProfileData04Part06Sub06
+Verified 740/1177 in 8405.6 s
+[1017/1177] Second.Flow.ProfileData04Part06
+Finished Second.Frames.MiddleExactBundle106 in 592.2 s
+[919/1177] Second.Frames.MiddleExactBundle105
+Finished Second.Flow.ProfileData04Part06 in 494.4 s
+[1018/1177] Second.Flow.ProfileData04Part07Sub00
+Verified 750/1177 in 8929.0 s
+[1078/1177] Second.Flow.ProfileData07Part15
+[1098/1177] Second.Flow.ProfileData08Part14
+[211/1177] SpectralChen.Transfer.GlobalResolventLowerLadder
+[212/1177] SpectralChen.Transfer.GlobalResolventLowerMark
+[213/1177] SpectralChen.Transfer.GlobalResolventLowerPrice
+Verified 760/1177 in 9036.2 s
+[1019/1177] Second.Flow.ProfileData04Part07Sub01
+[1038/1177] Second.Flow.ProfileData05Part06
+[214/1177] SpectralChen.Transfer.GlobalResolventMicroPrime
+[215/1177] SpectralChen.Transfer.GlobalResolventMicroSlice
+Verified 770/1177 in 9127.6 s
+[1020/1177] Second.Flow.ProfileData04Part07Sub02
+[216/1177] SpectralChen.Reflection.GlobalOrderedEarlyCost
+[370/1177] SpectralChen.Transfer.GlobalResolventLowerOpening
+[1079/1177] Second.Flow.ProfileData07Part17
+[1099/1177] Second.Flow.ProfileData08Part16
+[1147/1177] Second.Flow.ProfileData09Part30
+[217/1177] Second.Early.Source
+Finished Second.Early.Source in 46.1 s
+Verified 780/1177 in 9334.3 s
+[371/1177] SpectralChen.Transfer.GlobalResolventLowerRates
+Finished SpectralChen.Transfer.GlobalResolventLowerRates in 52.0 s
+[1021/1177] Second.Flow.ProfileData04Part07Sub03
+Finished Second.Flow.ProfileData04Part07Sub03 in 94.1 s
+[218/1177] Second.Early.Bands
+Finished Second.Early.Bands in 45.8 s
+Verified 790/1177 in 9526.4 s
+[372/1177] SpectralChen.Transfer.GlobalResolventLowerCheck
+Finished Second.Frames.MiddleExactBundle105 in 850.7 s
+[918/1177] Second.Frames.MiddleExactBundle104
+[229/1177] Second.Early.ActualPrice
+[364/1177] Chen.Estimates.Early.ReciprocalMicroMask
+[373/1177] SpectralChen.Transfer.GlobalResolventMicroTable
+[1022/1177] Second.Flow.ProfileData04Part07
+Verified 800/1177 in 9664.1 s
+[283/1177] Second.Early.PrimePower
+[324/1177] Second.Early.PackedActual
+[374/1177] SpectralChen.Samples.GlobalFineBox
+[1023/1177] Second.Flow.ProfileData04Part08Sub00
+Finished Second.Flow.ProfileData04Part08Sub00 in 59.5 s
+[1039/1177] Second.Flow.ProfileData05Part07
+Finished Second.Flow.ProfileData05Part07 in 51.3 s
+[328/1177] Second.Early.FortySchedule
+Verified 810/1177 in 9902.3 s
+[330/1177] Second.Early.MarkPrice
+[375/1177] SpectralChen.Samples.GlobalFineSum
+[329/1177] Second.Early.Schedule03
+[331/1177] Second.Early.MicroMarkPrice
+[333/1177] Second.Early.FortyCell
+[376/1177] SpectralChen.Samples.GlobalFineCache
+Verified 820/1177 in 10116.1 s
+[505/1177] Chen.Estimates.Early.ReciprocalMicroStrip
+Finished Chen.Estimates.Early.ReciprocalMicroStrip in 68.3 s
+[259/1177] SpectralChen.Reflection.GlobalOrderedEarlyBand
+[332/1177] Second.Early.MicroCell
+[352/1177] Second.Early.FortyBook
+Finished Second.Frames.MiddleExactBundle104 in 716.0 s
+[916/1177] Second.Frames.MiddleExactBundle102
+[377/1177] Second.Early.Reciprocal
+[1049/1177] Second.Flow.ProfileData06Part05
+Finished Second.Flow.ProfileData06Part05 in 50.9 s
+[1080/1177] Second.Flow.ProfileData07Part19
+Verified 830/1177 in 10413.2 s
+[1100/1177] Second.Flow.ProfileData08Part18
+[1148/1177] Second.Flow.ProfileData09Part32
+[261/1177] SpectralChen.Reflection.GlobalOrderedEarlyRoot
+[264/1177] SpectralChen.Prime.GlobalMicroMod
+[378/1177] Second.Early.MicroBook
+[380/1177] Second.Early.FortyBudget
+[265/1177] SpectralChen.Reflection.GlobalOrderedEarlyMark
+Verified 840/1177 in 10610.4 s
+[379/1177] Second.Early.MicroSquares
+[381/1177] Second.Early.MicroBudget
+[236/1177] Second.Early.Safe02Actual
+[281/1177] SpectralChen.Reflection.GlobalOrderedEarlyStage
+[382/1177] Second.Early.MicroAssembly
+Finished Second.Frames.MiddleExactBundle102 in 448.9 s
+[917/1177] Second.Frames.MiddleExactBundle103
+Verified 850/1177 in 10740.6 s
+[282/1177] Second.Early.VeryShortGeometry
+[389/1177] Second.Early.MicroFinal
+[393/1177] Second.Early.FortyFinal
+Verified 860/1177 in 10832.1 s
+[1024/1177] Second.Flow.ProfileData04Part08Sub01
+[1040/1177] Second.Flow.ProfileData05Part08
+Finished Second.Flow.ProfileData05Part08 in 49.0 s
+[284/1177] Second.Early.VeryShortMarks
+[390/1177] Second.Early.MicroNumeric
+[394/1177] Second.Early.FortyNumeric
+Verified 870/1177 in 11023.8 s
+[671/1177] SpectralChen.Reflection.GlobalOrderedMicroPower
+[285/1177] Second.Early.VeryShortCount
+[407/1177] Second.Early.Cert45.G6
+[457/1177] Second.Early.MicroWord
+[467/1177] Second.Early.Cert45.G7
+[473/1177] Second.Early.Cert45.G8
+[500/1177] Chen.Estimates.Early.ReciprocalMicroBand
+Finished Second.Frames.MiddleExactBundle103 in 501.2 s
+[914/1177] Second.Frames.MiddleExactBundle100
+[507/1177] Chen.Estimates.Early.ReciprocalMicroCurve
+Verified 880/1177 in 11273.6 s
+[697/1177] SpectralChen.Reflection.GlobalOrderedMicro
+[1025/1177] Second.Flow.ProfileData04Part08Sub02
+[286/1177] Second.Early.VeryShortPrices
+[458/1177] Second.Early.MicroWordData
+Finished Second.Early.MicroWordData in 53.9 s
+[489/1177] Chen.Estimates.Early.ReciprocalMicroResidue
+[503/1177] Chen.Estimates.Early.ReciprocalMicroTail
+[515/1177] Chen.Estimates.Early.ReciprocalMicroData1
+[698/1177] SpectralChen.Reflection.GlobalOrderedMicroPrice
+Verified 890/1177 in 11487.7 s
+[1050/1177] Second.Flow.ProfileData06Part06
+[1081/1177] Second.Flow.ProfileData07Part22
+Finished Second.Frames.MiddleExactBundle100 in 293.4 s
+[915/1177] Second.Frames.MiddleExactBundle101
+[1101/1177] Second.Flow.ProfileData08Part20
+[1149/1177] Second.Flow.ProfileData09Part34
+[288/1177] Second.Early.VeryShortSquare
+[401/1177] Second.Early.Cert45.G0
+[402/1177] Second.Early.Cert45.G1
+Verified 900/1177 in 11655.8 s
+[403/1177] Second.Early.Cert45.G2
+[404/1177] Second.Early.Cert45.G3
+[405/1177] Second.Early.Cert45.G4
+[406/1177] Second.Early.Cert45.G5
+[699/1177] SpectralChen.Reflection.GlobalOrderedMicroTable
+Verified 910/1177 in 11816.0 s
+[1026/1177] Second.Flow.ProfileData04Part08Sub03
+Finished Second.Frames.MiddleExactBundle101 in 300.0 s
+[856/1177] Second.Frames.MiddleExactBundle000
+[289/1177] Second.Early.VeryShortAssembly
+[576/1177] Second.Early.Cert03.G0
+[588/1177] Second.Early.Cert03.G12
+[589/1177] Second.Early.Cert03.G13
+[590/1177] Second.Early.Cert03.G14
+[591/1177] Second.Early.Cert03.G15
+Verified 920/1177 in 12036.1 s
+[592/1177] Second.Early.Cert03.G16
+[593/1177] Second.Early.Cert03.G17
+[594/1177] Second.Early.Cert03.G18
+[595/1177] Second.Early.Cert03.G19
+[596/1177] Second.Early.Cert03.G20
+[597/1177] Second.Early.Cert03.G21
+Finished Second.Frames.MiddleExactBundle000 in 389.4 s
+[857/1177] Second.Frames.MiddleExactBundle001
+[598/1177] Second.Early.Cert03.G22
+[599/1177] Second.Early.Cert03.G23
+[600/1177] Second.Early.Cert03.G24
+Verified 930/1177 in 12344.8 s
+[601/1177] Second.Early.Cert03.G25
+[602/1177] Second.Early.Cert03.G26
+[603/1177] Second.Early.Cert03.G27
+Finished Second.Early.Cert03.G27 in 46.5 s
+[604/1177] Second.Early.Cert03.G28
+Finished Second.Early.Cert03.G28 in 55.9 s
+[605/1177] Second.Early.Cert03.G29
+[606/1177] Second.Early.Cert03.G30
+Finished Second.Early.Cert03.G30 in 51.8 s
+[607/1177] Second.Early.Cert03.G31
+Finished Second.Frames.MiddleExactBundle001 in 407.1 s
+[858/1177] Second.Frames.MiddleExactBundle002
+[608/1177] Second.Early.Cert03.G32
+[609/1177] Second.Early.Cert03.G33
+Verified 940/1177 in 12728.2 s
+[610/1177] Second.Early.Cert03.G34
+[611/1177] Second.Early.Cert03.G35
+[612/1177] Second.Early.Cert03.G36
+Finished Second.Early.Cert03.G36 in 45.2 s
+Verified 950/1177 in 12853.0 s
+[700/1177] SpectralChen.Reflection.GlobalOrderedMicroRows
+Finished SpectralChen.Reflection.GlobalOrderedMicroRows in 52.9 s
+Verified 960/1177 in 12906.1 s
+Verified 970/1177 in 12906.1 s
+[701/1177] SpectralChen.Reflection.GlobalOrderedMicroBand
+[810/1177] Chen.Estimates.Early.ReciprocalHighKernel
+Verified 980/1177 in 12951.2 s
+[1027/1177] Second.Flow.ProfileData04Part08
+[461/1177] Second.Early.FortyWordData
+[509/1177] Chen.Estimates.Early.ReciprocalMicroDouble
+Verified 990/1177 in 13037.8 s
+[702/1177] Chen.Estimates.Early.ReciprocalHighRows
+[811/1177] Chen.Estimates.Early.ReciprocalHighActual
+Verified 1000/1177 in 13079.8 s
+[1028/1177] Second.Flow.ProfileData04Part09
+Finished Second.Frames.MiddleExactBundle002 in 472.0 s
+Verified 1010/1177 in 13087.7 s
+[462/1177] Second.Early.FortyWordPrice
+[512/1177] Chen.Estimates.Early.ReciprocalMicroMain
+Verified 1020/1177 in 13114.3 s
+[812/1177] Chen.Estimates.Early.ReciprocalHighCore
+Verified 1030/1177 in 13138.5 s
+Verified 1040/1177 in 13138.5 s
+[1160/1177] Second.Early.LowAblationPairs
+[293/1177] Second.Early.Cert02.G0
+[463/1177] Second.Early.Cert45.G6Rows0
+[464/1177] Second.Early.Cert45.G6Rows1
+[465/1177] Second.Early.Cert45.G6Rows2
+[468/1177] Second.Early.Cert45.G7Rows0
+Verified 1050/1177 in 13219.4 s
+[469/1177] Second.Early.Cert45.G7Rows1
+[470/1177] Second.Early.Cert45.G7Rows2
+[471/1177] Second.Early.Cert45.G7Rows3
+[474/1177] Second.Early.Cert45.G8Rows0
+[475/1177] Second.Early.Cert45.G8Rows1
+[476/1177] Second.Early.Cert45.G8Rows2
+[477/1177] Second.Early.Cert45.G8Rows3
+[478/1177] Second.Early.Cert45.G8Rows4
+[479/1177] Second.Early.Cert45.G8Rows5
+Verified 1060/1177 in 13338.3 s
+[513/1177] Second.Early.LowSpectralIntegral
+[516/1177] Chen.Estimates.Early.ReciprocalMicroPackets
+[813/1177] Chen.Estimates.Early.ReciprocalHighFact
+Finished Chen.Estimates.Early.ReciprocalMicroPackets in 110.9 s
+Verified 1070/1177 in 13455.0 s
+[1161/1177] Second.Early.LowAblationRead0
+Finished Chen.Estimates.Early.ReciprocalHighFact in 106.5 s
+[1162/1177] Second.Early.LowAblationRead1
+[1163/1177] Second.Early.LowAblationRead2
+[1164/1177] Second.Early.LowAblationRead3
+[294/1177] Second.Early.Cert02.G1
+[295/1177] Second.Early.Cert02.G2
+[296/1177] Second.Early.Cert02.G3
+Verified 1080/1177 in 13526.0 s
+Verified 1090/1177 in 13526.1 s
+Verified 1100/1177 in 13526.1 s
+[466/1177] Second.Early.Cert45.G6Rows
+[472/1177] Second.Early.Cert45.G7Rows
+[480/1177] Second.Early.Cert45.G8Rows
+[517/1177] Second.Early.LowPacket
+Verified 1110/1177 in 13559.9 s
+Verified 1120/1177 in 13560.0 s
+[814/1177] Second.Frames.ShortActual
+Verified 1130/1177 in 13570.0 s
+[1165/1177] Second.Early.LowAblationSelected
+Verified 1140/1177 in 13581.4 s
+[321/1177] Second.Early.VeryShortCertified
+[481/1177] Second.Early.FortyCertified
+[521/1177] Second.Early.LowCoverage
+[816/1177] Second.Frames.ShortFinal
+Verified 1150/1177 in 13615.6 s
+[1166/1177] Second.Early.LowAblationSum
+[575/1177] Second.ComposeEarly
+[817/1177] Second.Early.ShortBesselBridge
+[863/1177] Second.Frames.MiddleLowCoverage
+Verified 1160/1177 in 13647.7 s
+[1152/1177] Second.Flow.HighFinal
+[1167/1177] Second.Early.LowAblationConvolution
+[1169/1177] Second.Early.LowAblationKey
+[1153/1177] Second.AllEvenGRH
+[1170/1177] Second.Early.LowAblation
+Verified 1170/1177 in 13690.9 s
+[1155/1177] Second.Statement
+[1177/1177] Second.Checks
+Second.Statement: $CACHE\Second\Statement.log
+'Second.all_even_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.all_even_chen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Second.Checks: $CACHE\Second\Checks.log
+'Second.Operators.highSample_value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Operators.residueSample_value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Operators.delta_pencil_posDef_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Operators.epsilon_pencil_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Early.LowAblation.cell_margin_sign_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Flow.Compact.ResponseTest.contraction_changes_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Rows.ModeRow.two_high_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Rows.ModeRow.one_middle_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Frames.ModulusAudit.exact_modulus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Frames.ModulusAudit.tail_modulus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Frames.ModulusAudit.fixed105_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Frames.ModulusAudit.short_modulus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.Frames.ModulusAudit.low_modulus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 1177/1177 in 13711.9 s
+Checked 1177 local modules, built 891, reused 286
+Elapsed build time 13715.3 s
+Loading Second.Statement from $CACHE\Second\Statement.olean
+Single-root audit: Second.all_even_chen
+Dependency union: 153339 declarations, 119406 theorems, 3547 modules
+Axioms: [Classical.choice, Quot.sound, propext]
+Single-root table: 153339 rows, $CACHE\main-root.tsv
+Body graph of Second.all_even_chen: 152455 vertices
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.binary_small_positive
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.frame_F3_gram105 -> Second.Early.low_true_mass_le_gram
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner -> Second.Early.lowSpectral_mass_bound -> Second.Early.lowBinSpectralMass_le -> Second.Early.tensorCancellation105
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner -> Second.Early.atom_spectral_bound -> Second.Early.unitResponse105_bounds -> Second.Early.tensorResponse105_read -> Second.Early.lowLocalSpectrum
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.checked02
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Early.checked03
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.checked45
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Early.late03_reflected_fee
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Early.ShortBesselRows.checked
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.forty_reflected_fee
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.forty_exact_lookup
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> Second.Frames.short_actual_reflection -> Second.Frames.ordered_physical_no_loss -> Second.Frames.physical_diagonal_bound -> Second.Frames.bessel_diagonal
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> Second.Frames.short_actual_reflection -> Second.Frames.full_joint_bound -> Second.Frames.joint_nonprincipal_weighted -> Second.Frames.joint_gram_expansion
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.reflected_row -> Second.Frames.ExactMiddleRow.exact_reflected_row
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.allLowRows_checked
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.ExactMiddleRow.allMidRows_checked
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.ExactMiddleRow.allMidRows_checked -> Second.Frames.ExactMiddleRow.rows106_good -> Second.Frames.ExactMiddleRow.item106_1_good -> Second.Frames.ExactMiddleRow.good_of_modes
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.ExactMiddleRow.allMidRows_checked -> Second.Frames.ExactMiddleRow.rows106_good -> Second.Frames.ExactMiddleRow.item106_1_good -> _private.Second.Frames.MiddleExactBundle101.0.Second.Frames.ExactMiddleRow.item106_1_values -> Second.Frames.ExactMiddleRow.four_append
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.ExactMiddleRow.allMidRows_checked -> Second.Frames.ExactMiddleRow.rows106_good -> Second.Frames.ExactMiddleRow.item106_1_good -> Second.Frames.MiddlePrefixHigh.read_allHigh
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.reflected_row -> Second.Frames.ExactMiddleRow.exact_reflected_row -> Second.Frames.ExactMiddleRow.feeD_read -> Second.Frames.ExactMiddleRow.delta_read -> Second.Frames.quotientModeMajor_read -> Second.Frames.quotientTriple_price -> Second.Frames.QuotientBlock.price_read
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.reflected_row -> Second.Frames.MiddleSourceRow.principal_and_short -> Second.Frames.MiddleSourceRow.longRows_valid
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.TailMiddleRow.allTailRows_checked
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.TailMiddleRow.reflected_row
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.middle_exact_lookup
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.mid_reflected_fee
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.positive_count_real_weight -> Second.Rows.Cell.positive_count -> Second.Rows.Cell.comparison
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.shortPhysical_positive -> Second.Rows.Cell.short_positive_count
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_high_positive
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.cell_prices
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.cell_prices -> Second.Flow.Compact.group_verified -> Second.Flow.Compact.Data09.verified
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfF_row_bound
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfG_row_bound
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq -> Second.Operators.star_read -> Second.Operators.relative_formula -> Second.Operators.inverse_formula
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq -> Second.Operators.star_read -> Second.Operators.star_cube
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq -> Second.Operators.star_read -> Second.Operators.star_trace_sq
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq -> Second.Operators.star_read -> Second.Operators.relative_formula
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EC_eval -> Second.Operators.readC_eq
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EC_eval
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.positive_count_real_weight -> Second.Rows.Cell.positive_count -> Second.Rows.Cell.comparison -> Second.Rows.row_price
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.positive_count_real_weight -> Second.Rows.Cell.positive_count -> Second.Rows.Cell.comparison -> Second.Rows.row_price -> Second.Rows.ModeRow.positive_illegal
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.compact_high_positive_of_prices -> Second.Frames.CompactPrincipal.NumericRow.reflected_F3
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.compact_high_positive_of_prices -> Second.Frames.CompactPrincipal.NumericRow.reflected_F3 -> Second.Frames.compactF_actual_mass -> Second.Frames.compact_entry -> Second.Frames.AsymFrame.concrete_matrix_bound_all -> Second.Frames.AsymFrame.joint_nonprincipal_bound -> Second.Frames.AsymFrame.joint_gram_expansion
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.compact_high_positive_of_prices -> Second.Frames.CompactPrincipal.NumericRow.reflected_F3 -> Second.Frames.compactF_actual_mass -> Second.Frames.compact_reflected_mass -> Second.Frames.compact_gram_uniform -> Second.Frames.hilbertSchmidt_gram
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair -> Second.Frequencies.three_measurement
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair -> Second.Frequencies.three_measurement -> Second.Frequencies.active_total -> Second.Frequencies.mellin_discrepancy
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair -> Second.Frequencies.three_measurement -> Second.Frequencies.mode_bound -> Second.Frequencies.cumulative_mellin
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.forty_range_of_checked -> Second.Early.forty_row_of_checked -> Second.Early.forty_cell_positive_credited -> Second.Early.forty_plain_cell_lower -> Second.Early.forty_star_plain_price -> Second.Early.forty_box -> Second.Rows.ActualDensity.high_uniform_band -> Second.Flow.actual_star_modulus
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.very_short_range_of_checked -> Second.Early.very_short_cell_positive -> Second.Early.very_short_plain_lower -> Second.Flow.compact_symbol_bounds -> Second.Flow.symbol_tensor_bounds -> Second.Flow.analytic_observable_split_lower -> Second.Flow.observable_vertex_lower -> Second.Flow.observable_damped -> Second.Flow.damp_mode -> Second.Flow.transition_eig
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner -> Second.Early.atom_spectral_bound
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner -> Second.Early.lowSpectral_mass_bound
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.cell_prices -> Second.Flow.Compact.group_verified -> Second.Flow.Compact.Data02.verified -> Second.Flow.Compact.Data02.segment014
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.cell_prices -> Second.Flow.Compact.group_verified -> Second.Flow.Compact.Data02.verified
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.compact_ordinary_prices -> Second.Flow.Compact.compact_profile_F -> Second.Flow.compact_F_reading -> Second.Flow.actual_compact_price -> Second.Flow.actual_compact_box
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_unmarked -> Second.Flow.infinite_F_reading -> Second.Flow.infinite_actual_price -> Second.Flow.actual_infinite_box
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> Second.Frames.short_actual_reflection -> Second.Frames.full_joint_bound -> Second.Frames.complete_group_price
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfG_row_bound -> Second.Frames.half_large_price -> Second.Frames.half_trace_ratio -> Second.Frames.column_trace_lower -> Second.Frames.coprimeH_lower
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfG_row_bound -> Second.Frames.half_large_price -> Second.Frames.frame_gram_uniform -> Second.Frames.frame_T5 -> Second.Frames.halfG_T5all -> Second.Frames.half_modulus_bound
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Frequencies.highMode_DC -> Second.Frequencies.highMode -> Second.Frequencies.highMode._proof_6 -> Second.Frequencies.activeSignal_cap
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Frequencies.highMode_DC -> Second.Frequencies.highMode
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.compact_ordinary_prices -> Second.Flow.Compact.compact_profile_F -> Second.Flow.compact_F_reading -> Second.Flow.actual_compact_price -> Second.Flow.actual_compact_box -> Second.Rows.ActualDensity.high_band_price
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.shortPhysical_positive -> Second.Rows.Cell.diagonal_restore
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair -> Second.Rows.Cell.pair_restore_lower
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Rows.residueRows -> Second.Rows.residueMode
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.shortPhysical_positive -> Second.Rows.Cell.diagonal_restore -> Second.Rows.true_star_error
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Rows.residueRows -> Second.Rows.zeroMode
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.binary_small_positive -> SignedReflection.FiniteBits.below14
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.binary_small_positive -> SignedReflection.FiniteBits.single
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> SpectralChen.Intervals.Rows.Ordered.Micro.T5' -> SpectralChen.Intervals.Rows.Ordered.Cell.micro_T5 -> SignedReflection.Targets.GRH.complete -> SignedReflection.Targets.GRH.primitive
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.very_short_range_of_checked -> Second.Early.very_short_cell_positive -> Second.Early.very_short_plain_lower -> Second.Early.actual02_support -> Second.Early.very_short_box -> Second.Early.plain_cost_band -> SignedReflection.Targets.GRH.quadratic
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.very_short_range_of_checked -> Second.Early.very_short_cell_positive -> Second.Early.very_short_plain_lower -> Second.Early.actual02_support -> Second.Early.very_short_box -> Second.Early.plain_cost_band -> SignedReflection.Targets.induced_star
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfG_row_bound -> Second.Frames.half_endpoint -> SpectralChen.Intervals.Rows.Ordered.Cell.weak_survival
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.compact_high_positive_of_prices -> Second.Frames.CompactPrincipal.NumericRow.reflected_F3 -> Second.Frames.compactF_actual_mass -> Second.Frames.compact_entry -> Second.Frames.AsymFrame.concrete_matrix_bound_all -> Second.Frames.AsymFrame.T8_T9_all -> SpectralChen.Intervals.Rows.Ordered.Moment.T8
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.reflected_row -> SpectralChen.Intervals.Rows.Ordered.Cell.T5 -> SpectralChen.Intervals.Rows.Ordered.Cell.smooth -> SpectralChen.Intervals.Fourier.mellin
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> SpectralChen.Intervals.Rows.Ordered.Micro.T5' -> SpectralChen.Intervals.Rows.Ordered.Cell.micro_T5 -> SpectralChen.Intervals.Rows.Ordered.Micro.window -> SmoothingLimit.smoothlimit_gm_window_formula -> SmoothingLimit.smoothlimit_gm_window_charge -> spectrum_weighted_tsum_le -> spectrum_weighted_sum_le -> spectrum_window_sum_le -> _private.BetaSharp.0.spectrum_centered -> Conjectures.Goldbach.GmDirichletZeroCount -> Conjectures.Goldbach.GmDirichletZeroCountAux.DirichletCircleMajorant.dir_zero_count_all
+Proof terms: Second.all_even_chen -> Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.very_short_range_of_checked -> Second.Early.very_short_cell_positive -> Second.Early.very_short_plain_lower -> Second.Flow.compact_symbol_bounds -> Second.Flow.symbol_tensor_bounds -> Second.Flow.analytic_observable_split_lower -> Second.Flow.observable_vertex_lower -> Second.Flow.observable_damped
+{
+  "root": "Second.all_even_chen",
+  "kernel_declarations": 153339,
+  "kernel_theorems": 119406,
+  "body_reachable": 152455,
+  "modules": 3547,
+  "shared_declarations": 7924,
+  "shared_modules": 279,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
+Loading Second.Statement from $CACHE\Second\Statement.olean
+Loaded 12719 modules in 7963 ms
+Root: Second.all_even_positive
+Root: Second.all_even_represents
+Root: Second.all_even_omega
+Root: Second.all_even_chen
+Root: Second.Rows.ModeRow.two_high_factors
+Root: Second.Rows.ModeRow.one_middle_factor
+Root: Second.Frames.ModulusAudit.exact_modulus_bound
+Root: Second.Frames.ModulusAudit.tail_modulus_bound
+Root: Second.Frames.ModulusAudit.fixed105_bound
+Root: Second.Frames.ModulusAudit.short_modulus_bound
+Root: Second.Frames.ModulusAudit.low_modulus_bound
+Root: Second.Operators.highSample_value_eq
+Root: Second.Operators.residueSample_value_eq
+Root: Second.Operators.delta_pencil_posDef_of_pair
+Root: Second.Operators.epsilon_pencil_posDef
+Root: Second.Early.LowAblation.cell_margin_sign_change_with_packet
+Root: Second.Early.LowAblation.higher_absolute_price_fails
+Root: Second.Early.LowAblation.signed_margin_read
+Root: Second.Early.LowAblation.lower_margin_read
+Root: Second.Early.LowAblation.cell_margin_sign_change
+Root: Second.Flow.Compact.ResponseTest.contraction_changes_sign
+Dependency union: 153710 declarations, 119704 theorems, 3573 modules
+Axioms: [Classical.choice, Quot.sound, propext]
+Body graph of Second.all_even_positive: 152441 vertices
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.binary_small_positive
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.frame_F3_gram105 -> Second.Early.low_true_mass_le_gram
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner -> Second.Early.lowSpectral_mass_bound -> Second.Early.lowBinSpectralMass_le -> Second.Early.tensorCancellation105
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner -> Second.Early.atom_spectral_bound -> Second.Early.unitResponse105_bounds -> Second.Early.tensorResponse105_read -> Second.Early.lowLocalSpectrum
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.checked02
+Proof terms: Second.all_even_positive -> Second.Early.checked03
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.checked45
+Proof terms: Second.all_even_positive -> Second.Early.late03_reflected_fee
+Proof terms: Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Early.ShortBesselRows.checked
+Proof terms: Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read
+Proof terms: Second.all_even_positive -> Second.Frames.forty_reflected_fee
+Proof terms: Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.forty_exact_lookup
+Proof terms: Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> Second.Frames.short_actual_reflection -> Second.Frames.ordered_physical_no_loss -> Second.Frames.physical_diagonal_bound -> Second.Frames.bessel_diagonal
+Proof terms: Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> Second.Frames.short_actual_reflection -> Second.Frames.full_joint_bound -> Second.Frames.joint_nonprincipal_weighted -> Second.Frames.joint_gram_expansion
+Proof terms: Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.reflected_row -> Second.Frames.ExactMiddleRow.exact_reflected_row
+Proof terms: Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.allLowRows_checked
+Proof terms: Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.ExactMiddleRow.allMidRows_checked
+Proof terms: Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.ExactMiddleRow.allMidRows_checked -> Second.Frames.ExactMiddleRow.rows106_good -> Second.Frames.ExactMiddleRow.item106_1_good -> Second.Frames.ExactMiddleRow.good_of_modes
+Proof terms: Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.ExactMiddleRow.allMidRows_checked -> Second.Frames.ExactMiddleRow.rows106_good -> Second.Frames.ExactMiddleRow.item106_1_good -> _private.Second.Frames.MiddleExactBundle101.0.Second.Frames.ExactMiddleRow.item106_1_values -> Second.Frames.ExactMiddleRow.four_append
+Proof terms: Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.ExactMiddleRow.allMidRows_checked -> Second.Frames.ExactMiddleRow.rows106_good -> Second.Frames.ExactMiddleRow.item106_1_good -> Second.Frames.MiddlePrefixHigh.read_allHigh
+Proof terms: Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.reflected_row -> Second.Frames.ExactMiddleRow.exact_reflected_row -> Second.Frames.ExactMiddleRow.feeD_read -> Second.Frames.ExactMiddleRow.delta_read -> Second.Frames.quotientModeMajor_read -> Second.Frames.quotientTriple_price -> Second.Frames.QuotientBlock.price_read
+Proof terms: Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.reflected_row -> Second.Frames.MiddleSourceRow.principal_and_short -> Second.Frames.MiddleSourceRow.longRows_valid
+Proof terms: Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.TailMiddleRow.allTailRows_checked
+Proof terms: Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.TailMiddleRow.reflected_row
+Proof terms: Second.all_even_positive -> Second.Frames.mid_reflected_fee -> Second.Frames.middle_exact_lookup
+Proof terms: Second.all_even_positive -> Second.Frames.mid_reflected_fee
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.positive_count_real_weight -> Second.Rows.Cell.positive_count -> Second.Rows.Cell.comparison
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.shortPhysical_positive -> Second.Rows.Cell.short_positive_count
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_high_positive
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.cell_prices
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.cell_prices -> Second.Flow.Compact.group_verified -> Second.Flow.Compact.Data09.verified
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfF_row_bound
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfG_row_bound
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq -> Second.Operators.star_read -> Second.Operators.relative_formula -> Second.Operators.inverse_formula
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq -> Second.Operators.star_read -> Second.Operators.star_cube
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq -> Second.Operators.star_read -> Second.Operators.star_trace_sq
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq -> Second.Operators.star_read -> Second.Operators.relative_formula
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EC_eval -> Second.Operators.readC_eq
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval -> Second.Operators.readB_eq
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EC_eval
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value -> Second.Rows.ModeRow.EB_eval
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.positive_count_real_weight -> Second.Rows.Cell.positive_count -> Second.Rows.Cell.comparison -> Second.Rows.row_price
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.positive_count_real_weight -> Second.Rows.Cell.positive_count -> Second.Rows.Cell.comparison -> Second.Rows.row_price -> Second.Rows.ModeRow.positive_illegal
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.compact_high_positive_of_prices -> Second.Frames.CompactPrincipal.NumericRow.reflected_F3
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.compact_high_positive_of_prices -> Second.Frames.CompactPrincipal.NumericRow.reflected_F3 -> Second.Frames.compactF_actual_mass -> Second.Frames.compact_entry -> Second.Frames.AsymFrame.concrete_matrix_bound_all -> Second.Frames.AsymFrame.joint_nonprincipal_bound -> Second.Frames.AsymFrame.joint_gram_expansion
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.compact_high_positive_of_prices -> Second.Frames.CompactPrincipal.NumericRow.reflected_F3 -> Second.Frames.compactF_actual_mass -> Second.Frames.compact_reflected_mass -> Second.Frames.compact_gram_uniform -> Second.Frames.hilbertSchmidt_gram
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair -> Second.Frequencies.three_measurement
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair -> Second.Frequencies.three_measurement -> Second.Frequencies.active_total -> Second.Frequencies.mellin_discrepancy
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair -> Second.Frequencies.three_measurement -> Second.Frequencies.mode_bound -> Second.Frequencies.cumulative_mellin
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.forty_range_of_checked -> Second.Early.forty_row_of_checked -> Second.Early.forty_cell_positive_credited -> Second.Early.forty_plain_cell_lower -> Second.Early.forty_star_plain_price -> Second.Early.forty_box -> Second.Rows.ActualDensity.high_uniform_band -> Second.Flow.actual_star_modulus
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.very_short_range_of_checked -> Second.Early.very_short_cell_positive -> Second.Early.very_short_plain_lower -> Second.Flow.compact_symbol_bounds -> Second.Flow.symbol_tensor_bounds -> Second.Flow.analytic_observable_split_lower -> Second.Flow.observable_vertex_lower -> Second.Flow.observable_damped -> Second.Flow.damp_mode -> Second.Flow.transition_eig
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner -> Second.Early.atom_spectral_bound
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner -> Second.Early.lowSpectral_mass_bound
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral -> Second.Early.low_double_inner -> Second.Early.low_inner
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.low02_reflected_fee -> Second.Early.row_low_reflected -> Second.Early.packet_low_reflected -> Second.Early.low_integral
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.cell_prices -> Second.Flow.Compact.group_verified -> Second.Flow.Compact.Data02.verified -> Second.Flow.Compact.Data02.segment014
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.cell_prices -> Second.Flow.Compact.group_verified -> Second.Flow.Compact.Data02.verified
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.compact_ordinary_prices -> Second.Flow.Compact.compact_profile_F -> Second.Flow.compact_F_reading -> Second.Flow.actual_compact_price -> Second.Flow.actual_compact_box
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_unmarked -> Second.Flow.infinite_F_reading -> Second.Flow.infinite_actual_price -> Second.Flow.actual_infinite_box
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive
+Proof terms: Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> Second.Frames.short_actual_reflection -> Second.Frames.full_joint_bound -> Second.Frames.complete_group_price
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfG_row_bound -> Second.Frames.half_large_price -> Second.Frames.half_trace_ratio -> Second.Frames.column_trace_lower -> Second.Frames.coprimeH_lower
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfG_row_bound -> Second.Frames.half_large_price -> Second.Frames.frame_gram_uniform -> Second.Frames.frame_T5 -> Second.Frames.halfG_T5all -> Second.Frames.half_modulus_bound
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Frequencies.highMode_DC -> Second.Frequencies.highMode -> Second.Frequencies.highMode._proof_6 -> Second.Frequencies.activeSignal_cap
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Frequencies.highMode_DC -> Second.Frequencies.highMode
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.compact_ordinary_prices -> Second.Flow.Compact.compact_profile_F -> Second.Flow.compact_F_reading -> Second.Flow.actual_compact_price -> Second.Flow.actual_compact_box -> Second.Rows.ActualDensity.high_band_price
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.shortPhysical_positive -> Second.Rows.Cell.diagonal_restore
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair -> Second.Rows.Cell.pair_restore_lower
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Flow.infinite_pair_nonneg -> Second.Rows.HighRows.actual_high_pair
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Rows.Cell.lower_observed -> Second.Rows.ModeRow.lower_value
+Proof terms: Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Rows.residueRows -> Second.Rows.residueMode
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_mid_positive_of_reflection -> Second.Flow.Compact.compact_mid_positive_of_prices -> Second.Flow.Compact.shortPhysical_positive -> Second.Rows.Cell.diagonal_restore -> Second.Rows.true_star_error
+Proof terms: Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Rows.residueRows -> Second.Rows.zeroMode
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.binary_small_positive -> SignedReflection.FiniteBits.below14
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.binary_small_positive -> SignedReflection.FiniteBits.single
+Proof terms: Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> SpectralChen.Intervals.Rows.Ordered.Micro.T5' -> SpectralChen.Intervals.Rows.Ordered.Cell.micro_T5 -> SignedReflection.Targets.GRH.complete -> SignedReflection.Targets.GRH.primitive
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.very_short_range_of_checked -> Second.Early.very_short_cell_positive -> Second.Early.very_short_plain_lower -> Second.Early.actual02_support -> Second.Early.very_short_box -> Second.Early.plain_cost_band -> SignedReflection.Targets.GRH.quadratic
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.very_short_range_of_checked -> Second.Early.very_short_cell_positive -> Second.Early.very_short_plain_lower -> Second.Early.actual02_support -> Second.Early.very_short_box -> Second.Early.plain_cost_band -> SignedReflection.Targets.induced_star
+Proof terms: Second.all_even_positive -> Second.combine_ranges -> Second.Flow.infinite_positive -> Second.Flow.infinite_cell_positive -> Second.Frames.halfG_row_bound -> Second.Frames.half_endpoint -> SpectralChen.Intervals.Rows.Ordered.Cell.weak_survival
+Proof terms: Second.all_even_positive -> Second.Flow.Compact.compact_high_positive -> Second.Flow.Compact.compact_high_positive_of_prices -> Second.Frames.CompactPrincipal.NumericRow.reflected_F3 -> Second.Frames.compactF_actual_mass -> Second.Frames.compact_entry -> Second.Frames.AsymFrame.concrete_matrix_bound_all -> Second.Frames.AsymFrame.T8_T9_all -> SpectralChen.Intervals.Rows.Ordered.Moment.T8
+Proof terms: Second.all_even_positive -> Second.Frames.forty_reflected_fee -> Second.Frames.ExactMiddleRow.reflected_row -> SpectralChen.Intervals.Rows.Ordered.Cell.T5 -> SpectralChen.Intervals.Rows.Ordered.Cell.smooth -> SpectralChen.Intervals.Fourier.mellin
+Proof terms: Second.all_even_positive -> Second.Early.late03_reflected_fee -> Second.Frames.short_reflected_read -> Second.Frames.short_source_reflected -> SpectralChen.Intervals.Rows.Ordered.Micro.T5' -> SpectralChen.Intervals.Rows.Ordered.Cell.micro_T5 -> SpectralChen.Intervals.Rows.Ordered.Micro.window -> SmoothingLimit.smoothlimit_gm_window_formula -> SmoothingLimit.smoothlimit_gm_window_charge -> spectrum_weighted_tsum_le -> spectrum_weighted_sum_le -> spectrum_window_sum_le -> _private.BetaSharp.0.spectrum_centered -> Conjectures.Goldbach.GmDirichletZeroCount -> Conjectures.Goldbach.GmDirichletZeroCountAux.DirichletCircleMajorant.dir_zero_count_all
+Proof terms: Second.all_even_positive -> Second.short_spectral_of_prices -> Second.Early.very_short_range_of_checked -> Second.Early.very_short_cell_positive -> Second.Early.very_short_plain_lower -> Second.Flow.compact_symbol_bounds -> Second.Flow.symbol_tensor_bounds -> Second.Flow.analytic_observable_split_lower -> Second.Flow.observable_vertex_lower -> Second.Flow.observable_damped
+Body graph of Second.all_even_omega: 152443 vertices
+Proof terms: Second.all_even_omega -> Second.all_even_positive
+Proof terms: Second.all_even_omega -> Second.layer_eq_omega
+Body graph of Second.all_even_chen: 152455 vertices
+Proof terms: Second.all_even_chen -> Second.all_even_positive
+Proof terms: Second.all_even_chen -> Second.joint_layers
+Proof terms: Second.all_even_chen -> Second.joint_layers -> Second.binary_layer
+Proof terms: Second.all_even_chen -> Second.joint_layers -> Second.product_layer
+Body graph of Second.Flow.Compact.ResponseTest.contraction_changes_sign: 3028 vertices
+Proof terms: Second.Flow.Compact.ResponseTest.contraction_changes_sign -> Second.Flow.Compact.ResponseTest.opposite_signs -> Second.Flow.Compact.ResponseTest.measured_margin
+Proof terms: Second.Flow.Compact.ResponseTest.contraction_changes_sign -> Second.Flow.Compact.ResponseTest.opposite_signs -> Second.Flow.Compact.ResponseTest.unattenuated_margin
+Proof terms: Second.Flow.Compact.ResponseTest.contraction_changes_sign -> Second.Flow.Compact.ResponseTest.measured_is_actual -> Second.Flow.Compact.ResponseTest.measured_response -> Second.Flow.Compact.Data02.regular006
+Body graph of Second.Early.LowAblation.cell_margin_sign_change_with_packet: 5223 vertices
+Proof terms: Second.Early.LowAblation.cell_margin_sign_change_with_packet -> Second.Early.LowAblation.packet_key
+Proof terms: Second.Early.LowAblation.cell_margin_sign_change_with_packet -> Second.Early.LowAblation.cell_margin_sign_change -> Second.Early.LowAblation.ablation_margin_of_pay -> Second.Early.LowAblation.partial_charged_gt -> Second.Early.LowAblation.partial_lower_price
+Body graph of Second.Operators.highSample_value_eq: 18784 vertices
+Proof terms: Second.Operators.highSample_value_eq -> Second.Operators.highSample_response_read -> Second.Operators.highSample_readC_eq -> Second.Operators.mode_readC_vector -> Second.Operators.radial_read
+Proof terms: Second.Operators.highSample_value_eq -> Second.Operators.highSample_response_read -> Second.Operators.highSample_readC_eq -> Second.Operators.highSample_DC_eq_squareMass -> Second.Operators.squareMass_highVector
+Body graph of Second.Operators.residueSample_value_eq: 18448 vertices
+Proof terms: Second.Operators.residueSample_value_eq -> Second.Operators.residueSample_response_read -> Second.Operators.residueSample_readB_eq -> Second.Operators.mode_readB_vector -> Second.Operators.radial_read
+Proof terms: Second.Operators.residueSample_value_eq -> Second.Operators.residueSample_response_read -> Second.Operators.residueSample_readB_eq -> Second.Operators.residueSample_DB_eq_squareMass -> Second.Operators.squareMass_residueVector
+Body graph of Second.Operators.pencil_star_posDef: 13353 vertices
+Proof terms: Second.Operators.pencil_star_posDef -> Second.Operators.pencil_star_quadratic_pos -> Second.Operators.star_orthogonal_decomposition
+Scanned in 28338 ms
+Kernel replay from empty environment passed in 8407709 ms

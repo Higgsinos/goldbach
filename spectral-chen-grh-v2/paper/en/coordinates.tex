@@ -1,0 +1,135 @@
+
+\section{From prime divisors to the spectrum}\label{sec:coordinates}
+There are two choices of coordinates. In the first, the phase space has
+two points. In the second, logarithmic size parametrises a circle.
+In both cases the operator acts from a single central coordinate to
+a space of \emph{pairs}. Its two nonzero eigenvalues, when present,
+are those in \eqref{eq:pencil}.
+
+\subsection{Residue coordinates}
+Let \(P\) be the distinct prime divisors of \(m\) in a specified
+subinterval of \(C\) or \(B\). Write \(P_i=\{q\in P:q\equiv i\bmod3\}\)
+for \(i=1,2\), and take the vector with entries one on
+\(P_1\times P_2\). Its squared norm is
+\[
+ |P_1|\,|P_2|
+  =\tfrac14\left((|P_1|+|P_2|)^2-(|P_1|-|P_2|)^2\right)
+  \le |P|^2/4 .
+\]
+It vanishes on a singleton and is zero or one when the band has size
+two. Use one such vector per band, with the empty vector when the
+selected window is empty. Since \(|P|\le18\) the mass is at most \(81\).
+Here \(\theta\le1/15000\), and
+\(81\cdot8/15000<.896\), \(81/14999<.0055\). This proves
+\eqref{eq:paircaps} for these cells.
+
+\subsection{A three-frequency identity}
+Take \(9.875\le Z<T\le M\), \(L<13Z\), and put
+\[
+ \mathcal W=\{q\in\PP:e^Z<q\le e^T,\ q\nmid N\},\quad
+ R=\log(T/Z),\qquad
+ \psi(q)=\frac{2\pi}{R}\log\frac{\log q}{Z}.
+\]
+Set
+\[
+ g(x)=\frac2{\sqrt3}\left(\sin(x/2)+\tfrac16\sin(3x/2)\right).
+\]
+On ordered pairs of elements of \(\mathcal W\) dividing \(m\), use
+\(u_{qr}=g(\psi(q)-\psi(r))/\sqrt2\); put \(u_B=0\).
+The factors \(1/\sqrt2\) and \(2\) in the two signed frequencies
+play different roles. The former counts an unordered pair once in
+\[
+ D_C(m)=\tfrac12\sum_{\substack{q,r\in\mathcal W\\q\mid m,\ r\mid m}}
+                         g(\psi(q)-\psi(r))^2 .
+\]
+The latter is the multiplicity in the relative trace.
+For \(c=\cos x\),
+\begin{equation}\label{eq:skew-identity}
+ g(x)^2=\frac{(1-c)(7+2c)^2}{54}
+   =\frac{37}{54}-\frac49\cos x-\frac29\cos(2x)-\frac1{54}\cos(3x).
+\end{equation}
+The first equality follows from \(\sin(3y)=3\sin y-4\sin^3y\).
+The numerator of \(1-g(x)^2\) over \(54\) is \((2c+1)^2(5+c)\).
+Thus \(g(0)=0\) and \(g^2\le1\), proving the one- and two-factor
+conditions in \eqref{eq:paircaps}.
+
+For real \(a_q\) put \(H_j=\sum_{q\in\mathcal W}a_q e^{ij\psi(q)}\).
+Expanding \(|H_j|^2\) gives
+\begin{equation}\label{eq:three-frequencies}
+ \frac12\sum_{q,r\in\mathcal W}a_qa_r g(\psi(q)-\psi(r))^2
+ =\frac12\left(\frac{37}{54}H_0^2-\frac49|H_1|^2
+               -\frac29|H_2|^2-\frac1{54}|H_3|^2\right).
+\end{equation}
+Take \(a_q=\one_{q\mid m}\). There are at most twelve such factors
+since \(m\le N<e^{13Z}\). Dropping the three nonpositive terms gives
+\(D_C\le37\cdot12^2/108<50\).
+As \(8\theta\le 8\cdot11/5000\), this proves \(\delta^2D_C<.896\).
+The data of \eqref{eq:paircaps} have thus been obtained from actual
+divisors. The equality in \eqref{eq:pencil} applies to the entire
+ordered-pair vector, regardless of how many harmonics were used to
+construct its entries.
+
+\subsection{Reversing the estimate on the prime window}
+Take \(a_q=1/q\). In the next calculation the three terms dropped
+above have to be bounded from the other side. We claim that
+\begin{equation}\label{eq:skew-power}
+ H_0\ge R-.019,\qquad
+ |H_1|\le .060,\qquad |H_2|\le .102,\qquad |H_3|\le .144 .
+\end{equation}
+For \(0\le u\le R\) the weighted distribution of the phase coordinate
+\(y_n=\log(\log n/Z)\) before removal of powers satisfies
+\begin{equation}\label{eq:skew-discrepancy}
+ \left|\sum_{e^Z<n\le\exp(Z e^u)}
+          \frac{\Lambda(n)}{n\log n}-u\right|\le .0066.
+\end{equation}
+Indeed, the two integrations giving \eqref{eq:prime-envelope} in
+Section~\ref{sec:primecontrol} bound the absolute error on this
+left-open interval by
+\((.08 Z+.12)e^{-Z/2}\), since \(v e^{-v/2}\) decreases for \(v\ge2\).
+This is at most \((.08\cdot9.875+.12)\cdot.00718<.0066\).
+
+\FullOnly{For the removal of \(p^k\), \(k\ge2\), let \(a\) be the
+least admissible exponent at a given base. The contribution at this
+base is at most
+\[
+ \sum_{j\ge a}\frac1{2p^j}
+       =\frac{p}{2(p-1)p^a}
+       \le\min\left(e^{-Z},\frac1{2p(p-1)}\right).
+\]
+For \(p\le D=\lfloor e^{Z/2}\rfloor\) the first bound sums to
+at most \(e^{-Z/2}\). For larger bases, even including all integers
+greater than \(D\), the second bound sums to \(1/(2D)\). Here
+\(D\ge139\). At most twelve further primes divide \(N\), by
+\(L<13Z\), and each contributes at most \(e^{-Z}\).}
+\BriefOnly{For \(p^k\), \(k\ge2\), the geometric series at each base
+costs at most \(\min(e^{-Z},1/(2p(p-1)))\). Split the sum at
+\(\lfloor e^{Z/2}\rfloor\ge139\). At most twelve further primes
+divide \(N\).}
+The total loss is bounded by
+\[
+               .00718+1/(2\cdot139)+12(.00718)^2<.0116 .
+\]
+For \(j\ge1\) the integral of \(e^{2\pi ijy/R}\) against \(dy\) on
+\([0,R]\) vanishes. Partial summation of the discrepancy in
+\eqref{eq:skew-discrepancy} bounds the Fourier coefficient before
+removal by \(.0066(1+2\pi j)\). The constant one is the upper
+boundary term. Adding \(.0116\) gives \eqref{eq:skew-power}, with
+\(\pi<3.1416\). This argument also works by projecting onto every
+real unit direction in the cosine-sine plane and taking the supremum.
+
+Let \(w_t\) be arbitrary real weights supported on \(2\le N-t\le N\).
+Suppose that for distinct \(q,r\in\mathcal W\) one has
+\(\sum_{qr\mid N-t} w_t\ge\beta/\varphi(qr)\) with \(\beta\ge0\).
+For \(0\le A\le R-.019\), it follows that
+\begin{equation}\label{eq:skew-energy}
+ \sum_t w_t D_C(N-t)\ \ge\
+ \frac{\beta}{2}\left(\frac{37}{54}A^2-\frac49(.060)^2
+                -\frac29(.102)^2-\frac1{54}(.144)^2\right).
+\end{equation}
+Indeed the diagonal vanishes. Interchanging the two finite sums gives
+\(g^2/2\) times a progression sum on each ordered pair. Apply the common
+lower bound, then \(1/\varphi(qr)\ge1/(qr)\), and use
+\eqref{eq:three-frequencies} and \eqref{eq:skew-power}.
+Replacing \(w_t\) by \(w'_t\) costs at most
+\(50\sum_t|w_t-w'_t|\) on this support. The sign of the individual
+weights has therefore remained free throughout the calculation.

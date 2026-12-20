@@ -1,0 +1,352 @@
+\section{The reflected three-prime spectrum}\label{sec:frames}
+
+The reflected comparison terms are evaluated with the three prime factors first. On a closed cell $a\le L\le b$ put $X=N/6$, $z=e^Z$, $B_*=XV_N(z)$ and use the corrected kernel $W_b$ from Section~\ref{sec:response}. For the symmetric $F_3$ estimate the short variable ranges over primes $z<q\le Q_0=\lfloor e^{b-2Y}\rfloor$ with $q\nmid N$; the two other variables range in the same smoothed long window $A$ with plateau $[Y,b-Z-Y]$ and shoulder $\eta$. Give each tuple $i=(q,r,s)$ product $n_i=qrs$ and density $\rho_i=(b/4)A(\log r)A(\log s)W_b(n_i/N)$. For $G_3$ the short variable covers $(M,Y]$ in logarithmic units, the two long plateaux cover $(M,Y]$ and $(Y,2Y]$, and the density has factor $b/6$. These rectangles include all the relevant ordered tuples because $qrs<N$ and $2(M+Y)\ge b$ for the asymmetric cover. The two or six orders of the first type and two orders of the second type have precisely the indicated weights. The enlarged rectangles may have extra nonnegative terms.
+
+For either product set $\mathcal I$, let $\mathcal L_N(f)=\sum_i\rho_i f(n_i)$, and let $\mathcal L_D$ denote its value on $\one_{\{n:N-n\text{ prime},\ N-n>D\}}$. Logarithmic prime weights in the row response are bounded by $bW_b$ because $w(t/N)\log t\le bW_b(1-t/N)$. The fibres of the product map over distinct primes $t=N-n_i$ are disjoint. Summing first over the tuples in those fibres, and bounding the omitted primes $t\le D$ by $bD$, gives
+
+\begin{equation}
+ F_3\le \frac{bD+\mathcal L_D^{,F}}{B_*},
+ \qquad
+ G_3\le \frac{bD+\mathcal L_D^{,G}}{B_*}.
+ \label{fr:cover}
+\end{equation}
+
+\subsection{Gram decomposition on the physical sample}\label{fr:gram-space}
+
+Let $K$ be an odd squarefree base whose prime set is $\mathcal B$ and suppose all product coordinates are units modulo $K$. For each $p\in\mathcal B$ put $\alpha_p=1$ if $p\mid N$ and $1-1/(p-1)$ otherwise. Put $\alpha=\prod_p\alpha_p$, $\omega_i=\rho_i\one_{(N-n_i,K)=1}/(\alpha X)$. With $U\le D$ and $D$ at least every base prime, the selected signal $s=\one_{N-n_i\text{ prime},\,N-n_i>D}$ has squared weighted norm $y=\mathcal L_D/(\alpha X)$. Take all subsets $d$ of the eligible primes $3\le p\le U,\ p\nmid KN$, of level $|d|=\prod_{p\in d}p\le U$ (or only singleton and empty labels in the small window). Denote this family by $\mathcal J_D$. Let
+
+\begin{align}
+ h_p&=\frac1{\sqrt{p-2}},\qquad
+ c_p(n)=h_p\bigl(\one_{p\nmid n}
+                   -(p-1)\one_{p\mid N-n}\bigr),\\
+ h_d&=\prod_{p\in d}h_p,\qquad
+ u_d(i)=\prod_{p\in d}c_p(n_i),\\
+ \mathfrak G&=\sum_{d\in\mathcal J_D}h_d^2.
+ \label{fr:columns}
+\end{align}
+
+The local column has mean zero and mean square one on the units modulo $p$. A selected row satisfies $u_d(i)=h_d\one_{(n_i,|d|)=1}$. Write $Tv=\sum_dv_du_d$ and $\Gamma_{de}=\sum_i\omega_i u_d(i)u_e(i)$, so $\|Tv\|_\omega^2=v^{\mathsf T}\Gamma v$. The principal contribution from the actual unit group equals $\delta_{de}P_d$ with $0\le P_d\le A_0=\mathcal L_N(1)/X$ (below $A_0$ may denote a certified larger number). Suppose the remaining entries are bounded in absolute value by a symmetric nonnegative matrix $A_{de}$. Define $B_d=h_d^{-1}\sum_e A_{de}h_e$, $D_d=A_0+B_d$, and $\bar B=\sum_dh_d^2 B_d/\mathfrak G$. The weighted pair inequality $2|v_dv_e|\le(h_e/h_d)v_d^2+(h_d/h_e)v_e^2$ and the nonnegative square $\|s-Tv\|_\omega^2$ with $v_d=(T^*s)_d/D_d$ give the primal and dual Gram inequalities
+
+\begin{align}
+ \|Tv\|_\omega^2&\le \sum_d D_d v_d^2,
+ &\sum_d\frac{(T^*s)_d^2}{D_d}&\le \|s\|_\omega^2.
+ \label{fr:gram}\\
+ \text{If }\sum_{d,e} A_{de}^2&\le \Lambda^2,\quad \Lambda\ge0,
+ &\|Tv\|_\omega^2&\le(A_0+\Lambda)\sum_d v_d^2,
+ \label{fr:HS}\\
+ &&\sum_d(T^*s)_d^2&\le(A_0+\Lambda)\|s\|_\omega^2.
+ \label{fr:HSdual}
+\end{align}
+
+If the squared entry sum is at most $\Lambda^2$, the same proof uses the uniform constant $A_0+\Lambda$ by Cauchy--Schwarz on the double sum. For the actual selected indicator, $(T^*s)_d=yh_d(1-\vartheta_d)$ with $\vartheta_d$ the fraction of selected mass where $n_i$ is a nonunit at the label. Deleting $p$ from a label shows that the total squared column weight containing $p$ is at most $\mathfrak G/(p-1)$. A missing column contains one of the three factors of $n_i$, so $\sum_dh_d^2\vartheta_d\le\varepsilon\mathfrak G$: take $\varepsilon=0$ when $U\le z$, $1/(z-1)$ when both long primes exceed $U$, and $3/(z-1)$ in general. The inverse diagonal identity and the inequality $(1-\vartheta_d)^2\ge1-2\vartheta_d$ give the first of the next estimates; Cauchy--Schwarz with $(h_d)$ gives the second.
+
+\begin{equation}
+ \frac{\mathcal L_D}{B_*}
+ \le \frac{\alpha}{V_N(z)\mathfrak G}
+    \frac{A_0+\bar B}{1-2\varepsilon(1+\bar B/A_0)} .
+ \label{fr:diagread}
+\end{equation}
+
+\begin{equation}
+ \frac{\mathcal L_D}{B_*}
+ \le\frac{\alpha}{V_N(z)\mathfrak G}
+                 \frac{A_0+\Lambda}{(1-\varepsilon)^2}.
+ \label{fr:uniformread}
+\end{equation}
+
+All denominators in these applications are checked positive. The estimates also have positive quadratic-form formulations; their derivation here identifies the actual selected-prime signal and the entrywise spectral errors to be priced.
+
+\subsection{Full-modulus and conductor estimates}\label{fr:local-fourier}
+
+On the units modulo $p$ the Fourier coefficients of $c_p$ are 0 at the principal frequency and $-h_p\overline{\chi(N)}$ otherwise. For $c_p^2$ they are 1 and $(p-3)\overline{\chi(N)}/(p-2)$. Consequently the union-modulus coefficients for $d,e$ are bounded by $S_{de}=\prod_{p\in d\triangle e}h_p$. The actual modulus is $K\ell$ with $\ell=|d\cup e|$, by CRT. The normalized base mask has local absolute majorant $\frac{p-3}{p-2}\one_{\psi=1}+1/(p-2)$. Expand its product into blocks indexed by $C\subseteq\mathcal B$, of modulus $k_C=\prod_{p\in C}p$ and weight $b_C=\prod_{p\in C}1/(p-2)\prod_{p\in\mathcal B\setminus C}(p-3)/(p-2)$. A block with nonzero weight is the complete group on $k_C\ell$, and the all-principal term is precisely the diagonal specified above, retaining the unit indicator on the short coordinate.
+
+For $\nu=1/2+i\tau$ let $P_\xi=\sum_q\xi(q)q^{-\nu}$ and $R_{j,\xi}=\sum_r A_j(\log r)\xi(r)r^{-\nu}$ for the short and the two long transforms. Mellin inversion with $K_N(\tau)=N^\nu\widehat W_b(\nu)$ gives
+
+\begin{equation}
+ \mathcal L_N(\xi)=\gamma b
+  \int_{\RR} K_N(\tau)P_\xi(\tau)R_{1,\xi}(\tau)R_{2,\xi}(\tau)
+                                  \frac{\dd\tau}{2\pi}.
+ \label{fr:product-mellin}
+\end{equation}
+
+Here $\gamma=1/4$ or $1/6$ and the finite triple sum may be exchanged with the integral, since the corrected kernel is bounded by $\sqrt N/(\tau^2+15/4)$. To see this, write $r_j=[(j+\nu)(j+1+\nu)]^{-1}$. The transform of $W_b$ is the convex combination of $r_1$ and $r_1-r_{j+1}$, $1\le j\le4$, with coefficients $1-25/(12b)$ and $1/(jb)$. Each has modulus at most $(\tau^2+15/4)^{-1}$. The height integral of the long envelope is then
+
+\begin{equation}
+ \mathcal P(C,J)=0.259 C^2+1.296 CJ+1.884 J^2 .
+ \label{fr:momentpoly}
+\end{equation}
+
+\begin{equation}
+ \int_{\RR} (C+J\log(4+|\tau|))^2|K_N(\tau)|
+                    \frac{\dd\tau}{2\pi}
+ \le\sqrt N\,\mathcal P(C,J).
+ \label{fr:T8}
+\end{equation}
+
+The coefficients follow from $\log(4+|\tau|)\le2$ for $|\tau|\le3$ and $\le2+\log(|\tau|/3)$ otherwise. The whole rational kernel has normalized mass $1/\sqrt{15}<0.259$; on either tail the excess uses $\int_3^\infty(\log(t/3))^j\,dt/t^2=j!/3$ for $j=1,2$. The long-frequency input \eqref{eq:long-envelope} is on the primitive character of conductor $f$, giving $B+J\log f+J\log(4+|\tau|)$ for either transform. At the actual modulus only primes dividing it can be deleted in passing to the primitive signal. In the short and middle intervals none are deleted from the long windows; above 106 the full modulus is smaller than the cube of their lower support, so at most two primes are deleted. Their normalized weights are included explicitly in the enlarged $B$ below.
+
+The short energy on a complete group modulo $m$ is exactly the sum of the squares of unit-residue signals by multiplicative Parseval. For odd short primes any two consecutive terms of a common residue class are at distance at least $2m$. In the ordered increasing list $q_i$ this gives $m/\sqrt{q_i}\le\sqrt{q_i}-\sqrt{q_{i-1}}$. Telescoping and counting both orders proves
+
+\begin{equation}
+ \sigma_0=\sum_{q\in\mathcal Q}\frac1q,qquad
+ \Sigma_0=2\sum_{q\in\mathcal Q}\left(\sqrt{Q_0/q}-1\right).
+ \label{fr:spacing-def}
+\end{equation}
+
+\begin{equation}
+ \frac1{\varphi(m)}\sum_{\chi\bmod m}|P_\chi|^2
+ \le\sigma_0+\frac{\Sigma_0}{m}.
+ \label{fr:T9}
+\end{equation}
+
+This remains valid with a fixed base-character multiplier in the short signal, whose absolute value is at most one. It is the complete group modulus, and not an individual conductor, that occurs in the collision estimate. In the grouped calculation with base block $k$, let $R_{2,k}^2\ge\mathbb E_\psi(B+J\log\operatorname{cond}\psi)^2$ and $R_{4,k}^2\ge\mathbb E_\psi(B+J\log\operatorname{cond}\psi)^4$ with $\psi$ ranging over the group on $k$. CRT gives $\log f\le\log\operatorname{cond}\psi+\log\ell$. Apply Cauchy--Schwarz in the complete group $k\ell$, followed by \eqref{fr:T8}, using
+
+\[
+ P_k(x)=\mathcal P(R_{2,k}+Jx,J)+0.259\max(0,R_{4,k}-R_{2,k}^2).
+\]
+
+Indeed the square root of the fourth moment after adding a nonnegative constant $u$ is at most $R_{4,k}+2R_{2,k}u+u^2$, by Cauchy--Schwarz for the first and third moments. Writing $\sigma\ge\sigma_0$, $\Sigma_0\le\beta e^{b-2Y}$, one obtains
+
+\begin{align}
+ |\Gamma_{de}-\delta_{de}P_d|
+ &\le S_{de}\frac{3b}{2}e^{-a/2}\varphi(\ell)\,
+                 \mathcal C(\ell),\\
+ \mathcal C(\ell)
+ &=\sum_{C\subseteq\mathcal B}
+       b_C\varphi(k_C)
+       \sqrt{\sigma+\frac{\beta e^{b-2Y}}{k_C\ell}}
+                             P_{k_C}(\log\ell).
+ \label{fr:grouped-entry}
+\end{align}
+
+This form is for the symmetric window. For either symmetric or asymmetric window one can also keep the base character fixed, average over $\ell$ and use $2^{|\mathcal B|}$ as the upper bound for the base coefficient mass. With $B_{\rm full}$ enlarged to account for deletion, the uniform entry bound is
+
+\begin{align}
+ |\Gamma_{de}-\delta_{de}P_d|
+ &\le \frac{6\gamma b}{\sqrt N}2^{|\mathcal B|}
+ S_{de}\varphi(\ell)\sqrt{\sigma_0+\Sigma_0/\ell}\,
+                  \mathcal P(B_{\rm full}+J\log(K\ell),J).
+ \label{fr:uniform-entry}
+\end{align}
+
+The factor $\gamma b$ and the normalization $1/X$ apply to the actual product-density signal. In using these estimates the principal term is separated before applying the nonprincipal long T5 envelopes. The short energies may include the principal frequency, since they enter as upper bounds only.
+
+\subsection{Bounds for the reflected terms on finite intervals}\label{fr:finite}
+
+The principal mass $A_0$ is evaluated separately on the unselected ordered product. For a short cell, use reciprocal-prime bins of width $1/64$ with upward numerators $\operatorname{raw}(i)$ at scale $E=10^{10}$. For the cell keys $(h_1,z_i,y_i)$ of Section~\ref{sec:early} set $z=4z_i$, $y=4y_i-4$, $d=4h_1/25$, $a_0=d-2y-8-z$, $b_0=d-z-2y$, $J_0=(834-y)_+$. The short and long bin upper bounds are
+$q_i=\operatorname{raw}(z+i)$ for $i<a_0$ (zero otherwise) and
+\[
+ r_j=\begin{cases}
+ \min(4,j+1)\operatorname{raw}(y+j), &y+j<834,\\
+ 4\lceil E/(y+j)\rceil,&y+j\ge834 .
+ \end{cases}
+\]
+The long shoulder has actual weight at most the integer ramp divided by $4$. Let $W_k$ be the directed upper numerator at scale $E$ of $xW_b(x)$ for bin difference $k$ and width five bins. The window test uses endpoints rounded outwards at $10^9$, the maximum of $x^2(1-x)$, and correction factor $1-(x_-+x_-^2/2+x_-^3/3+x_-^4/4)/43$. Its digits are bounded by $1481481482$, with zero digit zero and peak index 31. Put
+\[
+ f(k)=\sum_{j<b_0}r_jW_{(k-j)_+}
+          +\one_{k>J_0}\,4\cdot18000000\cdot1481481482 .
+\]
+This uses the scalar reciprocal discrepancy of the earlier bins, multiplied by four for the long ramp. For $D\in\{d,d-2,d-4,d-6\}$, $k_0=D-z-2y$, the second long coordinate and short coordinate give
+\begin{equation}\label{fr:short-principal}
+ \begin{split}
+ P_D={}&\sum_{i<a_0,\ j<b_0}q_i r_j f((k_0-i-j)_+)\\
+   &+4\cdot18000000\left(\sum_{i<(b_0-J_0)_+}q_i\right)
+           \operatorname{Var}_+(f,(b_0-J_0)_+) ,
+ \end{split}
+\end{equation}
+where $\operatorname{Var}_+(f,m)=\sum_{i<m}(f(i+1)-f(i))_+$. Both convolutions use exact packed integer products, checked without carry in bases $2^{88}$ and $2^{144}$. From $W_b(qrs/N)=N(qrs/N)W_b(qrs/N)/(qrs)$, the principal mass before normalization is at most $bNP_D/(64E^4)$. The certificate verifies $6h_1 P_D2^{52}\le64\cdot400 E^4m$ at all four directed endpoints, giving $A_0=m/2^{52}$ on the whole cell. The internal reciprocal and window scales are $E$; the denominator $16$ for the two shoulders is included in the mass bound.
+
+For middle and high cells let $A=Y-1/64$, $w=b-2Y$. The one-prime RH comparison on the enlarged long support gives an upper error at most $1.32R/(Ae^{A/2})$ for the weighted sum $\sum_{r\le R}A_1(\log r)W_b(r/R)$ relative to its principal integral. Here the shoulder is dominated by the linear ramp of slope $64e^{-A}$, truncated at its meeting point with 1. Iterating the comparison and integrating the reciprocal-prime variable gives the diagonal two-long mass. The principal double integral has slice kernel $K_A(v)=0$ for $v\le0$ and $A^{-1}\log(1+v/A)/(1+v/(2A))$ on the requisite positive interval. In high cells its kernel argument after the integrated displacement is bounded by $\max(v-0.7,8v/15)$, and concavity permits the panel estimate; nine panels use the tangent integral at the logarithmic mean. The residual contribution uses the short reciprocal mass bound. In every case this step is a positive prime-window integral, prior to imposing reflected primality.
+
+For the 106 short cells with $29.125\le L<42.2734375$, take
+
+\begin{equation}
+ \mathcal B=\{3,5,7,11\},\quad K=1155,\quad
+ W=\lfloor e^Z\rfloor<221,\quad 1\le U\le W .
+ \label{fr:short-frame}
+\end{equation}
+
+The selection cutoff is $D=W$, the label family consists of the empty and singleton labels, and $\varepsilon=0$. The eight nonzero base blocks have moduli $3,15,21,33,105,165,231,1155$. For their moments sum over local conductor supports, with multiplicity $\prod_{p\mid f}(p-2)$, and divide by $\varphi(k)$; compare the powers 2 and 4 against the directed square-root moment bounds for each row. The pair sum in \eqref{fr:grouped-entry}, after weighting with $h_dh_e$, is at most $(3b/2)e^{-a/2}\mathcal S$ where
+
+\[
+ \mathcal S=\mathcal C(1)+3\sum_{p}\frac{p-1}{p-2}\mathcal C(p)
+   +\sum_{p\ne r}\frac{(p-1)(r-1)}{(p-2)(r-2)}\mathcal C(pr),
+\]
+
+with $11<p,r\le U$ prime. The coefficient 3 counts the three possible equal-union pairs containing one prime. After canceling the base factors, the trace ratio is at most the ratio with all primes $P_W=\{p\in\mathbb P:11<p\le W\}$ included, because inserting a factor of weight $u>0$ multiplies the numerator by $1+u$ and increases the denominator by at most $u$. Applying \eqref{fr:diagread} with $\bar B\le(3b/2)e^{-a/2}\mathcal S$ and charging the endpoint $10^{-7}$ gives
+
+\begin{equation}
+ F_3\le10^{-7}
+  +\frac{\prod_{p\in P_W}(1+1/(p-2))}
+        {1+\sum_{p\in P_W,\ p\le U}1/(p-2)}
+       \left(A_0+\tfrac32be^{-a/2}\mathcal S\right).
+ \label{fr:short-fee}
+\end{equation}
+
+The explicit cell checks of this bound are described in Section~\ref{sec:early}. For $42.2734375\le L<106$ take $K=15$, $\eta=1/64$, $D=U$ with $U\le e^{Y-\eta}$. Use the full squarefree labels, hence $\varepsilon=1/(z-1)$. The two nonzero base blocks $k=3,15$ have $b_C\varphi(k)=4/3,8/3$. For the three successive intervals the constants are
+
+\begin{equation}
+\begin{array}{c|rrr}
+  \text{lower endpoint }a & B&J&\beta\\ \hline
+  a<56 &0.961&0.492&0.22\\
+  56\le a<67 &0.962&0.465&0.162\\
+  67\le a<106&0.962&0.446&0.12
+\end{array}
+\label{fr:mid-inputs}
+\end{equation}
+
+The conductor multiplicities of $1,3$ are $1,1$; those of $1,3,5,15$ are $1,1,3,3$. This verifies the moments by explicit logarithmic bounds. Put $Q_0=(4/3)P_3+(8/3)P_{15}$ and $Q_1=4P_3/(3\sqrt3)+8P_{15}/(3\sqrt{15})$. Split a label pair into its intersection $g$ and private parts $j,k$. Since $\varphi(\ell)h_dh_e S_{de}=E(g)E(j)E(k)$, where $E(d)=\prod_{p\in d}(p-1)/(p-2)$, the sum of the errors times $h_dh_e$ is bounded by
+
+\[
+ \Delta=\tfrac32 b\big(\sqrt{\sigma}e^{-a/2}C_0+
+                \sqrt\beta e^{(b-2Y-a)/2}C_1\big),
+\]
+\[
+ C_i=\sum_{|g|\le U}\ \sum_{|j|,|k|\le U/|g|}
+               E(g)E(j)E(k)n^{-i/2}Q_i(\log n),\quad n=|g||j||k|.
+\]
+
+The enlargement drops the disjointness restrictions, and can use labels with no divisors of $N$ excluded for its upper bound. The all-label trace, bounded below by $G_0$, is decreased by at most the product $\mathcal D_N=\prod_{p\mid N,p>5}(p-1)/(p-2)$ of column deletion factors. For the trace ratio the deleted primes up to $z$ cancel with those in $V_N(z)$, leaving only $\mathcal T_N=\prod_{p\mid N,z<p\le U,p>5}(p-1)/(p-2)$. Use $\alpha/(V_N(z)\mathfrak G)\le3\mathcal T_N/(8V_0G_0)$, where $V_0\le V_1(z)$, and choose $D_0\ge\Delta\mathcal D_N/G_0$, $\epsilon_0\ge1/(z-1)$. Then
+
+\begin{align}
+ T_0&=\frac{3(A_0+D_0)}
+ {8V_0G_0[1-2\epsilon_0(1+D_0/A_0)]},&
+ E_0&\ge\frac{6bUe^{-a}}{V_0},&
+ d_0&=\frac bZ\epsilon_0.
+ \label{fr:mid-core}
+\end{align}
+
+Every cell has $d_0\le0.30$, and those with $b\le67$ have $T_0\le0.30$. Let $d_N=\sum_{p\mid N,Z<\log p\le Y}1/(p-1)$. Then $\mathcal T_N\le (1-d_N)^{-1}\le(1-d_0)^{-1}$ since $U\le e^Y$, and $T_0/(1-d_N)\le T_0+d_N/2$ when $T_0,d_N\le0.30$. Thus
+
+\begin{equation}
+ F_3\le
+ \begin{cases}
+ E_0+T_0+d_N/2,&b\le67,\\
+ E_0+T_0/(1-d_0),&b>67 .
+ \end{cases}
+ \label{fr:mid-fee}
+\end{equation}
+
+For clarity, the size of the \emph{whole} modulus has a separate
+certificate. With \(k=3,15\) and union product \(\ell\le U^2\),
+write the left endpoint as \(a=l/128\) and set \(m=\lfloor l/256\rfloor\).
+The three lists of \(146,212,120\) cells satisfy, row by row,
+\begin{equation}\label{fr:mid-modulus}
+ 15U^2\,10^m\le27^m,\qquad
+ k\ell\le15U^2\le(27/10)^m\le e^{a/2}\le\sqrt N .
+\end{equation}
+Only the first inequality requires a table check. It uses the left
+endpoint even when a spectral envelope uses the right endpoint.
+
+The term $d_N/2$ cancels with the corresponding correction in the ordinary estimate for the same target. The two grids below $L=76$ have $146$ and $212$ cells. We use directed prefix sums of $E(g)|g|^{-i/2}(\log |g|)^\nu$, $i=0,1$ and $0\le\nu\le2$, with ineligible integers given zero weight. Grouping $g$ by the equal quotient $\lfloor U/|g|\rfloor$ makes the two inner prefixes constant on each block. Expand the positive logarithmic polynomial
+\[(\log |g|+\log |j|+\log |k|)^\nu\]
+and add the resulting moment products. Prime tests, weights, rounded logs, endpoints and all the numerator inequalities are checked at their corresponding integer scales. For the first cell at endpoint scale 128 with cutoff $U=210$,
+\[(l,h,z_i,y_i)=(5411,5424,520,1952).\]
+This gives the upper bound
+
+\begin{equation}
+ F_3\le 154822755240/10^{12}+d_N/2
+         < 155699167509/10^{12}+d_N/2 .
+ \label{fr:middle-first-cell}
+\end{equation}
+
+From 76 to 106 the 120 cells use analytic column moments. To summarize the common trace argument, put $H(d)=h_d^2$, $D'=\{p:p\mid KN\}$, $\rho=\prod_{p\in D'}(1-1/p)$, and $P$ the eligible primes. The column trace dominates $\sum_{|r|\le U} H(r)H_{D'}(U/|r|)/|r|$, where $H_{D'}$ is the harmonic sum over integers coprime to $D'$. Group each term by the squarefree radical of the corresponding multiple of $|r|$; its full prime-power geometric sum is $H(d)$. For $2,3,5\in D'$ the mod-30 harmonic bound $(4/15)(\log x+2.22-32/\sqrt x)$, followed by injections $n\mapsto n/p$ for further deletions, proves
+
+\[
+ \mathfrak G\ge\rho[E_P(\log U+2.05)-32E'_P/\sqrt U],
+\quad
+ E_P=\prod_{p\in P}(1+1/[p(p-2)]),\quad
+ E'_P=\prod_{p\in P}(1+1/[\sqrt p(p-2)]).
+\]
+
+Here the logarithmic moment is at most $0.17$. In the full middle label set (before deletion) $E_P\ge1.0645$, $E'_P\le1.36$. Expand $E(j)=\sum_{r\subset j}H(r)$ and use the mod-30 estimates for the integer count and reciprocal square-root sum. The inner sums up to $x$ of $E(j)$ and $E(j)/\sqrt{|j|}$ are bounded by $Ax+B\sqrt x$ and $2A\sqrt x+B$, with $A=0.285,B=1.632$. The Euler upper bounds for the outer moments are $C_2=1.06$, $C_{3/2}=1.336$, $C_1=A(\log U+2.3)$, for the sums of $E(g)/|g|^j$ in these three powers. These give $C_0\le U^2Q_0(2\log U)m_0$, $C_1^{\rm triple}\le UQ_1(2\log U)m_1$ with
+
+\begin{align}
+ m_0&= A^2 C_2+2AB C_{3/2}U^{-1/2}+B^2 C_1/U,\\
+ m_1&=4 A^2 C_{3/2}+4AB C_1 U^{-1/2}
+              +B^2(2A U^{-1/2}+B/U).
+ \label{fr:tailmom}
+\end{align}
+
+The products use primes up to 293 and elementary tails. The deletion product is at most $2.472$ here, checked using the first eligible primes whose next product exceeds $e^b/2$. Therefore all 120 upper-bound evaluations use only rational enclosures of $\log U$, powers, and square roots in \eqref{fr:mid-core}--\eqref{fr:mid-fee}. The middle-range upper bounds for $56\le L<106$ are upper integers divided by $10^9$, with the correction from inactive primes retained when $b\le67$. The verification matches all the row keys, including the real long window and physical coefficient $b/4$.
+
+\subsection{High cells and the infinite half-line}\label{fr:compact}
+
+For every refined cell with $106\le L<4600$, take $K=15$, $D=U=\lfloor e^{H/2}\rfloor$ where $H\ge36$, $Z+1\le H/2$, and $H+3.402\le a/2$. The verified constraint $H+3.402<3(Y-1/64)$ permits the actual modulus $15\ell$ in the enlarged long envelope with $B_{\rm full}=0.60,J=1/2$ (the primitive constant $0.571$ plus the correction for at most two omitted primes). Use the uniform entry estimate with $x=\ell/U^2$ and $\Sigma_0\le0.12e^{b-2Y}$. It gives the upper error $6b\mathcal P(c,1/2)e^{H-a/2}S_{de}\sqrt{\sigma x^2+0.12e^{b-2Y-H}x}$, where $c=0.60+(H+3.402)/2$.
+
+For the squared sum over columns, split the pair into intersection $g$ and private parts as before. For $t=1,2$ we have
+\begin{gather*}
+ I_t(g)=\sum_{|j|\le U/|g|}(|j||g|/U)^t H(j),\\
+ \sum_{d,e}x^t S_{de}^2\le\sum_g I_t(g)^2/|g|^t.
+\end{gather*}
+To bound the inner sum, expand $|j|H(j)$ as a positive divisor sum with coefficients $\prod_{p\mid r}2/(p-2)$. The two corresponding Euler products with exponents $1,1/2$ are bounded by $1.14,2$ using small primes and elementary tails. Modulo 30, the count and first moment of eligible integers up to $x$ are bounded by $4x/15+1$ and $2x^2/15+12x/5$. These give
+
+\[
+ I_1(g)\le\min(1.14,(4/15)1.14+2\sqrt{|g|/U}),\qquad
+ I_2(g)\le(2/15)1.14+4.8\sqrt{|g|/U}.
+\]
+
+Use the Euclidean triangle inequality on the second expression and the split at $|g|=U/2000$ on the first. With $\sum_g |g|^{-2}\le1.04^2$ and $U\ge16000000$ this yields
+
+\begin{align}
+ \sum_{d,e}x^2 S_{de}^2&\le0.17^2,\\
+ \sum_{d,e}x S_{de}^2&\le C_{\mathrm{HS}}(U)
+   =\frac4{15}\big[0.36^2(\log U+2.3)+8.01(1.14)^2\big].
+ \label{fr:compactHS}
+\end{align}
+
+\begin{equation}
+ \Lambda=6b\mathcal P(c,1/2)e^{H-a/2}
+      \sqrt{\sigma\,0.17^2+0.12e^{b-2Y-H}C_{\mathrm{HS}}(U)}.
+ \label{fr:compactLambda}
+\end{equation}
+
+Thus $\Lambda$ is an operator-norm error bound. The trace convolution on the actual eligible primes gives $\mathfrak G\ge\rho E_P(\log U+2.03)$, since $E'_P\le2$ and $U$ is large. The identity $(1-1/(p-1))(1+1/[p(p-2)])=1-1/p$ cancels local factors between the base, $V_N(z)$, and the trace. In detail $\alpha\rho_z\rho_{\rm tail}\le V_N(z)\rho E_P$, with $\rho_z=\prod_{p\le z}(1-1/p)$ and $\rho_{\rm tail}=\prod_{p\mid15N,p>z}(1-1/p)$. Here $\rho_z\ge1/(1.79Z)$ by the reference product bound and $\rho_{\rm tail}\ge0.99936$ since $Z\ge9.875$ and there are at most 12 tail primes. The endpoint contributes at most $10^{-8}$, and \eqref{fr:uniformread} with loss $3/(z-1)$ gives
+
+\begin{equation}
+ F_3\le10^{-8}+
+ \frac{1.322}{0.738}\frac{Z}{\log U+2.03}
+ \frac{A_0+\Lambda}{(1-3/(z-1))^2}.
+ \label{fr:compact-fee}
+\end{equation}
+
+For all 1283 refined cells, $H$ is an integer divided by $10^6$, $\sigma,A_0$ are directed principal bounds of scale $2^{52}$, and the negative exponentials and square root are rounded upwards at scale $10^{12}$. The verified gap $b^3e^{H-a/2}\le0.368$ and floor bound $\log U+2.03\ge H/2+2.0299999$ reduce \eqref{fr:compact-fee} to a single rational upper calculation per cell. The bound is a verified integer divided by $10^9$. These bounds are the bounds for the actual arithmetic rows established by \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{CompactPrincipal.}\allowbreak{}\ChenCode{NumericRow.}\allowbreak{}\ChenCode{reflected_F3}\allowbreak{}.
+
+Finally, for $L\ge4600$, use
+
+\begin{gather}
+ Z=0.089L,\qquad M=L/6,\qquad Y=L/3,\qquad b=L,\\
+ U=\lfloor e^{0.2425L}\rfloor,\qquad K=15.
+ \label{fr:halfgeom}
+\end{gather}
+
+with all shoulders of width one. The symmetric short window is $(Z,Y]$, and the asymmetric one is $(M,Y]$ with medium and high long plateaux $[M,Y]$, $[Y,2Y]$. In either case $15U^2<e^{3(L/6-1)}$, $\log(15\ell)\le L/2$, and the primitive long envelopes are valid with $B=32,J=1$; the full bound uses 33 to include deletion. The short moments satisfy $\sigma_0\le2$, $\Sigma_0\le4e^{L/3}\le4U^2$ by the prime reciprocal bound and the elementary sum $\sum_{n\le Q}n^{-1/2}\le2\sqrt Q$. Since $\mathcal P(33+\log(15\ell),1)\le L^2$, the normalized entry error is at most
+
+\begin{equation}
+ \left|\Gamma_{de}-\delta_{de}P_d\right|
+ \le 6L^3e^{-0.015L}S_{de}\sqrt{6\ell/U^2}.
+ \label{fr:halfentry}
+\end{equation}
+
+Using $I_1(g)\le2$ and the harmonic sum bound, $\sum_{d,e}xS_{de}^2\le4(1+\log U)$. Hence the squared error sum is at most $216L^7e^{-0.03L}$, decreasing for $L\ge4600$ and at most $216(4600)^7/(2.7)^{138}<10^{-28}$. This gives the uniform error $10^{-14}$ on the whole half-line.
+
+The diagonal estimates follow from the RH polynomial moment for $\mathcal T_T(p)=\log p(p/T+1/6000)(1-p/T)$ supported on $p\le T$, which is at most $1.00052T/6$. For the symmetric frame $\log r+\log s=L-\log q+\log x$, where $x=qrs/N$. The extra loss from $-x\log x\le1/2$ is absorbed by $(\log r+\log s)/6000$ because $\log r,\log s\ge1500$. Consequently
+
+\begin{equation}
+ B G(r)G(s)W_L(x)\le
+           \mathcal T_{N/(qr)}(s)+\mathcal T_{N/(qs)}(r).
+ \label{fr:halfprincipal-sym}
+\end{equation}
+
+Here $G$ is the common long shoulder, $B=L-\log q$ and $A=L/3-1$. Sum over both long variables using symmetry and $r\le N/(qe^A)$; the unselected principal mass divided by $X$ is bounded by $(1.00052/2)$ times the reciprocal mass weighted by $(L/B)(\log((B-A)/A)+10^{-9})$. On the equidistant grid $i/42000$, $3738\le i<14000$, use the upper value of the logarithmic factor at the left endpoint and the upper value of $L/B$ at the right endpoint. The reciprocal-prime mass of a panel is at most $1/i+10^{-12}$. The directed logarithms and the finite rational sum give $0.56247$ for this weighted mass, so the principal coefficient is at most $0.2814$. For the asymmetric frame the polynomial moment is applied to the high variable alone, dividing by $\log s\ge L/3-1$. The other two reciprocal masses are bounded by $0.694,0.696$. Since the density coefficient is $L/6$, division by $X$ gives $A_0\le(1.00052/6)(0.694)(0.696)(3.003)<0.245$.
+
+The same Euler factor cancellation as in \eqref{fr:compact-fee} gives $\alpha/(V_N(z)\mathfrak G)\le1.80(0.089)/0.242$ using the coarse trace $\mathfrak G\ge\rho E_P(\log U-1)$ and $\log U-1\ge0.242L$. Here $z\ge12000$ and $\varepsilon\le0.001$. By \eqref{fr:uniformread} the normalized bounds for large reflected primes are at most $0.187$ and $0.163$. The endpoint $bU/B_*\le6Le^{-0.6685L}<0.001$, by $zV_N(z)\ge1$. Therefore
+
+\begin{equation}
+ \boxed{\quad F_3\le0.190,\qquad G_3\le0.25
+             \qquad(L\ge4600).\quad}
+ \label{fr:half-fees}
+\end{equation}
+
+These bounds apply to the true distinct-factor $F_3,G_3$ rows of every even $N$ in the range by \eqref{fr:cover}, as formalized in \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{halfF_row_bound}\allowbreak{} and \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{halfG_row_bound}\allowbreak{}.
+

@@ -1,0 +1,1237 @@
+\section{Ordinary spectral estimates on the full tensor}\label{sec:flow}
+
+The observable in \eqref{eq:response} is a function of the small
+prime occupation count and of the factor coordinates in the last
+three windows. An estimate of the ordinary part of its mean must
+therefore allow multiplication by an actual prime factor of $N-t$.
+We shall use the same tensor for the unmarked sample and for these
+marked samples. The tensor is finite for each $N$, of unrestricted
+dimension as $N$ grows.
+
+We write $z=e^Z$, $X=N/6$, and use the following notation throughout
+this section. All the primes in a product or a prime set are odd
+unless stated otherwise. The set of small coordinates, its active
+part, and the vacancy of the full set are
+\[
+ \mathcal P=\{p:3\le p\le z,\ p\in\PP\},\qquad
+ \mathcal I=\{p\in\mathcal P:p\nmid N\},\qquad
+ v_0=\prod_{p\in\mathcal P}\left(1-\frac1{p-1}\right).
+\]
+The physical normalizer is $B_*=Xv$, with
+$v=\prod_{p\in\mathcal I}(1-1/(p-1))$. In particular
+$0<v_0\le v\le1$. We assume $N$ positive and even. The marked
+modulus $Q\ge1$ is coprime to $N$, all its prime factors exceed $z$,
+and it has at most two distinct prime factors. This covers
+$Q=1,q,q^2,qr$ with the indicated factors active.
+
+\subsection{Physical measure, diagonal trace, and conductor of a mode}
+
+Put $r_p=p-2$, $g_p=1/(p-1)$ and let the state at $p$ have two
+coordinates, with probabilities and eigenvalues given by
+\begin{equation}\label{flow:local}
+\begin{array}{c|cc}
+ a_p&0&1\\ \hline
+ \pi_p(a_p)&1-g_p&g_p\\
+ Y_p(a_p)&1/r_p&-1 .
+\end{array}
+\end{equation}
+The state space is $\mathcal S=\{0,1\}^{\mathcal P}$ with
+product law $\pi=\bigotimes_p\pi_p$. For a real diagonal operator
+$U$ we write
+\[
+ \tau U=\sum_{a\in\mathcal S}\pi(a)U(a),\qquad
+ Y_A=\prod_{p\in A}Y_p\quad(A\subseteq\mathcal P).
+\]
+Here $\tau$ is the normalized trace induced by the local unit-group
+multiplicities. The two local multiplicities are $p-2$ and $1$.
+Consequently $\tau_p1=1$, $\tau_pY_p=0$, and
+$\tau_pY_p^2=1/r_p$. Products of distinct modes are orthogonal:
+\[
+ \tau(Y_A Y_B)=\one_{A=B}\prod_{p\in A}r_p^{-1}.
+\]
+In particular the whole family $(Y_A)_{A\subseteq\mathcal P}$
+is a basis of this real diagonal algebra.
+
+Let $\mathcal E_Q$ be the set of prime bases consisting of all
+primes at most $z$ and all prime divisors of $NQ$. Define the
+starred weight $u_Q(t)$ by
+\[
+ u_Q(t)=w(t/N)\Lambda(t)\,
+ \one_{\{\text{the prime base of }t\text{ is not in }\mathcal E_Q\}},
+ \qquad 0\le t<N.
+\]
+Terms at which the von Mangoldt weight is zero are understood to
+be zero. For a function $f$ of the sampled integer write
+\begin{equation}\label{flow:progression}
+ \mathcal M_Q(f)=\frac1{B_*}
+       \sum_{\substack{0\le t<N\\Q\mid N-t}}u_Q(t)f(t),
+ \qquad
+ W_Q(t)=\frac{\varphi(Q)}X\,\one_{Q\mid N-t}\,u_Q(t).
+\end{equation}
+At each active prime $p$ take the occupation
+$a_p(t)=\one_{p\mid N-t}$. Independently assign each inactive
+coordinate its law $\pi_p$. Pushing the nonnegative weight
+$W_Q(t)$ to this product state space gives an absolutely
+continuous measure with density
+\begin{equation}\label{flow:density}
+ \rho_Q(a)=\sum_{0\le t<N}W_Q(t)
+    \prod_{p\in\mathcal I}
+      \frac{\one_{a_p=a_p(t)}}{\pi_p(a_p)}.
+\end{equation}
+The variables of the density are all the primes in $\mathcal P$.
+Virtual coordinates allow a common tensor and a common spectrum
+for every possible prime divisor set of the even integer $N$.
+
+We first obtain a state-space bound which is independent of the
+size of the prime product labeling a state. For any integer
+$d>0$,
+\begin{equation}\label{flow:countcap}
+ \sum_{\substack{0\le t<N\\d\mid N-t}}u_Q(t)
+       \le \frac Nd\frac L4.
+\end{equation}
+Indeed the integers $N-t$ in this sum are positive multiples of
+$d$ at most $N$, and $u_Q(t)\le L/4$. This also accounts for
+$d>N$, when the sum is empty. For a state $a$ let
+$J(a)=\{p\in\mathcal I:a_p=1\}$ and
+$d(a)=\prod_{p\in J(a)}p$. On the support of the summand in
+\eqref{flow:density} we have $Qd(a)\mid N-t$, because $Q$ is
+coprime to $d(a)$. Furthermore
+\[
+ \frac{1}{d(a)}
+ \prod_{p\in\mathcal I}\pi_p(a_p)^{-1}
+ \le \prod_{p\in\mathcal I}\pi_p(0)^{-1}=v^{-1}.
+\]
+For $a_p=0$ the factors on the two sides agree, while for
+$a_p=1$ the factor on the left is $(p-1)/p$ and the right factor
+is $(p-1)/(p-2)$. Applying \eqref{flow:countcap} and using
+$\varphi(Q)/Q\le1$ proves
+\begin{equation}\label{flow:statecap}
+ 0\le\rho_Q(a)\le \frac{3L}{2v}\le\frac{3L}{2v_0},
+ \qquad
+ \tau\rho_Q=\sum_{t<N}W_Q(t)\le\frac{3L}{2}.
+\end{equation}
+The second inequality follows directly with the modulus $Q$.
+All large hit-products can enter this state bound.
+
+For a mode $A\subseteq\mathcal P$, let
+\[
+ d_A=\prod_{p\in A}p,\quad
+ \ell(A)=\log d_A=\sum_{p\in A}\log p,\quad
+ c_A(\rho)=\tau((\rho-1)Y_A).
+\]
+If $A$ contains an inactive coordinate then $c_A(\rho_Q)=0$,
+by the independently assigned centered mode at that coordinate.
+For an active $p$ and a term of nonzero weight, $p\nmid t$
+and $p\nmid N$. Character orthogonality on the units modulo $p$
+gives the exact identity
+\begin{equation}\label{flow:eigenpacket}
+ Y_p(a_p(t))=-\frac1{p-2}
+    \sum_{\substack{\chi\bmod p\\\chi\ne\chi_0}}
+       \overline{\chi(N)}\chi(t).
+\end{equation}
+When $p\mid N-t$ the sum is $p-2$, and otherwise it is $-1$.
+Each coefficient has absolute value $1/(p-2)$. Thus the
+product expansion of $Y_A$ has total absolute coefficient mass
+one. The characters of the product live on the actual
+squarefree modulus $d_A$. Every constituent character for a
+nonempty active $A$ is nonprincipal.
+
+For the external divisibility condition expand the indicator in
+\eqref{flow:progression} on the units modulo $Q$. All terms
+have $t$ coprime to $Q$, so that the expansion is exact. A tensor
+of a character at $Q$ with one at $d_A$ has complete modulus
+$Qd_A$, since the two moduli are coprime. It has its own
+primitive conductor $f\mid Qd_A$. At $A=\varnothing$, precisely
+the principal external character provides the principal
+center. For nonempty active $A$ there is no principal
+center. These observations apply to composite outer moduli
+$q^2$ and $qr$ using their complete character families. In
+particular a nonprincipal character at $q^2$ can have conductor
+$q$ or $q^2$, and its actual primitive conductor is the one
+entering the following estimate.
+
+\subsection{Quadratic character input and the full primitive box}
+
+Set $\eta=50/193$. In this subsection suppose $L\ge42$,
+$Z\le L/10$. The deleted prime bases satisfy
+\[
+ \#\mathcal E_Q\le e^{L/10}+2L+2.
+\]
+This follows from the elementary divisor bound on $N$ and the
+two additional bases of $Q$. The deleted mass for any one
+prime base is at most $L/4$: all powers of that base lying below
+$N$ have total von Mangoldt weight at most $L$ and
+$w(t/N)\le1/4$.
+
+Apply the primitive quadratic estimate
+\eqref{eq:quadratic-primitive} at the conductor $f$ of a
+character at a complete modulus $d$ whose prime divisors lie
+in $\mathcal E_Q$. After deleting these bases the induced and
+primitive character agree in every nonzero term. For the
+error bound we use the whole modulus condition $d\le\sqrt N$.
+The quadratic explicit-formula remainder together with the
+deleted bases is bounded by
+\[
+ \frac L4(e^{L/10}+2L+2)+\frac12+
+       (\log f+70)N^{-1/4}\le .001\sqrt N .
+\]
+For example, using $L\ge42$ the left side is at most
+$134e^{L/5}$, which is bounded by $.001e^{L/2}$.
+The sum at the complete modulus consequently satisfies
+\begin{equation}\label{flow:star-char}
+ \left|\sum_{t<N}u_Q(t)\chi(t)
+              -\one_{f=1}X\right|
+       \le\sqrt N\,\bigl(.601+\eta\log d\bigr).
+\end{equation}
+The prime powers removed from the integral at the complete
+modulus are precisely among those already accounted for in
+$\mathcal E_Q$. The inequality is uniform for the individual
+characters at this one modulus. Only its own primitive
+explicit formula and elementary induction from the conductor
+are needed.
+
+Suppose $x\ge0$ and $\log Q+x\le L/2$. For every
+$A$ with $\ell(A)\le x$,
+\begin{equation}\label{flow:level}
+ Qd_A\le e^{\log Q+x}\le\sqrt N.
+\end{equation}
+Expand \eqref{flow:eigenpacket} and the external indicator as
+above, apply \eqref{flow:star-char} at the complete modulus
+$Qd_A$, take the triangle inequality, and then multiply by
+$\varphi(Q)/X$. The result, including the constant mode, is
+\[
+ |c_A(\rho_Q)|\le
+    6\frac{\varphi(Q)}{\sqrt N}
+       \bigl(.601+\eta\log(Qd_A)\bigr).
+\]
+If $H\ge L$ then
+$\varphi(Q)/\sqrt N\le e^{-x}$ and
+$\log(Qd_A)\le H/2-x+\ell(A)$. Define the corresponding
+frequency bound by
+\begin{equation}\label{flow:primitiveprice}
+ P_x(A)=6e^{-x}\bigl(c+\eta(H/2-x+\ell(A))\bigr),
+ \qquad c=.601 .
+\end{equation}
+Other choices of $c$ for small intervals will be justified
+separately from their character inputs. The argument below
+uses the nonnegativity of the bound on its domain of constrained modes.
+
+Given a nonnegative density limit $D$, define a family of
+positive diagonal operators by
+\begin{equation}\label{flow:box}
+ \mathcal A_{x,\beta}=\left\{
+  \rho:\ 0\le\rho(a)\le D\ (a\in\mathcal S),       |c_A(\rho)|\le\beta P_x(A)
+          \ (\ell(A)\le x)\right\},
+ \qquad 0<\beta\le1.
+\end{equation}
+For $x<0$ there are no constrained modes, and the state-space
+interval is still imposed. This is a finite closed box of
+linear inequalities. Neither its dimension nor the number
+of uncharged coefficients is restricted. By
+\eqref{flow:statecap}--\eqref{flow:level}, the true density
+$\rho_Q$ belongs to $\mathcal A_{x,1}$ whenever the height
+and normalizer hypotheses hold, with
+$D\ge(3L/2)/v_0$. Notice particularly that the upper limit on
+an actual modulus of a constrained mode includes both factors
+in $Qd_A$. For unconstrained modes, including products beyond
+$\sqrt N$, \eqref{flow:statecap} is the elementary count
+bound used in the proof.
+
+The operations to be introduced next are on
+$\mathcal A_{x,\beta}$ for every admissible density. Their
+estimates transfer all the mixed-mode terms of the observable
+together. The assertions about the primes enter at the initial
+membership $\rho_Q\in\mathcal A_{x,1}$.
+ 
+\subsection{The rational symbols and their mixed derivatives}
+
+Let $J(a)=\sum_{p\in\mathcal P}a_p$ be the full occupation
+count in a tensor state. For $f=F$ or $V$ from
+\eqref{eq:response}, put
+\[
+ T_f(Y)=\frac{f(hJ)}{v_0}.
+\]
+Regard $T_f(y)$ as the unique multilinear interpolant of the
+displayed values at the $2^{|\mathcal P|}$ vertices
+$y_p\in\{-1,1/r_p\}$. Its exact primitive expansion is
+\[
+ T_f(y)=\sum_{A\subseteq\mathcal P}C_{f,A}\prod_{p\in A}y_p.
+\]
+For a subset $R\subseteq\mathcal P$ and an amplitude vector
+$\lambda$ with $0\le\lambda_p\le1$, the family of observables
+to be controlled is
+\begin{equation}\label{flow:mixed}
+ U_{f,R,\lambda}(a)
+    =\sum_{A\supseteq R}C_{f,A}
+       \prod_{p\in A\setminus R}\lambda_pY_p(a_p).
+\end{equation}
+In particular $U_{f,R,\lambda}$ is independent of coordinates
+in $R$ and $\tau U_{f,R,\lambda}=C_{f,R}$. Multiplying a primitive
+amplitude by $\lambda_p$ and differentiating in the indicated
+variables act on the full polynomial.
+
+We establish uniform estimates for \eqref{flow:mixed}
+including all derivative orders. The details are useful here
+because the set of prime coordinates can be large. Write
+$\Delta u(j)=u(j)-u(j+1)$ and
+$u_f(j)=f(hj)$. On a vertex in the free variables, if
+$r=|R|$ and $k$ of the remaining coordinates are occupied,
+the mixed derivative in \eqref{flow:mixed} at full
+amplitudes is exactly
+\begin{equation}\label{flow:vertex}
+ U_{f,R,\one}=\frac{\Delta^r u_f(k)}{v_R},
+ \qquad
+ v_R=\prod_{p\notin R}(1-g_p)\ge v_0.
+\end{equation}
+At a single coordinate, the difference of values at
+$1/r_p$ and $-1$ is divided by $1+1/r_p$.
+Since its reciprocal is $1-g_p$, repeated interpolation
+gives \eqref{flow:vertex}, with the corresponding factors
+canceled out of $v_0$.
+
+\begin{lemma}[Finite difference bounds]\label{flow:difflemma}
+Suppose $h\ge64$, $J_r=\sum_{l=1}^r1/l$, and
+$J_r/h\le .03$. For $f=F,V$ one has
+\begin{align}
+ |\Delta^r u_f(k)|&\le\frac1{15h^3} &&(k\ge1),\label{flow:diffpositive}\\
+ |\Delta^r u_f(0)-1|&\le\frac{(J_r/h)^3}{15}.
+ \label{flow:diffzero}
+\end{align}
+The bound in \eqref{flow:diffpositive} holds without any
+restriction on $r$.
+\end{lemma}
+
+\begin{proof}
+For functions on the positive integer lattice and fixed $k\ge1$
+use the two seminorms
+\[
+ P_{r,k}(b)=\max_{0\le j\le r}|\Delta^j b(k)|,
+ \qquad
+ Q_r(b)=\sum_{0\le j<r}|\Delta^j b(1)| .
+\]
+For $r\ge1$ both assign value one to the constant function one.
+The zero-order case of \eqref{flow:diffzero} is immediate.
+Multiplication by the positive variable $s(k)=hk$ satisfies
+the discrete product identity
+\begin{equation}\label{flow:leibniz}
+ h^{-1}\Delta^j(sb)(k)
+  =(k+j)\Delta^j b(k)-j\Delta^{j-1}b(k),
+\end{equation}
+with the second term absent at $j=0$. This follows by
+induction on $j$ after expanding one more difference.
+It implies
+$P_{r,k}(b)\le P_{r,k}(sb)/h$: bound the
+$j$th derivative by the right-hand side and use induction
+in $j$, since $k+j\ge j+1$.
+In the same way at $k=1$,
+\[
+ (j+1)|\Delta^j b(1)|
+     \le h^{-1}\sum_{i=0}^j|\Delta^i(sb)(1)| .
+\]
+Summing over $j<r$ gives
+$Q_r(b)\le(J_r/h)Q_r(sb)$.
+
+In either seminorm the multiplier $1/s$ thus has an upper
+bound $\alpha$, where $\alpha=1/h$ or $J_r/h$. All
+subsequent estimates are on this positive lattice.
+Division by $1-a/s$ has seminorm multiplier at most $(1-|a|\alpha)^{-1}$
+when its denominator is positive. In fact write
+$b=g/(1-a/s)$, regard $b=g+(a/s)b$ as an equality of
+functions, take the seminorm, and absorb
+$|a|\alpha\,\|b\|$. Division by $b_0+a/s^2$
+has the analogous bound $(b_0-|a|\alpha^2)^{-1}$
+when $b_0>|a|\alpha^2$.
+
+On the positive lattice the two rational functions are
+\[
+ F(s)=-\frac{A(s)}{1+A(s)/(s-1)},\qquad
+ A(s)=\frac{s^{-3}}{16(1-1/(2s))^2},
+\]
+and
+\[
+ V(s)=\frac{(s^{-2}-1/16)s^{-4}}
+            {(1+s^{-2})(4+s^{-2})(9+s^{-2})}.
+\]
+The first equality is obtained by factoring
+$16s(s-1)(s-1/2)^2$ out of the denominator of $F$.
+Use the preceding absorption estimates successively on the
+identity for $A$ and then for $F$. Use the division
+estimate in $s^{-2}$ three times for $V$. This bounds the
+respective seminorms, evaluated on the constant function
+one, by
+\begin{equation}\label{flow:normrational}
+ \begin{split}
+ P_F(\alpha)&=
+   \frac{\alpha^3}{16(1-\alpha/2)^2-
+                         \alpha^4/(1-\alpha)},\\
+ P_V(\alpha)&=
+   \frac{(\alpha^2+1/16)\alpha^4}
+        {(1-\alpha^2)(4-\alpha^2)(9-\alpha^2)} .
+ \end{split}
+\end{equation}
+All denominators are positive for $0\le\alpha\le .03$.
+Directly, the first denominator is at least $15$
+in this interval, and the second quotient is at most
+$\alpha^4/500$. The latter is at most $\alpha^3/15$.
+This proves \eqref{flow:diffpositive} by the point seminorm.
+Finally telescope the adjacent difference identity
+\[
+ \Delta^r u_f(0)=u_f(0)-\sum_{j=0}^{r-1}\Delta^j u_f(1).
+\]
+As $u_f(0)=1$, the second bound follows from the tail
+seminorm with $\alpha=J_r/h$.
+\end{proof}
+
+Set $J_*=1+Z$. The number of small coordinates is at most
+$e^Z$, hence $J_r\le1+\log r\le J_*$ for every nonempty
+derivative set. Write
+\[
+ \epsilon_0=\frac{(J_*/h)^3}{15},\qquad
+ \epsilon_1=\frac1{15h^3v_0}.
+\]
+When $J_*/h\le .03$ the preceding lemma and
+\eqref{flow:vertex} give the following bounds on the
+whole analytic family:
+\begin{equation}\label{flow:symbolbounds}
+ \begin{split}
+ |C_{f,R}-1|&\le\epsilon_0+\epsilon_1,\\
+ U_{f,R,\lambda}(a)&\ge-\epsilon_1,\\
+ 1-\epsilon_1\le C_{f,\varnothing}&\le1 .
+ \end{split}
+\end{equation}
+Here is the coefficient calculation, which avoids dependence
+on the number of small coordinates except through $J_*$.
+The normalized zero-occupation vertex in the remaining
+coordinates is $\one_{k=0}/v_R$, with trace exactly one.
+Its difference from \eqref{flow:vertex} has absolute
+trace at most $\epsilon_0+\epsilon_1$. This proves the first
+bound as the trace of a mixed derivative is $C_{f,R}$.
+At the zero vertex the derivative is nonnegative by
+\eqref{flow:diffzero}, and at every other vertex its
+absolute value is at most $1/(15h^3v_R)$.
+The second bound holds between vertices by multilinear
+interpolation, because $\lambda_p y_p$ lies in the same
+coordinate interval. For the last bound use $u_f(0)=1$
+and $f(hk)\le0$ when $k\ge1$, together with the positive
+occupation estimate.
+
+In particular on the compact range $H\le4600$,
+$Z\le460$, take $h=16384$, $D=10^7$. The Euler-product
+estimate \eqref{eq:prime-product} gives $v_0\ge 1/1000$.
+For $Z\ge15$ one uses $v_0\ge .738/Z$, and for smaller
+$Z$ one extends the product to 15. By \eqref{flow:statecap}
+the state interval contains every true density on this range.
+The rational bounds give
+\begin{equation}\label{flow:compact-symbol}
+ \begin{split}
+ |C_{f,R}-1|&\le1.6\cdot10^{-6},\\
+ |C_{f,R}|&\le1.000002,\\
+ U_{f,R,\lambda}&\ge-1.6\cdot10^{-11},\\
+ 1-1.6\cdot10^{-11}&\le C_{f,\varnothing}\le1 .
+ \end{split}
+\end{equation}
+For example $J_*/h\le461/16384<.03$ and
+$1/(15\cdot16384^3/1000)<1.6\cdot10^{-11}$.
+These inequalities use the original rational functions
+over the full tensor.
+
+\subsection{From the full tensor back to the physical sample}
+
+A term of nonzero starred weight has odd $t$ and positive
+$N-t$. It has no hit at an inactive prime dividing $N$,
+as the prime bases of $N$ have been deleted. Let
+$K=K(N-t,Z)$ be the number of active occupied coordinates
+of the term and put $v_{\mathrm{in}}=v_0/v$.
+The probability that every virtual coordinate is unoccupied
+is $v_{\mathrm{in}}$. Write $J_{\mathrm{in}}$ for the
+number occupied under their independent law. Then
+\begin{equation}\label{flow:virtual}
+ \tau(\rho_Q T_f)=\frac1{v_0}
+        \sum_{t<N}W_Q(t)
+            \EE_{\mathrm{in}} f(h(K+J_{\mathrm{in}})).
+\end{equation}
+The contribution from $J_{\mathrm{in}}=0$ equals
+$\varphi(Q)\mathcal M_Q(f(hK))$ by \eqref{flow:progression}.
+For $f=F$ the remaining terms are nonpositive. For $f=V$,
+their absolute values before normalization are at most
+$1/(576h^4)$, using its rational formula at $h(K+J_{\rm in})$
+with $K+J_{\rm in}\ge1$. The second part of
+\eqref{flow:statecap} therefore proves
+\[
+ \begin{split}
+ \tau(\rho_Q T_F)&\le \varphi(Q)\mathcal M_Q(F(hK)),\\
+ \varphi(Q)\mathcal M_Q(V(hK))&\le
+     \tau(\rho_Q T_V)+\frac{3L}{2v_0\,576h^4}.
+ \end{split}
+\]
+In particular no numerical transition from a tensor with virtual
+coordinates to the active ones is required.
+
+Suppose an upper bound for the negative support $D_-$ and an upper bound for the positive support $D_+$ give
+\[
+ -\tau((\rho_Q-1)T_F)\le D_-,\qquad
+ \tau((\rho_Q-1)T_V)\le D_+.
+\]
+Combining these exact readouts with \eqref{flow:symbolbounds}
+yields the physical progression estimates
+\begin{equation}\label{flow:readout}
+ \begin{split}
+  \varphi(Q)\mathcal M_Q(F(hK))
+    &\ge1-\epsilon_1-D_-,\\
+  \varphi(Q)\mathcal M_Q(V(hK))
+    &\le1+D_++\frac{3L}{2v_0\,576h^4}.
+ \end{split}
+\end{equation}
+For $h=16384$, $L\le4600$, $v_0\ge.001$, the second
+error is at most $2\cdot10^{-13}$.
+The arithmetic transfer in \eqref{flow:readout} is the
+link between a bound on a signed primitive support function
+and the ordinary means in the representation inequality.
+
+\subsection{Two positive channels and the shifted primitive spectrum}
+
+For a coordinate $p$ and $0\le u<1$, put
+\[
+ B_{p,u}=1-ur_pY_p .
+\]
+Its two eigenvalues are $1-u$ and $1+ur_p$, both
+strictly positive. Its normalized trace is one. Define
+two maps, whose images are independent of coordinate $p$,
+by
+\begin{equation}\label{flow:channel}
+ \mathcal R_p\rho=\tau_p\rho,\qquad
+ \mathcal L_{p,u}\rho
+    =\tau_p(B_{p,u}^{1/2}\rho B_{p,u}^{1/2}) .
+\end{equation}
+They are positive unital maps on the finite diagonal algebra,
+and can equivalently be evaluated by finite conditional trace.
+In particular both maps send the operator interval $[0,D]$
+to itself. Their conditional weights are
+$\pi_p(a_p)$ and $\pi_p(a_p)(1-ur_pY_p(a_p))$,
+respectively. The weights of both eigenspaces in each channel
+are strictly positive.
+
+The centered coefficients of these channel images can be
+calculated directly. For $p\notin A$,
+\begin{equation}\label{flow:coeff-channel}
+ \begin{split}
+  c_A(\mathcal R_p\rho)&=c_A(\rho),\\
+  c_A(\mathcal L_{p,u}\rho)&=c_A(\rho)-ur_pc_{A\cup\{p\}}(\rho).
+ \end{split}
+\end{equation}
+In both cases $c_A$ vanishes when $p\in A$.
+This is the conditional trace identity applied to
+$Y_A(\rho-1)$ and to the extra factor $-ur_pY_p$.
+In particular centering at the reference operator one is
+preserved by the channels.
+
+Let $d\ge\log p$ be a nonnegative shift of logarithmic
+height. If $\ell(A)\le x-d$ then
+$\ell(A\cup\{p\})\le x$ and
+\[
+ P_x(A)\le e^{-d}P_{x-d}(A),\qquad
+ P_x(A\cup\{p\})\le e^{-d}P_{x-d}(A).
+\]
+Both follow by comparing the brackets in
+\eqref{flow:primitiveprice}, since $\eta\ge0$.
+They remain valid whenever the coefficient is constrained.
+The expression multiplying the new box is therefore
+\[
+ a_p(d)=(1+ur_p)e^{-d}
+   \le (1+u(p-2))/p<1.
+\]
+We obtain the two inclusions
+\begin{equation}\label{flow:shift}
+ \mathcal R_p\mathcal A_{x,\beta}\subseteq
+        \mathcal A_{x,\beta},\qquad
+ \mathcal L_{p,u}\mathcal A_{x,\beta}\subseteq
+        \mathcal A_{x-d,\beta a_p(d)}.
+\end{equation}
+When $x-d<0$ only the state interval needs to be checked.
+The restriction on complete arithmetic moduli is respected
+by \eqref{flow:shift}: every target constrained mode came from
+constrained modes of the original height. This includes the
+empty target mode, which is one reason for taking account
+of the centered coefficients.
+
+We next calculate the derivative of a single amplitude.
+If $p\notin R$, the polynomial
+$U_p=U_{f,R\cup\{p\},\lambda}$ is independent of
+coordinate $p$. For this polynomial the conditional traces
+give
+\begin{equation}\label{flow:deriv}
+ \tau((\rho-1)Y_pU_p)
+   =\frac{1}{ur_p}
+       \bigl(\tau((\mathcal R_p\rho-1)U_p)
+                 -\tau((\mathcal L_{p,u}\rho-1)U_p)\bigr),
+ \qquad 0<u<1 .
+\end{equation}
+Indeed their difference is $ur_p\tau(\rho Y_p U_p)$ and
+$\tau(Y_pU_p)=0$. If $p\in R$ the derivative is zero.
+For every differentiable path $\lambda(t)$,
+\[
+ \frac{\dd}{\dd t}\tau((\rho-1)U_{f,R,\lambda(t)})
+    =\sum_{p\notin R}\dot\lambda_p(t)
+       \tau((\rho-1)Y_pU_{f,R\cup\{p\},\lambda(t)}).
+\]
+Thus the derivative of the full observable has the exact
+two-channel representation \eqref{flow:deriv}, coordinate
+by coordinate.
+
+\subsection{Comparison for the entire amplitude family}
+
+For a sign $\sigma\in\{+,-\}$, interpreted as $+1,-1$,
+and an amplitude bound $a=(a_p)_{p\in\mathcal P}$,
+let $\mathfrak E^\sigma_{x,\beta}(a)$ be the supremum of
+\[
+ \sigma\tau((\rho-1)U_{f,R,\lambda})
+ \quad\text{over }\quad
+ \rho\in\mathcal A_{x,\beta}, R\subseteq\mathcal P, 0\le\lambda_p\le a_p, f=F,V .
+\]
+The family includes all mixed partials. We use $a_p\le1$.
+It is finite in the following quantitative sense:
+if $C_* =\max_{f,R}\sum_{A\supseteq R}|C_{f,A}|$,
+then $|U_{f,R,\lambda}|\le C_*$ and the centered
+trace has modulus at most $(D+1)C_*$. Whenever the box
+is nonempty with the reference operator in it, the
+supremum is nonnegative. In the relevant support arguments
+we use nonnegative upper bounds, so the same inequalities
+apply as pointwise upper bounds for all feasible
+operators. In particular no differentiability of an extremal
+operator is required.
+
+We record two elementary bounds before advancing the
+amplitudes. First,
+\[
+ -\tau((\rho-1)U_{f,R,\lambda})
+   =\tau U_{f,R,\lambda}-\tau(\rho U_{f,R,\lambda})
+   \le\max_R|C_{f,R}|+D\epsilon_1
+\]
+by \eqref{flow:symbolbounds}. Using
+\eqref{flow:compact-symbol} yields the uniform compact cap
+\begin{equation}\label{flow:negativecap}
+ \mathfrak E^-_{x,\beta}(a)\le1.0005 .
+\end{equation}
+It is valid even at negative height. For a short amplitude
+support $I\subseteq\mathcal P$, $a=\one_I$,
+and $x\ge\ell(I)$, every mode remaining in
+\eqref{flow:mixed} is subject to the frequency bound. The coefficient bound
+$|C_{f,A}|\le C_0$ implies
+\begin{align}
+ \mathfrak E^\sigma_{x,\beta}(\one_I)
+   &\le\beta C_0\sum_{J\subseteq I}P_x(J)\notag\\
+   &=\beta\,6C_0\,2^{|I|}e^{-x}
+      \bigl(c+\eta(H/2-x+\tfrac12\ell(I))\bigr).
+ \label{flow:source}
+\end{align}
+Indeed half the subsets of $I$ include each given
+coordinate. When $R$ already contains some coordinates of
+$I$, the expansion of the mixed derivative uses only the
+subset of modes disjoint from $R$, so the displayed complete
+sum is still an upper bound. This explains why
+\eqref{flow:source} is valid for the entire derivative family.
+
+The dependence on $\beta$ in \eqref{flow:box} is crucial.
+A suitable upper bound can be stored as an affine function
+$A+\beta B$ with nonnegative coefficients, and the
+attenuation in \eqref{flow:shift} then acts only on its
+second coefficient.
+
+\begin{proposition}[Simultaneous affine advance]\label{flow:stepprop}
+Fix $x,\beta,\sigma$ and amplitude bounds $a,w$ with
+$w_p\ge0$ and $0\le a_p\le a_p+w_p\le1$. Let $0<u<1$ and
+take $d\ge\log p$ whenever $w_p>0$. Write
+$m_p=w_p/(ur_p)$ and let
+\[
+ \sum_pm_p\le m,\qquad
+ \sum_pm_pa_p(d)\le mb,\qquad
+ e^m-1\le\alpha .
+\]
+Suppose the initial directional bound at $(x,\beta,a)$
+is at most $A+\beta B$, and for each participating
+coordinate the opposite directional bound at
+$(x-d,\beta a_p(d),a+w)$ is at most
+$A'+\beta a_p(d)B'$. Here all four coefficients and
+$m,b,\alpha$ are nonnegative. Then
+\begin{equation}\label{flow:step}
+ \mathfrak E^\sigma_{x,\beta}(a+w)
+   \le A+\alpha(A+A')+
+         \beta\bigl(B+\alpha(B+bB')\bigr).
+\end{equation}
+If just one amplitude is increased, one may use
+$m=w_p/(ur_p)$ in place of $\alpha$ and read both
+directional bounds in the original amplitude box.
+\end{proposition}
+
+\begin{proof}
+For any terminal admissible vector
+$\lambda\le a+w$, write
+$\lambda^0_p=\min(\lambda_p,a_p)$ and
+$z_p=\lambda_p-\lambda^0_p$. Then
+$0\le z_p\le w_p$. The family of paths
+$\lambda(s)=\lambda^0+s z$, $0\le s\le1$,
+starting in the original amplitude box, covers every
+terminal vector. The density and the derivative index can
+be held fixed on each path. With
+$e(s)=\sigma\tau((\rho-1)U_{f,R,\lambda(s)})$,
+\eqref{flow:deriv} and \eqref{flow:shift} show that if
+$E(s)\ge0$ and $e(s)\le E(s)$ for every such path, then for each path
+\[
+ e'(s)\le m E(s)+\sum_pm_p(A'+\beta a_p(d)B')
+       \le m(E(s)+A'+\beta bB') .
+\]
+Here the first channel uses a derivative with one more
+coordinate in $R$ and the same amplitude bounds as the
+current path. That derivative belongs to the same tested
+family. The second channel uses the opposite sign and the
+shifted box with the attenuated amplitude. The assumption
+on the terminal box is a uniform bound on that second
+term for every time along the path.
+
+For completeness one can integrate this inequality
+without taking a derivative of the supremum. There is a
+finite constant $W$ which bounds all path values from
+above, by finiteness of the tensor and the bound on
+$|U|$. Choose $W\ge0$. Starting from $E_0(s)=W$,
+define
+\[
+ E_{n+1}(s)=A+\beta B+
+       m\int_0^s(E_n(t)+A'+\beta bB')\,\dd t .
+\]
+Each $E_n$ bounds every path value by induction and the
+ordinary fundamental theorem of calculus. Successive
+integration of the constant functions gives
+\[
+ E_n(s)=(A+\beta B+C)
+         \sum_{j=0}^{n-1}\frac{(ms)^j}{j!}
+           -C+(W+C)\frac{(ms)^n}{n!},
+ \qquad C=A'+\beta bB',
+\]
+for $n\ge1$. The exponential series and its elementary
+remainder imply, on letting $n\to\infty$,
+$e(s)\le (A+\beta B+C)e^{ms}-C$ for each path.
+At $s=1$ this proves \eqref{flow:step}.
+If $w$ is supported on only one coordinate, the derivative
+polynomial in \eqref{flow:deriv} is independent of the
+amplitude being increased. Both directional upper bounds
+can consequently be evaluated in the original amplitude
+box, and integration over its increment gives the stated
+linear bound. This also handles a mixed derivative already
+containing the coordinate, whose increment is zero.
+\end{proof}
+
+The two coefficients in \eqref{flow:step} exhibit the
+strict primitive attenuation from \eqref{flow:shift}. If
+the two sign bounds were treated only at $\beta=1$,
+one could enlarge $a_p(d)$ to one. Keeping the affine
+dependence retains the reduction of the opposite sign's
+spectral coefficient, and allows a substantially sharper
+comparison at subsequent shifts.
+
+\subsection{A finite rational implementation of the advance}
+
+Use integer scale $S=2^{52}$ and store an affine bound
+as a pair $(A,B)$, now of nonnegative integers, representing
+\[
+ \mathfrak p(\beta)=(A+\beta B)/S.
+\]
+For a mass integer $m$ and attenuation integer $b_1$,
+a move on two stored pairs $P=(A,B)$ and $Q=(A',B')$
+is
+\begin{equation}\label{flow:affine}
+ \begin{split}
+  A_{\rm new}&=A+
+       \left\lceil\frac{m(A+A')}{S}\right\rceil,\\
+  B_{\rm new}&=B+
+       \left\lceil\frac{m\bigl(B+
+              \lceil b_1B'/S\rceil\bigr)}S\right\rceil.
+ \end{split}
+\end{equation}
+All ceilings are exact ceilings of rational numbers.
+If $m/S$ is an upper bound for the real advance
+coefficient and $b_1/S$ for the real weighted attenuation,
+then this pair bounds the right side of
+\eqref{flow:step}. The inner ceiling in the second
+line simply makes this evaluation upward-rounded as well.
+A choice between two valid pairs can be made by taking
+the pair with smaller $A+B$. Each pair is individually
+valid for every $\beta\in(0,1]$, even when the
+other pair is smaller at a different $\beta$. The
+choice retains the two entries of the chosen pair together.
+
+We describe all directed exponential approximations used
+in these operations. Let $P=2^{160}$ and $E=2^{60}$.
+For integers $a\ge0,b>0$, start at
+\[
+ L_0(a,b)=P+\left\lfloor\frac{aP}{2^{72}b}\right\rfloor,
+ \qquad L_{j+1}=\left\lfloor\frac{L_j^2}{P}\right\rfloor
+       \quad(0\le j<72),
+ \qquad \mathcal L(a,b)=L_{72}.
+\]
+The inequality $1+t\le e^t$, followed by the
+72 successive squarings, proves
+$\mathcal L(a,b)/P\le e^{a/b}$, and each $L_j\ge P$.
+Consequently
+\begin{equation}\label{flow:expdirect}
+ \frac{P}{\mathcal L(a,b)}\ge e^{-a/b}.
+\end{equation}
+For a profile of real height spacing $1/k$ we use an
+integer array $f_i$, $i\ge0$, satisfying
+\[
+ f_0=E,\qquad
+ f_{i+1}E\ge f_i\left\lceil
+                    \frac{EP}{\mathcal L(1,k)}
+                         \right\rceil,\qquad
+ 0\le f_i\le E .
+\]
+These conditions, checked on the array, imply
+$f_i/E\ge e^{-i/k}$. The array can be formed by the
+minimal integer satisfying the recurrence, starting at $f_0$.
+This accounts for the rounding in the initial source
+and every additional initial estimate. No real-valued exponential
+needs to be evaluated numerically in the recurrence.
+
+In a compact grid fix an integer $H$ with $H\ge L$,
+a spacing denominator $k\in\{1,2,4,8\}$ (for $k=1$
+we use even $H$), and the coordinate heights $i/k$,
+$0\le i\le Hk/2$. Write $P_i^+$ and $P_i^-$ for the two
+stored pairs at each height. Let
+\[
+ C=\bigl(\lceil1.0005S\rceil,0\bigr)
+\]
+be the uniform negative cap of \eqref{flow:negativecap}.
+At all amplitudes zero use \eqref{flow:source} with
+$|I|=0$ for both signs, capping the negative side with
+$C$. Whenever the first $\nu$ coordinates have been
+activated, say their total logarithmic height is at most
+$g/k$, a new initial bound is offered at all heights
+$i\ge g$. For the center $.601$ and $\nu\le7$ the
+integer pair is
+\begin{equation}\label{flow:sourceinteger}
+ \begin{split}
+  Q_i(\nu,g)&=(0,B_i),\\
+  B_i&=\left\lceil
+    \frac{100001\,6S\,2^\nu
+      [50000(2(Hk/2-i)+g)+193\cdot601\cdot2k] f_i}
+         {10^5\,193000\,2kE}
+                   \right\rceil .
+ \end{split}
+\end{equation}
+The factor $100001/10^5=1.00001$ in this formula
+enlarges the coefficient bound $1.000002$, and the
+gate enlarges $\ell(I)$ in \eqref{flow:source}.
+Consequently each offered pair is valid at its
+specified heights, by \eqref{flow:expdirect}.
+  
+Here are the two discrete uses of \eqref{flow:affine}.
+For a singleton of shift $j/k$ and real influence
+$1/(ur_p)$ let its mass integer and attenuation integer
+be
+\[
+ m=\left\lceil\frac{5000S}{4989(p-2)}\right\rceil,\qquad
+ b_1=\left\lceil
+     \frac{S P(5000+4989(p-2))}{5000\mathcal L(j,k)}
+                  \right\rceil .
+\]
+The compact channel parameter is
+$u=4989/5000=.9978$.
+The directed jump condition $pP\le\mathcal L(j,k)$
+implies $j/k\ge\log p$. Both coefficients above
+are rounded upwards. At height $i\ge j$ choose the
+move of the old pair with the opposite old pair at
+$i-j$, capping the negative sign with $C$.
+At heights $i<j$ the negative result is $C$ and the
+positive move uses $C$ for the missing opposite
+bound. That cap is valid at every negative height by
+\eqref{flow:negativecap}. This is exactly the singleton
+case of Proposition~\ref{flow:stepprop}.
+The opposite-sign bound is taken from the preceding
+amplitude box, because the relevant partial derivative is
+independent of the singleton being activated.
+
+For a simultaneous block of coordinates, take $j>0$,
+a mass bound $m$ for $e^{\sum_p w_p/(ur_p)}-1$,
+and a weighted attenuation bound $b_1$. Compute the
+new heights in increasing order. For $i<j$ use the
+same cap and positive move just described. For
+$i\ge j$ use the old pair at height $i$ and the
+\emph{new} opposite pair at $i-j$. Again cap the
+negative sign. Explicitly, before capping the
+output is the move
+\begin{equation}\label{flow:blockrecurrence}
+       (P_i^{\sigma},\,P_{i-j}^{\prime\,-\sigma})
+          \longmapsto P_i^{\prime\,\sigma} .
+\end{equation}
+This triangular rule is justified by
+\eqref{flow:step}: at the smaller height $i-j$
+the desired opposite terminal bound has already been
+established. A simple induction in $i$, simultaneously
+for both signs, proves all the pairs valid for the
+new amplitude bounds. Thus even though the coordinates
+within a slot are varied together, the integer comparison
+does not involve iteration to a fixed point.
+
+All bounds after the last amplitude segment are
+taken in the prefix envelope of the sequence of bounds,
+namely the pair with the smallest sum of coefficients among indices $0$ through
+$i$ (with the same rule for choosing complete pairs).
+A feasible state at a higher height is also admissible at
+the lower height, since the set of constrained modes is
+smaller and its frequency bounds are larger there.
+More explicitly if $0\le x'\le x\le H/2$, for
+$\ell(A)\le x'$ formula \eqref{flow:primitiveprice}
+has $P_x(A)\le P_{x'}(A)$. At the lower height the bracket in the initial estimate is
+nonnegative in the compact range.
+Therefore the envelope is still an upper bound,
+and the total values along the envelope are nonincreasing
+in $i$.
+
+\subsection{The prime logarithmic grid up to a finite endpoint}
+
+We now specify the amplitude path on the compact interval
+$56\le L<4600$. The actual grid profiles use $Z\ge4.875$.
+There are two spacings, $1/k$ in the real height array
+and $1/K_0$ in the prime clock, where $K_0\mid32$.
+Write $e=K_0Z\in\NN$ and
+$j_*=153K_0/32$ rounded down to an integer.
+The initial 29 odd prime coordinates have $p\le113$,
+equivalently $\log p\le153/32$.
+All 29 are present in this range. They are advanced in
+increasing order by singleton updates, using integer jump
+and source-gate data in units of $1/32$ as follows.
+\[
+\begin{array}{c|rrrrrrrrrrrrrrr}
+p&3&5&7&11&13&17&19&23&29&31&37&41&43&47&53\\
+32d_p&36&52&63&77&83&91&95&101&108&110&116&119&121&124&128
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+p&59&61&67&71&73&79&83&89&97&101&103&107&109&113\\
+32d_p&131&132&135&137&138&140&142&144&147&148&149&150&151&152
+\end{array}
+\]
+The actual height jump is $j/k$ with
+$j=\lceil k(32d_p)/32\rceil$.
+For $\nu=0,1,\ldots,7$ the total logarithmic height
+gates, in units $1/32$, are
+\[
+          0,36,87,149,226,308,399,493 .
+\]
+Use $g=\lceil k g_\nu/32\rceil$ in
+\eqref{flow:sourceinteger} after activating the $\nu$th
+coordinate. The directed inequalities
+$pP\le\mathcal L(j,k)$ and
+$(\prod_{l\le\nu}p_l)P\le\mathcal L(g,k)$
+check each logarithmic claim, including the fractional
+round-up at the smaller heights. The initial bound with
+$\nu=0$ is the initialization. There are no further
+gated sources after the seventh coordinate.
+
+For the remaining primes first use the intervals
+\[
+ I_j=\{p:e^{153/32}<p\le e^Z,                     (j-1)/K_0<\log p\le j/K_0\},
+ \qquad j_*<j\le13K_0 .
+\]
+There are finite tabulated integer upper bounds $t_l$ and
+$a_l$ for the two moments
+\begin{equation}\label{flow:finiteprimebins}
+ \begin{split}
+ \sum_{e^{(l-1)/32}<p\le e^{l/32}}\frac1{p-2}
+       &\le t_l/10^{14},\\
+ \sum_{e^{(l-1)/32}<p\le e^{l/32}}\frac{p-1}{p-2}
+       &\le a_l/10^{14},\qquad154\le l\le416 .
+ \end{split}
+\end{equation}
+The finite prime table extends only to $e^{13}<442414$,
+and the inequalities are obtained by checking the
+integer interval endpoints and paying an upward-rounded
+positive weight for each eligible prime. In the second
+inequality, a proper divisor certifies an excluded odd
+integer and an uncertified integer is included in the upper sum. A common
+procedure gives both estimates on any subset of a bin.
+In particular for a coarser $K_0$ each set $I_j$ is
+contained in the union indexed by
+\[
+  \mathcal L_j=\{l:\max(153,(j-1)32/K_0)<l\le j32/K_0\}.
+\]
+For this range put
+$T_j=\lceil S\sum_{l\in\mathcal L_j}t_l/10^{14}\rceil $
+and $A_j=\sum_{l\in\mathcal L_j}a_l$.
+We use a simultaneous amplitude increase of one at
+each coordinate in $I_j$. Its raw mass in reciprocal
+units is at most $T_j/S$, and its second mass
+$\sum_p w_p(r_p+1)/r_p$ is at most $A_j/10^{14}$.
+
+It remains to specify the clock for $\log p>13$.
+For an integer $j>13K_0$, set
+\[
+ \begin{split}
+  R_j &=\left\lceil\frac{S(13K_0)^5}{1000j^5}\right\rceil,\\
+  C_j &=\left\lceil\frac{S(6j^2-3j+2)}{6j^3}\right\rceil,\\
+  T_j &= C_{j-1}+R_{j-1}-R_j .
+ \end{split}
+\]
+The same $R_j$ is defined at $j=13K_0$, and these
+are nonnegative integers. The terminal extra mass bound
+is
+\begin{equation}\label{flow:terminal}
+        T^{\rm end}(e)=
+          \begin{cases}2R_e,&e>13K_0,\\0,&e\le13K_0.\end{cases}
+\end{equation}
+The reciprocal prime estimates
+\eqref{eq:prime-envelope}--\eqref{eq:analytic-abel} yield
+for $13\le a\le b$ the upper tail bound
+\[
+ \sum_{e^a<p\le e^b}\frac1{p-2}
+   \le\log(b/a)+\varepsilon(a)+\varepsilon(b),
+\]
+with
+\[
+ \varepsilon(a)=(.04a+.12)e^{-a/2}+e^{-a}
+                           +2/(e^a-2)
+           \le\frac{(13/a)^5}{1000}.
+\]
+The second inequality follows by multiplying by $(a/13)^5$
+and comparing the exponential factors at $a=13$;
+$e^{13/2}>660$ and $(a/13)^6\le e^{(a-13)/2}$ are
+sufficient. Also
+$\log(1+1/j)\le j^{-1}-\tfrac12j^{-2}
++\tfrac13j^{-3}\le C_j/S$. Thus the terminal sums
+telescope. For every integer $u\le e$ with
+$u>13K_0$, including truncated prime sets, the mass of
+all remaining primes with $\lceil K_0\log p\rceil\ge u$
+is at most
+\begin{equation}\label{flow:tailslotmass}
+ \frac1S\left[
+          \sum_{j=u}^e T_j+T^{\rm end}(e)\right].
+\end{equation}
+For $u\le13K_0$ use the same assertion starting at
+$13K_0+1$. The terminal contribution supplies both
+endpoint errors, since the telescoping difference of the
+$R_j$ leaves $R_{u-1}-R_e$.
+
+These cumulative inequalities suffice to assign fractional
+amplitude increments to the far prime coordinates.
+Here is a direct finite argument. Order the primes in
+decreasing order of $\lceil K_0\log p\rceil$ and order
+the slots from their largest height down, with a separate
+terminal slot at $e$. Each prime $p$ requires mass
+$1/(p-2)$ and can be assigned only to slots of integer
+height at least $\lceil K_0\log p\rceil$. Fill the
+eligible slots successively, permitting a split of the
+mass of a prime between slots. At a prime requiring
+height $u$, all previously allocated primes have
+required height at least $u$. If there were insufficient
+remaining eligible capacity, the total demand at
+heights at least $u$ would exceed the terminal capacity
+in \eqref{flow:tailslotmass}, a contradiction. Scaling
+the assigned mass at $p$ by $p-2$ turns it into an amplitude
+increment $w_p$. These increments are nonnegative and sum
+to one at each remaining prime. Run the assigned
+slots in increasing height order. All intermediate
+amplitudes are in $[0,1]$.
+
+There is one correction here with substantial numerical
+effect. A full slot at $j_0/K_0$, with mass at most
+$M/S$ in reciprocal units, has rounded shift
+$j/k$, $j=\lceil j_0k/K_0\rceil$. Set
+\[
+ m_0=\left\lceil\frac{5000M}{4989}\right\rceil,
+ \qquad
+ m=m_0+\left\lceil\frac{m_0^2}{2(S-2m_0)}\right\rceil .
+\]
+For the slots used here $m_0<S/2$ and
+$2Sm_0+m^2\le2Sm$, as asserted by exact integer
+tests in the finite recurrence. Since
+$\log(1+y)\ge y-y^2/2$ for $y\ge0$,
+these tests give $m/S\ge e^{M/(uS)}-1$.
+The effect of attenuation is priceable by the
+weighted mean in Proposition~\ref{flow:stepprop}.
+For $0<u\le1$,
+\[
+ \begin{split}
+ \sum_p\frac{w_p}{ur_p}a_p(d)
+  &=e^{-d}\sum_p\left(\frac{w_p(r_p+1)}{r_p}
+                         +(1/u-1)\frac{w_p}{r_p}\right).
+ \end{split}
+\]
+There is always the upper bound
+\[
+ \frac{M}{uS}\,u\exp(j_0/K_0-j/k),
+\]
+because $\log p\le j_0/K_0$ on the slot and
+$1+ur_p\le up$ for $u\ge1/2$.
+For the bins with $j_0\le13K_0$ the second moment
+in \eqref{flow:finiteprimebins} gives the possibly
+smaller bound
+\[
+ e^{-j/k}\bigl(A_{j_0}/10^{14}
+                         +(1/u-1)M/S\bigr).
+\]
+After normalization by $M/(uS)$ these two bounds are
+the directed integers
+\begin{align}
+ b_{\rm coarse}
+   &=\left\lceil\frac{4989SP}
+      {5000\mathcal L(jK_0-j_0k,kK_0)}\right\rceil,\notag\\
+ V_j&=4989S A_{j_0}+11M10^{14},\notag\\
+ b_{\rm fine}
+   &=\left\lceil \frac{SP V_j}
+              {5000M10^{14}\mathcal L(j,k)}\right\rceil .
+ \label{flow:attenuation-integers}
+\end{align}
+Take the minimum of $S,b_{\rm coarse},b_{\rm fine}$
+when the finer comparison is available. In the far
+and terminal slots use the minimum of $S$ and
+$b_{\rm coarse}$. A slot of zero mass leaves the bound unchanged.
+These are precisely the $b_1$ bounds in
+\eqref{flow:affine}. Every quantity in these
+formulas is a rational or an integer with directed
+rounding. The equality for the weighted mean explains
+why its fine estimate applies to the simultaneous
+advance of the full tensor; it is an estimate for the
+weighted sum of all its primitive contractions.
+
+Starting at the complete singleton profile, advance all
+the regular slots through $e$ and then the terminal slot
+at $e$ by \eqref{flow:blockrecurrence}.
+Apply the prefix envelope after the terminal slot.
+The resulting pair array will be denoted by
+$\mathcal U_i^{\sigma}(H,K_0,k,e)$.
+This precise construction gives an upper bound for the
+two signed support functions on the full amplitude
+vector $\one$. It depends on the finite scalars
+$H,K_0,k,e$ and the certified prime-bin moments,
+and applies to every actual $N,Q$ satisfying the
+level and state-space hypotheses. All of its integer
+bounds can be checked in order of increasing prime
+clock, and within a slot in order of increasing
+height. By the elementary transport argument the same
+bounds apply to every actual realization of the far
+prime coordinates satisfying the analytic endpoint
+estimates.
+
+To state the physical conclusion concisely, define
+\[
+  D_\sigma(i)=\mathcal U_{\lfloor ik/K_0\rfloor}^{\sigma}
+                    (H,K_0,k,e)\big|_{\beta=1}\,S .
+\]
+This is the total integer of the selected pair.
+Here $i/K_0$ is a height in the marking clock, and
+the floor in its translation to the array makes the
+bound weaker. The convention for the sign is that
+$D_-$ bounds $-\tau((\rho_Q-1)T_F)$ and
+$D_+$ bounds $\tau((\rho_Q-1)T_V)$.
+If $\log Q+i/K_0\le L/2$, the physical reads are
+\begin{equation}\label{flow:compact-window}
+ \begin{split}
+  \varphi(Q)\mathcal M_Q(F(16384K))&
+       \ge1-1.6\cdot10^{-11}-D_-(i)/S,\\
+  \varphi(Q)\mathcal M_Q(V(16384K))&
+       \le1+D_+(i)/S+2\cdot10^{-13}.
+ \end{split}
+\end{equation}
+In this formula $K$ in the arguments of $F,V$ is the
+physical occupation count. The prime-clock denominator
+is denoted by $K_0$ throughout to keep these two
+quantities distinct.
+
+\subsection{Summing ordinary marked progressions at the actual cutoffs}
+
+For an outer prime $q$ with $Z<\log q\le Y=y/K_0$
+let $j(q)=\lceil K_0\log q\rceil$. Take a root height
+$i/K_0\le L/2$, and suppose $y\le i$. The full modulus
+constraint for the residual height is
+\[
+ \log q+(i-j(q))/K_0\le i/K_0\le L/2 .
+\]
+Consequently for every active marked prime in this
+window, \eqref{flow:compact-window} yields
+\[
+ \mathcal M_q(V(16384K))
+   \le\frac{1+2\cdot10^{-13}}{q-1}
+           \left(1+\frac{D_+(i-j(q))}{S}\right).
+\]
+The quantity in parentheses is nondecreasing as $j(q)$
+increases, by the prefix-envelope construction. For
+any subset of primes between $Z$ and $Y$, use the
+same reciprocal prime transport, now for $1/(q-1)$.
+This weight is at most $1/(q-2)$, so the same slot
+capacities suffice. Monotonicity allows the actual
+weight attached to a prime to be enlarged to the
+weight of its assigned larger or equal slot. The
+terminal extra at $y$ accounts for the last endpoint. Define
+the cumulative integer
+\begin{equation}\label{flow:tags}
+ \mathcal A(i,e,y)=
+  \sum_{j=e+1}^y T_j[S+D_+(i-j)]
+       +T^{\rm end}(y)[S+D_+(i-y)] .
+\end{equation}
+Then for every subset $\mathcal Q'$ of active primes in
+the actual window,
+\begin{equation}\label{flow:ordinary}
+ \sum_{q\in\mathcal Q'}\mathcal M_q(V(16384K))
+    \le(1+2\cdot10^{-13})\mathcal A(i,e,y)/S^2 .
+\end{equation}
+This upper bound is valid even though individual marked
+responses on the left may be negative. Replacing them
+by their nonnegative upper bounds is legitimate term by
+term. A useful stronger statement is obtained for any
+disjoint subset $\mathcal D$ of inactive primes within
+the window:
+\[
+ \sum_{q\in\mathcal Q'}\mathcal M_q(V(16384K))+
+               \sum_{q\in\mathcal D}\frac1{q-1}
+    \le(1+2\cdot10^{-13})\mathcal A(i,e,y)/S^2.
+\]
+For the extra summands one uses the same nonnegative
+slot weight, which is at least one. This records a full
+reciprocal credit for the inactive primes in the same
+ordinary bound. Its later occurrence with sign in the
+reflected estimate will be canceled on the same physical
+cell.
+
+For a square mark the logarithm of the outer
+modulus is $2\log q$. A range satisfying $2\log q\le R/K_0$
+and $R\le i$ uses $Q=q^2$ at height $(i-R)/K_0$ in
+\eqref{flow:compact-window}. The ordinary progression
+estimate becomes
+\begin{equation}\label{flow:resolved-square}
+ \mathcal M_{q^2}(V(16384K))
+   \le\frac{1+D_+(i-R)/S+2\cdot10^{-13}}{\varphi(q^2)}.
+\end{equation}
+For larger square marks return to the integer count
+\eqref{flow:countcap}. In either case the coefficient
+$1-c(q)$ from $E_\square$ is nonnegative and at most one.
+The upper bound used for an unresolved square is
+\begin{equation}\label{flow:large-square}
+ \mathcal M_{q^2}(V(hK))
+       \le\frac{3L}{2v}\frac1{q^2}
+       \le\frac{3b}{2v_{\rm lo}\varphi(q^2)},
+ \qquad v_{\rm lo}\le v,\quad v_{\rm lo}>0.
+\end{equation}
+It follows from $V(hK)\le1$ and counts positive
+multiples of the actual square, including squares above
+the spectral interval. The reciprocal square weight
+is
+\[
+       \frac1{\varphi(q^2)}=\frac1{q-1}-\frac1q .
+\]
+Thus the remaining square-term bounds are ordinary reciprocal
+prime sums of this positive weight. Their explicit
+bounds and the total cell inequalities are established
+in Section~\ref{sec:finish}.
+
+The support bound is \ChenCode{Second.Flow.support_affine_segment}.
+The remaining finite estimates are in \ChenCode{Second.Flow.Compact}.
+The lemma \ChenCode{packedProfile_valid} validates the profile,
+\ChenCode{compact_profile_F} and \ChenCode{compact_profile_V} give
+its two evaluations, and \ChenCode{compact_marked_charge} bounds the
+marked term.
+The integer recurrence keeps the entire vector of signed
+affine bounds at every stored height. The finite prime-bin
+tables, coefficient bounds, and exact comparisons of integers
+are separate inputs to the displayed analytic identities.
+
+

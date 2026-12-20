@@ -1,0 +1,192 @@
+
+\section{How the estimates meet}\label{sec:context}
+
+\subsection{The local question and the uniform one}
+To arrive at a representation, we need the expression on the left of
+\eqref{eq:core} to be positive once for each even \(N\).
+There are two issues. The first is the interpretation of a single
+positive row. The second is the sign of the sum over the actual primes.
+It is worth separating them even in the notation. If \(N=20\), the
+first prime \(p=5\) has partner \(15\). The orders \(3\cdot5\) and
+\(5\cdot3\) refer to the same row. At \(N=14\) the row \(p=5\)
+has partner \(9\). It contributes to the same layer. The ordered
+products used later in a third moment require different multiplicities.
+
+Let \(Z,M,Y\) be three cutoffs on the logarithms of the prime factors
+of \(m\). Put \(K=\#\{q\in\PP:q\mid m,\ \log q\le Z\}\).
+Between \(\log q=Z\) and \(\log q=Y\) there are two bands, \(C\)
+and \(B\), meeting at \(M\). A factor in \(H\) lies above \(Y\).
+The positions of the cuts are constrained by
+\[
+               L\le b\le Z+3Y,\qquad b\le 2M+2Y .
+\]
+These inequalities have a simple geometric meaning. Once a positive
+row with \(K=0\) can contain no more than one \(C\), no more than two
+\(B\)'s and no mixture of the two, the bounds on the sum of the logarithms exclude a
+fourth distinct factor. The square term takes care of repetitions
+before this argument. The remaining positive values outside our two
+layers can be read on a second sample of triples. This explains why
+the proof keeps track of the dimension and the spectrum on the
+\emph{same} integer.
+
+The response is nonlinear in the factor pairs. To see the reason
+for the precise scaling, take a vector of squared length \(D\) on
+a row containing two \(C\)'s. The largest correction compatible with
+a nonpositive response there is \(2\theta\), since the uncorrected
+charge is \(1+2\theta\). The relative resolvent trace gives exactly
+\[
+         2c_+\frac{\delta^2 D}{4-\delta^2 D}=2\theta
+               \quad\text{at }D=1,\qquad c_+=\tfrac12+\theta .
+\]
+Solving this equation gives \(\delta^2=8\theta/(1+4\theta)\).
+Thus the limiting two-coordinate configuration fixes the strength
+of an averaged pair term. In large dimension the same function is
+evaluated through a bound on the sum of three Fourier energies.
+This accounts for the two distinct uses of the operator in
+Sections~\ref{sec:response} and~\ref{sec:coordinates}.
+
+\subsection{What information is available on the original sample?}
+Consider a prime \(q\nmid N\). On the units modulo \(q\) the local
+coordinate has multiplicities \(1,q-2\), according as \(t=N\bmod q\)
+or otherwise. The centred function with values \(-1,1/(q-2)\)
+has Fourier coefficients of equal modulus at every nonprincipal
+character, and zero constant coefficient. Its product over a set
+\(A\) is a mode on the modulus \(d_A=\prod_{q\in A}q\).
+If an external condition \(Q\mid N-t\) is present, the character
+sum has actual modulus \(Qd_A\). The options \(Q=1,q,q^2,qr\)
+arise from the response at low factors, the two intermediate bands,
+the square terms and the pair terms, respectively. The square condition
+requires the modulus \(q^2\), even if the character eventually
+evaluated is induced from \(q\).
+
+Section~\ref{sec:flow} will control a whole function of the coordinates.
+The zero estimate is used where
+\(\log Q+\log d_A\le L/2\). A mode outside this region still has
+a coefficient, and it still enters the original trace. Its contribution is
+controlled by varying the amplitudes in the tensor space and bounding
+the resulting directional functionals. The distinction can be seen
+in a single shift. If \(0<u<1\) and \(d\ge\log q\), the multiplier
+on one of the two spectral contributions is
+\[
+              (1+u(q-2))e^{-d}
+              \le\frac{1+u(q-2)}q<1 .
+\]
+The factor \(e^{-d}\) comes from moving the cutoff in the
+character bound, and the factor \(1+u(q-2)\) comes from the local
+trace. The part of the error that this product multiplies is retained
+separately during all subsequent shifts.
+
+For a numerical measure of its effect, consider
+\(122.25\le L<122.5\). Hold the initial state, the reflected
+upper bound \(205613321/10^9\), all endpoint corrections and the
+normalisation fixed. Apply the actual contraction at the final
+group of prime intervals, or replace the contraction by the valid
+upper bound one. The normalised margins, after the same safety
+allowance, satisfy
+\[
+ \begin{array}{c|r}
+ \text{multiplier on the shifted contribution}
+      &\text{margin}\\ \hline
+ \text{weighted contraction on the prime intervals}&>418\cdot10^{-6}\\
+ \text{unit bound throughout those intervals}&<-200\cdot10^{-6}.
+ \end{array}
+\]
+The integer comparison in \eqref{fin:sign} measures a loss of over
+\(618\) parts per million in this one calculation. It is a statement
+about the strength of these two bounds at fixed parameters. The
+second experiment makes no change to the primes being counted.
+
+\subsection{What is gained by the full unit group?}
+Fix an odd modulus \(d\) and a finite set \(\mathcal Q\) of odd primes.
+For a real height \(\tau\) set \(z_q=q^{-1/2-i\tau}\) and
+\(P_\chi=\sum_qz_q\chi(q)\). A separate triangle inequality
+for each character gives the bound \(\sum_q q^{-1/2}\). The full
+character average instead gives
+\begin{equation}\label{eq:overview-orthogonal}
+ \frac1{\varphi(d)}\sum_{\chi\bmod d}|P_\chi|^2
+  =\sum_{a\in(\mathbb Z/d\mathbb Z)^\times}
+                       \left|\sum_{q\equiv a\bmod d}z_q\right|^2 .
+\end{equation}
+If the \(k\) primes are distinct units modulo \(d\) of size between
+\(Q_0/2\) and \(Q_0\), the first bound has order \(k/\sqrt{Q_0}\)
+and the root mean square has order \(\sqrt{k/Q_0}\).
+Even in a very small set the change is visible. With \(d=15\)
+and \(\mathcal Q=\{7,11,13,17,19,23,29\}\) the two quantities lie
+in \((1.822,1.823)\) and \((.707,.708)\), respectively.
+For the ranges of the proof the same residue may occur many times.
+The exact correction is an off-diagonal sum, estimated by the spacing
+of odd representatives in Section~\ref{sec:frames}.
+
+A second reason for using this basis is the constant mode. If the
+column at one prime is centred and has second moment one, then the
+constant coefficient of a product of two columns is zero when a
+prime occurs just once and is one if all the prime coordinates are
+paired. Consequently the principal part of the Gram matrix is
+diagonal. This assertion uses the actual ambient group, including
+the zero extension off the units. A character induced from conductor
+\(f\mid d\) can be replaced by its primitive representative inside a
+long prime sum once the contribution from nonunits has been bounded. In the
+intermediate range one gains the smaller logarithm \(\log f\).
+Replacing the ambient group by the primitive characters at the outset
+would change the right hand side of \eqref{eq:overview-orthogonal}.
+
+\subsection{Arithmetic range and verification}
+The proof uses the following division of the real line. All shared
+endpoints belong to the row beginning there. The same convention is
+used for the finite lists of subintervals.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\(L=\log N\)&Main calculation\\\midrule
+\([\log4,14)\)&Finite binary certificate\\
+\([14,29.125)\)&Short tensor estimates and additive frequencies modulo \(105\)\\
+\([29.125,5411/128)\)&Short product window and a finite Bessel estimate\\
+\([5411/128,56)\)&Complete character blocks and the short ordinary bound\\
+\([56,106)\)&Two signed ordinary estimates and character blocks\\
+\([106,4600)\)&Finite interval estimates and a Hilbert--Schmidt bound\\
+\([4600,\infty)\)&Three harmonics, two reflected rectangles and a uniform bound\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the half-line the complete ordinary modulus is bounded by
+\(e^{.496L+.004L}\), including the external mark. On the reflected
+side the label cutoff is \(U=\lfloor e^{.2425L}\rfloor\) there,
+and the complete modulus is at most \(15U^2<e^{L/2}\).
+In each finite cell we check the corresponding inequality with
+its actual parameters. All averaging of characters takes place on
+individual finite groups. The distributional inputs to the argument
+are the pointwise explicit formulae of Sections~\ref{sec:quadratic}
+and~\ref{sec:longwindow} and the prime-measure estimates of
+Section~\ref{sec:primecontrol}.
+
+\subsection{Background and analytic sources}
+Chen \cite{Chen} proved the sufficiently large assertion
+unconditionally. The change of order from a prime with a triple
+partner to a triple with a prime reflection makes three
+multiplicative variables available. This is the switching step used
+here. The explicit results of Bordignon, Johnston and Starichkova
+\cite{BJS} and Bordignon and Starichkova \cite{BS} give thresholds
+\(\exp(\exp(32.7))\) unconditionally and \(\exp(\exp(14))\)
+under GRH, respectively. In the present calculation \(14\) is a
+cutoff for \(\log N\).
+
+The global problem is also treated in the project report of Li and
+Shen \cite{OurProof} and in the preprint of Liu \cite{Liu}.
+The former studies the version with distinct factors in the second
+layer. The latter treats multiplicities and uses estimates for mixed
+Selberg denominators. Here the response at \(N-p\) is determined by
+the two eigenvalues of a star operator and the rational functions
+of the low-coordinate count. Bounds on directional derivatives in
+a tensor basis control its average. The reflected upper estimate is
+a quadratic inequality on the actual sample of prime products.
+It can also be read as an optimisation of a quadratic form over
+columns supported on squarefree labels. The entries of that form
+are estimated by the complete character projection above.
+
+The formal analytic library uses the explicit formulae and
+zero-count estimates of the Change of Basis Project and Goldbach
+Proofs \cite{CoB,GoldbachProofs}. Sections~\ref{sec:quadratic}--\ref{sec:longwindow}
+give the analytic estimates at the precision required by the
+two samples. The last section describes how one can follow the
+proof of Theorem~\ref{thm:main} from its single Lean declaration.

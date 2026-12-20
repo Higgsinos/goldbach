@@ -1,0 +1,254 @@
+
+\section{素因子对上的预解式}\label{sec:response}
+固定偶数 \(N\ge4\)，记 \(w(x)=x(1-x)\)，则 \(w(t/N)\,dt\)
+在 \(0<t<N\) 上的质量为 \(X=N/6\)。取素数样本与归一化和
+\begin{align}
+ \mathcal P_N&=\{p\in\PP:53<p<N,\ p\nmid N,\ N-p\ge2\},\notag\\
+ \langle f\rangle&=\frac{1}{B_*}\sum_{p\in\mathcal P_N}
+      \omega_p f(p),\qquad \omega_p=(\log p)w(p/N).
+ \label{eq:sample}
+\end{align}
+当 \(f\) 写成 \(m=N-p\) 的函数时也沿用记号 \(\langle f\rangle\)。
+具体应用中取
+\[
+ B_*=Xv,\qquad
+ v=V_N(e^Z)=\prod_{\substack{3\le q\le e^Z\\ q\in\PP,\ q\nmid N}}
+                    \left(1-\frac1{q-1}\right)>0 .
+\]
+本节的逐点论证只要求 \(B_*>0\)。由 \((N-p,N)=(p,N)=1\)，
+式~\eqref{eq:sample} 中每个 \(m\) 均与 \(N\) 互素，故其素因子全为奇数。
+
+\subsection{矩阵束的两个特征值}
+给定有限实向量 \(u=(u_i)_{i\in I}\)，记 \(D=\|u\|^2\)。在
+\(\RR\oplus\RR^I\) 上令
+\[
+ S_u=\begin{pmatrix}0&u^t\\u&0\end{pmatrix},\qquad
+ \mathcal T(a,t;u)=
+ \mathrm{tr}\big((aI+tS_u)^{-1}-a^{-1}I\big).
+\]
+矩阵中的 \(I\) 表示相应阶的单位阵。当 \(D>0\) 时，
+\((\sqrt D,u)\)、\((-\sqrt D,u)\) 正交，分别对应特征值
+\(\sqrt D,-\sqrt D\)。二者的公共正交补由 \(y\perp u\) 的向量
+\((0,y)\) 构成。当 \(D=0\) 时，算子为零。因此 \(a>0\)
+且 \(t^2D<a^2\) 时，矩阵束正定，且
+\begin{equation}\label{eq:pencil}
+ \mathcal T(a,t;u)
+ =\frac1{a+t\sqrt D}+\frac1{a-t\sqrt D}-\frac2a
+ =\frac{2t^2D}{a(a^2-t^2D)} .
+\end{equation}
+当坐标集为空时，直接计算相对迹也得此式。
+\FullOnly{式~\eqref{eq:pencil} 中的质量只将正频率的平方计一次。
+若两种符号同时计入，则得到 \(\mathrm{tr}(S_u^2)=2D\)。
+还可直接在矩阵代数中验证，由
+\(S_u^2=\mathrm{diag}(D,uu^t)\) 得 \(S_u^3=DS_u\)，从而
+\[
+ (aI+tS_u)^{-1}=a^{-1}I-\frac{t}{a^2-t^2D}S_u+
+               \frac{t^2}{a(a^2-t^2D)}S_u^2 .
+\]
+取迹并利用 \(\mathrm{tr}(S_u)=0\)，得到同一公式。
+即使实际坐标由许多因子对给出，仍可用单坐标向量
+\((\sqrt D)\) 计算相对迹。两者严格相等，乘任意符号后等式仍成立。}
+
+\subsection{实际算术坐标}
+每个参数区间给出实数
+\begin{equation}\label{eq:rowdomain}
+\begin{gathered}
+ 0<Z\le M\le Y,\qquad L\le b\le\min(19Z,Z+3Y,2M+2Y),\\
+             h\ge64,\qquad 0\le\theta\le 11/5000 .
+\end{gathered}
+\end{equation}
+将 \(m\) 的不同素因子 \(q\) 分为四带。
+\[
+\begin{array}{c|cccc}
+ \log q&(-\infty,Z]&(Z,M]&(M,Y]&(Y,\infty)\\ \hline
+ \text{区带}&\text{低带}&C&B&H\\
+ \text{因子数}&K&\ell_C&\ell_B&\ell_H
+\end{array}
+\]
+不同素因子的乘积整除 \(m<N\)，故
+\(\ell_C Z+\ell_B M+\ell_H Y<b\)，特别有
+\(\ell_C+\ell_B+\ell_H\le18\)。
+
+在 \(C\) 带的因子对上取向量 \(u_j\)，在 \(B\) 带的因子对上取
+\(u_B\)，构造见第~\ref{sec:coordinates} 节。令
+\[
+ \begin{gathered}D_j=\|u_j\|^2,\quad D_C=\sum_jD_j,\quad D_B=\|u_B\|^2,\\
+ c_\pm=\tfrac12\pm\theta,\quad
+ \delta^2=\frac{8\theta}{1+4\theta},\quad
+ \epsilon^2=\frac{\theta}{1-\theta},\quad
+ \kappa=\frac{c_+\delta^2}{2}.\end{gathered}
+\]
+平方根均取非负值。这些数据满足
+\begin{equation}\label{eq:paircaps}
+\begin{aligned}
+ \delta^2D_C&\le .896,& \epsilon^2D_B&\le .0055,& D_B&\le81,\\
+ D_C&=0\quad(\ell_C\le1),&& D_B=0\quad(\ell_B\le1),\\
+ D_C&\le1\quad(\ell_C=2),&& D_B\in\{0,1\}\quad(\ell_B=2).
+\end{aligned}
+\end{equation}
+允许使用空向量族。当 \(\log q>Z\) 时，按 \(q\) 在 \(C,B,H\)
+中的位置，分别令 \(c(q)=c_+,c_-,0\)。定义
+\begin{align}
+ E_C&=c_+\ell_C-2c_+\sum_j\mathcal T(2,\delta;u_j),&
+ E_B&=c_-\ell_B+c_-\mathcal T(1,\epsilon;u_B),\notag\\
+ E_\square&=\sum_{\substack{q\in\PP,\ q^2\mid m\\\log q>Z}}(1-c(q)),&
+ J&=c_+\ell_C+c_-\ell_B+E_\square .\label{eq:charges}
+\end{align}
+置 \(s=hK\)，令
+\begin{equation}\label{eq:response}
+\begin{aligned}
+ F(s)&=\frac{1-s}{1+16s(s-1)(s-\tfrac12)^2},&
+ V(s)&=\frac{1-s^2/16}{(1+s^2)(1+4s^2)(1+9s^2)},\\
+ \mathcal R(m)&=F(s)-V(s)(E_C+E_B+E_\square).
+\end{aligned}
+\end{equation}
+\FullOnly{这两个函数对低带因子的反应各有用途。二者在零点都等于一。
+在其余可能的 \(s\) 上，两者均为负，量级依次为 \(s^{-3}\) 和 \(s^{-4}\)。
+这一个幂次之差，使含有低带因子的行的符号不受其余维数的影响。
+在第~\ref{sec:flow} 节的乘积空间上，二者的混合差分也便于控制。}
+
+\subsection{迹不等式的两个方向}
+记 \(A_C=c_+\ell_C-E_C,\ A_B=E_B-c_-\ell_B\)。由~\eqref{eq:pencil}，
+\begin{align}
+ A_C&=\kappa\sum_j\frac{D_j}{1-\delta^2 D_j/4},
+ & A_B&=\frac{(1-2\theta)\theta D_B}{1-\theta-\theta D_B}.
+ \label{eq:charges-evaluated}
+\end{align}
+特别地，
+\begin{equation}\label{eq:charges-caps}
+ \kappa D_C\le A_C\le1.3\kappa D_C,\qquad
+ 0\le A_B\le \frac{503}{500}\theta D_B .
+\end{equation}
+这是因为 \(1/(1-.896/4)<1.3\)，
+\((1-2\theta)/(1-\theta)\le1\)，\(1/(1-.0055)<503/500\)。
+当 \(\ell_C=2\) 时，
+\[
+ A_C\le\frac{\kappa}{1-\delta^2/4}=2\theta.
+\]
+故二维时 \(E_C\ge1\)。当 \(\ell_C\ge3\) 时，由
+\(A_C\le 2c_+\cdot .896/(4-.896)<.30\) 也得此界。
+当 \(\ell_C\le1\) 时修正项为零。又 \(E_B\ge c_-\ell_B\)，
+且 \(\ell_B=2\) 时 \(A_B=\theta D_B\)。
+合起来有 \(0\le E_C+E_B+E_\square\le40\)。
+\FullOnly{上界用到 \(E_\square\le18\)，线性项之和至多为 \(18c_+\)，
+且 \(A_B\le(503/500)(11/5000)81<1\)。下界中唯一的负项
+\(-A_C\) 已由 \(E_C\) 的估计吸收。}
+
+当 \(s\ge64\) 时，比较分母可得
+\begin{equation}\label{eq:signlow}
+ -10^{-6}\le F(s)\le-\frac1{18s^3},\qquad
+ -\frac1{576s^4}\le V(s)<0.
+\end{equation}
+\FullOnly{例如
+\[
+ |F(s)|=\frac1{1/(s-1)+16s(s-1/2)^2}.
+\]
+在 \(s\ge64\) 时分母介于 \(15s^3\) 与 \(18s^3\) 之间。
+对 \(V\)，分母至少为 \(36s^6\)，分子的绝对值至多为 \(s^2/16\)。}
+所以每一行都有 \(\mathcal R\le1\)。若 \(K\ge1\)，则
+\(40/(576s^4)<1/(18s^3)\) 进一步给出 \(\mathcal R<0\)。
+
+为得下界，在 \(s=0\) 处采用 \(A_C\ge\kappa D_C\)，在 \(s\ge64\)
+处采用 \(A_C\le1.3\kappa D_C\) 和 \(F(s)\le1.3V(s)<0\)。
+两种情形均得到 \(A_C V\ge\kappa D_C F\)。
+置 \(e_h=1/(576h^4)\)。由 \(V+e_h\ge0\) 和 \(A_B\ge0\) 得
+\(A_B V\le(503/500)\theta D_B(V+e_h)\)。
+对恒等式 \(\mathcal R=F-JV+A_C V-A_B V\) 求和，得到
+\begin{equation}\label{eq:read}
+ \boxed{\begin{aligned}
+ \langle\mathcal R\rangle\ \ge{}&
+ \langle F\rangle-\langle JV\rangle+\kappa\langle D_C F\rangle\\
+ &-\frac{503}{500}\theta
+       \big(\langle D_B V\rangle+e_h\langle D_B\rangle\big).
+ \end{aligned}}
+\end{equation}
+第三项出现 \(F\)，末项出现 \(e_h\)，都是因为 \(V\) 改变符号。
+
+\subsection{哪些正响应必须通过反射来控制}
+若 \(\mathcal R(m)>0\)，则 \(K=0\) 且
+\(E_C+E_B+E_\square<1\)。于是 \(\ell_C\le1\)，又 \(3c_->1\)
+给出 \(\ell_B\le2\)。由 \(c_++c_-=1\) 知两带不能同时非空。
+一旦 \(q^2\mid m\)，平方坐标贡献 \(1-c(q)\)，其余项合计
+已至少为 \(c(q)\)。故 \(m\) 平方自由。
+若至少有四个素因子，且其中三个在 \(H\) 中，则对数和超过 \(Z+3Y\)。
+否则必须有两个 \(B\) 因子和两个 \(H\) 因子，对数和超过 \(2M+2Y\)。
+二者都与~\eqref{eq:rowdomain} 矛盾。
+
+所以当 \(\Omega(m)\ge3\) 时，正响应必对应 \(K=0\) 的平方自由三因子数，
+构型如下。
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+构型&\(\mathcal R\) 的上界&\(f_3\)&\(g_3\)&
+\((1+2\theta)f_3/4+6\theta g_3/6\)\\\midrule
+\(CHH\)&\(c_-\)&2&0&\(c_+\)\\
+\(BHH\)&\(c_+\)&2&0&\(c_+\)\\
+\(HHH\)&1&6&0&\(3c_+\)\\
+\(BBH\)&\(2\theta-\theta D_B\)&0&2&\(2\theta\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+这里 \(f_3\) 计末两个因子属于 \(H\) 的排列数，\(g_3\)
+计前两个因子在 \(B\)、最后一个在 \(H\) 中的排列数。
+表外二者均为零。末列逐行控制第二列。对合法行 \(HH\)，两项均为零且
+\(\mathcal R=1\)。对 \(BH\)，两项也为零且 \(\mathcal R=c_+\)。
+这就得到第~\ref{sec:intro} 节的两个例子。下面的比较保留所有合法行。
+
+置 \(x=m/N\)，
+\[
+ \begin{gathered}W_b(x)=w(x)\left(1-\frac{x+x^2/2+x^3/3+x^4/4}{b}\right),\quad
+ v_p=bW_b(x),\\
+ (F_3,G_3)=\frac1{B_*}\sum_{p\in\mathcal P_N}v_p
+             \left(\frac{f_3}4,\frac{g_3}6\right).\end{gathered}
+\]
+由 \(\log p=L+\log(1-x)\) 和 \(w(1-x)=w(x)\)，取
+\(-\log(1-x)\) 的前四项即得 \(\omega_p\le v_p\)。
+合法行上有 \(\omega_p\mathcal R\le L/4\)。
+其余正响应由表中末列控制，非正响应只需用 \(v_p\ge0\)。
+求和并将合法行的计数扩展到全部首素数，得到
+\begin{equation}\label{eq:comparison}
+ \boxed{\langle\mathcal R\rangle-(1+2\theta)F_3-6\theta G_3
+ \le\frac{L}{4B_*}\big(R_1(N)+R_2(N)\big).}
+\end{equation}
+
+\subsection{素数幂样本和原样本之间的转移}
+当 \(2\le t<N\) 时，置
+\[
+ \omega^*(t)=w(t/N)\Lambda(t)
+   \one_{\{\,P^-(t)>e^Z,\ P^-(t)\nmid N\,\}},\qquad
+ \langle f\rangle^*=\frac1{B_*}\sum_{2\le t<N}\omega^*(t)f(t),
+\]
+其中 \(P^-\) 表示最小素因子，\(\Lambda\) 为 von Mangoldt 函数。
+若 \(Z\ge\log53\) 且 \(|f|\le A\)，则
+\begin{equation}\label{eq:restore}
+ \left|\langle f\rangle-\langle f\rangle^*\right|
+ \le \frac{AL}{4B_*}\big(\lfloor\sqrt N\rfloor+e^Z+1\big).
+\end{equation}
+确实，对每个素数底 \(r\le\sqrt N\)，将 \(\log r\) 按低于 \(N\) 的
+各次幂求和，至多得 \(L\)。其余差别只发生在 \(\le e^Z\) 的素数及 \(N-1\)
+处。再用 \(w\le1/4\) 即可。
+\FullOnly{当 \(Z\le L/10\) 时，代入 \(B_*=Nv/6\) 可将右端估为
+\[
+ A\frac{3L}{2v}\left(e^{-L/2}+e^{-9L/10}+e^{-L}\right).
+\]
+在进程 \(Q\mid N-t\) 中，附加条件 \(P^-(t)\nmid Q\)
+不改变任何 \(\omega^*(t)\ne0\) 的项。
+因为此时 \(t\) 只有一个素数底，而 \(t,Q\) 的任何公素因子也整除 \(N\)。
+对较短区间将用第~\ref{sec:early} 节更精细的转移。}
+
+\subsection{短段所需的差额}
+当 \(14\le L<56\) 时取 \(\theta=B_*/(10000Nb)\)。
+在 \(D_C,D_B\le81\) 下，只需证
+\begin{equation}\label{eq:shortgap}
+ \langle F\rangle-\langle JV\rangle-(1+2\theta)F_3>.00210 .
+\end{equation}
+事实上，令 \(U=Nb/(4B_*)\)，则 \(\theta U=1/40000\)。
+样本总质量至多为 \(U\)，而 \(g_3\le2\) 给出 \(G_3\le U/3\)。
+由 \(\kappa\le2\theta\)、\(F\ge-10^{-6}\)、\(V\le1\) 和
+\(e_h\le10^{-6}\)，式~\eqref{eq:read} 和~\eqref{eq:comparison}
+中其余损失合计至多为
+\[
+ \frac{2\cdot81\cdot10^{-6}+(503/500)81(1+10^{-6})+2}{40000}
+ < .00210 .
+\]
+这就从~\eqref{eq:shortgap} 得到~\eqref{eq:goal}。

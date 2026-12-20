@@ -1,0 +1,280 @@
+module	kernel	body	function_en	function_zh
+BetaSharp	420	420	Primitive quadratic Mangoldt transform from Dirichlet zero counts, explicit formulas and Euler/trivial-zero remainders	由 Dirichlet 零点计数、显式公式及 Euler 与平凡零点余项控制本原 Mangoldt 二次变换
+Chen.Count.OmegaCount	17	17	Exact prime/semiprime partner counts and square multiplicities	素数、半素数伙伴的精确计数与平方重数
+Chen.Count.Quantitative	2	2	Converting positive weighted counts into the number of first primes	将正加权计数转化为第一素数的个数
+Chen.Estimates.Common.PacketGrid	12	12	Integer parameter coordinates of finite long-window cells	有限长窗单元的整数参数坐标
+Chen.Estimates.Common.Reciprocal	8	8	Closed-endpoint reciprocal-prime sums T2 and Z3 from Chebyshev estimates	由 Chebyshev 估计推出闭端点素数倒数和 T2、Z3
+Chen.Estimates.Common.ReciprocalAbel	10	10	Twofold Abel summation, including the integrated Mangoldt summatory function	两次 Abel 求和及 Mangoldt 累计函数的积分项
+Chen.Estimates.Common.ReciprocalClock	8	8	Relative Euler-product clock and its telescoping tail	相对 Euler 乘积时钟及望远镜尾部
+Chen.Estimates.Common.ReciprocalClockData	7	7	Exact witnessed initial Euler-product bounds and soundness	精确初段 Euler 乘积数证及其可靠性
+Chen.Estimates.Common.ReciprocalClockSmall	30	30	Exact witnessed initial Euler-product bounds and soundness	精确初段 Euler 乘积数证及其可靠性
+Chen.Estimates.Common.ReciprocalClockTail	9	9	Relative Euler-product clock and its telescoping tail	相对 Euler 乘积时钟及望远镜尾部
+Chen.Estimates.Common.ReciprocalDerivativeBounds	15	15	Window kernels, derivative bounds and elementary logarithmic integration	窗核、导数界和初等对数积分
+Chen.Estimates.Common.ReciprocalDerivatives	23	23	Window kernels, derivative bounds and elementary logarithmic integration	窗核、导数界和初等对数积分
+Chen.Estimates.Common.ReciprocalDouble	11	11	Principal ordered-prime mass bounds including two long coordinates and endpoint costs	有序素数主频质量界，含两个长坐标及端点费用
+Chen.Estimates.Common.ReciprocalEdge	9	9	Finite smoothly shouldered prime windows and endpoint error bounds	有限带肩素数窗及端点误差界
+Chen.Estimates.Common.ReciprocalFinite	11	11	Principal ordered-prime mass bounds including two long coordinates and endpoint costs	有序素数主频质量界，含两个长坐标及端点费用
+Chen.Estimates.Common.ReciprocalGrid	9	9	Weighted reciprocal mass from cumulative mesh bounds by Abel summation	由网格累计质量界经 Abel 求和控制加权倒数质量
+Chen.Estimates.Common.ReciprocalKernel	19	19	Window kernels, derivative bounds and elementary logarithmic integration	窗核、导数界和初等对数积分
+Chen.Estimates.Common.ReciprocalLogKernel	9	9	Window kernels, derivative bounds and elementary logarithmic integration	窗核、导数界和初等对数积分
+Chen.Estimates.Common.ReciprocalMain	5	5	Principal ordered-prime mass bounds including two long coordinates and endpoint costs	有序素数主频质量界，含两个长坐标及端点费用
+Chen.Estimates.Common.ReciprocalMainData	9	9	Directed rational log-grid certificate for the principal mass	主频质量有向有理对数网格数证
+Chen.Estimates.Common.ReciprocalMainGrid	9	9	Directed rational log-grid certificate for the principal mass	主频质量有向有理对数网格数证
+Chen.Estimates.Common.ReciprocalMainPrice	22	22	Logarithmic coefficients and charged principal integral	对数系数及主频积分费用
+Chen.Estimates.Common.ReciprocalMangoldt	16	16	Elementary factorial identity and first Mangoldt moment including prime powers	含素数幂的初等阶乘恒等式和 Mangoldt 一次矩
+Chen.Estimates.Common.ReciprocalMoment	13	13	Polynomial test majorants and an integrated correction moment	多项式测试函数上界及积分修正矩
+Chen.Estimates.Common.ReciprocalPolynomial	18	18	Polynomial test majorants and an integrated correction moment	多项式测试函数上界及积分修正矩
+Chen.Estimates.Common.ReciprocalPowers	12	12	Weighted square and higher prime-power errors	加权素数平方及更高幂误差
+Chen.Estimates.Common.ReciprocalPrimes	17	17	Exact descending prime coordinates, product normalizer and seven-prime prefix	精确降序素数坐标、乘积归一化及七素数前缀
+Chen.Estimates.Common.ReciprocalProduct	19	19	Certified odd-prime Euler-product lower bound and explicit tail	经核验的奇素数 Euler 乘积下界及显式尾部
+Chen.Estimates.Common.ReciprocalProductData	7	7	Certified odd-prime Euler-product lower bound and explicit tail	经核验的奇素数 Euler 乘积下界及显式尾部
+Chen.Estimates.Common.ReciprocalPsi	14	14	Explicit pointwise and integrated Chebyshev/Mangoldt estimates from RH	RH 下显式点态与积分 Chebyshev/Mangoldt 界
+Chen.Estimates.Common.ReciprocalRamp	15	15	Finite smoothly shouldered prime windows and endpoint error bounds	有限带肩素数窗及端点误差界
+Chen.Estimates.Common.ReciprocalRatio	6	6	Euler-product ratio after removing prime divisors of N	删除 N 的素因子后的 Euler 乘积比
+Chen.Estimates.Common.ReciprocalSample	1	1	Exact descending prime coordinates, product normalizer and seven-prime prefix	精确降序素数坐标、乘积归一化及七素数前缀
+Chen.Estimates.Common.ReciprocalSections	7	7	Principal triangular integration and change of variables for ordered windows	有序窗主频三角积分与变量代换
+Chen.Estimates.Common.ReciprocalShift	4	4	Telescoping error from replacing 1/p by 1/(p−1)	将 1/p 换为 1/(p−1) 的望远镜误差
+Chen.Estimates.Common.ReciprocalShiftKernel	20	20	Shifted one-dimensional principal integral T16, tangent and polynomial corrections	移位一维主频积分 T16、切线及多项式修正
+Chen.Estimates.Common.ReciprocalSymmetry	10	10	Principal ordered-prime mass bounds including two long coordinates and endpoint costs	有序素数主频质量界，含两个长坐标及端点费用
+Chen.Estimates.Common.ReciprocalT16	5	5	Shifted one-dimensional principal integral T16, tangent and polynomial corrections	移位一维主频积分 T16、切线及多项式修正
+Chen.Estimates.Common.ReciprocalTheta	9	9	Chebyshev theta bounds after deleting specified prime factors	删除指定素因子后的 Chebyshev theta 界
+Chen.Estimates.Common.ReciprocalTransfer	7	7	Weighted reciprocal mass from cumulative mesh bounds by Abel summation	由网格累计质量界经 Abel 求和控制加权倒数质量
+Chen.Estimates.Common.ReciprocalTriangle	6	6	Principal triangular integration and change of variables for ordered windows	有序窗主频三角积分与变量代换
+Chen.Estimates.Common.ReciprocalTwice	19	19	Twofold Abel summation, including the integrated Mangoldt summatory function	两次 Abel 求和及 Mangoldt 累计函数的积分项
+Chen.Estimates.Common.ReciprocalWindow	10	10	Finite smoothly shouldered prime windows and endpoint error bounds	有限带肩素数窗及端点误差界
+Chen.Estimates.Early.ReciprocalHighActual	13	13	Early principal mass upper envelope for the high-window geometry	早段高窗几何的主频质量上界
+Chen.Estimates.Early.ReciprocalHighCore	13	13	Exact early high-window cell geometry and witnessed finite row prices	早段高窗单元几何与有限行价格数证
+Chen.Estimates.Early.ReciprocalHighFact	161	161	Exact early high-window cell geometry and witnessed finite row prices	早段高窗单元几何与有限行价格数证
+Chen.Estimates.Early.ReciprocalHighKernel	23	23	Early principal mass upper envelope for the high-window geometry	早段高窗几何的主频质量上界
+Chen.Estimates.Early.ReciprocalHighLong	17	17	Early principal mass upper envelope for the high-window geometry	早段高窗几何的主频质量上界
+Chen.Estimates.Early.ReciprocalHighRows	1	1	Exact early high-window cell geometry and witnessed finite row prices	早段高窗单元几何与有限行价格数证
+Chen.Estimates.Early.ReciprocalMicroAudit	18	18	Witnessed reciprocal-prime mass in log boxes and modulo 105 classes	经数证核验的对数箱内及模 105 剩余类素数倒数质量
+Chen.Estimates.Early.ReciprocalMicroBand	27	27	Certified short reciprocal-prime bin masses and their charges	经核验的短窗素数倒数分箱质量与费用
+Chen.Estimates.Early.ReciprocalMicroBin	11	11	Certified short reciprocal-prime bin masses and their charges	经核验的短窗素数倒数分箱质量与费用
+Chen.Estimates.Early.ReciprocalMicroBoxes	28	28	Witnessed reciprocal-prime mass in log boxes and modulo 105 classes	经数证核验的对数箱内及模 105 剩余类素数倒数质量
+Chen.Estimates.Early.ReciprocalMicroCompare	65	65	Packed integer polynomial convolution and coefficient extraction	打包整数多项式卷积与系数提取
+Chen.Estimates.Early.ReciprocalMicroCurve	23	23	Directed corrected-window curve, exponential prices and shape bounds	有向修正窗曲线、指数费用与形状界
+Chen.Estimates.Early.ReciprocalMicroData0	21	21	Exact table of small cells, window data and finite checked price packets	小单元、窗数据及有限已核验费用表
+Chen.Estimates.Early.ReciprocalMicroData1	637	637	Exact table of small cells, window data and finite checked price packets	小单元、窗数据及有限已核验费用表
+Chen.Estimates.Early.ReciprocalMicroDigit	5	5	Packed integer polynomial convolution and coefficient extraction	打包整数多项式卷积与系数提取
+Chen.Estimates.Early.ReciprocalMicroDouble	1	1	Principal reciprocal-window double/outer convolution bounds and endpoint penalty	主频倒数窗双重与外层卷积界及端点损耗
+Chen.Estimates.Early.ReciprocalMicroExp	6	6	Directed corrected-window curve, exponential prices and shape bounds	有向修正窗曲线、指数费用与形状界
+Chen.Estimates.Early.ReciprocalMicroGeometry	26	26	Actual short/long cutoffs, integer supports and prime-coordinate geometry	实际长短截点、整数支持与素数坐标几何
+Chen.Estimates.Early.ReciprocalMicroInner	6	6	Principal reciprocal-window double/outer convolution bounds and endpoint penalty	主频倒数窗双重与外层卷积界及端点损耗
+Chen.Estimates.Early.ReciprocalMicroMain	4	4	Principal reciprocal-window double/outer convolution bounds and endpoint penalty	主频倒数窗双重与外层卷积界及端点损耗
+Chen.Estimates.Early.ReciprocalMicroMask	18	18	Residue class filtering and checked modulo-105 reciprocal mass extraction	剩余类筛选和经核验的模 105 倒数质量读取
+Chen.Estimates.Early.ReciprocalMicroOuter	18	18	Principal reciprocal-window double/outer convolution bounds and endpoint penalty	主频倒数窗双重与外层卷积界及端点损耗
+Chen.Estimates.Early.ReciprocalMicroPack	12	12	Packed integer polynomial convolution and coefficient extraction	打包整数多项式卷积与系数提取
+Chen.Estimates.Early.ReciprocalMicroPackets	370	370	Exact table of small cells, window data and finite checked price packets	小单元、窗数据及有限已核验费用表
+Chen.Estimates.Early.ReciprocalMicroPeak	6	6	Directed corrected-window curve, exponential prices and shape bounds	有向修正窗曲线、指数费用与形状界
+Chen.Estimates.Early.ReciprocalMicroResidue	13	13	Residue class filtering and checked modulo-105 reciprocal mass extraction	剩余类筛选和经核验的模 105 倒数质量读取
+Chen.Estimates.Early.ReciprocalMicroRows	22	22	Exact table of small cells, window data and finite checked price packets	小单元、窗数据及有限已核验费用表
+Chen.Estimates.Early.ReciprocalMicroScore	3	3	Residue class filtering and checked modulo-105 reciprocal mass extraction	剩余类筛选和经核验的模 105 倒数质量读取
+Chen.Estimates.Early.ReciprocalMicroStrip	64	64	Witnessed reciprocal-prime mass in log boxes and modulo 105 classes	经数证核验的对数箱内及模 105 剩余类素数倒数质量
+Chen.Estimates.Early.ReciprocalMicroTail	9	9	One-sided discrepancy and variation bounds for weighted principal tails	加权主频尾部的单侧偏差与变差界
+Chen.Estimates.Early.ReciprocalMicroVariation	18	18	One-sided discrepancy and variation bounds for weighted principal tails	加权主频尾部的单侧偏差与变差界
+Chen.Estimates.Early.ReciprocalMicroWindow	13	13	Directed corrected-window curve, exponential prices and shape bounds	有向修正窗曲线、指数费用与形状界
+Chen.Estimates.Early.ReciprocalMicroWindowData	20	20	Directed corrected-window curve, exponential prices and shape bounds	有向修正窗曲线、指数费用与形状界
+Chen.Estimates.Middle.ReciprocalSmallCapData	20	20	Witnessed cumulative reciprocal discrepancy and state updates	累计素数倒数偏差数证与状态更新
+Chen.Estimates.Middle.ReciprocalSmallCell	18	18	Actual finite-cell geometry, short-prime mass and weighted envelopes	实际有限单元几何、短素数质量与加权包络
+Chen.Estimates.Middle.ReciprocalSmallDebit	10	10	Witnessed cumulative reciprocal discrepancy and state updates	累计素数倒数偏差数证与状态更新
+Chen.Estimates.Middle.ReciprocalSmallEuler	5	5	Kernel-verified small-cutoff Euler-product lower bounds	内核验证的小截点 Euler 乘积下界
+Chen.Estimates.Middle.ReciprocalSmallEulerData	32	32	Kernel-verified small-cutoff Euler-product lower bounds	内核验证的小截点 Euler 乘积下界
+Chen.Estimates.Middle.ReciprocalSmallGeometry	35	35	Corrected principal-kernel geometry, monotonicity and tail bounds	修正主频核几何、单调性与尾部界
+Chen.Estimates.Middle.ReciprocalSmallLog	14	14	Explicit rational logarithmic bounds for reciprocal discrepancy updates	倒数偏差更新的显式有理对数界
+Chen.Estimates.Middle.ReciprocalSmallLowRows	6	6	Finite grid coverage and certified principal-mass readout	有限网格覆盖与经核验的主频质量读取
+Chen.Estimates.Middle.ReciprocalSmallMain	6	6	Finite grid coverage and certified principal-mass readout	有限网格覆盖与经核验的主频质量读取
+Chen.Estimates.Middle.ReciprocalSmallMoment	7	7	Integrated correction moment and panel-wise Chebyshev bounds	积分修正矩及分面 Chebyshev 界
+Chen.Estimates.Middle.ReciprocalSmallPanels	13	13	Integrated correction moment and panel-wise Chebyshev bounds	积分修正矩及分面 Chebyshev 界
+Chen.Estimates.Middle.ReciprocalSmallPrice	5	5	Principal window price and its normalization on finite cells	有限单元主频窗费用及其归一化
+Chen.Estimates.Middle.ReciprocalSmallRows	1	1	Finite grid coverage and certified principal-mass readout	有限网格覆盖与经核验的主频质量读取
+Chen.Estimates.Middle.ReciprocalSmallScale	7	7	Principal window price and its normalization on finite cells	有限单元主频窗费用及其归一化
+Chen.Estimates.Middle.ReciprocalSmallShift	1	1	Shifted one-dimensional reciprocal principal estimate T16	移位一维倒数主频估计 T16
+Chen.Estimates.Middle.ReciprocalSmallShiftLow	3	3	Shifted one-dimensional reciprocal principal estimate T16	移位一维倒数主频估计 T16
+Chen.Estimates.Middle.ReciprocalSmallState	10	10	Witnessed cumulative reciprocal discrepancy and state updates	累计素数倒数偏差数证与状态更新
+Chen.Estimates.Middle.ReciprocalSmallT16	4	4	Shifted one-dimensional reciprocal principal estimate T16	移位一维倒数主频估计 T16
+Chen.Estimates.Middle.ReciprocalTinyBands	8	8	Verified reciprocal masses and bounds on log bins of width 1/32	经核验的宽度 1/32 对数箱内素数倒数质量及其界
+Chen.Estimates.Middle.ReciprocalTinyBin	18	18	Verified reciprocal masses and bounds on log bins of width 1/32	经核验的宽度 1/32 对数箱内素数倒数质量及其界
+Chen.Estimates.Middle.ReciprocalTinyBinData	18	18	Verified reciprocal masses and bounds on log bins of width 1/32	经核验的宽度 1/32 对数箱内素数倒数质量及其界
+Chen.Estimates.Middle.ReciprocalTinyCell	6	6	Actual finite-cell geometry, short-prime mass and weighted envelopes	实际有限单元几何、短素数质量与加权包络
+Chen.Estimates.Middle.ReciprocalTinyMain	6	6	Finite grid coverage and certified principal-mass readout	有限网格覆盖与经核验的主频质量读取
+Chen.Estimates.Middle.ReciprocalTinyPrice	19	19	Principal window price and its normalization on finite cells	有限单元主频窗费用及其归一化
+Chen.Estimates.Middle.ReciprocalTinyRows	2	2	Finite grid coverage and certified principal-mass readout	有限网格覆盖与经核验的主频质量读取
+Chen.Estimates.Middle.ReciprocalTinyScale	6	6	Principal window price and its normalization on finite cells	有限单元主频窗费用及其归一化
+Chen.Estimates.Middle.ReciprocalTinyTail	34	34	Corrected principal-kernel geometry, monotonicity and tail bounds	修正主频核几何、单调性与尾部界
+Chen.Estimates.Upper.ReciprocalFastBranch	5	5	Directed rational logarithmic/kernel and affine-branch calculations	有向有理对数、窗核及仿射分支计算
+Chen.Estimates.Upper.ReciprocalFastCell	11	11	Finite S09 cell geometry and principal-kernel support	有限 S09 单元几何与主频核支持
+Chen.Estimates.Upper.ReciprocalFastGeometry	8	8	Finite S09 cell geometry and principal-kernel support	有限 S09 单元几何与主频核支持
+Chen.Estimates.Upper.ReciprocalFastLog	21	21	Directed rational logarithmic/kernel and affine-branch calculations	有向有理对数、窗核及仿射分支计算
+Chen.Estimates.Upper.ReciprocalFastMain	1	1	S09 finite principal price readout and exact cell data	S09 有限主频费用读取及精确单元数据
+Chen.Estimates.Upper.ReciprocalFastNat	20	20	Directed rational logarithmic/kernel and affine-branch calculations	有向有理对数、窗核及仿射分支计算
+Chen.Estimates.Upper.ReciprocalFastPanels	1	1	Principal-window panel quadrature with cumulative prime mass input	含素数累计质量输入的主频窗分面求积
+Chen.Estimates.Upper.ReciprocalFastRows	9	9	S09 finite principal price readout and exact cell data	S09 有限主频费用读取及精确单元数据
+Chen.Estimates.Upper.ReciprocalFastSlice	3	3	Directed rational logarithmic/kernel and affine-branch calculations	有向有理对数、窗核及仿射分支计算
+Chen.Estimates.Upper.ReciprocalS09	6	6	Principal-window panel quadrature with cumulative prime mass input	含素数累计质量输入的主频窗分面求积
+Chen.Estimates.Upper.ReciprocalS09Price	17	17	S09 principal-mass loss and normalization constants	S09 主频质量损耗及归一化常数
+Chen.Finite.BinaryBits	25	25	Legacy kernel-checked small-integer representation certificate and primality bit masks	旧版内核核验的小整数表示数证与素性位掩码
+Chen.Finite.BinaryQuant	6	6	Legacy kernel-checked small-integer representation certificate and primality bit masks	旧版内核核验的小整数表示数证与素性位掩码
+Chen.Finite.BitPrime	18	18	Legacy kernel-checked small-integer representation certificate and primality bit masks	旧版内核核验的小整数表示数证与素性位掩码
+Chen.Finite.BitSound	25	25	Legacy kernel-checked small-integer representation certificate and primality bit masks	旧版内核核验的小整数表示数证与素性位掩码
+Chen.GRH.CriticalStrip	3	3	GRH in the critical strip and equivalent right-half-plane nonvanishing with induction Euler factors	临界带 GRH 及含诱导 Euler 因子的右半平面不消失
+Chen.GRH.RightHalf	3	3	GRH in the critical strip and equivalent right-half-plane nonvanishing with induction Euler factors	临界带 GRH 及含诱导 Euler 因子的右半平面不消失
+Chen.GRH.TrueMicro	8	8	Primitive quadratic weighted Mangoldt bounds and deletion of whole prime chains	本原二次加权 Mangoldt 界及整条素数幂链删除
+Chen.GRH.TrueProgression	2	2	Passage from primitive transforms to exact starred progressions via character orthogonality	由本原变换经特征正交性转至真实星号等差进程
+Chen.GRH.TrueWindow	9	9	Primitive quadratic weighted Mangoldt bounds and deletion of whole prime chains	本原二次加权 Mangoldt 界及整条素数幂链删除
+Conjectures.Goldbach.GmDirichletZeroCount	1195	1195	Unconditional explicit Dirichlet zero counts, including multiplicities and height bounds	无条件显式 Dirichlet 零点计数，含重数及高度界
+Conjectures.Goldbach.GmSmoothedExplicitFormula	225	225	Smoothed Dirichlet explicit formula with critical/trivial zeros, contour shifts and certified remainder	平滑 Dirichlet 显式公式，含临界与平凡零点、移线及经证余项
+Conjectures.Goldbach.RhSchoenfeldPsi	576	572	Explicit Schoenfeld RH Chebyshev bound and analytic zeta preliminaries	RH 下显式 Schoenfeld Chebyshev 界及 ζ 函数基础解析结果
+Conjectures.Goldbach.ZetaTruncatedExplicitPsi	32	30	Truncated zeta explicit formula and integrated Chebyshev error	截断 ζ 显式公式与积分 Chebyshev 误差
+OnePlusTwoGRH.Release.IndependentAnalytic	4	4	GRH formulation, zeta RH consequence and independent prime/Chebyshev estimates	GRH 表述、ζ 的 RH 推论及独立素数与 Chebyshev 界
+OnePlusTwoGRH.Release.PrincipalFrozen	21	21	Conductor-one quadratic Mangoldt transform from explicit integrated Chebyshev estimates	由显式积分 Chebyshev 估计得导子一二次 Mangoldt 变换
+SpectralChen.Characters.GlobalCharacterConductor	2	2	Character induction and squarefree primitive-conductor packet decomposition	特征诱导及平方自由本原导子包分解
+SpectralChen.Characters.GlobalCharacterMellin	4	4	Multiplicative convolution of three prime windows, character rectangle and Mellin coefficients	三个素数窗的乘法卷积、特征矩形及 Mellin 系数
+SpectralChen.Characters.GlobalCharacterMoment	7	7	Finite character Parseval/second moments on actual unit classes	真实单位类上的有限特征 Parseval 与二次矩
+SpectralChen.Characters.GlobalCharacterRectangle	2	2	Multiplicative convolution of three prime windows, character rectangle and Mellin coefficients	三个素数窗的乘法卷积、特征矩形及 Mellin 系数
+SpectralChen.Characters.GlobalCharacterSpacing	21	21	Elementary spacing and collision moments of odd short-prime variables	奇短素数变量的初等间距与碰撞矩
+SpectralChen.Clocks.GlobalLaneBits	28	28	Sound packed natural arithmetic, Boolean comparisons and upper rounding	可靠的打包自然数运算、布尔比较及向上取整
+SpectralChen.Clocks.GlobalLaneCharge	14	14	Legacy signed-clock mass transport, charges and interval plans	旧带符号时钟质量转移、费用及区间计划
+SpectralChen.Clocks.GlobalLaneChoice	35	35	Sound packed natural arithmetic, Boolean comparisons and upper rounding	可靠的打包自然数运算、布尔比较及向上取整
+SpectralChen.Clocks.GlobalLaneGuard	3	3	Verified directed exponential and logarithmic prices	经核验的有向指数与对数费用
+SpectralChen.Clocks.GlobalLanePlan	1	1	Legacy signed-clock mass transport, charges and interval plans	旧带符号时钟质量转移、费用及区间计划
+SpectralChen.Clocks.GlobalLaneQuote	5	5	Verified directed exponential and logarithmic prices	经核验的有向指数与对数费用
+SpectralChen.Clocks.GlobalLaneRound	26	26	Sound packed natural arithmetic, Boolean comparisons and upper rounding	可靠的打包自然数运算、布尔比较及向上取整
+SpectralChen.Clocks.GlobalLaneSeries	9	9	Verified directed exponential and logarithmic prices	经核验的有向指数与对数费用
+SpectralChen.Clocks.GlobalLaneSplit	10	10	Prime-coordinate prefix split and exact logarithmic shifts	素数坐标前缀切分及精确对数移位
+SpectralChen.Clocks.GlobalLaneTables	2	2	Verified directed exponential and logarithmic prices	经核验的有向指数与对数费用
+SpectralChen.Clocks.GlobalLaneView	3	3	Legacy signed-clock monotonicity, updates and real readout	旧带符号时钟单调性、更新及实数读取
+SpectralChen.Clocks.GlobalLanes	32	32	Sound fixed-width natural arithmetic for integer certificates	整数数证的可靠定宽自然数运算
+SpectralChen.Count.FactorCount	2	2	Prime/semiprime representation and prime-factor multiplicity definitions	素数或半素数表示与素因子重数定义
+SpectralChen.Count.GlobalCoverage	2	2	Euler density V, positive normalization and logarithmic cutoffs	Euler 密度 V、正归一化及对数截点
+SpectralChen.Prime.GlobalEarlierSquare	4	4	Legacy exact prime and square-mark arithmetic charges	旧真实素数及素数平方标记费用
+SpectralChen.Prime.GlobalMarkExact	18	18	Legacy exact prime and square-mark arithmetic charges	旧真实素数及素数平方标记费用
+SpectralChen.Prime.GlobalMarkPrefix	28	28	Legacy exact prime and square-mark arithmetic charges	旧真实素数及素数平方标记费用
+SpectralChen.Prime.GlobalMiddleAbel	9	9	Abel estimates and explicit square-mark tail loss	Abel 估计与素数平方标记尾部损耗
+SpectralChen.Prime.GlobalMiddleSquare	2	2	Abel estimates and explicit square-mark tail loss	Abel 估计与素数平方标记尾部损耗
+SpectralChen.Prime.GlobalPrimeHits	6	6	Elementary congruence identities and integer progression caps	初等等差同余恒等式与整数进程个数界
+SpectralChen.Prime.GlobalStarBudget	1	1	Whole prime-power chain deletion, weighted prime comparison and their explicit costs	整条素数幂链删除、加权素数比较及显式费用
+SpectralChen.Prime.GlobalStarChain	13	13	Whole prime-power chain deletion, weighted prime comparison and their explicit costs	整条素数幂链删除、加权素数比较及显式费用
+SpectralChen.Prime.GlobalStarRows	1	1	Whole prime-power chain deletion, weighted prime comparison and their explicit costs	整条素数幂链删除、加权素数比较及显式费用
+SpectralChen.Prime.GlobalWindow	15	15	Quadratic window, primitive/full character orthogonality and prime-power deletion cost	二次窗、本原与全模特征正交性及素数幂删除费用
+SpectralChen.Prime.GlobalWindowAverage	7	7	Quadratic window, primitive/full character orthogonality and prime-power deletion cost	二次窗、本原与全模特征正交性及素数幂删除费用
+SpectralChen.Prime.GlobalWindowDeletion	4	4	Quadratic window, primitive/full character orthogonality and prime-power deletion cost	二次窗、本原与全模特征正交性及素数幂删除费用
+SpectralChen.Prime.GlobalWindowProgression	6	6	Quadratic window, primitive/full character orthogonality and prime-power deletion cost	二次窗、本原与全模特征正交性及素数幂删除费用
+SpectralChen.Reflection.GlobalOrderedActual	4	4	True rectangle parameters and its constant/nonprincipal character projections	真实矩形参数及其主频与非主频特征投影
+SpectralChen.Reflection.GlobalOrderedArchAverage	1	1	Primitive character tensor averages and finite Euler-term cancellation	本原特征张量平均与有限 Euler 项抵消
+SpectralChen.Reflection.GlobalOrderedArchEuler	10	10	Parity-sensitive critical-zero Poisson estimate with finite Euler terms	含有限 Euler 项的分奇偶临界零点 Poisson 估计
+SpectralChen.Reflection.GlobalOrderedArchGamma	5	5	Parity-sensitive critical-zero Poisson estimate with finite Euler terms	含有限 Euler 项的分奇偶临界零点 Poisson 估计
+SpectralChen.Reflection.GlobalOrderedArchHit	1	1	Legacy marked-hit spectral bounds and archimedean charges	旧标记命中谱界及无穷处费用
+SpectralChen.Reflection.GlobalOrderedArchOrthogonal	11	11	Primitive character tensor averages and finite Euler-term cancellation	本原特征张量平均与有限 Euler 项抵消
+SpectralChen.Reflection.GlobalOrderedArchPrimitive	6	6	Legacy marked-hit spectral bounds and archimedean charges	旧标记命中谱界及无穷处费用
+SpectralChen.Reflection.GlobalOrderedArchSum	8	8	Parity-sensitive critical-zero Poisson estimate with finite Euler terms	含有限 Euler 项的分奇偶临界零点 Poisson 估计
+SpectralChen.Reflection.GlobalOrderedBasis	17	17	Corrected polynomial window Mellin transform, rational bases and vertical-decay bounds	修正多项式窗 Mellin 变换、有理基及竖向衰减界
+SpectralChen.Reflection.GlobalOrderedBinCost	14	14	Directed reciprocal-prime bin costs and telescoping adjacent intervals	有向素数倒数分箱费用及相邻区间望远镜求和
+SpectralChen.Reflection.GlobalOrderedBinFine	14	14	Directed reciprocal-prime bin costs and telescoping adjacent intervals	有向素数倒数分箱费用及相邻区间望远镜求和
+SpectralChen.Reflection.GlobalOrderedBins	10	10	Directed reciprocal-prime bin costs and telescoping adjacent intervals	有向素数倒数分箱费用及相邻区间望远镜求和
+SpectralChen.Reflection.GlobalOrderedBound	3	3	T5 long-character window hypothesis and fixed-modulus T8/T9 moment interface	长特征窗 T5 假设及固定模 T8/T9 矩接口
+SpectralChen.Reflection.GlobalOrderedCorrection	4	4	Parity and trivial-zero corrections by explicit elementary sums	由显式初等求和得到奇偶性与平凡零点修正
+SpectralChen.Reflection.GlobalOrderedDualKernel	2	2	Pointwise Poisson majorants at widths 3/2 and 128	宽度 3/2 与 128 的点态 Poisson 上界
+SpectralChen.Reflection.GlobalOrderedEarlyAverage	10	10	Legacy early marked spectral prices and their finite prime lists	旧早段标记谱费用及相关有限素数列表
+SpectralChen.Reflection.GlobalOrderedEarlyCost	6	6	Legacy early marked spectral prices and their finite prime lists	旧早段标记谱费用及相关有限素数列表
+SpectralChen.Reflection.GlobalOrderedEarlyList	38	38	Legacy early marked spectral prices and their finite prime lists	旧早段标记谱费用及相关有限素数列表
+SpectralChen.Reflection.GlobalOrderedEarlyScore	10	10	Finite base Euler-product lower bound and monotonicity under subsets	有限基 Euler 乘积下界及对子集的单调性
+SpectralChen.Reflection.GlobalOrderedEarlyStage	3	3	Legacy early marked spectral prices and their finite prime lists	旧早段标记谱费用及相关有限素数列表
+SpectralChen.Reflection.GlobalOrderedEndpoint	3	3	Euler-product weak lower bound and telescoping discarded endpoint	Euler 乘积极弱下界及丢弃端点的望远镜界
+SpectralChen.Reflection.GlobalOrderedEuler	13	13	Explicit absolute bounds on finite/tail logarithmic Euler series	显式有限及尾部对数 Euler 级数绝对界
+SpectralChen.Reflection.GlobalOrderedFar	3	3	Shifted reciprocal discrepancy transfer with explicit tail	移位素数倒数偏差转移及显式尾部
+SpectralChen.Reflection.GlobalOrderedFinite	4	4	GRH finite/half-line primitive long-character T5 bounds including prime powers	GRH 下有限窗与半轴本原长特征 T5 界，包含素数幂
+SpectralChen.Reflection.GlobalOrderedGRH	3	3	GRH finite/half-line primitive long-character T5 bounds including prime powers	GRH 下有限窗与半轴本原长特征 T5 界，包含素数幂
+SpectralChen.Reflection.GlobalOrderedGridClock	6	6	Certified prime-coordinate Euler products and explicit lower bounds	经核验素数坐标 Euler 乘积及显式下界
+SpectralChen.Reflection.GlobalOrderedGridData	836	836	Witnessed reciprocal-prime discrepancy clock, directed step soundness and analytic tail	素数倒数偏差时钟数证、有向步可靠性及解析尾部
+SpectralChen.Reflection.GlobalOrderedGridProduct	6	6	Certified prime-coordinate Euler products and explicit lower bounds	经核验素数坐标 Euler 乘积及显式下界
+SpectralChen.Reflection.GlobalOrderedGridProductData	3	3	Certified prime-coordinate Euler products and explicit lower bounds	经核验素数坐标 Euler 乘积及显式下界
+SpectralChen.Reflection.GlobalOrderedGridState	23	22	Witnessed reciprocal-prime discrepancy clock, directed step soundness and analytic tail	素数倒数偏差时钟数证、有向步可靠性及解析尾部
+SpectralChen.Reflection.GlobalOrderedGridStep	13	13	Witnessed reciprocal-prime discrepancy clock, directed step soundness and analytic tail	素数倒数偏差时钟数证、有向步可靠性及解析尾部
+SpectralChen.Reflection.GlobalOrderedGridTail	11	11	Witnessed reciprocal-prime discrepancy clock, directed step soundness and analytic tail	素数倒数偏差时钟数证、有向步可靠性及解析尾部
+SpectralChen.Reflection.GlobalOrderedHeight	3	3	Shifted, parity-uniform Poisson masses of Dirichlet critical zeros	移位后统一奇偶性的 Dirichlet 临界零点 Poisson 质量
+SpectralChen.Reflection.GlobalOrderedInfinite	10	8	Fixed half-line logarithmic window parameters	半轴固定对数窗参数
+SpectralChen.Reflection.GlobalOrderedIntegrated	2	2	Nonprincipal short-prime energy integrated against Mellin absolute weight	按 Mellin 绝对权积分非主频短素数能量
+SpectralChen.Reflection.GlobalOrderedKernel	12	12	Corrected polynomial window Mellin transform, rational bases and vertical-decay bounds	修正多项式窗 Mellin 变换、有理基及竖向衰减界
+SpectralChen.Reflection.GlobalOrderedLattice	2	2	Support/unit geometry and elementary integer lattice estimates	支持、单位类几何及初等整数格点界
+SpectralChen.Reflection.GlobalOrderedLimit	9	9	Removing the translated explicit-formula height cutoff with Euler/mass comparisons	通过 Euler 项和质量比较移除移线显式公式的高度截点
+SpectralChen.Reflection.GlobalOrderedLower	4	4	Finite-window primitive long-character T5 and legacy F1 interface	有限窗本原长特征 T5 及旧 F1 接口
+SpectralChen.Reflection.GlobalOrderedLowerAbel	10	10	Weighted reciprocal-prime interval discrepancy via Abel variation	由 Abel 变差控制素数倒数区间偏差
+SpectralChen.Reflection.GlobalOrderedLowerCharge	12	12	Directed short-prime mass and spacing moment prices, including finite witness checks	有向短素数质量与间距矩费用，含有限数证核验
+SpectralChen.Reflection.GlobalOrderedLowerCost	13	13	Directed short-prime mass and spacing moment prices, including finite witness checks	有向短素数质量与间距矩费用，含有限数证核验
+SpectralChen.Reflection.GlobalOrderedLowerCubes	19	19	Weighted prime-square and higher prime-power errors by geometric sums	由几何级数控制加权素数平方与更高幂误差
+SpectralChen.Reflection.GlobalOrderedLowerEuler	9	9	Explicit absolute bounds on finite/tail logarithmic Euler series	显式有限及尾部对数 Euler 级数绝对界
+SpectralChen.Reflection.GlobalOrderedLowerFees	10	10	Directed short-prime mass and spacing moment prices, including finite witness checks	有向短素数质量与间距矩费用，含有限数证核验
+SpectralChen.Reflection.GlobalOrderedLowerHeight	6	6	Shifted, parity-uniform Poisson masses of Dirichlet critical zeros	移位后统一奇偶性的 Dirichlet 临界零点 Poisson 质量
+SpectralChen.Reflection.GlobalOrderedLowerInterval	13	13	Weighted reciprocal-prime interval discrepancy via Abel variation	由 Abel 变差控制素数倒数区间偏差
+SpectralChen.Reflection.GlobalOrderedLowerKernel	9	9	Adaptive Poisson majorants of the finite Mellin windows	有限 Mellin 窗的自适应 Poisson 上界
+SpectralChen.Reflection.GlobalOrderedLowerMass	2	2	Uniform second-Poisson-width bound with Euler-series correction	带 Euler 级数修正的第二 Poisson 宽度统一界
+SpectralChen.Reflection.GlobalOrderedLowerNear	12	12	Witnessed upper reciprocal-prime masses in fine logarithmic bins	细对数分箱素数倒数质量的上界数证
+SpectralChen.Reflection.GlobalOrderedLowerPacket	12	12	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedLowerPower	13	13	Weighted prime-square and higher prime-power errors by geometric sums	由几何级数控制加权素数平方与更高幂误差
+SpectralChen.Reflection.GlobalOrderedLowerPrice	22	22	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedLowerSpacing	2	2	Explicit short-prime spacing and collision moment estimates on true windows	真实窗内显式短素数间距及碰撞矩估计
+SpectralChen.Reflection.GlobalOrderedLowerTable	1	1	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedLowerWeight	13	13	Directed short-prime mass and spacing moment prices, including finite witness checks	有向短素数质量与间距矩费用，含有限数证核验
+SpectralChen.Reflection.GlobalOrderedLowerWindow	13	13	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedMarked	16	16	Abel summation for one actual marked prime and its shifted price	真实标记素数及其移位费用的 Abel 求和
+SpectralChen.Reflection.GlobalOrderedMellin	16	16	Mellin inversion of the polynomial window and actual ordered spectral identity	多项式窗 Mellin 反演及真实有序谱恒等式
+SpectralChen.Reflection.GlobalOrderedMicro	2	2	Finite-window primitive long-character T5 and legacy F1 interface	有限窗本原长特征 T5 及旧 F1 接口
+SpectralChen.Reflection.GlobalOrderedMicroAverage	6	6	Legacy small-window character average, T5/T9 and F1 comparison	旧小窗特征平均、T5/T9 及 F1 比较
+SpectralChen.Reflection.GlobalOrderedMicroBand	3	3	Legacy small-window character average, T5/T9 and F1 comparison	旧小窗特征平均、T5/T9 及 F1 比较
+SpectralChen.Reflection.GlobalOrderedMicroCubes	11	11	Weighted prime-square and higher prime-power errors by geometric sums	由几何级数控制加权素数平方与更高幂误差
+SpectralChen.Reflection.GlobalOrderedMicroData	13	13	Exact witnesses for higher prime-power fees in small windows	小窗内高次素数幂费用精确数证
+SpectralChen.Reflection.GlobalOrderedMicroEuler	7	7	Explicit absolute bounds on finite/tail logarithmic Euler series	显式有限及尾部对数 Euler 级数绝对界
+SpectralChen.Reflection.GlobalOrderedMicroHeight	6	6	Shifted, parity-uniform Poisson masses of Dirichlet critical zeros	移位后统一奇偶性的 Dirichlet 临界零点 Poisson 质量
+SpectralChen.Reflection.GlobalOrderedMicroKernel	10	10	Adaptive Poisson majorants of the finite Mellin windows	有限 Mellin 窗的自适应 Poisson 上界
+SpectralChen.Reflection.GlobalOrderedMicroMass	2	2	Uniform second-Poisson-width bound with Euler-series correction	带 Euler 级数修正的第二 Poisson 宽度统一界
+SpectralChen.Reflection.GlobalOrderedMicroPower	5	5	Weighted prime-square and higher prime-power errors by geometric sums	由几何级数控制加权素数平方与更高幂误差
+SpectralChen.Reflection.GlobalOrderedMicroPrice	11	11	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedMicroRows	5	5	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedMicroTable	8	8	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedMicroTrivial	2	2	Shifted explicit-formula zero charges including trivial zeros and finite shoulders	移位显式公式零点费用，含平凡零点及有限窗肩
+SpectralChen.Reflection.GlobalOrderedMicroWindow	11	11	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedMiddle	2	2	Finite-window primitive long-character T5 and legacy F1 interface	有限窗本原长特征 T5 及旧 F1 接口
+SpectralChen.Reflection.GlobalOrderedMiddleHeight	2	2	Uniform second-Poisson-width bound with Euler-series correction	带 Euler 级数修正的第二 Poisson 宽度统一界
+SpectralChen.Reflection.GlobalOrderedMiddleKernel	8	8	Adaptive Poisson majorants of the finite Mellin windows	有限 Mellin 窗的自适应 Poisson 上界
+SpectralChen.Reflection.GlobalOrderedMiddlePower	18	18	Weighted prime-square and higher prime-power errors by geometric sums	由几何级数控制加权素数平方与更高幂误差
+SpectralChen.Reflection.GlobalOrderedMiddlePrice	7	7	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedMiddleTrivial	2	2	Shifted explicit-formula zero charges including trivial zeros and finite shoulders	移位显式公式零点费用，含平凡零点及有限窗肩
+SpectralChen.Reflection.GlobalOrderedMiddleWindow	12	12	Directed finite-cell geometry and primitive-character T5 / short-prime moment prices	有向有限单元几何及本原特征 T5 与短素数矩费用
+SpectralChen.Reflection.GlobalOrderedMoment	8	8	Explicit integral of T8 logarithmic moments including exact tail	T8 对数矩的显式积分，含精确尾部
+SpectralChen.Reflection.GlobalOrderedPoisson	10	10	Translated finite-cutoff critical-zero Poisson mass from Euler and trivial-zero series	由 Euler 与平凡零点级数表示移线后有限截点临界零点 Poisson 质量
+SpectralChen.Reflection.GlobalOrderedPowers	12	12	Weighted prime-square and higher prime-power errors by geometric sums	由几何级数控制加权素数平方与更高幂误差
+SpectralChen.Reflection.GlobalOrderedPrime	17	17	Conversion of shifted weighted Mangoldt sums to genuine prime-window sums in T5	T5 中移位加权 Mangoldt 和转为真实素数窗求和
+SpectralChen.Reflection.GlobalOrderedProgression	3	3	Trivial-zero parity progression and elementary harmonic bounds	平凡零点奇偶进程及初等调和界
+SpectralChen.Reflection.GlobalOrderedReflection	7	7	Actual ordered product-row weight and exact weighted finite sum	实际有序乘积行权重与精确加权有限和
+SpectralChen.Reflection.GlobalOrderedShift	19	19	Vertical translation of the compact explicit formula with Euler and zero terms	紧支显式公式的竖向平移，含 Euler 与零点项
+SpectralChen.Reflection.GlobalOrderedShort	7	7	Explicit short-prime spacing and collision moment estimates on true windows	真实窗内显式短素数间距及碰撞矩估计
+SpectralChen.Reflection.GlobalOrderedShortFee	11	11	Directed geometric short-prime spacing prices and Chebyshev boundary mass	有向几何短素数间距费用与 Chebyshev 边界质量
+SpectralChen.Reflection.GlobalOrderedShortGrid	12	12	Directed geometric short-prime spacing prices and Chebyshev boundary mass	有向几何短素数间距费用与 Chebyshev 边界质量
+SpectralChen.Reflection.GlobalOrderedShortRun	6	6	Directed geometric short-prime spacing prices and Chebyshev boundary mass	有向几何短素数间距费用与 Chebyshev 边界质量
+SpectralChen.Reflection.GlobalOrderedShortTheta	2	2	Directed geometric short-prime spacing prices and Chebyshev boundary mass	有向几何短素数间距费用与 Chebyshev 边界质量
+SpectralChen.Reflection.GlobalOrderedSpacing	3	3	Explicit short-prime spacing and collision moment estimates on true windows	真实窗内显式短素数间距及碰撞矩估计
+SpectralChen.Reflection.GlobalOrderedSpectrum	2	2	Mellin inversion of the polynomial window and actual ordered spectral identity	多项式窗 Mellin 反演及真实有序谱恒等式
+SpectralChen.Reflection.GlobalOrderedTail	15	15	Explicit integral of T8 logarithmic moments including exact tail	T8 对数矩的显式积分，含精确尾部
+SpectralChen.Reflection.GlobalOrderedTicks	20	20	Witnessed upper reciprocal-prime masses in fine logarithmic bins	细对数分箱素数倒数质量的上界数证
+SpectralChen.Reflection.GlobalOrderedTicksData	534	534	Witnessed upper reciprocal-prime masses in fine logarithmic bins	细对数分箱素数倒数质量的上界数证
+SpectralChen.Reflection.GlobalOrderedTransform	5	5	Corrected polynomial window Mellin transform, rational bases and vertical-decay bounds	修正多项式窗 Mellin 变换、有理基及竖向衰减界
+SpectralChen.Reflection.GlobalOrderedTrivial	8	8	Parity and trivial-zero corrections by explicit elementary sums	由显式初等求和得到奇偶性与平凡零点修正
+SpectralChen.Reflection.GlobalOrderedTrivialCost	2	2	Shifted explicit-formula zero charges including trivial zeros and finite shoulders	移位显式公式零点费用，含平凡零点及有限窗肩
+SpectralChen.Reflection.GlobalOrderedWindow	32	32	Real corrected ordered short/long windows and their support/plateau identities	真实修正有序长短窗及其支持与平台恒等式
+SpectralChen.Reflection.GlobalOrderedZeros	3	3	Shifted explicit-formula zero charges including trivial zeros and finite shoulders	移位显式公式零点费用，含平凡零点及有限窗肩
+SpectralChen.Samples.GlobalFineBox	17	17	Legacy directed prime and square mark charges on logarithmic boxes	旧对数箱内有向素数及平方标记费用
+SpectralChen.Samples.GlobalFineCache	10	10	Legacy directed prime and square mark charges on logarithmic boxes	旧对数箱内有向素数及平方标记费用
+SpectralChen.Samples.GlobalLocalBand	1	1	Local unequal-residue Fourier coefficients, coprime tensoring and support/deletion identities	局部不等剩余类 Fourier 系数、互素张量化及支持与删除恒等式
+SpectralChen.Samples.GlobalLocalSample	1	1	Local unequal-residue Fourier coefficients, coprime tensoring and support/deletion identities	局部不等剩余类 Fourier 系数、互素张量化及支持与删除恒等式
+SpectralChen.Samples.GlobalLocalTwist	15	15	Local unequal-residue Fourier coefficients, coprime tensoring and support/deletion identities	局部不等剩余类 Fourier 系数、互素张量化及支持与删除恒等式
+SpectralChen.Transfer.GlobalResolvent	35	35	Abstract coupled half-line integral inequalities, grid majorant and comparison principle	抽象耦合半轴积分不等式、网格上界及比较原理
+SpectralChen.Transfer.GlobalResolventCheck	7	7	Kernel-checked rational upper solution of coupled integral inequalities including geometric tail	核验过的耦合积分不等式有理上解，含几何尾部
+SpectralChen.Transfer.GlobalResolventData	18	18	Kernel-checked rational upper solution of coupled integral inequalities including geometric tail	核验过的耦合积分不等式有理上解，含几何尾部
+SpectralChen.Transfer.GlobalResolventExpTable	24	24	Exact integer lower exponentials and directed exponential-table bound	精确整数指数下界与有向指数表界
+SpectralChen.Transfer.GlobalResolventPoints	1	1	Exact rational quadrature grid and marked-price integer sum	精确有理求积网格及标记费用整数求和
+SpectralChen.Transfer.GlobalResolventPrices	17	17	Exact rational quadrature grid and marked-price integer sum	精确有理求积网格及标记费用整数求和
+SpectralChen.Transfer.GlobalResolventReceipt	2	2	Legacy finite signed-coordinate repricing and initial-prefix replay	旧有限带符号坐标重定价与初始前缀重放
+SpectralChen.Transfer.GlobalResolventSample	7	7	Legacy signed samples, Euler normalizer and local weight positivity	旧带符号样本、Euler 归一化及局部权重正性
+SpectralChen.Transfer.GlobalResolventSquare	1	1	Elementary inverse-totient bound inside legacy square-mark estimates	旧平方标记估计中的初等逆 totient 界
+SpectralChen.Transfer.GlobalResolventStates	20	20	Abstract envelope, integrability and coupled integral inequalities from finite signed observations	来自有限带符号观察的抽象包络、可积性及耦合积分不等式

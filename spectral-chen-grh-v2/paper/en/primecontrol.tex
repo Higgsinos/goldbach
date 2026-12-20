@@ -1,0 +1,539 @@
+\section{Prime sums in logarithmic intervals}\label{sec:primecontrol}
+
+Two estimates with different error terms will be useful. In an
+interval of primes the endpoints need separate control. For the two
+long variables of the reflection the linear rise of the window allows
+a second partial summation and a smaller error.
+
+\subsection{Reciprocal sums and the local product}
+
+Write \(\Psi(x)=\sum_{n\le x}\Lambda(n)\) and
+\(U(x)=\sum_{n\le x}(x-n)\Lambda(n)\). The zeta hypothesis gives
+\[
+ |\Psi(e^u)-e^u|\le0.0398\,u^2 e^{u/2}\quad(u\ge9),\qquad
+ |U(x)-x^2/2|\le x(\sqrt x/20+4)\quad(x\ge2).
+\]
+The first follows from Schoenfeld's bound~\cite[Theorem~10, (6.2)]{Schoenfeld},
+valid for \(x\ge73.2\),
+and \(1/(8\pi)<0.0398\), as in \code{ReciprocalPsi.lean}.
+The second was established in Section~\ref{sec:quadratic}.
+For \(v\ge u\ge\log 16384\) and any subset of the primes in
+\([e^u,e^v]\) we have
+\begin{equation}\label{eq:prime-envelope}
+ \sum_p\frac1p\le\log(v/u)+(0.04u+0.12)e^{-u/2}
+                  +0.04v e^{-v/2}+e^{-u}.
+\end{equation}
+To prove this, put \(a=e^u,\ c=e^v,\ f(t)=1/(t\log t)\),
+\(g=-f'\), and \(h=-g'\). A possible prime at \(a\) contributes at most
+\(1/a\). On \((a,c]\) include all prime powers with weight
+\(\Lambda(n)f(n)\). The excess over \(\int_a^c f(t)\dd t\) is
+\[
+ [f(t)(\Psi(t)-t)]_a^c+[g(t)(U(t)-t^2/2)]_a^c
+       +\int_a^c h(t)(U(t)-t^2/2)\dd t .
+\]
+For \(\log t\ge9.7\) the second error is bounded using
+\(|U(t)-t^2/2|\le0.1t^{3/2}\),
+\(0\le t^2g(t)\le0.2\), and \(0\le t^3h(t)\le0.5\).
+The last two terms together contribute at most
+\(0.02(a^{-1/2}+c^{-1/2})+0.1(a^{-1/2}-c^{-1/2})\).
+This proves \eqref{eq:prime-envelope}.
+
+For \(u\ge15\) put \(\delta(u)=u^2 e^{-u/2}/25\). A second
+form, used when integrating a product of two prime sums, is
+\begin{equation}\label{eq:prime-uniform}
+ \sum_p\frac1p\le(1+\delta(u))\log(v/u)+2\delta(u)/u .
+\end{equation}
+Indeed \(\Psi(t)\le(1+\delta(u))t\) throughout the interval.
+Use this in the upper boundary term and the integral after one
+partial summation. At the lower boundary the difference between
+\(0.04\) and \(0.0398\) absorbs \(e^{-u}\), since
+\(0.0002u e^{u/2}\ge1\). This is \code{z3} in
+\code{Reciprocal.lean}.
+
+\paragraph{Boundary convention and two integrations.}
+Put \(E(t)=\Psi(t)-t,\ V(t)=U(t)-t^2/2\). With the
+right-continuous convention for \(\Psi\), \(E\) has a jump
+\(\Lambda(n)\) at a prime power \(n\), whereas \(V\) is continuous.
+On each compact interval \(V\) is absolutely continuous and
+\(V'=E\) almost everywhere, since
+\(U(t)=\sum_n(t-n)_+\Lambda(n)\). For any real
+\(a<c\) in the range and any twice continuously differentiable
+\(F\) on \([a,c]\), we have
+\begin{equation}\label{eq:analytic-abel}
+ \begin{aligned}
+ \sum_{a<n\le c}\Lambda(n)F(n)-\int_a^c F(t)\dd t
+ &= [FE]_a^c-\int_a^c F'(t)E(t)\dd t\\
+ &= [FE-F'V]_a^c+\int_a^c F''(t)V(t)\dd t.
+ \end{aligned}
+\end{equation}
+The first equality follows by inserting
+\(F(n)=F(c)-\int_n^cF'(t)\dd t\) and interchanging a finite
+sum with an integral. The second is ordinary integration by
+parts. If \(F\) is continuous with a change of derivative at
+\(m\), applying this twice on adjacent intervals gives a term
+\((F'(m+)-F'(m-))V(m)\). Even when \(m\) is a prime power its
+weight occurs only in the first interval.
+
+\ifdefined\ChenCompact%
+\else%
+
+For \(F=f\) write \(s=\log t\). The derivative bounds used
+above are consequences of
+\[
+ t^2g(t)=s^{-1}+s^{-2},\qquad
+ t^3h(t)=2s^{-1}+3s^{-2}+2s^{-3}.
+\]
+Both expressions decrease for \(s>0\). Also
+\(|V(t)|/t^{3/2}\le1/20+4/128<0.1\) from \(16384\) on.
+Consequently the combined \(V\)-error is bounded by
+\(0.12/\sqrt a-0.08/\sqrt c\). The negative term can be
+discarded without increasing the coefficient \(0.04v\) at the
+upper endpoint. For the uniform form, the identity
+\[
+ c f(c)+\int_a^c t g(t)\dd t=\log(v/u)+1/u
+\]
+shows how the two endpoint terms combine. Bound the contribution
+of \(E(c)\) and the integral containing \(E\) by
+\(\delta(u)(\log(v/u)+1/u)\), since \(s^2e^{-s/2}\) decreases
+for \(s\ge4\). The lower endpoint contributes at most
+\(0.0398u e^{-u/2}+e^{-u}\le\delta(u)/u\).
+
+\fi%
+For strict lower endpoints we can extend the bounds to shorter
+logarithmic scales. More precisely,
+\begin{equation}\label{eq:prime-interval}
+ \sum_{e^u<p\le e^v}\frac1p-\log(v/u)\le
+ \begin{cases}
+ 0.0018 & (v\ge u\ge\log439999),\\
+ 0.002 & (v\ge u\ge9.875).
+ \end{cases}
+\end{equation}
+For the first line use \(te^{-t/2}\le13/660\) and
+\(e^{-t/2}\le1/660\) for \(t\ge\log439999\)
+in \eqref{eq:prime-envelope}. The finite computation from
+\(18999\) to \(439999\) bounds the excess on every subinterval by
+\(0.00106\), and on those ending at \(439999\) by
+\(903952/10^{10}+0.00006<0.0002\).
+The certificate maintains the largest excess among intervals
+ending at each successive odd integer, subtracting the increase of
+\(\log\log t\) and adding the possible prime weight. See
+\code{State.next\_prefix} in \code{GlobalOrderedGridState.lean}
+and \code{finish}, \code{tail}, \code{T15} in
+\code{GlobalOrderedGridTail.lean}. Splitting a crossing interval
+at \(439999\) gives the second line.
+\ifdefined\ChenCompact%
+\else%
+
+
+\paragraph{A finite recurrence for arbitrary real endpoints.}
+The short interval calculation can be reproduced with two
+integers at each odd \(n\). Put \(Q=10^{10}\) and start at
+\(n=18999\) with \(l=98550000000,\ b=0\). For \(m=n+2\) update
+in the following order, with the primality test performed by
+trial division up to \(\lfloor\sqrt m\rfloor\).
+\[
+ \begin{aligned}
+ l'&=l+\left\lceil\frac{2Q}{n}\right\rceil,&
+ D_m&=\left\lfloor\frac{2Q^2}{m l'}\right\rfloor,\\
+ C_m&=\one_{m\in\PP}\left\lceil\frac Qm\right\rceil,&
+ b'&=\max(0,b+C_m-D_m).
+ \end{aligned}
+\]
+Replace \((n,l,b)\) by \((m,l',b')\) and repeat up to \(439999\).
+The first invariant is \(\log n\le l/Q\). The starting
+inequality follows from \eqref{eq:analytic-log}, and
+\(\log(m/n)\le2/n\) proves the induction step. For the debit use
+\[
+ \log\log m-\log\log n
+ \ge\frac{\log m-\log n}{\log m}
+ \ge\frac2{m\log m}\ge D_m/Q .
+\]
+For a real lower endpoint \(y\in[18999,n]\) the second
+invariant is
+\[
+ \sum_{y<p\le n}p^{-1}-\log\log n+\log\log y
+       \le b/Q+0.00006 .
+\]
+For \(y\le n\) the left side increases by at most
+\((C_m-D_m)/Q\) in the step to \(m\). For \(n<y\le m\),
+the interval contains at most the prime \(m\), and the fresh
+bound \(1/m<0.00006\) explains the reset at zero.
+For an upper endpoint strictly between \(n\) and \(m\) there
+is no new prime and the discrepancy only decreases, or the
+interval is empty. Thus the invariants control real endpoints
+without rounding either endpoint to a prime.
+
+The following values allow the integer calculation to be
+checked in blocks. The largest \(b\) is \(9131001\) at \(24137\),
+below the allowed \(10^7\).
+\[
+ \begin{array}{r|rr@{\qquad}r|rr}
+ n&l&b& n&l&b\\ \hline
+ 39999&105994962704&3144690&299999&126144491294&53669\\
+ 99999&115158185057&1945418&399999&129021353665&1106280\\
+ 199999&122089781867&1219404&439999&129974470013&903952
+ \end{array}
+\]
+For an interval crossing \(439999\) the two main terms
+\(\log\log(439999)-\log\log y\) and
+\(\log\log x-\log\log(439999)\) add exactly, with the split
+point included only on the left. The smaller terminal error
+in the table is essential for the addition to \(0.0018\).
+\fi%
+
+Changing \(1/p\) to \(1/(p-2)\) costs at most \(2/(e^u-2)\),
+by summing the difference over all integers from \(\lceil e^u\rceil\)
+onwards. In particular, for \(v\ge u\ge13\),
+\begin{equation}\label{eq:prime-far}
+ \begin{aligned}
+ \sum_{e^u\le p\le e^v}\frac1{p-2}
+  &\le\log(v/u)+\epsilon(u)+\epsilon(v),\\
+ \epsilon(t)&=(0.04t+0.12)e^{-t/2}+e^{-t}
+                       +\frac2{e^t-2}
+      \le 0.001(13/t)^5\qquad(t\ge13).
+ \end{aligned}
+\end{equation}
+For the last inequality multiply by \(t^5\). Each term decreases
+from \(13\) onwards, and \(e^{13/2}>660\).
+On a logarithmic grid of spacing \(1/K\), write
+\(E_j=\lceil 2^{52}(13K/j)^5/1000\rceil\). An upper bound for
+\(2^{52}\log(j/(j-1))\) is obtained by rounding up
+\(2^{52}(x-x^2/2+x^3/3)\) at \(x=1/(j-1)\).
+Add \(E_{j-1}-E_j\) to that bound. Over any terminal interval
+\(i<j\le J\) with \(i\ge13K\), these additions telescope to
+\(E_i-E_J\). Adding \(2E_J\) once at the final index supplies
+both endpoint errors. This gives all the terminal sums needed for
+partial summation against a nonnegative increasing weight
+(\code{GlobalOrderedBins.lean}, \code{far\_interval}).
+For \(v\ge u\ge200\), \eqref{eq:prime-envelope} and the
+one-step telescoping sum also give
+\begin{equation}\label{eq:one-shift}
+ \sum_{e^u\le p\le e^v}\frac1{p-1}\le\log(v/u)+10^{-24},
+\end{equation}
+since \(te^{-t/2}\le10^{-26}\) for \(t\ge200\).
+\ifdefined\ChenCompact%
+\else%
+
+
+To justify using terminal sums only, let \(\mu_j\) be the
+actual mass in bin \(j\) and \(B_j\) its assigned number
+after division by \(2^{52}\), with \(2E_J\) included at
+\(j=J\) before division. For \(0\le q_{i+1}\le\cdots\le q_J\),
+partial summation gives
+\[
+ \begin{aligned}
+ \sum_{j=i+1}^J q_j(B_j-\mu_j)
+ &=q_{i+1}\sum_{j=i+1}^J(B_j-\mu_j)\\
+ &\quad+\sum_{k=i+2}^J(q_k-q_{k-1})
+                    \sum_{j=k}^J(B_j-\mu_j)\ge0 .
+ \end{aligned}
+\]
+This argument makes no assumption about the sign of an
+individual difference \(B_j-\mu_j\). It charges the upper
+endpoint once, regardless of the number of occupied bins.
+The denominator shifts used here follow from the exact tails
+\[
+ \sum_{n=m}^{\infty}\left(\frac1{n-k}-\frac1n\right)
+ =\sum_{j=1}^k\frac1{m-j}\le\frac{k}{m-k},
+ \qquad m>k,\quad k=1,2 .
+\]
+\fi%
+
+For a set of odd primes \(S\) put
+\(D(S)=\prod_{p\in S}(1-1/(p-1))\).
+Then \(-\log D(S)\le\sum_{p\in S}1/(p-2)\).
+Two consequences use the more precise lower-end error in
+\eqref{eq:prime-envelope}. First,
+\begin{equation}\label{eq:prime-product}
+ V_N(e^v)\ge0.738/v\qquad(v\ge15).
+\end{equation}
+Indeed the product through \(32767\) is at least \(0.07125\).
+Set \(u=\log32768\). For the remaining primes the excess over
+\(\log(v/u)\) in the shifted reciprocal sum is at most
+\[
+ 0.003+0.04(0.01)+1/32768+2/32766<0.0035.
+\]
+Here \(10.397\le u\le10.398\), \(e^{u/2}\ge181\) and
+\(ve^{-v/2}\le0.01\). Thus \(vV_N(e^v)\) is at least
+\(0.07125\cdot0.9965\cdot10.397>0.738\). Omitting divisors of
+\(N\) can only increase this product. The finite lower bound and the
+combination are \code{finite\_lower} and \code{V\_lower} in
+\code{ReciprocalProduct.lean}.
+
+Second, let \(v\ge200\), and let \(t=19\) or let \(t\ge21\)
+be prime, with \(\log t\le v\). For every set \(S\) of primes
+\(p\ge21\) with \(t\le p\le e^v\),
+\begin{equation}\label{eq:clock}
+ \begin{cases}3 & (t=19),\\ \log t & (t\ge21)\end{cases}
+ \quad < 1.005\,vD(S).
+\end{equation}
+For \(u\ge\log16384\) the excess in the shifted sum is at most
+\(0.5082/128+0.04\cdot10^{-26}+1/16384+2/16382<0.00417\).
+Hence the product on \([e^u,e^v]\) is at least \(0.99583u/v\).
+For \(t\le16383\) the finite certificate \code{small\_clock} in
+\code{ReciprocalClockSmall.lean} bounds the left side of
+\eqref{eq:clock} by \(9.7115\) times the product through \(16383\)
+over the indicated subset. Now
+\(9.7115<1.005\cdot0.99583\cdot9.704\) and
+\(\log16384>9.704\). This proves the remaining case
+(\code{ReciprocalClock.lean}, \code{Clock.bound}).
+\ifdefined\ChenCompact%
+\else%
+
+
+\paragraph{Finite products in integer arithmetic.}
+For the lower bound through \(32767\), start with
+\(r=712500000\), visit the odd integers from \(32767\) down
+to \(3\), and skip those with an integer divisor in
+\([2,\lfloor\sqrt n\rfloor]\). At each remaining \(n\) update
+\[
+ r\longleftarrow\left\lceil r\frac{n-1}{n-2}\right\rceil .
+\]
+After \(3511\) updates the value is \(9996959404<10^{10}\).
+The running value majorizes \(712500000\) divided by the
+product over the primes visited so far. Hence this verifies
+\(712500000/10^{10}=0.07125\) as a lower bound. Any composite
+mistakenly included would only increase the running value,
+so each skipped integer needs just one proper divisor as a
+witness.
+
+For the finite part of \eqref{eq:clock} start with \(r=10^8\)
+and apply the same update from \(16383\) down to \(21\).
+Immediately after each prime \(n\) is included, check
+\(r\log n\le971150000\). To avoid real arithmetic choose
+\(k_0\) by \(2^{k_0}\le n^{128}<2^{k_0+1}\) and test
+\(k=k_0,k_0+1\), accepting either of the two inequalities
+\[
+ r\bigl(693147181\, k\,2^k+10^9 n^{128}\bigr)
+ \le (128\cdot971150000+ r)10^9\,2^k.
+\]
+This follows as a sufficient condition by using
+\(128\log n\le k\log2+n^{128}/2^k-1\) and
+\(\log2<0.693147181\). Of the \(1892\) updates all pass and
+the final \(r\) is \(299095961\), satisfying \(3r<971150000\)
+for \(t=19\). In the inequality at \(t=n\), \(r/10^8\) bounds
+the reciprocal product over \emph{all} primes between \(t\)
+and \(16383\), endpoints included. Removing primes can only
+decrease that reciprocal, so the same comparison applies to
+the indicated part of \(S\).
+\fi%
+
+\subsection{The principal term of the two long prime sums}
+
+Take \(b\ge42\), \(h=1/64\), \(A=Y-h\ge15.16\) and \(a=e^A\).
+Use the trapezoidal window \(G\) with lower slope \(1/h\)
+starting at \(A\) and values in \([0,1]\). Write
+\(P(x)=\sum_{j=1}^4x^j/j\), \(W(x)=w(x)(1-P(x)/b)\).
+For \(T\ge a\),
+\begin{equation}\label{eq:prime-long}
+ \sum_p G(\log p)W(p/T)
+ \le\int_a^T W(t/T)\frac{\dd t}{\log t}
+       +\lambda_A T,\qquad \lambda_A=\frac{1.32}{Ae^{A/2}} .
+\end{equation}
+To verify this, put \(F(t)=W(t/T)/\log t\) on \([a,T]\),
+\(m=\min(T,65a/64)\), and \(R(t)=64(t-a)/a\).
+The inequality \(\log(t/a)\le t/a-1\) allows us to use
+\(RF\) on \([a,m]\) and \(F\) on \((m,T]\), with measure
+\(\sum_n\Lambda(n)\delta_n\). These functions are nonnegative
+and their combined integral is bounded by \(\int_a^T F(t)\dd t\).
+
+On each piece the excess over the integral of a function \(f\)
+equals
+\[
+ [f(t)(\Psi(t)-t)-f'(t)(U(t)-t^2/2)]_{\rm endpoints}
+       +\int f''(t)(U(t)-t^2/2)\dd t .
+\]
+Since \(\sqrt a\ge1950\), the integrated error is bounded by
+\(0.0521t^2/\sqrt a\). Differentiation on the closed pieces gives
+\[
+ tF(t)\le\frac{4T}{27A},\quad |F'(t)|\le\frac{1.1}{TA},
+ \quad t^2|F''(t)|\le\frac{2.5}A,\quad
+ t^2|(RF)''(t)|\le\frac{148}A\quad(a\le t\le m).
+\]
+The first three bounds hold up to \(T\). They follow from
+\(xW(x)\le4/27\), \(|W'|\le1.025\), \(|W''|\le2.25\) on
+the polynomial piece. For the last use \(2R'F'+RF''\) and
+\(t^2\le65aT/64\).
+The terms with \(\Psi(t)-t\) cancel at the join and vanish at
+the two ends. The two endpoint terms involving \(R'F\) each cost
+at most \(65(4/27)\) in units of \(0.0521T/(A\sqrt a)\).
+The remaining derivative at \(T\) costs at most \(1.1\).
+If \(m=T\), its coefficient is only \(R(T)\le1\).
+Since \(m-a\le T/64\), the combined coefficient is bounded by
+\[
+ 0.0521\bigl(2\cdot65\cdot4/27+1.1+148/64+2.5\bigr)<1.32.
+\]
+This is \code{weighted\_bound} in \code{ReciprocalEdge.lean}.
+\ifdefined\ChenCompact%
+\else%
+
+
+\paragraph{Calculation on the rising edge.}
+The constants in \eqref{eq:prime-long} can be obtained by
+working with the polynomial piece up to and including its
+one-sided values at the ends. Write \(x=t/T\),
+\(s=\log t\). On \(0\le x\le1\), \(P(x)\le25/12\),
+\(0\le P'(x)\le4\), \(0\le P''(x)\le6\). Thus
+\(0\le W\le w\le\min(x,1/4)\), and
+\[
+ \begin{aligned}
+ W'&=(1-2x)(1-P/b)-wP'/b,\\
+ W''&=-2(1-P/b)-2(1-2x)P'/b-wP''/b .
+ \end{aligned}
+\]
+The absolute values are bounded by \(1+1/b\) and
+\(2+9.5/b\), respectively. The maximum of \(xw(x)\) occurs
+at \(2/3\). Differentiating \(F=W(x)/s\) gives
+\[
+ \begin{aligned}
+ TF'&=W'/s-W/(xs^2),\\
+ t^2F''&=x^2W''/s-2xW'/s^2+W/s^2+2W/s^3 .
+ \end{aligned}
+\]
+Hence \(TA|F'|\le1.025+1/A<1.1\) and
+\(At^2|F''|\le2.25+3.05/A+2/A^2<2.5\).
+On the rising edge \(R\le1\) and
+\(At^2|2R'F'|\le128\cdot1.1\cdot65/64=143\).
+The factor in the integrated remainder is justified by
+\[
+ |V(t)|\le\frac{t^2}{\sqrt a}
+               \left(\frac1{20}+\frac4{\sqrt a}\right)
+          \le 0.0521\,\frac{t^2}{\sqrt a}.
+\]
+For \(a<m<T\), \eqref{eq:analytic-abel} leaves exactly the
+following terms outside the two integrals of second derivatives
+\[
+ R'F(a)V(a)-R'F(m)V(m)-F'(T)V(T).
+\]
+The sign at \(m\) is the jump \(F'(m)-(RF)'(m)\).
+If \(m=T>a\), the middle term vanishes since \(F(T)=0\)
+and the last becomes \(-R(T)F'(T)V(T)\).
+At either \(t=a\) or \(t=m\), one has
+\(At^2R'F(t)/T\le (64t/a)(4/27)\).
+These are the two contributions bounded by \(65\cdot4/27\).
+For \(T=a\) the sum and the comparison integral are both zero.
+\fi%
+
+For \(v=\log T-2A\) define \(K_A(s)=2\log(1+s/A)/(2A+s)\)
+for \(s\ge0\), and zero for \(s<0\). The long pair is zero for
+\(v<0\). For \(0\le v\le A\) we claim
+\begin{equation}\label{eq:principal-loss}
+ \begin{aligned}
+ \frac1T\sum_{r,s\in\PP}G(\log r)G(\log s)W(rs/T)
+ &\le\frac{1-0.7/b}{6}\,K_A(k(v))+\varepsilon_A,\\
+ k(v)&=\max(v-0.7,8v/15).
+ \end{aligned}
+\end{equation}
+Here one may take \(\varepsilon_A=1.42\lambda_A\), or
+\(24\cdot10^{-6}/(27A)\) for \(A\ge35.8\) and \(b\ge106\).
+
+Apply \eqref{eq:prime-long} first with \(T/r\), then under
+the integral in the other variable. The first errors sum to at most
+\(\lambda_A\sum_{a<r\le T/a}1/r\) after division by \(T\).
+The second errors contribute
+\(\lambda_A\int_a^{T/a}\dd t/(t\log t)\).
+By \eqref{eq:prime-uniform} the total is at most
+\[
+ \lambda_A\left((2+\delta(A))\log(1+v/A)+2\delta(A)/A\right).
+\]
+For \(A\ge15.16\), \(\delta(A)\le0.01\) and \(\log2<0.694\),
+giving the factor \(1.42\). For \(A\ge35.8\),
+\(e^{A/2}\ge52000000\) and \(\delta(A)\le10^{-6}\).
+Bounding the parenthesis by \(3\) gives the stated alternative.
+
+In the remaining double integral set \(x=rs/T\). Integrating
+\(\dd r/(r\log r\log(Tx/r))\) from \(a\) to \(Tx/a\)
+gives \(K_A(v+\log x)\) when that interval is nonempty.
+Thus the normalized integral equals
+\(\int_0^1 W(x)K_A(v+\log x)\dd x\).
+To bound it put \(m_0(y)=P(y)-0.675y^8\) and
+\(c=\min(1,2v/3)\). For \(0\le y\le1\) we have
+\(0\le m_0(y)\le3/2\). For the upper bound put \(r_0=0.92\).
+Use \(P(y)\le y+13y^2/12\) and the tangent inequalities for
+the square root and fourth power at \(r_0^2\). They give
+\[
+ m_0(y)\le r_0/2+2.025r_0^8+
+       \left(1/(2r_0)+13/12-2.7r_0^6\right)y^2<3/2.
+\]
+The lower bound follows from \(y^8\le y\).
+Since \(m_0(1-x)\le-\log x\),
+\[
+ \max(0,v+\log x)-k(v)\le c(0.7-m_0(1-x)).
+\]
+The tangent of \(K_A\) at \(k(v)\in[0,A]\) has nonnegative slope
+and bounds \(K_A\) from above on \([0,\infty)\). Indeed its slope
+at \(t\) is \((2/(A+t)-K_A(t))/(2A+t)\), and multiplication
+by the positive denominator reduces the tangent bound to
+\(\log z\le z-1\) and a nonnegative square.
+The linear correction integrates to a nonpositive number, since
+\[
+ \int_0^1 W(x)(0.7-m_0(1-x))\dd x
+ \le\int_0^1 w(x)
+ \left(0.7-\left(1-\frac{25x}{12\cdot42}\right)m_0(1-x)\right)
+ \dd x\le0.
+\]
+The first inequality uses \(P(x)\le25x/12\). The second follows
+by integrating the polynomial with
+\(\int_0^1 w(x)x^j\dd x=1/((j+2)(j+3))\).
+Finally \(\int_0^1 W(x)\dd x=1/6-79/(630b)\le(1-0.7/b)/6\).
+This proves \eqref{eq:principal-loss}. The formal calculation uses \code{pair\_bound}
+and \code{main\_eq} in the modules \code{ReciprocalDouble} and
+\code{ReciprocalFinite}. The remaining bounds are \code{t16},
+\code{price15} and \code{price35} in \code{ReciprocalSmallT16},
+\code{ReciprocalSmallPrice} and \code{ReciprocalS09Price}.
+\ifdefined\ChenCompact%
+\else%
+
+\paragraph{The double integral and its tangent bound.}
+For the first application of the one-variable estimate fix
+\(r\) with \(a<r\le T/a\). Its integral is taken over
+\(a\le t\le T/r\). Interchanging the finite sum in \(r\)
+and this integral leaves the sum over \(a<r\le T/t\)
+to which the estimate applies with parameter \(T/t\).
+Both interchanges concern bounded regions and nonnegative
+functions. The continuous term divided by \(T\) is
+\[
+ \frac1T\int_a^{T/a}\int_a^{T/t}
+       \frac{W(rt/T)}{\log r\log t}\dd r\dd t
+ =\int_{a^2/T}^1 W(x)\int_A^{\log(Tx)-A}
+       \frac{\dd z}{z(\log(Tx)-z)}\dd x .
+\]
+Here \(x=rt/T\), \(z=\log t\).
+With \(D=\log(Tx)\) the inner integral is
+\(2\log((D-A)/A)/D\), by adding \(1/z\) and \(1/(D-z)\)
+and dividing by \(D\). Its zero extension gives exactly the
+stated \(K_A\), even at \(D=2A\).
+
+To verify the tangent inequality explicitly fix \(0\le t\le A\),
+put \(k=K_A(t)\), \(d=(2/(A+t)-k)/(2A+t)\). The inequality
+\(k\le(\log2)/A<1/A\le2/(A+t)\) gives \(d\ge0\).
+For \(s\ge0\), let \(z=(A+s)/(A+t)\). Direct subtraction gives
+\[
+ (2A+s)\bigl(k+d(s-t)-K_A(s)\bigr)
+ =2(z-1-\log z)+d(s-t)^2\ge0 .
+\]
+In applying this identity \(t=k(v)=v-0.7c\). Write
+\(y=1-x\) and \(s=\max(0,v+\log x)\). Then
+\(v-s=\min(v,-\log x)\ge c\,m_0(y)\), since
+\(c\,m_0(y)\le(3/2)c\le v\) and
+\(c\,m_0(y)\le m_0(y)\le-\log x\). The slope therefore
+multiplies at most \(c(0.7-m_0(y))\), a quantity of variable
+sign. The polynomial integration retaining that sign gives
+\[
+ \int_0^1 w(x)m_0(1-x)\dd x=\frac{33059}{277200},\qquad
+ \int_0^1 xw(x)m_0(1-x)\dd x=\frac{12559}{277200}.
+\]
+Indeed, the second moment uses
+\(\int_0^1 x^2(1-x)^{j+1}\dd x=2/((j+2)(j+3)(j+4))\).
+The resulting upper bound on the linear correction before
+multiplication by \(cd\) is
+\[
+ \frac7{60}-\frac{33059}{277200}
+ +\frac{25}{504}\frac{12559}{277200}
+ =-\frac{48401}{139708800}.
+\]
+This accounts for the simultaneous shift by \(0.7c\) and
+the reduction of the mass of \(w\) by the polynomial factor.
+At \(v=0\) the shift and the integral vanish together.
+
+\fi%

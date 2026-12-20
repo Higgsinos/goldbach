@@ -1,0 +1,1244 @@
+\section{Ordinary and reflected estimates on the remaining
+range}\label{sec:finish}
+
+We combine the physical row inequality of
+Section~\ref{sec:response} with the ordinary bounds of
+Section~\ref{sec:flow} and the reflected bounds of
+Section~\ref{sec:frames}. We first cover the compact interval
+$56\le L<4600$ with finite logarithmic cells. The rest of the
+line is handled by an analytic comparison of the two
+ordinary signed bounds at the full dimension, together with
+the two reflected frame estimates on the half-line.
+
+\subsection{Common compact geometry and the signed ordinary estimate}
+
+For each compact cell write $[a,b)$ for its physical
+logarithmic interval, with $a\le L<b$. The parameters are
+\begin{equation}\label{fin:compact-parameters}
+ \begin{gathered}
+  Z\le L/10,\qquad Z\le Y,\qquad
+  M=\max(Z,b/2-Y),\qquad h=16384,\\
+  \theta=\frac{B_*}{10000Nb},\qquad B_*=Xv .
+ \end{gathered}
+\end{equation}
+The geometries listed below ensure
+$Z\le M\le Y$, $b\le Z+3Y$,
+$b\le2M+2Y$, $b\le19Z$, and $L<13Z$.
+Thus every sample contains at most 12 distinct prime factors
+beyond $e^Z$. The larger bound $b\le19Z$
+also gives at most 18 beyond $e^Z$ on the whole cell.
+The actual vectors for $D_C$ and $D_B$ in this range are
+the residue vectors from Section~\ref{sec:coordinates}.
+They use, respectively, the primes dividing $N-t$ in
+the windows $(Z,M]$ and $(M,Y]$. One coordinate is used for each pair with one factor in each of the nonzero residue classes modulo 3, giving the squared mass
+$d_1d_2$ if the two classes contain $d_1,d_2$ factors.
+As $d_1+d_2\le18$, this is at most $81$.
+The vectors still measure their actual windows. The
+upper estimates for the ordinary and reflected means
+on these windows will allow us to enlarge particular
+positive bounds.
+
+Write $F_t=F(hK(N-t,Z))$ and
+$V_t=V(hK(N-t,Z))$. Let $\langle\cdot\rangle_*$ denote
+the starred average with common weight $u_1(t)$ and
+normalizer $B_*$. Recall $J=c_+\ell_C+c_-\ell_B+
+E_\square$. The exact expansion into the corresponding
+physical marked progressions is
+\begin{equation}\label{fin:mark-expand}
+ \begin{split}
+ \langle JV_t\rangle_*={}&
+     c_-\!\sum_{\substack{Z<\log q\le Y\\q\nmid N}}
+                    \mathcal M_q(V_t)
+    +2\theta\!\sum_{\substack{Z<\log q\le M\\q\nmid N}}
+                    \mathcal M_q(V_t)\\
+    &+\sum_{\substack{Z<\log q\\q\nmid N}}
+          (1-c(q))\mathcal M_{q^2}(V_t).
+ \end{split}
+\end{equation}
+Prime marks in the last sum can be bounded by $q<N$.
+This identity is finite summation interchanged between
+$\ell_C,\ell_B,E_\square$ and the integers $t$.
+In any nonzero term with $q\mid N-t$, $q\nmid N$,
+the weight $u_1(t)$ agrees with $u_q(t)$, or with $u_{q^2}(t)$
+for a square mark. Indeed a power of $q$ is already
+impossible there. A prime dividing $N$ has been deleted
+from the nonzero weight support and gives no mark. This
+proves the displayed identity using the same starred
+normalization in all terms. There is an analogous
+identity for a fixed factor-pair observable, which we
+will use on the infinite range.
+
+Put $D_0=D_-(i)/S$ at the root height of the compact
+profile and set
+\[
+ A_0=(1+2\cdot10^{-13})\mathcal A(i,e,y)/S^2 .
+\]
+Let $Q_\square\ge0$ bound the entire last sum in
+\eqref{fin:mark-expand}. By \eqref{flow:compact-window}
+at $Q=1$ and \eqref{flow:ordinary} for the two actual
+subsets, one has
+\begin{equation}\label{fin:ordinary-compact}
+ \begin{split}
+ \langle F_t\rangle_*&\ge1-1.6\cdot10^{-11}-D_0,\\
+ \langle JV_t\rangle_*&\le
+             (1+2\theta)(A_0/2+Q_\square).
+ \end{split}
+\end{equation}
+Indeed $c_-\ge0$, and
+$c_-+2\theta=\frac12+\theta$. This combines the first
+two upper bounds with their actual coefficients.
+The extra factor $1+2\theta$ on $Q_\square$ is
+permitted by $Q_\square\ge0$. No assertion about the
+sign of an individual progression is necessary.
+
+In the first middle group, where $b\le67$, we also
+use the inactive reciprocal credit
+\[
+  I_N(Z,Y)=\sum_{\substack{Z<\log q\le Y\\q\mid N}}
+                                         \frac1{q-1}.
+\]
+By the strengthened form of \eqref{flow:ordinary} the
+right side of the second inequality in
+\eqref{fin:ordinary-compact} may be replaced by
+$ (1+2\theta)((A_0-I_N(Z,Y))/2+Q_\square)$.
+In particular $A_0-I_N(Z,Y)\ge0$, by taking the empty
+active subset. This same inactive-prime term occurs in
+the reflection bound with the opposite sign in the
+final comparison.
+
+We next restore the actual prime sample. Use the
+restoration quantity of \eqref{eq:restore},
+which in the current normalization is
+\begin{equation}\label{fin:rest}
+    r_* =\frac{(L/4)(\lfloor\sqrt N\rfloor+e^Z+1)}{B_*}.
+\end{equation}
+All small bases have been deleted, and the extra
+prime-power chains and the terminal row are accounted
+for by this quantity. For this compact geometry the
+finite dimension bound gives $0\le J\le12$ on the
+extended sample. Since $|F_t|,|V_t|\le1$, the simultaneous
+restoration error for $F_t-JV_t$ is bounded by $13r_*$, so
+\[
+ \langle F_t\rangle-\langle JV_t\rangle
+       \ge\langle F_t\rangle_*-\langle JV_t\rangle_*-13r_* .
+\]
+Uniformly on $56\le L<4600$ we have $v\ge v_0\ge .001$,
+$Z\le L/10$. It follows that
+\begin{align*}
+ 13r_*&\le13\frac{3L}{2v}
+       \bigl(e^{-L/2}+e^{-9L/10}+e^{-L}\bigr)\\
+       &\le58500 L e^{-L/2}
+       \le58500\cdot56 e^{-28}
+       <1/50000 .
+\end{align*}
+The penultimate inequality follows from monotonicity
+of $Le^{-L/2}$ for $L\ge56$, and the last is verified,
+for example, using $e^{28}>10^{12}$. Denote the common
+upper error bound $1/50000$ by $R_0$.
+
+We give the margin requirement explicitly. The compact
+choice of $\theta$ is strictly positive and at most
+$1/15000$. Let $T_0=1.6\cdot10^{-11}+D_0$,
+$B_0=A_0/2+Q_\square$, and let $F_0\ge0$ be the
+upper bound on the reflected term from Section~\ref{sec:frames}.
+If $b\le67$ use
+\[
+ B_0=(A_0-I_N(Z,Y))/2+Q_\square,\qquad
+ F_0=f_0+I_N(Z,Y)/2 ,
+\]
+where $f_0$ is the part of the reflection bound independent
+of the inactive term. Otherwise $F_0=f_0$.
+The sufficient inequality will be
+\begin{equation}\label{fin:gap}
+          T_0+B_0+F_0+R_0<1-.00230 .
+\end{equation}
+Here is the remaining margin calculation. Nonnegativity
+of the four bounds implies $B_0+F_0\le1$. Therefore
+\begin{align*}
+ &\langle F_t\rangle-\langle JV_t\rangle
+                     -(1+2\theta)F_3\\
+ &\quad\ge1-T_0-(1+2\theta)(B_0+F_0)-R_0\\
+ &\quad>.00230-2\theta(B_0+F_0)
+           \ge .00230-2/15000>.00210 .
+\end{align*}
+It is useful to recall all the other terms of
+\eqref{eq:read} and \eqref{eq:comparison} at this point.
+Put $C_*=Nb/(4B_*)$. The weighted total mass normalized
+by $B_*$ is at most $C_*$. We have
+$F_t\ge-10^{-6}$, $V_t\le1$, and
+$1/(576h^4)\le10^{-6}$. Both $D_C,D_B$ are between
+zero and 81, and $\kappa\le2\theta$. The general
+reflected count has $G_3\le C_*/3$, as its number of
+ordered occurrences per physical row is at most two.
+Since $\theta C_*=1/40000$, the loss in
+\eqref{eq:read} and \eqref{eq:comparison} beyond the
+ordinary deficit and $(1+2\theta)F_3$ is at most
+\[
+ \frac1{40000}\left(
+    2\cdot81\cdot10^{-6}
+     +\frac{503}{500}\,81(1+10^{-6})+2\right)<.00210 .
+\]
+It follows that \eqref{fin:gap} implies strict positivity
+of the left side of \eqref{eq:comparison}, hence a
+positive count. The factor pair and reflected BBH terms
+are bounded together using their true dimensions
+and the strictly positive $\theta$ of this cell.
+
+\subsection{Reciprocal square estimates and the middle cells}
+
+We give the square estimates used in the compact ledger.
+They depend only on ordinary prime estimates for
+reciprocal sums. Suppose for some $t>0,\delta\ge0$ every
+initial range satisfies
+\[
+ B(u)=\sum_{e^t<q\le e^u}\frac1{q-1}
+                 \le\log(u/t)+\delta \qquad(u\ge t).
+\]
+Replacing the integrand by $(u-t)/t+\delta$ and
+applying Abel summation gives, for any subcollection
+of primes in $(e^t,e^b]$,
+\begin{equation}\label{fin:square-abel}
+ \sum_q\frac1{\varphi(q^2)}
+    =\sum_q\frac{e^{-\log q}}{q-1}
+        \le(1/t+\delta)e^{-t}.
+\end{equation}
+For example the boundary term is $e^{-b}B(b)$
+and the integral is $\int_t^b e^{-u}B(u)\,\dd u$.
+With the upper linear expression these two terms sum
+to at most $(1/t+\delta)e^{-t}$.
+This proves the inequality also for any finite upper
+endpoint.
+
+We use the following instances of the initial bound.
+For $t=j/32$, $156\le j<316$, one may take
+$\delta=.021$. For $200\le j<316$ one may take
+$\delta=.02$. For all $t\ge9.875$, one may take
+$\delta=.003$. The first two follow from the finite
+directed prime reciprocal bounds at the indicated grid
+entries, followed by the RH prime interval estimate
+after their finite endpoint. In particular the upper
+initial error allowances for $1/q$ on these two portions are
+$.0125$ and $.006$ respectively, as checked with the
+finite reciprocal data. To pass to $1/(q-1)$,
+the elementary telescoping formula
+$\sum_{q}1/(q(q-1))\le1/(127)$ or $1/(255)$
+suffices, since $e^{156/32}>128$ and
+$e^{200/32}>256$. For the last range the RH reciprocal
+estimate gives the initial bound directly after
+adding the telescoping shift above $2000$.
+These are finite-endpoint and ordinary prime-sum
+statements of the kind in
+\eqref{eq:prime-envelope}--\eqref{eq:analytic-abel}.
+It follows from \eqref{fin:square-abel} that the
+following four upper bounds are valid:
+\begin{equation}\label{fin:squaretail}
+ \begin{array}{c|c}
+ \text{lower logarithmic endpoint }t
+  & \text{upper square-weight sum}\\ \hline
+ t=j/32,\ j\ge156 & .23 e^{-t}\\
+ t=j/32,\ j\ge200 & .18 e^{-t}\\
+ t=j/32,\ j\ge232 & .16 e^{-t}\\
+ t\ge11           & .10 e^{-t}.
+ \end{array}
+\end{equation}
+For instance at $t=7.25$ the upper coefficient
+$1/t+.021$ is below $.16$, and at $t=11$ the
+coefficient $1/t+.003$ is below $.10$. These square
+bounds are uniform in the upper endpoint and in the
+chosen subset of primes.
+
+Consider first $56\le L<106$. The finite ordinary
+grid in this range has $K_0=32,k=8$. A cell stores
+integer endpoints $l,r,z_0,y_0$ so that
+\[
+ \begin{gathered}
+   a=l/128,\quad b=r/128,\quad
+   Z=z_0/128=e/32,\quad Y=y_0/128=y/32,\\
+   i=\lfloor l/8\rfloor,\quad e=z_0/4,\quad y=y_0/4 .
+ \end{gathered}
+\]
+Here the data ensure $z_0$ and $y_0$ divisible by
+four and $y$ even. The root height
+$i/32\le a/2$ and $y+96\le i$, as required below.
+The available height bound $H$ of the profile is
+an integer with $b\le H\le106$. The analytic
+geometries include $Z\ge4.875$ and $Z\le L/10$.
+
+For $b\le67$, use two initial square cutoffs and one
+unresolved tail,
+\begin{equation}\label{fin:mid-square-cut}
+  J=(y-160)/2,\quad U=(y+96)/2,\qquad
+  \tau=J/32,\quad \upsilon=U/32 .
+\end{equation}
+The integer conditions are $J\ge232$, $U\ge352$,
+$J\le U$ and $2U\le i$. On the range
+$Z<\log q\le\tau$, use
+\eqref{flow:resolved-square} at residual clock $i-2J$.
+On $\tau<\log q\le\upsilon$, use residual clock $i-2U$.
+For all larger squares use \eqref{flow:large-square}.
+Writing $u_1=D_+(i-2J)/S$, $u_2=D_+(i-2U)/S$,
+the last sum of \eqref{fin:mark-expand} is bounded
+above by
+\begin{equation}\label{fin:mid-square-two}
+ \begin{split}
+ Q_\square={}&.23e^{-Z}(1+u_1+2\cdot10^{-13})
+ \\&+.16e^{-\tau}(1+u_2+2\cdot10^{-13})
+       +\frac{3b}{2v_{\rm lo}}\,.10e^{-\upsilon}.
+ \end{split}
+\end{equation}
+Coefficients $1-c(q)$ have been bounded by one
+after applying the nonnegative per-mark upper bounds.
+For $67<b\le106$ we have $e\ge200$ and use the
+single cutoff $U=y/2\ge352$, so that
+\[
+ \upsilon=U/32=Y/2,\qquad
+ u_1=D_+(i-2U)/S,\qquad
+ Q_\square=.18e^{-Z}(1+u_1+2\cdot10^{-13})
+               +\frac{3b}{2v_{\rm lo}}\,.10e^{-\upsilon}.
+\]
+Again the full logarithm of the square modulus is subtracted from the
+root height for every resolved square, and the
+integer progression cap is used for the last tail.
+
+The actual table stores $v_{\rm lo}$ as an integer
+over $10^{10}$ and uses upward exponential bounds
+for $e^{-Z},e^{-\tau},e^{-\upsilon}$ with the same
+denominator. If $e<316$, the Euler factor bound is
+the finite product over the exact prime set below
+$e^{e/32}$, rounded down. At $e\ge316$ it suffices
+to check $v_{\rm lo}\le.738/Z$.
+A proposed upper numerator $E_a$ for $e^{-a/32}$ is
+verified by
+\[
+ 10^{10}P\le E_a\mathcal L(a,32),
+\]
+using \eqref{flow:expdirect}. This describes every
+rounding in the rational bounds \eqref{fin:mid-square-two}
+and in the one-cutoff version, including the separate
+minor trace correction in each resolved square.
+The downward bound for $v_{\rm lo}$ is important
+because it occurs in the denominator of the unresolved
+square-term bound.
+
+By \eqref{fr:mid-fee}, the middle reflected row that matches the endpoints and
+cutoffs above provides
+\[
+ F_3\le f/10^9+
+   \begin{cases}I_N(Z,Y)/2,&b\le67,\\0,&b>67.\end{cases}
+\]
+Applying \eqref{fin:ordinary-compact} and its inactive
+credit in the first case, the inequality that is actually
+checked for the cell is
+\begin{equation}\label{fin:mid-gap}
+ 1.6\cdot10^{-11}+\frac{D}{S}
+ +(1+2\cdot10^{-13})\frac{A}{2S^2}
+ +Q_\square+\frac{f}{10^9}+\frac1{50000}<.99770 .
+\end{equation}
+Here $D$ and $A$ are the upward-rounded integers bounding
+$D_-(i)$ and $\mathcal A(i,e,y)$, and the square-term bound
+uses the corresponding positive-direction integer bounds.
+The inactive terms cancel exactly in
+\eqref{fin:gap}. In the second case neither term is
+needed. This is a comparison of rational numbers on a
+cell, with the separate reflection bound and all ordinary
+parameters matched to that cell.
+
+\subsection{Higher compact cells and their finite certificates}
+
+For $106\le L<4600$ the ordinary intervals have the
+same integer endpoint convention $[l/128,r/128)$,
+cutoffs $Z=z_0/128$, $Y=y_0/128$, root height
+$i/K_0$ with $i=\lfloor lK_0/256\rfloor$, and
+$Z=e/K_0$, $Y=y/K_0$. The physical reflected cell
+is a subcell of a containing ordinary interval. Its own endpoints
+$a',b'$ have denominator 256 and satisfy
+\[
+   l/128\le a'\le L<b'\le r/128 .
+\]
+In \eqref{fin:compact-parameters} use the physical
+upper endpoint $b=b'$. This keeps the physical split
+$M=\max(Z,b'/2-Y)$ and hence the true
+factor windows of the reflected estimate. The ordinary
+source and cumulative $Y$-mark bounds are inherited
+from the ordinary profile for the containing interval because the lower endpoint for
+the ordinary root does not increase. Their hypotheses
+$\log Q+x\le L/2$, $H\ge L$ remain valid.
+The physical subcell geometry also gives
+\[
+  Z\ge9.875,\quad Y\ge35.875,\quad .30b\le Y,\quad
+  Z\le a'/10\le L/10,\quad e<y\le i .
+\]
+
+The square range is split at $Y/2$. The checked positive-direction bound at $(i-y)/K_0$ gives $D_+(i-y)/S\le3$.
+For $Z<\log q\le Y/2$ apply the resolved square
+bound at that height, using $2\log q\le Y$.
+The total is at most
+\[
+  .18e^{-Z}(4+2\cdot10^{-13})<10^{-4},
+\]
+by $e^{-Z}\le1/8000$. For larger squares use
+\eqref{flow:large-square}, with $v_{\rm lo}=.738/Z$
+and the last bound of \eqref{fin:squaretail}. Since
+$bZ\le(10/9)Y^2$, this upper bound is at most
+\[
+ \frac{3b}{2(.738/Z)}\,.1e^{-Y/2}
+      \le\frac{.15}{.738}\frac{10}{9}
+                Y^2 e^{-Y/2} <10^{-4}.
+\]
+The last inequality follows from
+$Y\ge35.875>35$ and monotonicity of $t^2e^{-t/2}$
+for $t\ge35$; one may use
+$35^2e^{-35/2}\le35^2\cdot10^{-7}$.
+The common allowance used in the final integer
+comparison is the more conservative
+\begin{equation}\label{fin:high-square}
+          Q_\square=.000640201.
+\end{equation}
+Thus additional approximation of the square tail or
+any character information above the range of constrained moduli is
+unnecessary in this range.
+
+By \eqref{fr:compact-fee}, for a high reflected subcell the actual reflected term is bounded by $f/10^9$, with the subcell endpoints in the
+reflected table. Combining its bound with
+\eqref{fin:ordinary-compact}, \eqref{fin:high-square},
+and \eqref{fin:rest}, the finite positivity test is
+particularly simple. In integer form it is
+\begin{equation}\label{fin:high-gap-int}
+ \begin{split}
+  &320S^2+2S\,10^{13}D+(10^{13}+2)A\\
+  &\hspace{2em}+(660201+f)\,2S^2 10^4
+       < 9977\cdot2S^2 10^9 .
+ \end{split}
+\end{equation}
+After division by $2S^2 10^{13}$ this is
+\eqref{fin:gap}, with
+$T_0=1.6\cdot10^{-11}+D/S$,
+$B_0=(1+2\cdot10^{-13})A/(2S^2)+.000640201$,
+$F_0=f/10^9$ and $R_0=1/50000$.
+This fixes the normalization of the direct and
+reflected contributions throughout the high compact
+range.
+
+We record the exact coverage and organization of the
+finite estimates. There are 332 ordinary middle cells
+and 724 high ordinary intervals, whose ordered endpoints
+cover $[56,4600)$. Their ordinary clock parameters
+are given in Table~\ref{fin:groups}. Each listed range
+is subdivided into rational cells. The maximum $e$
+for the group determines the range of the prime clock;
+all required endpoints $e$ in that range are queried
+on the corresponding profile. The integer height
+ceiling $H$ is the upper endpoint of the group, and
+each row in the group uses its own cutoffs and root
+height. In the high groups the reflected subcells and
+containing ordinary intervals are joined by their exact endpoints
+and cutoff numerators. There are 1283 reflected
+subcells in all, with consecutive endpoints covering
+$[106,4600)$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$a_{\rm grp}$&$b_{\rm grp}$&$H$&$K_0$&$k$&
+     $e_{\rm max}$&cells\\ \midrule
+56&57&57&32&8&156&16\\
+57&58&58&32&8&156&16\\
+58&59&59&32&8&160&16\\
+59&60&60&32&8&160&16\\
+60&61&61&32&8&164&16\\
+61&62&62&32&8&164&16\\
+62&64&64&32&8&172&32\\
+64&67&67&32&8&180&48\\
+67&68&68&32&8&204&4\\
+68&70&70&32&8&208&8\\
+70&74&74&32&8&220&16\\
+74&80&80&32&8&240&24\\
+80&89&89&32&8&268&36\\
+89&99&99&32&8&296&40\\
+99&106&106&32&8&320&28\\ \midrule
+106&112&112&32&8&336&59\\
+112&122&122&32&8&364&39\\
+122&132&132&32&8&396&37\\
+132&160&160&32&8&488&127\\
+160&228&228&32&8&696&224\\
+228&350&350&16&8&528&44\\
+350&502&502&8&8&376&29\\
+502&900&900&8&2&680&41\\
+900&1600&1600&4&2&604&39\\
+1600&4600&4600&2&1&872&85\\ \bottomrule
+\end{tabular}
+\caption{Ordinary clock groups for the compact range. The
+last column counts cells before the reflected subdivision.}
+\label{fin:groups}
+\end{table}
+
+Here are the numerical assertions used to establish the
+positivity tests on these groups. They involve only finite
+systems of integer inequalities.
+
+\begin{enumerate}
+\item The cells are ordered and have strictly increasing
+      endpoints with no gap from the preceding endpoint.
+      Their cutoffs and root heights are the rationals
+      specified above. For high subcells the endpoints
+      are compared after multiplying the containing interval
+      endpoints by two, with equality of the two cutoff
+      numerators after this rescaling. The dimension
+      inequalities and inequalities on the root and
+      mark heights are checked as rational comparisons.
+\item For each group form the singleton profile and
+      successive regular profiles of
+      Section~\ref{sec:flow}. At each required terminal
+      endpoint append the independent terminal step
+      \eqref{flow:terminal} and form the prefix envelope.
+      Check that the total integer in the negative lane
+      at the root height is bounded by the integer $D$,
+      the total integer in the positive lane at height
+      $i-y$ is bounded by its stored upper integer, and that the
+      sum \eqref{flow:tags} is bounded by its stored upper integer $A$.
+      In the middle range check the additional two
+      square-height bounds at $i-2J,i-2U$, or
+      $i-2U$ after the change of cutoffs. The singleton
+      jumps, bin mass and attenuation bounds, and the
+      directed exponential multipliers are integer
+      comparisons of the form established in
+      Section~\ref{sec:flow}.
+\item For the middle range verify the positive lower
+      bound for $v_{\rm lo}$ and each directed exponential
+      bound used for the square terms. Substitute the square
+      numerator and the bound on the actual reflected term into
+      \eqref{fin:mid-gap}. For each high subcell use
+      its signed reflection bound and the requested
+      ordinary bounds for the containing interval in
+      \eqref{fin:high-gap-int}. All comparisons are
+      performed in the rationals, or after clearing
+      their positive denominators in the integers.
+\end{enumerate}
+
+Every verified bound from the regular profile is computed by the
+integer recurrence \eqref{flow:affine} and
+\eqref{flow:blockrecurrence}. To avoid repeating a regular
+prefix for each terminal endpoint, one may retain the
+successive regular states, branch off the terminal update
+and its envelope at an endpoint, read the requested
+heights and tag sum, and resume the regular sequence
+from its same preceding state. This procedure is
+identical to evaluating each endpoint independently
+from the initial conditions because all operations on
+a stored state are deterministic. It explains why
+there is a separate terminal extra contribution in
+\eqref{flow:tags} and why the physical logarithmic
+interval used in the final test can be smaller than
+the ordinary profile that supplies the source.
+
+As an illustration, the cell $[76,76.25)$ in the
+middle range has a margin, using the stored rational
+bounds in \eqref{fin:mid-gap}, of
+$.001381440389\ldots$. The high subcell
+$[122.25,122.5)$ has margin $.000418475535\ldots$ in
+\eqref{fin:high-gap-int} after division by
+$2S^2 10^{13}$. The extrema of the bounds on each
+range may be inspected separately, but the comparisons
+always use the bounds of the same cell. In particular
+summing the separate worst-case bounds is unnecessary.
+The respective minima of the margin on the 332 middle
+cells and the 1283 high subcells occur at the two cells
+just given.
+
+The integer certificate includes the coefficient tables, initial
+estimates, discretised scales and terminal bounds. In
+\ChenCode{Second.Flow.Compact}, the lemmas \ChenCode{midFee_checked}
+and \ChenCode{highPairs_checked} verify the interval data. The
+inequalities \ChenCode{cell_prices_middle} and \ChenCode{cell_prices}
+are comparisons of integers. Applying these bounds to the original
+and reflected sums gives \ChenCode{compact_mid_positive_of_reflection}
+and \ChenCode{compact_high_positive}. Together they imply
+$R_1(N)+R_2(N)>0$ for every even $N$ with $56\le L<4600$.
+
+\subsection{The role of the strict primitive contraction on one cell}
+
+The effect of retaining the amplitude in
+\eqref{flow:shift} can be measured within the same high
+cell without changing the physical observable.
+We give such a comparison for the actual high subcell
+\[
+  [a',b')=[122.25,122.5),\qquad
+  Z=1456/128,\quad Y=5280/128 .
+\]
+It is in the containing interval $[122,122.5)$, with ordinary
+profile parameters
+\[
+  (H,K_0,k,e,i,y)=(132,32,8,364,1952,1320).
+\]
+The height array has $529$ entries. The true reflected
+bound is $f=205613321$ at denominator $10^9$ for the
+physical subcell. In the ordinary recurrence retain the
+entire common state after prime-clock slot 249.
+For slots 250 through 364, followed by the terminal
+extra at 364, compare two executions of
+\eqref{flow:blockrecurrence}. In the first use every
+measured attenuation integer in
+\eqref{flow:attenuation-integers}; in the second replace
+each of these attenuation integers by $S$.
+Both executions have the same starting state, the same
+mass bound $m$ for each slot, the same directed shifts,
+the same negative cap and the same readout of the
+complete opposite-sign pair at the smaller height. Use
+the prefix envelope after the terminal step.
+In each execution let
+\[
+  D=D_-(1952)+100,\qquad
+  A=\mathcal A(1952,364,1320)+10^{19}.
+\]
+The additive allowances are the ones used in the
+actual stored bound for the containing interval. In the measured execution
+the resulting pair of integers is
+\begin{equation}\label{fin:measured-integers}
+ \begin{split}
+        D&=3680907583610,\\
+        A&=32053941942817223342492085602397.
+ \end{split}
+\end{equation}
+These reproduce the integers of the containing ordinary interval in the
+positivity calculation. Let $C(D,A)$ be the integer on
+the left side of \eqref{fin:high-gap-int} with the same
+$f$, and set $C_{\max}=9977\cdot2S^2 10^9$,
+$J_0=2S^2 10^7$. The two recurrence calculations give
+the strict comparisons
+\begin{equation}\label{fin:sign}
+ \begin{split}
+ C(D_{\rm measured},A_{\rm measured})+418J_0
+                                     &< C_{\max},\\
+ C_{\max}+200J_0&<
+                   C(D_{\rm unit},A_{\rm unit}).
+ \end{split}
+\end{equation}
+Since $J_0/(2S^2 10^{13})=10^{-6}$,
+these inequalities place the normalized measured margin
+above 418 parts per million and the unit-attenuation
+margin below $-200$ parts per million. The comparison
+holds on the same subcell and uses the same reflected
+bound and restoration error. It replaces only the
+primitive amplitude discount carried by the ordinary
+spectral recursion in those final slots. In particular
+the positive inequality from the actual certificate
+would fail at this cell under that weakened pricing
+rule. This is a direct numerical comparison of
+recurrences for the support bounds and does not require any
+change to the arithmetic assumptions or to the count
+being estimated.
+
+The equalities with the actual data of the containing interval and both strict
+integer comparisons in \eqref{fin:sign} are supplied by
+the independent verification
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{Compact.}\allowbreak\ChenCode{ResponseTest.}\allowbreak\ChenCode{contraction_changes_sign}.
+Its inputs are the same 29-coordinate initialization, the
+same state of the regular recurrence up to slot 249, the same regular
+mass integers in the last 115 slots, and the same terminal
+bound. Thus the loss of sign in the sufficient inequality
+can be located precisely in the missing ordinary
+conductor attenuation.
+
+\subsection{The infinite range and its initial full-tensor estimates}
+
+For the rest of the proof suppose $L\ge4600$. Take one
+common geometry
+\begin{equation}\label{fin:infinite-parameters}
+ \begin{gathered}
+ Z=.089L,\quad M=L/6,\quad Y=L/3,\quad b=L,\\
+ T=.135L,\quad h=L^2,\quad \theta=.001675,\quad B_*=Xv .
+ \end{gathered}
+\end{equation}
+Here $T$ is the endpoint of the prime window used for
+the harmonic pair signal, with $Z<T<M$. The $C$ vector
+is the true skew vector of Section~\ref{sec:coordinates}
+on that window and the $B$ vector has zero mass.
+The geometric inequalities hold by the displayed
+constants. In particular $12Z>L$ and $b=2M+2Y$.
+The same definitions of $K,F_t,V_t$ and starred weights
+as in Section~\ref{sec:flow} are used.
+
+We construct direct estimates on the entire half-line at
+the new scale $h$. Let $D=L^2$. The prime product
+estimate gives
+$v_0\ge .738/Z$, so $(3L/2)/v_0\le L^2$.
+The analytic estimates \eqref{flow:diffpositive}--\eqref{flow:symbolbounds}
+give, uniformly for $L\ge4600$,
+\[
+ \epsilon_0=(1+Z)^3/(15L^6)<10^{-11},\quad
+ D\epsilon_1=\frac{L^2}{15L^6v_0}<10^{-11},
+ \quad \epsilon_1\le10^{-12}.
+\]
+Indeed $(1+.089L)/L^2\le1/50000$ and
+$.089/(15\cdot.738 L^3)$ bounds the second expression
+and decreases on the range. We may therefore continue
+to use $C_0=1.000002$ in the coefficient bound and
+the uniform negative support cap $1.002$.
+Also $ (3L/2)/(576 h^4v_0)\le10^{-12}$ is sufficient
+for the virtual-coordinate error of $V$.
+
+The actual primitive box has an extra height reserve.
+Let $k_0=18.4$ and
+\[
+  x=.496L-\log Q\ge0,\qquad
+  P^{\infty}_x(A)=6 e^{-.004L-x}
+       \bigl(.601+\eta(.496L-x+\ell(A))\bigr).
+\]
+At nonnegative height charge the coefficients with
+$\ell(A)\le x+k_0$, at negative height retain only
+the state interval. The actual primitive complete
+modulus satisfies
+\[
+ \log(Qd_A)\le .496L+k_0\le .5L .
+\]
+The deleted-base cardinality bound preceding
+\eqref{flow:star-char} holds because $Z=.089L\le L/10$;
+we use it for $Q=1,q,qr$ in the ranges specified below.
+Moreover $\varphi(Q)/\sqrt N\le e^{-.004L-x}$.
+Thus $\rho_Q$ belongs to the infinite primitive box at this
+height, with $\beta=1$.
+
+The spectral form of this statement at a general height
+$x\ge0$ is the old box \eqref{flow:box} with
+\begin{equation}\label{fin:infinite-box}
+ H'=2(.496L+k_0),\qquad x'=x+k_0,\qquad
+ \beta'=\beta\,e^{k_0-.004L}.
+\end{equation}
+Indeed $\beta P^{\infty}_x(A)=\beta'P_{x'}(A)$
+for these parameters and center $.601$.
+This identifies the two families of constrained modes
+and their bounds exactly. In particular the positive
+channels and singleton comparison proved in
+Section~\ref{sec:flow} apply on this range.
+When a shifted height remains nonnegative we can
+use \eqref{fin:infinite-box} on the two heights.
+For a negative height the one-sided uniform cap
+remains available.
+
+Let $I_7=\{3,5,7,11,13,17,19\}$. Its prime product is
+$4849845<e^{18.4}$ and its vacancy is
+$v_7=935/4096$. For every $x\ge0$, the entire
+set of $128$ modes on $I_7$ is constrained at $x+k_0$.
+The short-support formula \eqref{flow:source},
+in the form \eqref{fin:infinite-box}, gives both
+signed directional bounds on the first seven coordinates:
+\[
+ \mathfrak E^{\sigma,\infty}_{x,1}(\one_{I_7})
+   \le 256\cdot1.000002\,L e^{-.004L} e^{-x}
+          \le .013 e^{-x}.
+\]
+Here the bracket in the full supported-mode
+bound is at most $L/3$ for $x\ge0$. The last
+constant follows at $L=4600$ from
+$e^{18.4}\ge(2.718)^{18}(1.4)$ and elementary
+rational comparison, and $Le^{-.004L}$ is
+decreasing thereafter. This source includes every mixed
+derivative and every amplitude vector supported on
+$I_7$.
+
+\subsection{Dimension normalization of the singleton transition}
+
+For a growing prefix $I$ of the full coordinate set
+containing $I_7$, write
+\[
+ v_I=\prod_{p\in I}(1-g_p),\qquad
+ B=1.0051 Z v_0,\qquad
+ s(x,I)=xv_I/B .
+\]
+The constant letter $B$ in this subsection denotes the
+dimension scale only. For every prime $p>19$ in the
+list, the ordinary reciprocal prime clock implies
+\begin{equation}\label{fin:dimension-clock}
+          v_{<p}\log p <1.005\, Z v_0 <B .
+\end{equation}
+Here the prefix in $v_{<p}$ includes the seven initial
+primes. To see the origin of \eqref{fin:dimension-clock},
+write
+$v_0=v_{<p}\prod_{p\le q\le e^Z}(1-1/(q-1))$.
+For $\log p\ge\log16384$ the reciprocal prime
+estimate gives
+\[
+ \sum_{p\le q\le e^Z}(q-2)^{-1}
+          \le\log(Z/\log p)+.00417 .
+\]
+Using
+$\log(1-1/(q-1))\ge-1/(q-2)$ in the product gives a lower
+bound $ .99583\log p$ for $Z$ times that product.
+For $19<p\le16383$ the finite product from $p$
+through 16383 is checked directly, giving
+\[
+ \log p<9.7115
+               \prod_{p\le q\le16383}(1-1/(q-1)).
+\]
+The same estimate above 16383, with
+$Z\ge409.4$ and $1.005\cdot .99583\log 16384>9.7115$,
+combines these two intervals. This proves the clock
+in terms of reciprocal prime products on the actual
+mode list. The finite product comparisons extend only
+over a fixed prime list. They are independent of the
+modular sample and use the absolute prime envelope
+on the real interval. Also
+\[
+ B/v_7\ge 1.0051\cdot.738/(935/4096)>3.24 .
+\]
+
+Use now a positive channel parameter depending on the
+coordinate,
+\[
+ u_p=1-\frac1{100p^2},\qquad
+ \gamma_I=\prod_{p\in I\setminus I_7}u_p^{-1}.
+\]
+For every prefix, the product satisfies
+$1\le\gamma_I\le1900/1899$.
+Indeed $\prod(1-a_p)\ge1-\sum a_p$ for
+$a_p\in[0,1]$, and
+\[
+ \sum_{p>19}\frac1{100p^2}
+    \le\frac1{100}\sum_{n\ge20}\frac1{n(n-1)}
+       =\frac1{1900}.
+\]
+We normalize the signed support bounds by
+$1.002\gamma_I$. Denote a pair of upper bounds at
+height $x$ and prefix $I$ by $G^\sigma(x,I)$.
+For the first seven coordinates set
+\[
+ G^+(x,I_7)=\frac{.013}{1.002}e^{-x},\qquad
+ G^-(x,I_7)=\min(1,G^+(x,I_7)).
+\]
+For a new prime $p$ let $v_{\le p}=(1-g_p)v_{<p}$.
+The singleton advance with shift $d=\log p$ gives
+\begin{equation}\label{fin:inf-step}
+ v_{\le p}G^\sigma(x,I_{\le p})
+  \le v_{<p}G^\sigma(x,I_{<p})
+       + g_pv_{<p}G^{-\sigma}(x-\log p,I_{<p}).
+\end{equation}
+Use the equality on the right divided by
+$v_{\le p}$ as the new upper bound, and cap the
+negative-direction bound at one. We may set the negative-direction bound
+to one below scale two without performing the advance.
+To verify \eqref{fin:inf-step}, the ordinary singleton
+coefficient is $1/(u_pr_p)$ and the shifted amplitude
+factor is at most one. Divide the resulting two-sign
+bound by $1.002\gamma_{\le p}$ and multiply it by
+$1-g_p$. The coefficients which multiply the old same
+and opposite bounds are
+\[
+ (u_p+r_p^{-1})(1-g_p)\le1,\qquad
+                  r_p^{-1}(1-g_p)=g_p .
+\]
+This proves the formula including the cap. It is here
+convenient to enlarge the shifted amplitude to one
+rather than retain it as a separate affine coefficient,
+because $\gamma_I$ provides a uniform dimension
+normalization. The channels still have strictly
+positive eigenvalues by the choice of $u_p$.
+
+Induction on the finite prefix, using the source
+on $I_7$, proves that these quantities bound the
+actual directional primitive supports after
+multiplication by $1.002\gamma_I$, whenever the
+positive scale is at least one or the negative
+scale is at least two. For the negative bound
+below scale two use its direct cap. Indeed if the
+new scale $s=s(x,I_{\le p})$ is at least one then
+the preceding scale $t=s(x,I_{<p})$ satisfies $t>s$,
+and the opposite shifted scale is
+\[
+ t'=s(x-\log p,I_{<p})=t-v_{<p}\log p/B>t-1
+\]
+by \eqref{fin:dimension-clock}. For a negative
+evaluation at scale at least two this puts the
+opposite positive bound above one. For a positive
+evaluation at scale at least one it puts the opposite
+negative bound at a positive height, at which
+its cap is always available. Consequently all
+recursive applications of the primitive box
+start at a nonnegative height. The resulting
+bound is uniform over the actual state and all
+derivative indices.
+
+\subsection{A scalar two-shift comparison on the half-line}
+
+The scale formulation of \eqref{fin:inf-step} now gives
+a finite-dimensional comparison whose upper solution is
+independent of the dimension. Fix one evaluation of the
+recursive values and form its finite tree of preceding
+prefixes and shifted heights. For each sign let
+$E_\sigma(s)$ be the nonnegative upper envelope
+of the bounds of that sign in the tree at scales
+at least $s$. The functions so obtained are nonincreasing,
+piecewise constant and compactly supported. The
+negative-direction bounds below their comparison
+threshold are truncated at one. The following two inequalities
+hold on the respective intervals:
+\begin{equation}\label{fin:integral-comparison}
+ \begin{split}
+ E_+(s)&\le .01e^{-2s}+
+       \frac{(3-s)_+ +\int_{\max(2,s-1)}^\infty
+                                      E_-(y)\,\dd y}{s},
+                          \qquad s\ge1,\\
+ E_-(s)&\le .01e^{-2s}+
+             \frac{\int_{s-1}^\infty E_+(y)\,\dd y}{s},
+                          \qquad s\ge2.
+ \end{split}
+\end{equation}
+Here is a derivation that accounts for both shifts.
+At a step with initial scale $t$ and terminal scale $s$,
+multiplying \eqref{fin:inf-step} by $x/B$ gives
+the inequality for that state
+\[
+  sG^\sigma(s)\le tG^\sigma(t)+(t-s)G^{-\sigma}(t'),
+     \qquad t'>t-1 .
+\]
+For $y\in[s,t]$ the opposite scale exceeds $y-1$.
+If $\sigma=+$ and $y<3$, use the cap one for the
+negative opposite bound. For the rest of the
+positive interval, or everywhere when $\sigma=-$,
+replace it by $E_{-\sigma}(y-1)$. This is valid by
+the definition of the upper envelope on the whole
+finite tree. Successively applying the inequality to
+the unshifted branch gives disjoint consecutive
+intervals between its terminal scale and its seven-prime
+source. The source at scale $t_0\ge s$ has bound
+$G^\sigma(t_0)\le .013 e^{-3.24t_0}/1.002$.
+For $t_0\ge1$ this is below $.01e^{-2t_0}$, and
+$t_0 e^{-2t_0}\le se^{-2s}$ for $t_0\ge s\ge1$.
+Dividing by $s$ and enlarging the integration domain by
+nonnegativity yields \eqref{fin:integral-comparison}
+for each state in the tree. Its right-hand sides are
+nonincreasing in $s$, since the numerator of each
+quotient is nonnegative and nonincreasing. Taking
+the nonnegative upper envelope over all states at
+least $s$ gives the displayed inequalities.
+In particular the proof applies to every finite
+dimension, without taking an infinite tensor limit.
+
+The two-sign scalar upper solution can be verified by
+a short rational certificate. Put $r=32/33$ and use
+grid $s_i=i/32$. Set $i_+=32$, $i_-=64$, and write
+\[
+ j_\sigma(i)=\max(i_{-\sigma},i-32),\qquad
+ d_+(i)=(96-i)_+,\quad d_-(i)=0 .
+\]
+Choose nonnegative cumulative majorants $A_\sigma(i)$
+with positive differences
+$w_\sigma(i)=A_\sigma(i)-A_\sigma(i+1)$, satisfying
+\begin{equation}\label{fin:scalar-step}
+  \frac{r^i}{100}
+     +\frac{d_\sigma(i)+A_{-\sigma}(j_\sigma(i))}{i}
+      \le w_\sigma(i),
+     \qquad i\ge i_\sigma .
+\end{equation}
+We show that $E_\sigma(s_i)\le w_\sigma(i)$.
+Indeed $e^{-2s_i}\le r^i$. By monotonicity of $E_\sigma$,
+an integral over $[s_i,\infty)$ is bounded by
+the sum of the upper rectangles of width $1/32$.
+Suppose some ratio $E_\sigma(s_i)/w_\sigma(i)$
+were greater than one. Because the envelopes have
+compact support, the maximum ratio $C>1$ over
+both signs and all allowed grid points would be
+attained. At every allowed point the inequality
+$E_\sigma(s_i)\le C w_\sigma(i)$ would then hold.
+The rectangles telescope after multiplication by
+32 to give an integral upper bound $CA_\sigma(i)$.
+Using \eqref{fin:integral-comparison} at a
+maximizing point, and enlarging $d_\sigma(i)$ by $C$,
+gives
+\[
+ E_\sigma(s_i)
+   \le\frac{r^i}{100}
+       + C\frac{d_\sigma(i)+A_{-\sigma}(j_\sigma(i))}{i}
+      < C w_\sigma(i),
+\]
+where the strict inequality follows from $C>1$
+and $r^i>0$. This contradicts attainment.
+Consequently a certificate of
+\eqref{fin:scalar-step} is an upper solution for
+every finite recursive system and every point of
+the two-sign scalar interval.
+
+In the actual certificate
+$A_\sigma(i)=a_\sigma(i)r^i/10^9$, with
+nonnegative integers $a_\sigma(i)$ and
+$a_\sigma(i)=640000000$ for $i\ge256$.
+Using $j=j_\sigma(i)$, the integer form of
+\eqref{fin:scalar-step} is
+\begin{equation}\label{fin:scalar-int}
+ \begin{split}
+ &(10^7 i\,33+32i\,a_\sigma(i+1))32^i33^j\\
+ &\quad +(10^9 d_\sigma(i)33^j+
+                  a_{-\sigma}(j)32^j)33^{i+1}\\
+ &\qquad\le33i\,a_\sigma(i)32^i33^j .
+ \end{split}
+\end{equation}
+The independently chosen point integers $P_\sigma(i)$,
+for $i_\sigma\le i\le180$, are verified by
+\[
+ 33a_\sigma(i)32^i\le
+       33P_\sigma(i)33^i +32a_\sigma(i+1)32^i,
+\]
+which says $w_\sigma(i)\le P_\sigma(i)/10^9$.
+These tests are checked for both signs at every allowed
+index less than 288. The common geometric tail
+$A_\sigma(i)=.64r^i$ proves
+\eqref{fin:scalar-step} for $i\ge288$: here
+$j=i-32$, $d_\sigma(i)=0$ and $r^{-32}<3$.
+The assertion reduces to
+$.01+.64\cdot3/288\le .64/33$.
+As reference points of this integer certificate,
+\[
+\begin{array}{c|r|r}
+ \sigma&i&P_\sigma(i)\\ \hline
+ - &64&1066202406\\
+ - &80&456101905\\
+ - &177&612550\\
+ - &180&483169
+\end{array}
+\]
+The nonnegative cumulative integers and both families
+of pointwise bounds are given by the tables in
+\ChenCode{SpectralChen.}\allowbreak\ChenCode{Resolvent.}\allowbreak\ChenCode{coeff} and
+\ChenCode{SpectralChen.}\allowbreak\ChenCode{Resolvent.}\allowbreak\ChenCode{points}; the finite
+comparisons are \ChenCode{SpectralChen.}\allowbreak\ChenCode{Resolvent.}\allowbreak\ChenCode{checked}.
+This is a scalar rational comparison for the
+inequalities \eqref{fin:integral-comparison}, whose
+initial conditions came from the seven-coordinate full
+primitive source.
+
+At the full list $I=\mathcal P$ we have
+$1.002\gamma_I\le1.003$. Combining the scalar comparison
+with the finite dimension normalization proves that
+for $x=.496L-\log Q$ and any suitable index $i\le180$
+with
+\begin{equation}\label{fin:infheight}
+       i/32\le\frac{.496L-\log Q}{1.0051Z},
+\end{equation}
+the sign support bound is at most
+$1.003 P_\sigma(i)/10^9$ (for the relevant $i_\sigma$).
+The virtual-coordinate readout from
+\eqref{flow:readout} then gives
+\begin{equation}\label{fin:inf-readout}
+ \begin{split}
+  \varphi(Q)\mathcal M_Q(F_t)
+     &\ge 1-10^{-12}-1.003\,P_-(i)/10^9,\\
+  \varphi(Q)\mathcal M_Q(V_t)
+     &\le 1+1.003\,P_+(i)/10^9+10^{-12}.
+ \end{split}
+\end{equation}
+The appropriate sign and its starting index are used
+in each line. This is the half-line ordinary estimate
+for the true signed observable at $h=L^2$. Only an
+explicit finite scalar comparison remains in the
+upper solution, regardless of the number of low-prime
+coordinates.
+
+\subsection{Unmarked, singly marked, and product-marked bounds}
+
+In the unmarked case $Q=1$, condition
+\eqref{fin:infheight} holds at $i=177$, and
+$P_-(177)=612550$. The first bound of
+\eqref{fin:inf-readout} therefore gives
+\begin{equation}\label{fin:inf_F}
+             \langle F_t\rangle_*\ge1-.000616.
+\end{equation}
+
+For a single active mark $q$ in the interval
+$Z<\log q\le Y$ we use 64 finite logarithmic strips.
+Set
+\[
+ n_j=17088+733j,\qquad a_j=n_j/192000
+                  \quad(0\le j\le64).
+\]
+They run from $a_0=.089$ to $a_{64}=1/3$.
+For $0\le j<64$, take
+\[
+     i_j=\left\lfloor
+                 \frac{3200(95232-n_{j+1})}{1717344}
+                                  \right\rfloor.
+\]
+The margins in their height condition are checked with
+the actual factor $1.0051$:
+\[
+ 2683617 i_j+5000 n_{j+1}\le5000\cdot95232 .
+\]
+In particular $32\le i_j\le180$ and
+$i_j/32\le(.496L-\log q)/(1.0051Z)$ for
+$a_jL<\log q\le a_{j+1}L$. The second inequality
+in \eqref{fin:inf-readout}, after division by
+$\varphi(q)=q-1$, yields
+\[
+ \max(0,\mathcal M_q(V_t))
+       \le\frac{1+1.005 P_+(i_j)/10^9}{q-1}.
+\]
+The additional room between $1.003$ and $1.005$
+absorbs the $10^{-12}$ readout correction.
+
+For each strip the reciprocal-prime estimate at
+$a_jL\ge409.4$ gives
+\[
+ \sum_{a_jL<\log q\le a_{j+1}L}\frac1{q-1}
+       \le \log(n_{j+1}/n_j)+10^{-12}
+       \le 733/n_j+10^{-12}.
+\]
+The estimate applies to every subset, including the
+active marks on a particular even integer.
+Thus the upper bound for half the entire nonnegative
+sum in strip $j$ is the directed integer $C_j/10^9$,
+where
+\[
+ C_j=1+\left\lfloor
+ \frac{(200000000000+201P_+(i_j))
+                  (733\cdot10^{12}+n_j)}
+                  {400000000000000\,n_j}
+                     \right\rfloor .
+\]
+The rational inequality for the reciprocal envelope and
+the integer rounding can be cross-multiplied by the
+positive displayed denominator. On summing the 64
+integer terms one obtains $797726086$, so the result
+for the two actual marked subsets is
+\begin{equation}\label{fin:inf-mark}
+ \frac12\sum_{\substack{Z<\log q\le Y\\q\nmid N}}
+                  \max(0,\mathcal M_q(V_t))
+                   \le .797726086.
+\end{equation}
+The same upper bound applies to the subset through
+$M=L/6$. The strip computation is independent of $L$
+once its lower bound 4600 has been imposed.
+
+On the infinite range all square marks are priced by the
+elementary upper bound \eqref{flow:countcap}, since
+$(3L/2)/v\le L^2$. It gives
+\[
+ Q_\square\le L^2\sum_{q>e^Z}q^{-2}
+       \le\frac{L^2}{e^Z-1}\le2L^2e^{-Z}<10^{-12}.
+\]
+Here the intermediate estimate follows by enlarging to the
+positive integers beyond $e^Z$ and telescoping
+$1/(n(n-1))$. All constants are uniform as $L\ge4600$.
+The restoration quantity \eqref{fin:rest} satisfies
+\[
+ r_*\le L^2(e^{-L/2}+e^{-.9L}+e^{-L})
+                      \le3L^2 e^{-Z}<10^{-20}.
+\]
+For example $L^2e^{-.089L}$ decreases from $4600$ on,
+and its value there is below $10^{-48}$.
+One can check the latter inequality with
+$e^{409.4}>2.7^{409}$.
+Applying \eqref{fin:mark-expand} on the new geometry,
+capping each marked progression above by its
+nonnegative upper bound and using \eqref{fin:inf-mark},
+we obtain
+\begin{equation}\label{fin:inf_J}
+ \langle JV_t\rangle_*\le
+    (1+2\theta)\,.797726086+10^{-12}
+                      <.8005 .
+\end{equation}
+The diagonal restoration error of $F_t-JV_t$ is bounded by
+$12r_*$ because $L<12Z$ and hence $J\le11$.
+
+The genuine two-factor progression is also measured on
+this range. For distinct active primes $q,r$ with
+$Z<\log q,\log r\le T=.135L$ we have
+$Q=qr$, $\log Q\le .270L$. In
+\eqref{fin:infheight} the index $80$ is consequently
+available, as
+$(.496-.270)/(1.0051\cdot.089)>80/32$. The first
+line of \eqref{fin:inf-readout} and
+$P_-(80)=456101905$ give
+\begin{equation}\label{fin:pair}
+      \mathcal M_{qr}(F_t)\ge
+                     \frac{.54}{\varphi(qr)} .
+\end{equation}
+The conductor bound in this estimate accounts
+of both actual prime factors and all constrained inner
+modes. In particular it holds simultaneously for every
+distinct pair in the true active window of the
+specified $N$.
+
+We apply the harmonic calculation
+\eqref{eq:skew-energy} on precisely that window.
+Its three nonzero frequency masses have bounds
+$.060,.102,.144$, and the reciprocal mass of the active
+window is at least $\log(T/Z)-.019\ge.3$.
+The exact factor-pair signal is the sum of its squared
+skew coordinates on actual distinct pairs. Interchanging
+the sum with the starred sample first, then applying
+\eqref{fin:pair} and
+$1/\varphi(qr)\ge 1/(qr)$, gives its lower bound
+\begin{equation}\label{fin:pair-credit}
+ \langle D_CF_t\rangle_*
+   \ge.54\,\frac{37(.3)^2/54
+          -4(.060)^2/9-2(.102)^2/9-(.144)^2/54}{2}.
+\end{equation}
+This is the projection onto the three harmonics of the
+physical pair kernel. Equivalently each summand of
+$\frac12\sum_{q,r} g(\psi(q)-\psi(r))^2/(qr)$
+has the same progression lower bound $.54$.
+The factor $1/2$ counts unordered pairs once.
+There are no diagonal contributions because the
+skew function is zero there. The transfer to the
+true sample entails an error of at most $50r_*$: the physical
+squared signal is bounded by 50 on every row.
+The right side of \eqref{fin:pair-credit} is
+strictly greater than $.015$, and the restoration
+is smaller than $50\cdot10^{-20}$. In particular
+\begin{equation}\label{fin:pair-nonneg}
+                 \langle D_CF_t\rangle\ge0 .
+\end{equation}
+This step uses the ordinary estimate at the actual
+product mark $qr$ to control a nonnegative harmonic
+coefficient in the full response. There is no
+independence assumption on the two divisibilities
+$q\mid N-t$ and $r\mid N-t$.
+
+\subsection{Closure on the half-line}
+
+The reflected bounds for the physical infinite geometry
+\eqref{fin:infinite-parameters} are
+\[
+                 F_3\le.190,\qquad G_3\le.25 ,
+\]
+as proved in \eqref{fr:half-fees}. The $B$ vector
+has zero squared mass, so both its terms in
+\eqref{eq:read} vanish. By
+\eqref{fin:pair-nonneg}, the coefficient
+$\kappa\ge0$ of the $C$ harmonic approach can be
+retained with its nonnegative contribution.
+Substitute \eqref{fin:inf_F}, \eqref{fin:inf_J} and
+the simultaneous diagonal restoration bound into
+\eqref{eq:read}--\eqref{eq:comparison}. The left side of \eqref{eq:comparison} is bounded from below by
+\begin{equation}\label{fin:inf-gap}
+ \begin{split}
+  &1-.000616-.8005-12\cdot10^{-20}\\
+  &\qquad -(1+2\theta)\,.190-6\theta\,.25
+       >.0057>0,\qquad\theta=.001675 .
+ \end{split}
+\end{equation}
+It follows that $R_1(N)+R_2(N)>0$ for every
+positive even integer with $\log N\ge4600$.
+The half-line comparison involves no limiting passage
+in $N$: its analytic bounds and scalar certificate
+apply to the finite tensor associated with each such
+integer. The main ordinary assertions are formalized
+by \ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{infinite_grid_support},
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{infinite_mark_sum} and
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{infinite_pair_reading}.
+Their combination with the actual reflected estimates
+is \ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{infinite_positive}.
+
+The compact and infinite intervals have the common
+endpoint 4600, included in the latter argument.
+Together with the lower-range results of
+Section~\ref{sec:early}, they give strict positivity
+for all positive even integers with $\log N\ge14$.
+In each case the inequality is on the weighted sum
+of exactly the physical rows of
+Section~\ref{sec:response}. Strict positivity in
+\eqref{eq:comparison} implies that the integer
+$R_1(N)+R_2(N)$ is at least one.
+
+
+
+

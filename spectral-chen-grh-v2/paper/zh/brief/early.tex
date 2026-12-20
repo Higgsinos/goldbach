@@ -1,0 +1,282 @@
+\section{较小区间的谱单元}\label{sec:early}
+
+将 \(14\le L<56\) 分为 \([14,21)\) 的 \(112\) 个 S02 单元、\([21,42.375)\) 的 \(195\) 个 S03 单元，以及 \([5411/128,56)\) 的 \(146\) 个 S45 单元。反射项上界在 \(29.125\) 独立于普通格发生变化。后两类的交叠区间 \(5411/128<42.375\) 保证直接衔接。
+
+取 \(M=Y\)、\(h=16384\)，并令
+\[
+ \theta=\frac{B_*}{10000Nb},\qquad
+ v_0=\prod_{3\le p\le e^Z}^{p\ {\rm prime}}\frac{p-2}{p-1}\le v.
+\]
+各单元满足 \(b\le19Z,\ b\le Z+3Y,\ b\ge L\)，因此至多出现 \(18\) 个大于 \(e^Z\) 的互异素因子。第一个配对向量的两个剩余类给出平方范数上界 \(81\)，第二个配对向量为空。故可用 \eqref{eq:shortgap} 的短单元界，且 \(0<\theta\le1/15000\)。
+
+定义实际星等差数列值 \({\cal P}_Q=B_*^{-1}\sum_{Q\mid N-t}a_*(t)V(hK)\)，选非负上界 \(\overline{\cal P}_Q\ge{\cal P}_Q\)。在有效素数集合 \({\cal Q}_Y=\{e^Z<q\le e^Y:q\nmid N\}\)、\({\cal Q}_H=\{q>e^Y:q\nmid N,\ q^2\le N\}\) 上，精确带符号对角恒等式为
+\[
+ \langle JV\rangle_*=
+    c_+\sum_{{\cal Q}_Y}{\cal P}_q+
+    c_-\sum_{{\cal Q}_Y}{\cal P}_{q^2}+
+          \sum_{{\cal Q}_H}{\cal P}_{q^2}.
+\]
+等差数列值可正可负。先替换为非负上界，再提高系数，得到
+\begin{equation}\label{early:diag}
+ \langle JV\rangle_*\le(1+2\theta)
+   \left(\frac12\sum_{{\cal Q}_Y}
+        (\overline{\cal P}_q+\overline{\cal P}_{q^2})
+               +\sum_{{\cal Q}_H}\overline{\cal P}_{q^2}\right).
+\end{equation}
+设 \(D_*\) 控制括号之和，\(f_3\) 为 \(F_3\) 的上界，未标记损失上界满足 \(\langle F\rangle_*\ge1-f\)。恢复至实际素数时，利用完整星范围上 \(-19\le F-JV\le1\)。每个素数底的真幂总质量不超过 \(L/4\)，\(t\le53\) 的 \(54\) 个位置及端点 \(N-1\) 各自的质量至多为 \(L/4\)，遗漏的实际素数满足 \(53<t\le e^Z\)，其损失系数至多为 \(19\)。记 \(B(N)=\#\{p\le\sqrt N:p\ {\rm prime}\}\)，恢复误差总计至多
+\[
+ {\cal E}=\frac{(B(N)+55+19\one_{e^Z>53}e^Z)L}{4B_*}.
+\]
+由 \eqref{eq:shortgap}，负配对及三次修正余量为 \(0.00210\)，而 \(D_*+f_3\le1\) 的膨胀至多为 \(2/15000\)。故充分条件为
+\begin{equation}\label{early:sufficient}
+                    f+D_*+f_3+{\cal E}<1-0.00230 .
+\end{equation}
+也可以使用对角与反射项的联合上界。
+
+\subsection{普通谱源与有向谱流}\label{early:source}
+
+完整坐标模数为 \(d_A=\prod_{p\in A}p\)，实际外标记为 \(Q\)。支撑条件为 \(\log Q+\sum_{p\in A}\log p\le L/2\)。二次本原估计 \eqref{eq:quadratic-primitive} 在完整模数 \(Qd_A\) 上应用，包括平方标记。删去该模数与 \(N\) 的素因子，以及不超过 \(e^Z\) 的全部素数底。整除 \(NQ\) 的素数底的对数和不超过 \(3L/2\)。利用幂链估计 \(g(p)=\log p(1/4+1/(p-1))\) 及 \eqref{eq:quadratic-primitive} 的余项，得到三类余量依次为 \(0.020\sqrt N,0.004\sqrt N,0.001\sqrt N\)。
+
+对于标记等差数列，在完整模数 \(Q\) 上对外特征平均带奇偶性的本原 Poisson 修正项
+\(-.5635-.1165\Re\xi(-1)+.325-\sum_{2\le n\le11}\Lambda(n)n^{-2.43}(1+\Re\xi(n))\)。
+平均奇偶项为零。至 \(10\) 的七个 Euler 系数有向下界之和为 \(.285\)，加入 \(11\) 后为 \(.292\)。三类中分别有 \(Q\ge11,13,59\)，相应小整数 \(n\) 均为单位且 \(n\not\equiv1\bmod Q\)。故平均上界为 \(-.5235\) 或 \(-.5305\)。可能出现的导子为一的项分别计入一次 \(K_0=.45,.42,.45\)。利用 \(\eta\log(Qd_A)+K_0\ge1.06\) 及 \(K_0/\varphi(Q)\le100H_0/193-e-B_0\)，其中 \(\eta=50/193\)、删除余量 \(e\)、负平均修正项 \(-H_0\)，得到谱源常数
+\[
+ \begin{array}{c|rrr}
+   &{\rm S02}&{\rm S03}&{\rm S45}\\
+ \text{未标记 }c&.558&.542&.601\\
+ \text{已标记 }c&-.205&-.207&-.061
+ \end{array}
+\]
+最后一个标记常数是 \(-.265\) 的放宽。\eqref{flow:box} 的所得上界为
+\[
+ \beta\,6e^{-x}\bigl(c+\eta(H_{\rm real}/2-x+
+                         \operatorname{cost}(A))\bigr),
+ \qquad \beta\ge \varphi(Q)/Q ,
+\]
+其中 \(x\le L/2-\log Q\)、\(\log Q+x\le H_{\rm real}/2\)，且支撑的对数权重至多为 \(x\)。实际密度上限为 \(10^7\)。S02 保留精确的 \(\varphi(Q)/Q\)，S03 与 S45 采用 \(\beta=1\)，实际等差数列求值时除以 \(\varphi(Q)\)。
+
+令 \(S=2^{52}\)、\(P=2^{160}\)、\(u=.9978\)，对非负整数记 \(\operatorname{up}(a,b)=\lceil a/b\rceil\)。整数对 \((X_0,X_1)\) 表示仿射界 \((X_0+\gamma X_1)/S\)，其中 \(0<\gamma\le1\)。\eqref{flow:step} 在移位 \(j/k_0\) 的单坐标传递使用因子 \(1/[u(p-2)]\) 和 \((1+u(p-2))e^{-j/k_0}\)。令刻度 \(S\) 上的向上分子为 \(m,b'\)，无移位整数对 \(X\) 与移位异号对 \(Y\) 的传递为
+\[
+ \left(
+ X_0+\operatorname{up}(m(X_0+Y_0),S),
+ X_1+\operatorname{up}\bigl(m(X_1+\operatorname{up}(b'Y_1,S)),S\bigr)
+ \right).
+\]
+移位负号不可用时，可采用上限 \((\operatorname{up}(10005S,10000),0)\)。各允许前缀、高度均加入 \eqref{flow:affine} 的谱源候选，并可选择总和较小的整对。格计算使用完整前缀及单素数的对数门、谱源中的 \(2^n\) 和半前缀对数权重、以及有效历史上界的运行最小值。S02 只有 \(3,5,7\) 三坐标，使用精确辅助乘积 \(dQ\le R\le e^{a/2}\) 与前缀门 \(dQ\prod_{i\le n}p_i\le R\)。S03、S45 分别采用 \(1/64,1/32\) 高度单位，支持前缀长度至多 \(8,7\)。
+
+有向下指数从 \(P+\lfloor aP/(b2^{72})\rfloor\) 开始，在刻度 \(P\) 上向下平方 \(72\) 次，记为 \({\mathsf e}(a,b)\le Pe^{a/b}\)。较大格的两个仿射系数分别以 \(2^{160}\) 为位基打包，每位 \(<2^{96}\)，整对选择、有向乘法和点积的范围核验保证各位算术精确。若 \(U,D\) 表示所得的前向标记与反向未标记总和（刻度为 \(S\)），实际估计为
+\[
+ \langle F\rangle_*\ge1-16\cdot10^{-12}-D(k)/S,\qquad
+ {\cal P}_{q^a}\le\frac{1+U(k-aj(q))/S+10^{-12}}{q^{a-1}(q-1)}
+\]
+其中完整有向移位须满足 \(aj(q)\le k\)。
+
+\subsection{普通项与平方项的上界}\label{early:ordinary}
+
+对每个有效平方底 \(q\)，等差数列中可容许的模 \(6\) 剩余类有 \(c_N=1+\one_{3\mid N}\) 个，且 \(c_Nv_0\le v\)。按每个实际位置至多 \(L/4\) 的质量取上界，得非负上界
+\begin{equation}\label{early:sqcap}
+ {\cal P}_{q^2}\le\frac{L/(4v_0)}{q(q-1)}+\frac{L}{2B_*}.
+\end{equation}
+该界亦适用于本原带外部。对 \(R>2\)，奇整数 \(n>R\) 上 \(1/(n(n-1))\) 的和不超过 \(1/[2(R-2)]\)，可用较大的 \(1/[(n-2)n]\) 作步长为二的望远镜求和。
+
+S02 中令 \(l/16\le L<(l+1)/16\)、\(Z=\log7\)、\(y_0=\lfloor e^Y\rfloor\)、\(R\le e^{l/32}\)、\(\nu\ge B(N)\)。在刻度 \(S_2=10^{10}\) 上计算上界。设 \(P(Q)\) 为刻度 \(S\) 上 \(Q\) 的两个有向根系数之和。将 \(11\le q\le y_0\) 的普通素数项上界 \(\operatorname{up}(S_2(S+P(q)),S(q-1))\) 求和得 \(A_2\)。对每个 \(11\le q\le1500\) 的素数取质量上界 \(\operatorname{up}(S_2(l+1),20q(q-1))\) 与本原上界 \(\operatorname{up}(S_2(S+P(q^2)),Sq(q-1))\)（若 \(q^2\le R\)）中较小者，以 \(1+\one_{q>y_0}\) 为权求和得 \(Q_2\)。可能存在的较大平方尾项上界为 \(T_2=\operatorname{up}(S_2(l+1),30000)\)，若 \(\lfloor e^{(l+1)/32}\rfloor\le1500\) 则为零。
+记
+\[
+ D_2=\operatorname{up}(S_2P(1),S),\quad
+ E_2=\operatorname{up}(3(3\nu+55)(l+1)S_2,10R^2),
+\]
+精确充分比较为
+\begin{equation}\label{early:check02}
+ \frac{D_2+E_2+T_2+\rho+100}{S_2}
+             +\frac{A_2+Q_2}{2S_2}<1-.00230 .
+\end{equation}
+其中 \(\rho/S_2\) 控制反射项，\(E_2/S_2\) 控制恢复误差及全部平方端点，\(100/S_2\) 控制符号误差。
+
+S03 中 \(a=l/400,b=h_1/400,Z=z/16,Y=y/16\)，\(k=\lfloor2l/25\rfloor,i=4z,j=4y,J=\min(j,832)\)。令 \(a_m,b_m\) 表示刻度 \(S\) 上的有向倒数分箱整数，分别对应 \(1/(q-1)\) 与 \(1/[q(q-1)]\)。至 \(832\) 的有限分箱通过有向倒数上界或复合候选真因子证书覆盖每个素数。其后的普通分箱使用 \eqref{eq:analytic-abel} 中 RH 递减误差包络。记 \(W_m=S+U(k-m)\)，\(U_c=\lceil S b/(4v_0)\rceil\)，当 \(2m\le k\) 时取 \(V_m=\min(U_c,W_{2m})\)，其他情况 \(V_m=U_c\)。有向整数和为
+\[
+ \begin{split}
+ A_3&=\sum_{i<m\le j}a_mW_m+
+          \one_{j>832}\,2\operatorname{up}(S832^5,1000j^5)W_j,\\
+ Q_3&=\sum_{i<m\le J}b_mV_m,\\
+ E_3&=360\operatorname{up}(SP,{\mathsf e}(l,800))+
+             11\operatorname{up}(SP,{\mathsf e}(\min(416,2y),32)).
+ \end{split}
+\]
+最后一项以 \(36(U_c/S)e^{-L/2}\) 控制恢复、平方端点及符号误差合计，以 \(1.1(U_c/S)e^{-J/64}\) 控制平方尾。经核验的条件为
+\begin{equation}\label{early:check03}
+ \frac{D(k)}S+\frac{A_3+Q_3}{2S^2}+
+              \frac{U_c E_3}{10S^2}+\frac{\rho}{10^{10}}<1-.00230 .
+\end{equation}
+
+\subsection{模 105 的完整特征投影}\label{early:105}
+本段的完整模数满足 \(105<2^7<e^{L/2}=\sqrt N\)。
+
+
+前 \(201\) 个反射单元中，令 \(D(q,r,s)\) 为非负光滑有序框架密度 \(bG(\log r)G(\log s)\allowbreak W_b(qrs/N)/4\)。在 \(\mathbb Z/105\mathbb Z\) 上取 \(I_N(u)\allowbreak=\prod_{p=3,5,7}\one_{u\not\equiv N\bmod p}\)，令 \(C_j\) 为包括归一化 \(1/105\) 的完整 Fourier 合成实列。实际 Gram 保留有序频率对
+\begin{equation}\label{early:gram105}
+ \begin{split}
+ B_*F_3&\le7b+{\cal H},\\
+ {\cal H}&=\sum_{j,k\bmod105}\sum_{q,r,s}D(q,r,s)C_jC_k\\
+         &=\sum_{q,r,s}D(q,r,s)I_N(qrs).
+ \end{split}
+\end{equation}
+每个实际反射素数 \(N-qrs>7\) 的合成值为一，\(7b\) 控制例外端点。
+
+对单位素数 \(q,r\)，旋转相位 \(t=N(qr)^{-1}\bmod105\)。在基素数 \(p=3,5,7\) 上，\(t\ne0\) 时令 \(P_p=p-2,C_p(t,x)=1-(p-1)\one_{x=t}\)，其他情况令 \(P_p=p-1,C_p=0\)。非主和由完整字符正交性得出。在完整实际长素数向量上作三重张量收缩
+\begin{equation}\label{early:tensor105}
+ R_t(x)=\frac1{48}\Re\prod_{p=3,5,7}(P_p+C_p(t,x)),
+ \qquad (x,105)=1 .
+\end{equation}
+其响应非负，且等于 \eqref{early:gram105} 的剩余类投影。若在至少一个单位坐标上匹配相位剩余类，七个非主聚合块的和正好是主块的负值。对完整截断箱 \(i=\lceil64\log s\rceil-1<834\)，按剩余类测量倒数向量。用奇数候选及真因子证书或向上倒数上界，其 \(105\) 个条目各由 \(B_i(x)/E\) 控制，其中 \(E=10^{10}\)。带符号收缩给出分箱上界 \(B^t(i)\ge\sum_xB_i(x)R_t(x)\)。记 \(B_{\rm raw}^0(i)=\sum_xB_i(x)\)，\(s(t)=\prod_{p=3,5,7}(p-2+\one_{t=0\bmod p})\)。
+
+对区间数据 \((l,h_1,z,y,d,\Delta,C,n,N_0)\)，置 \(Z'=z/64,Y=(y+1)/64,b=d/64\)。在 \(D=d,d-\Delta\) 中选满足 \(64L\le D\le64L+\Delta\) 的一个。窗整数 \(W^{(C)}_k\) 用 \(x^2(1-x)\) 的最大值及 \(x+x^2/2+x^3/3+x^4/4\) 的最小值控制 \([e^{-k/64},\min(1,e^{(\Delta+3-k)/64})]\) 上的 \(E xW_b(x)\)，零位为零。存储包络 \(f(k)\) 满足 \(f(0)=0\)，且对每个相位及所需指标满足
+\begin{equation}\label{early:curve}
+       15\sum_{j+l=k,\ j<834-y}B^t(y+j)W^{(C)}_l
+                            \le E s(t)f(k).
+\end{equation}
+利用对称性，两个长箱中至少一个低于 \(834\)。对另一个在 \(834\) 以下取 \(r_j=B^0_{\rm raw}(y+j)\)，在其上取 \(2\lceil E/(y+j)\rceil\)。刻度 \(E\) 上的 RH 标量倒数误差在尾部任意区间上至多为 \(2\cdot18000000\)，分部求和利用 \(f\) 的正变差控制该误差。置 \(q_i=B^0_{\rm raw}(z+i)\)、\(a_0=d-z-2y-2\)、\(b_0=d-z-2y\)、\(J_0=834-y\)，完整上界为
+\[
+ \begin{split}
+ P_D={}&\sum_{i<a_0,j<b_0}q_i r_j f((D-z-2y-i-j)_+)\\
+ &+2\cdot18000000\sum_{i<(b_0-J_0)_+}q_i
+                          \operatorname{Var}_+(f,(b_0-J_0)_+).
+ \end{split}
+\]
+这些公式的和及卷积系数均为精确整数，并核验无进位。倒数归一化给出 \({\cal H}\le (b/4)(N/E^3)(s(N)/15)P_D\)。由于 \(v\ge(m_v/E)s(N)/15,\ N\ge N_0\)，对两个 \(D\) 经核验的行条件均为
+\begin{equation}\label{early:check105}
+              6h_1(28E^3+P_DN_0)\le1600 N_0 E m_v\rho .
+\end{equation}
+其中 \(m_v\) 为截点处有向空态乘积整数。由此得到 \(F_3\le\rho/E\)。
+
+\paragraph{一个实际 S02 单元。}
+对于 \(225/16\le L<226/16\)，普通数据为 \((225,1131,1167,115,192,524473779)\)，\(Y=76/16\)。三素数递推得 \(P(1)=221879325625451\)、\(P(11)=1783088968685615\)、\(P(121)=12640853356242390\)。例如 \(11\) 与 \(11^2\) 的整数上界为 \(1395925286\) 与 \(346075754\)。完整普通和为
+\[
+ (D_2,E_2,A_2,Q_2,T_2)
+       =(492671072,334452036,14612064633,2590641433,0).
+\]
+反射包为 \((5625,5650,152,303,904,2,24,151,1280165)\)，\(m_v=3125000000\)。两个完整卷积的精确输出为
+\[
+ P_{904}=751687950218099180537644383,\qquad
+ P_{902}=729151396592503273204953675 .
+\]
+二者均在 \(\rho=524473779\) 时满足 \eqref{early:check105}。代入 \eqref{early:check02}，得精确余量
+\begin{equation}\label{early:example02gap}
+ 1-.00230-\frac{18856952482+2\cdot524473779}{2\cdot10^{10}}
+                     =.002404998>0 .
+\end{equation}
+
+\subsection{短 Bessel 上界及联合模数实例}\label{early:short}
+
+其余 \(106\) 个 S03 单元使用基 \(1155\) 上 \eqref{fr:short-fee} 的短框架。各截点满足 \(11<W=\lfloor e^Z\rfloor<221,\ U\le W,\ 2310W^2\le e^{a/2}\)，故全部联合模数 \(1155pq\) 均在平方根频带内。非零基块 \(k=3,15,21,33,105,165,231,1155\) 的权重 \(\omega_k=(128/135,\allowbreak256/135,\allowbreak64/45,\allowbreak32/27,\allowbreak128/45,\allowbreak64/27,\allowbreak16/9,\allowbreak32/9)\)。每个基块导子 \(f\mid k\) 的重数为 \(\mu_k(f)=\prod_{p\mid f}(p-2)\)。使用上平方根矩 \(R_{r,k}\allowbreak\ge(\sum_{f\mid k}\mu_k(f)(B+J\log f)^r\allowbreak/\varphi(k))^{1/2}\)，\(r=2,4\)，且 \(R_{2,k}^2\le R_{4,k}\)。对 \(X_d=J\log d\)，有向上界控制
+\[
+ \begin{aligned}
+ &\sum_k\omega_k\sqrt{\sigma+\beta e^{b-2Y}/(dk)}\\
+ &\qquad\times
+       \bigl[.259(R_{4,k}+2R_{2,k}X_d+X_d^2)
+                 +1.296J(R_{2,k}+X_d)+1.884J^2\bigr].
+ \end{aligned}
+\]
+其上界记为 \(C(d)\)。对数、平方根及上界均利用正奇次对数级数、有向整数平方根及刻度 \(10^{12}\) 的舍入取有理上界，也核验方差不等式。记 \(r_p=(p-1)/(p-2)\)，使用全部满足 \(11<p\le U\) 的素数，形成完整能量
+\[
+ {\cal C}_U=C(1)+3\sum_p r_p C(p)+2\sum_{q<p}r_pr_q C(pq),
+ \quad G_U=1+\sum_p1/(p-2).
+\]
+以 \(V_W^{\rm inv}=\prod_{11<p\le W}r_p\)，端点条件为 \(6bW e^{-a}V_W^{\rm inv}/(9/32)\le10^{-7}\)。反射项满足有向上界
+\begin{equation}\label{early:shortfee}
+ F_3\le \frac{V_W^{\rm inv}}{G_U}
+        \left(M+\tfrac{3b}{2}{\cal C}_U e^{-a/2}\right)+10^{-7}
+          \le\rho/10^{10}.
+\end{equation}
+
+实际行 \((12550,12600,50,178,1756896515)\) 中 \(W=22,U=17\)，两个单素数列的联合模数为 \(221\)。谱源数值为 \(M=663153994086438/2^{52}\) 及
+\[
+ (\sigma,\beta,J,B)=(1032646731,276980008,496543000,933053560)/10^9 .
+\]
+刻度 \(10^{12}\) 上的完整基块矩整数为
+\[
+\begin{array}{r|rr}
+ k&10^{12}R_{2,k}&10^{12}R_{4,k}\\\hline
+3&1236272570070&1663908108289\\
+15&1858174338996&3763211214170\\
+21&2061115184822&4557270057034\\
+33&2321329406824&5681001856944\\
+105&2671676803798&7655871004157\\
+165&2932162630914&9104358675383\\
+231&3135934577955&10348872238620\\
+1155&3742768234984&14747095895372
+\end{array}
+\]
+对应于 \(d=1,13,17,221\)，\(10^{12}C(d)\) 依次为
+\[
+ 396751221521595,\quad 243783599363940,\quad
+ 235150640583119,\quad 216620419600966.
+\]
+完整能量为 \(134816291520749517/55000000000000\)，且 \(V_W^{\rm inv}/G_U=3456/3247\)。端点小于 \(4.31\cdot10^{-10}\)，有向上界至多 \(175689651451/10^{12}\)。普通计算使用七个低素数坐标 \(3,5,7,11,13,17,19\)，\(H=1008,k=1004,j=712\)。精确整数求值为
+\[
+ \begin{array}{r|r}
+ D(k)&1358691716535\\
+ A_3&32341727288183156297830136126747\\
+ Q_3&408676164474731964062213381522\\
+ U_c&155366962118141946\\
+ E_3&979557401234
+ \end{array}
+\]
+它们在 \eqref{early:check03} 中给出余量 \(0.01359852\ldots>0.01359\)。
+
+\subsection{最后一类早段单元与无效素数项的相消}\label{early:forty}
+
+S45 中令 \(k=\lfloor l/8\rfloor,\allowbreak{}\ j=y/4,\allowbreak{}\ J=\min(416,\allowbreak{}\lfloor l/16\rfloor)\)、\(W_m=S+U(k-m)\)。末低素数 \(p_0=53,73\) 或 \(127\)，明确素数 \(p_0<q\le e^7\) 及 \(m>224\) 的倒数分箱分别对应两部分的上界。有向普通积分上界为 \(A_{45}/S^2\)，使用权重 \(W_{j(q)}\)、\(W_m\) 与终端误差。平方分子 \(Q_{45}\) 采用 \(W_{2j(q)}\) 及 \(m\le J\) 的 \(W_{2m}\)，倒数 \(1/[q(q-1)]\) 及分箱上界 \(\operatorname{up}(a_mP,{\mathsf e}(m-1,32))\)。剩余平方尾项上界为 \(T_{45}=15h_1\tau/(100\cdot128 v_{\rm int})\)，其中 \(\tau/10^{10}\ge e^{-J/32}\)、\(v_{\rm int}/10^{10}\le v_0\)。\(0.00004\) 控制恢复误差、平方端点及符号误差。
+
+记 \(d_N=\sum_{e^Z<q\le e^Y,\ q\mid N}^{q\ {\rm prime}}1/(q-1)\)。普通上界包括全部素数，因此也涵盖无效素数项 \(c_+d_N\)。分组反射框架给出 \(F_3\le\rho/10^{12}+.0025+d_N/2\)。乘以 \(1+2\theta\) 后，反射项与普通项中涉及无效素数的贡献精确相消。经核验不等式为
+\begin{equation}\label{early:check45}
+ \frac{D(k)}S+\frac{A_{45}}{2S^2}+\frac{Q_{45}}{S^2}
+                  +T_{45}+\frac{\rho}{10^{12}}+.0025+.00004
+                         <1-.00230 .
+\end{equation}
+对于首行 \((5411,\allowbreak{}5424,\allowbreak{}520,\allowbreak{}1952,\allowbreak{}1803254365,\allowbreak{}258682,\allowbreak{}53,\allowbreak{}153199167509)\)，组高度 \(H=688\)，且 \(k=676,j=488,J=338\)。实际整数数值为
+\[
+ \begin{array}{r|r}
+ D(k)&1376825392206\\
+ A_{45}&33868567936212952258985828916692\\
+ Q_{45}&101479333666925892298901046377
+ \end{array}
+\]
+反射实例 \eqref{fr:middle-first-cell} 给出 \(154822755240/10^{12}+d_N/2\)，在上界 \(155699167509/10^{12}+d_N/2\) 内。代入这些普通整数、\(\tau=258682\) 与 \(v_{\rm int}=1803254365\)，精确余量为 \(0.0008153148\ldots>0.000815\)。
+
+\subsection{带符号收缩的定量作用}\label{early:sign}
+
+在 \eqref{early:example02gap} 的 S02 实例上，固定相位 \(t=67\) 及原倒数与窗整数。记 \(M_A(i)\) 为 \eqref{early:tensor105} 的 \(A\) 块系数与 \(B_i(x)\) 在完整单位群上乘积之和。分箱 \(314\) 仅坐标 \(32\) 的质量非零，为 \(72992701\)。八个块之和构成向量
+\[
+ 1094890515(1,1,-1,-1,-1,-1,1,1).
+\]
+带符号上界为零。若在聚合后取绝对值，则需要 \(B_{\rm abs}(314)=182481753\)。
+
+在同一相位下，对每个截断箱使用 \(B_{\rm abs}(i)=\lceil\sum_A|M_A(i)|/48\rceil\)。所得完整卷积的一个非负部分已有精确分子
+\[
+                 X_{\rm part}=8587395786622540287739821332937972558 .
+\]
+这是在如下偏移集合上求和 \(B_{\rm abs}(303+k)q_i r_jW^{(24)}_{(146-i-j-k)_+}\) 所得
+\[
+\begin{split}
+ I&=(1,12,29,36,48,63,67,79),\\
+ J'&=(33,35,44,7,9,55,11,12,17,18,64,20,23,24,26,71,\\
+ &\hspace{1cm}28,29,77,103,83,39,85,86),\\
+ K'&=(11,18,7,28,20,24,33,56,35,9,44,12,17,23,53,26,71,29,52,39).
+\end{split}
+\]
+向上舍入卷积只会增大上界。将 \(X_{\rm part}/E\) 代入 \eqref{early:check105} 得到该绝对值估计的整数下界
+\[
+ \left\lfloor\frac{6\cdot5650(28E^4+1280165X_{\rm part})}
+        {1600\cdot1280165 E^2\cdot3125000000}\right\rfloor
+                                      =597054772 .
+\]
+因而与 \eqref{early:example02gap} 相同的充分比较此时余量至多为
+\begin{equation}\label{early:ablationgap}
+  1-.00230-\frac{18856952482+2\cdot597054772}{2\cdot10^{10}}
+                             =-.0048531013<0 .
+\end{equation}
+两个符号均在原始整数区间数据上成立，对应
+\allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Early.}\allowbreak{}\ChenCode{LowAblation.}\allowbreak{}\ChenCode{cell_}\allowbreak{}\ChenCode{margin_}\allowbreak{}\ChenCode{sign_}\allowbreak{}\ChenCode{change_}\allowbreak{}\ChenCode{with_}\allowbreak{}\ChenCode{packet}\allowbreak{}。这定量说明带符号聚合在该特定上界比较中的作用。
+
+全部 \(112,195,146\) 个普通行均用同一组参数的反射项上界满足严格比较。前 \(112+89\) 个反射行使用 \eqref{early:check105}，随后 \(106\) 个使用 \eqref{early:shortfee}，最后 \(146\) 个使用分组框架与无效素数相消项。于是 \eqref{early:sufficient} 及其联合上界形式给出整个 \(14\le L<56\) 上 \(R_1(N)+R_2(N)>0\)。
+

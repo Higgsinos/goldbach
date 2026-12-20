@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and the Lean formalisation using the author and title below."
+type: software
+title: "Resolvents and character spectra for Chen representations of every even integer under GRH"
+version: "2.0"
+authors:
+  - given-names: Zhe
+    family-names: Wei
+license: Apache-2.0
+repository-code: "https://github.com/Higgsinos/goldbach"
+url: "https://github.com/Higgsinos/goldbach/tree/main/spectral-chen-grh-v2"
+abstract: >-
+  Conditional on the Riemann hypothesis for the zeta function and GRH
+  for primitive nonprincipal Dirichlet characters, each even integer
+  at least four is the sum of a prime and an integer with one or two
+  prime factors counted with multiplicity. Includes a formal proof in
+  Lean 4, verification data, and English and Chinese manuscripts.
+keywords:
+  - analytic number theory
+  - Chen representations
+  - resolvents
+  - Dirichlet characters
+  - Mellin transform
+  - generalized Riemann hypothesis
+  - Lean 4

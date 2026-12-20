@@ -1,0 +1,271 @@
+\section{The lower spectral cells}\label{sec:early}
+
+We treat \(14\le L<56\) in \(112\) S02 cells on \([14,21)\), \(195\) S03 cells on \([21,42.375)\), and \(146\) S45 cells on \([5411/128,56)\). The estimate of the reflected term changes independently of the ordinary grid at \(29.125\). The overlap \(5411/128<42.375\) permits direct matching of the two latter families.
+
+Take \(M=Y\), \(h=16384\), and
+\[
+ \theta=\frac{B_*}{10000Nb},\qquad
+ v_0=\prod_{3\le p\le e^Z}^{p\ {\rm prime}}\frac{p-2}{p-1}\le v.
+\]
+Every cell has \(b\le19Z,\ b\le Z+3Y,\ b\ge L\), so at most \(18\) distinct prime factors above \(e^Z\) can occur. The two residue classes of the first pair vector give squared norm at most \(81\), and the second pair vector is empty. Hence the short-cell bound \eqref{eq:shortgap} applies with \(0<\theta\le1/15000\).
+
+For the actual star progression put \({\cal P}_Q=B_*^{-1}\sum_{Q\mid N-t}a_*(t)V(hK)\), and choose nonnegative majorants \(\overline{\cal P}_Q\ge{\cal P}_Q\). On the active primes \({\cal Q}_Y=\{e^Z<q\le e^Y:q\nmid N\}\) and \({\cal Q}_H=\{q>e^Y:q\nmid N,\ q^2\le N\}\), the exact signed diagonal is
+\[
+ \langle JV\rangle_*=
+    c_+\sum_{{\cal Q}_Y}{\cal P}_q+
+    c_-\sum_{{\cal Q}_Y}{\cal P}_{q^2}+
+          \sum_{{\cal Q}_H}{\cal P}_{q^2}.
+\]
+The progression values can have either sign. After replacing them by nonnegative majorants we obtain
+\begin{equation}\label{early:diag}
+ \langle JV\rangle_*\le(1+2\theta)
+   \left(\frac12\sum_{{\cal Q}_Y}
+        (\overline{\cal P}_q+\overline{\cal P}_{q^2})
+               +\sum_{{\cal Q}_H}\overline{\cal P}_{q^2}\right).
+\end{equation}
+Write \(D_*\) for an upper bound on the parenthesized sum and \(f_3\) for an upper bound on \(F_3\). For the unmarked loss we use \(\langle F\rangle_*\ge1-f\). The directional restoration is obtained from \(-19\le F-JV\le1\) on the complete star range. Proper powers of a single prime base have total weight at most \(L/4\), each of the \(54\) positions \(t\le53\) and the endpoint \(N-1\) contributes at most \(L/4\), and an omitted physical prime has \(53<t\le e^Z\) with loss coefficient \(19\). Thus with \(B(N)=\#\{p\le\sqrt N:p\ {\rm prime}\}\), the total restoration loss is bounded by
+\[
+ {\cal E}=\frac{(B(N)+55+19\one_{e^Z>53}e^Z)L}{4B_*}.
+\]
+By \eqref{eq:shortgap}, the negative pair and cubic allowance is \(0.00210\), and the inflation on \(D_*+f_3\le1\) is at most \(2/15000\). It suffices that
+\begin{equation}\label{early:sufficient}
+                    f+D_*+f_3+{\cal E}<1-0.00230 .
+\end{equation}
+This also holds with a joint upper bound on the diagonal and reflected terms.
+
+\subsection{The ordinary source and directed flow}\label{early:source}
+
+For the complete coordinate level \(d_A=\prod_{p\in A}p\) and the actual external mark \(Q\), the support condition is \(\log Q+\sum_{p\in A}\log p\le L/2\). The quadratic primitive estimate \eqref{eq:quadratic-primitive} is applied at the complete level \(Qd_A\), even for square marks. Delete the prime bases of that level and those dividing \(N\), and all bases at most \(e^Z\). The sum of the logarithms of the bases dividing \(NQ\) is at most \(3L/2\). The chain bound \(g(p)=\log p(1/4+1/(p-1))\), combined with the remainder in \eqref{eq:quadratic-primitive}, gives allowances \(0.020\sqrt N,0.004\sqrt N,0.001\sqrt N\) in the three families, respectively.
+
+For marked progressions we average the parity-sensitive primitive Poisson correction \(-.5635-.1165\Re\xi(-1)+.325-\sum_{2\le n\le11}\Lambda(n)n^{-2.43}(1+\Re\xi(n))\) over the external characters at the complete level \(Q\). The mean parity term vanishes. The seven Euler coefficients through \(10\) have directed lower sum \(.285\); adjoining \(11\) gives \(.292\). Here \(Q\ge11,13,59\) in the respective families and all the corresponding small \(n\)'s are units with \(n\not\equiv1\bmod Q\). Thus the mean correction is at most \(-.5235\) or \(-.5305\). The possible conductor-one correction is included once with \(K_0=.45,.42,.45\). The inequalities \(\eta\log(Qd_A)+K_0\ge1.06\) and \(K_0/\varphi(Q)\le100H_0/193-e-B_0\), with \(\eta=50/193\), the deletion allowance \(e\) and negative mean correction \(-H_0\), give the source constants
+\[
+ \begin{array}{c|rrr}
+   &{\rm S02}&{\rm S03}&{\rm S45}\\
+ \text{unmarked }c&.558&.542&.601\\
+ \text{marked }c&-.205&-.207&-.061
+ \end{array}
+\]
+The last marked constant is a weakening of \(-.265\). The resulting bound in \eqref{flow:box} is
+\[
+ \beta\,6e^{-x}\bigl(c+\eta(H_{\rm real}/2-x+
+                         \operatorname{cost}(A))\bigr),
+ \qquad \beta\ge \varphi(Q)/Q ,
+\]
+where \(x\le L/2-\log Q\), \(\log Q+x\le H_{\rm real}/2\), and the supported cost is at most \(x\). The actual density cap is \(10^7\). S02 retains the exact \(\varphi(Q)/Q\), while S03 and S45 use \(\beta=1\) with exact progression normalization by \(\varphi(Q)\).
+
+Write \(S=2^{52}\), \(P=2^{160}\), \(u=.9978\), and let \(\operatorname{up}(a,b)=\lceil a/b\rceil\) for nonnegative integers. A pair \((X_0,X_1)\) represents the affine bound \((X_0+\gamma X_1)/S\), \(0<\gamma\le1\). The supported singleton recurrence from \eqref{flow:step} at shift \(j/k_0\) uses the factors \(1/[u(p-2)]\) and \((1+u(p-2))e^{-j/k_0}\). With upward integer numerators \(m,b'\) at scale \(S\), its transfer from an unshifted pair \(X\) and shifted opposite-sign pair \(Y\) is
+\[
+ \left(
+ X_0+\operatorname{up}(m(X_0+Y_0),S),
+ X_1+\operatorname{up}\bigl(m(X_1+\operatorname{up}(b'Y_1,S)),S\bigr)
+ \right).
+\]
+The shifted negative sign can use the cap \((\operatorname{up}(10005S,10000),0)\) when unavailable. At each permitted prefix and height the candidate source bound from \eqref{flow:affine} is included, and a whole pair with smaller sum may be chosen. The grids use the complete prefix and single-prime logarithm gates, \(2^n\) and the half-prefix cost in the source, and a running minimum of valid earlier bounds. S02 has the three primes \(3,5,7\), using exact auxiliary products with \(dQ\le R\le e^{a/2}\) and prefix gate \(dQ\prod_{i\le n}p_i\le R\). S03 and S45 use height ticks \(1/64,1/32\), with supported prefix lengths at most \(8,7\).
+
+The directed lower exponential is given by starting at \(P+\lfloor aP/(b2^{72})\rfloor\) and squaring down \(72\) times on scale \(P\). Denote it by \({\mathsf e}(a,b)\le Pe^{a/b}\). In the larger grids both affine coefficients are separately packed in base \(2^{160}\), each digit \(<2^{96}\); complete pair selection, directed multiplication and dot-product guards preserve the individual lane arithmetic. If \(U,D\) are the resulting marked forward and unmarked reverse sums at scale \(S\), the actual estimates are
+\[
+ \langle F\rangle_*\ge1-16\cdot10^{-12}-D(k)/S,\qquad
+ {\cal P}_{q^a}\le\frac{1+U(k-aj(q))/S+10^{-12}}{q^{a-1}(q-1)}
+\]
+whenever the complete directed shift \(aj(q)\le k\).
+
+\subsection{Ordinary bounds, including squares}\label{early:ordinary}
+
+For every active square base \(q\), the number of admissible residue classes modulo \(6\) in its progression is \(c_N=1+\one_{3\mid N}\), with \(c_Nv_0\le v\). Counting positions and bounding the contribution by at most \(L/4\) per position gives the nonnegative bound
+\begin{equation}\label{early:sqcap}
+ {\cal P}_{q^2}\le\frac{L/(4v_0)}{q(q-1)}+\frac{L}{2B_*}.
+\end{equation}
+This applies outside the primitive band as well. For \(R>2\) the sum of \(1/(n(n-1))\) over odd integers \(n>R\) is at most \(1/[2(R-2)]\), by telescoping the larger \(1/[(n-2)n]\).
+
+In S02 let \(l/16\le L<(l+1)/16\), \(Z=\log7\), \(y_0=\lfloor e^Y\rfloor\), \(R\le e^{l/32}\), and \(\nu\ge B(N)\). At scale \(S_2=10^{10}\) let \(P(Q)\) be the sum of the two directed root coefficients for \(Q\) at scale \(S\). Sum the ordinary bounds \(\operatorname{up}(S_2(S+P(q)),S(q-1))\) for \(11\le q\le y_0\) to get \(A_2\). For every prime \(11\le q\le1500\), take the minimum of the mass bound \(\operatorname{up}(S_2(l+1),20q(q-1))\) and, if \(q^2\le R\), the primitive bound \(\operatorname{up}(S_2(S+P(q^2)),Sq(q-1))\). Sum these with weight \(1+\one_{q>y_0}\) to get \(Q_2\). The possible larger square tail is \(T_2=\operatorname{up}(S_2(l+1),30000)\), or zero if \(\lfloor e^{(l+1)/32}\rfloor\le1500\).
+Writing
+\[
+ D_2=\operatorname{up}(S_2P(1),S),\quad
+ E_2=\operatorname{up}(3(3\nu+55)(l+1)S_2,10R^2),
+\]
+the exact sufficient comparison is
+\begin{equation}\label{early:check02}
+ \frac{D_2+E_2+T_2+\rho+100}{S_2}
+             +\frac{A_2+Q_2}{2S_2}<1-.00230 .
+\end{equation}
+Here \(\rho/S_2\) is the bound on the reflected term. The term \(E_2/S_2\) bounds restoration and all square endpoints, and \(100/S_2\) bounds the symbol error.
+
+For S03 put \(a=l/400,b=h_1/400,Z=z/16,Y=y/16\), \(k=\lfloor2l/25\rfloor,i=4z,j=4y,J=\min(j,832)\). Let \(a_m,b_m\) denote the directed reciprocal bin integers on scale \(S\), for \(1/(q-1)\) and \(1/[q(q-1)]\), respectively. The finite bins through \(832\) cover every prime by a directed reciprocal or by a certified proper divisor of a composite candidate. Later ordinary bins use the RH decreasing discrepancy envelope \eqref{eq:analytic-abel}. With \(W_m=S+U(k-m)\), \(U_c=\lceil S b/(4v_0)\rceil\), set \(V_m=\min(U_c,W_{2m})\) for \(2m\le k\), and \(V_m=U_c\) otherwise. The directed integer sums are
+\[
+ \begin{split}
+ A_3&=\sum_{i<m\le j}a_mW_m+
+          \one_{j>832}\,2\operatorname{up}(S832^5,1000j^5)W_j,\\
+ Q_3&=\sum_{i<m\le J}b_mV_m,\\
+ E_3&=360\operatorname{up}(SP,{\mathsf e}(l,800))+
+             11\operatorname{up}(SP,{\mathsf e}(\min(416,2y),32)).
+ \end{split}
+\]
+The last bound covers combined restoration and square endpoints by \(36(U_c/S)e^{-L/2}\) including the symbol error, and the square tail by \(1.1(U_c/S)e^{-J/64}\). The checked condition is
+\begin{equation}\label{early:check03}
+ \frac{D(k)}S+\frac{A_3+Q_3}{2S^2}+
+              \frac{U_c E_3}{10S^2}+\frac{\rho}{10^{10}}<1-.00230 .
+\end{equation}
+
+\subsection{The full 105-character projection}\label{early:105}
+The full modulus in this range satisfies \(105<2^7<e^{L/2}=\sqrt N\).
+
+
+For the first \(201\) cells, use the smooth ordered density \(D(q,r,s)=bG(\log r)G(\log s)\allowbreak W_b(qrs/N)/4\). On \(\mathbb Z/105\mathbb Z\) use \(I_N(u)\allowbreak=\prod_{p=3,5,7}\one_{u\not\equiv N\bmod p}\), and let \(C_j\) be the real columns of its complete Fourier synthesis including normalization \(1/105\). The actual Gram retains the ordered frequency pairs:
+\begin{equation}\label{early:gram105}
+ \begin{split}
+ B_*F_3&\le7b+{\cal H},\\
+ {\cal H}&=\sum_{j,k\bmod105}\sum_{q,r,s}D(q,r,s)C_jC_k\\
+         &=\sum_{q,r,s}D(q,r,s)I_N(qrs).
+ \end{split}
+\end{equation}
+Every true reflected prime \(N-qrs>7\) gives synthesis one. The \(7b\) allowance covers the exceptional endpoints.
+
+For unit primes \(q,r\), rotate by \(t=N(qr)^{-1}\bmod105\). At a base prime \(p=3,5,7\), let \(P_p=p-2\) and \(C_p(t,x)=1-(p-1)\one_{x=t}\) when \(t\ne0\), and \(P_p=p-1,C_p=0\) otherwise. The latter nonprincipal sum comes from complete character orthogonality. The threefold tensor contraction on the full actual long prime vector is
+\begin{equation}\label{early:tensor105}
+ R_t(x)=\frac1{48}\Re\prod_{p=3,5,7}(P_p+C_p(t,x)),
+ \qquad (x,105)=1 .
+\end{equation}
+It is nonnegative and equals the residue projection in \eqref{early:gram105}. When a unit coordinate matches even one phase residue, the seven nonprincipal blocks sum to the negative of the principal block. The full clipped bin \(i=\lceil64\log s\rceil-1<834\) is measured by the vector of reciprocals grouped by residue. Each of its \(105\) entries is bounded by an integer \(B_i(x)/E\), \(E=10^{10}\), using odd candidates and certified proper divisors or upward reciprocal bounds. Then the signed contraction gives the upper bin \(B^t(i)\ge\sum_xB_i(x)R_t(x)\). Write \(B_{\rm raw}^0(i)=\sum_xB_i(x)\), \(s(t)=\prod_{p=3,5,7}(p-2+\one_{t=0\bmod p})\).
+
+For the interval data \((l,h_1,z,y,d,\Delta,C,n,N_0)\), put \(Z'=z/64,Y=(y+1)/64,b=d/64\). Use either \(D=d,d-\Delta\) with \(64L\le D\le64L+\Delta\). The window integers \(W^{(C)}_k\) bound \(E xW_b(x)\) on \([e^{-k/64},\min(1,e^{(\Delta+3-k)/64})]\), by the maximum of \(x^2(1-x)\) and the minimum of \(x+x^2/2+x^3/3+x^4/4\). The zero digit is zero. The stored envelope \(f(k)\), with \(f(0)=0\), satisfies for every phase and required index
+\begin{equation}\label{early:curve}
+       15\sum_{j+l=k,\ j<834-y}B^t(y+j)W^{(C)}_l
+                            \le E s(t)f(k).
+\end{equation}
+By symmetry at least one of the two long bins lies below \(834\). For the other use \(r_j=B^0_{\rm raw}(y+j)\) below \(834\), and \(2\lceil E/(y+j)\rceil\) above. The scalar RH reciprocal discrepancy on any interval of the tail is at most \(2\cdot18000000\) on scale \(E\); summation by parts bounds it using the positive variation of \(f\). With \(q_i=B^0_{\rm raw}(z+i)\), \(a_0=d-z-2y-2\), \(b_0=d-z-2y\), \(J_0=834-y\), the complete upper estimate is
+\[
+ \begin{split}
+ P_D={}&\sum_{i<a_0,j<b_0}q_i r_j f((D-z-2y-i-j)_+)\\
+ &+2\cdot18000000\sum_{i<(b_0-J_0)_+}q_i
+                          \operatorname{Var}_+(f,(b_0-J_0)_+).
+ \end{split}
+\]
+The sums and convolution coefficients in these formulas are exact integers with no-carry guards. The reciprocal normalization yields \({\cal H}\le (b/4)(N/E^3)(s(N)/15)P_D\). Since \(v\ge(m_v/E)s(N)/15,\ N\ge N_0\), the certified row inequality for each of the two \(D\) is
+\begin{equation}\label{early:check105}
+              6h_1(28E^3+P_DN_0)\le1600 N_0 E m_v\rho .
+\end{equation}
+Here \(m_v\) is the directed vacant-product integer at the cut. This yields \(F_3\le\rho/E\).
+
+\paragraph{An actual S02 cell.}
+For \(225/16\le L<226/16\), the ordinary data are \((225,1131,1167,115,192,524473779)\), \(Y=76/16\). The three-prime recurrence gives \(P(1)=221879325625451\), \(P(11)=1783088968685615\), \(P(121)=12640853356242390\). For example the \(11\) and \(11^2\) upper-bound integers are \(1395925286\) and \(346075754\). The complete ordinary sums are
+\[
+ (D_2,E_2,A_2,Q_2,T_2)
+       =(492671072,334452036,14612064633,2590641433,0).
+\]
+The reflected interval data are \((5625,5650,152,303,904,2,24,151,1280165)\) with \(m_v=3125000000\). The outputs of the exact two convolutions are
+\[
+ P_{904}=751687950218099180537644383,\qquad
+ P_{902}=729151396592503273204953675 .
+\]
+Both satisfy \eqref{early:check105} at \(\rho=524473779\). Substituting these values in \eqref{early:check02} gives the exact surplus
+\begin{equation}\label{early:example02gap}
+ 1-.00230-\frac{18856952482+2\cdot524473779}{2\cdot10^{10}}
+                     =.002404998>0 .
+\end{equation}
+
+\subsection{Short Bessel bounds and a paired-modulus example}\label{early:short}
+
+The remaining \(106\) S03 cells use the short frame \eqref{fr:short-fee} on base \(1155\). Each cutoff satisfies \(11<W=\lfloor e^Z\rfloor<221,\ U\le W,\ 2310W^2\le e^{a/2}\), so all joint moduli \(1155pq\) obey the square-root band. The nonzero base blocks \(k=3,15,21,33,105,165,231,1155\) have weights \(\omega_k=(128/135,\allowbreak256/135,\allowbreak64/45,\allowbreak32/27,\allowbreak128/45,\allowbreak64/27,\allowbreak16/9,\allowbreak32/9)\). Each base-block conductor \(f\mid k\) has multiplicity \(\mu_k(f)=\prod_{p\mid f}(p-2)\). Use upper square-root moments \(R_{r,k}\allowbreak\ge(\sum_{f\mid k}\mu_k(f)(B+J\log f)^r\allowbreak/\varphi(k))^{1/2}\), \(r=2,4\), with \(R_{2,k}^2\le R_{4,k}\). For \(X_d=J\log d\), the directed cost majorizes
+\[
+ \begin{aligned}
+ &\sum_k\omega_k\sqrt{\sigma+\beta e^{b-2Y}/(dk)}\\
+ &\qquad\times
+       \bigl[.259(R_{4,k}+2R_{2,k}X_d+X_d^2)
+                 +1.296J(R_{2,k}+X_d)+1.884J^2\bigr].
+ \end{aligned}
+\]
+Call its upward value \(C(d)\). The logarithms, square roots and cost are rational upper approximations via the positive odd logarithm series, directed integer square roots and rounding at \(10^{12}\), including the variance inequality. For \(r_p=(p-1)/(p-2)\), use all primes \(11<p\le U\) in the complete energy
+\[
+ {\cal C}_U=C(1)+3\sum_p r_p C(p)+2\sum_{q<p}r_pr_q C(pq),
+ \quad G_U=1+\sum_p1/(p-2).
+\]
+With \(V_W^{\rm inv}=\prod_{11<p\le W}r_p\), the endpoint test is \(6bW e^{-a}V_W^{\rm inv}/(9/32)\le10^{-7}\). The directed bound on the reflected term satisfies
+\begin{equation}\label{early:shortfee}
+ F_3\le \frac{V_W^{\rm inv}}{G_U}
+        \left(M+\tfrac{3b}{2}{\cal C}_U e^{-a/2}\right)+10^{-7}
+          \le\rho/10^{10}.
+\end{equation}
+
+For the actual row \((12550,12600,50,178,1756896515)\), \(W=22,U=17\). The two single-prime columns have joint modulus \(221\). The source values are \(M=663153994086438/2^{52}\) and
+\[
+ (\sigma,\beta,J,B)=(1032646731,276980008,496543000,933053560)/10^9 .
+\]
+The complete base-block vector of moment integers on scale \(10^{12}\) is
+\[
+\begin{array}{r|rr}
+ k&10^{12}R_{2,k}&10^{12}R_{4,k}\\\hline
+3&1236272570070&1663908108289\\
+15&1858174338996&3763211214170\\
+21&2061115184822&4557270057034\\
+33&2321329406824&5681001856944\\
+105&2671676803798&7655871004157\\
+165&2932162630914&9104358675383\\
+231&3135934577955&10348872238620\\
+1155&3742768234984&14747095895372
+\end{array}
+\]
+The resulting \(10^{12}C(d)\) for \(d=1,13,17,221\) are \(396751221521595,\allowbreak243783599363940,\allowbreak235150640583119,\allowbreak216620419600966\). The full energy is \(134816291520749517/55000000000000\), with \(V_W^{\rm inv}/G_U=3456/3247\). The endpoint is less than \(4.31\cdot10^{-10}\), and the directed bound is at most \(175689651451/10^{12}\). The ordinary computation uses seven low coordinates \(3,5,7,11,13,17,19\), \(H=1008,k=1004,j=712\). The exact integer coefficients are
+\[
+ \begin{array}{r|r}
+ D(k)&1358691716535\\
+ A_3&32341727288183156297830136126747\\
+ Q_3&408676164474731964062213381522\\
+ U_c&155366962118141946\\
+ E_3&979557401234
+ \end{array}
+\]
+In \eqref{early:check03} these give surplus \(0.01359852\ldots>0.01359\).
+
+\subsection{The final early cells and the inactive-prime correction}\label{early:forty}
+
+In S45 let \(k=\lfloor l/8\rfloor,\allowbreak{}\ j=y/4,\allowbreak{}\ J=\min(416,\allowbreak{}\lfloor l/16\rfloor)\) and \(W_m=S+U(k-m)\). With \(p_0=53,73\) or \(127\) the explicit primes \(p_0<q\le e^7\) and reciprocal bins at \(m>224\) partition the bound. The directed upper ordinary integral is \(A_{45}/S^2\), using weights \(W_{j(q)}\) and \(W_m\) and the terminal discrepancy. The square numerator \(Q_{45}\) uses \(W_{2j(q)}\) and \(W_{2m}\) with \(m\le J\), reciprocal \(1/[q(q-1)]\) and bin bound \(\operatorname{up}(a_mP,{\mathsf e}(m-1,32))\). The remaining square tail is \(T_{45}=15h_1\tau/(100\cdot128 v_{\rm int})\), with \(\tau/10^{10}\ge e^{-J/32}\), \(v_{\rm int}/10^{10}\le v_0\). The combined restoration, square endpoints and symbol error are covered by \(0.00004\).
+
+Let \(d_N=\sum_{e^Z<q\le e^Y,\ q\mid N}^{q\ {\rm prime}}1/(q-1)\). The ordinary bound includes all primes, so the unused inactive-prime contribution \(c_+d_N\) is already included. The grouped reflected frame gives \(F_3\le\rho/10^{12}+.0025+d_N/2\). After multiplication by \(1+2\theta\) the correction cancels this last term exactly. The checked inequality is
+\begin{equation}\label{early:check45}
+ \frac{D(k)}S+\frac{A_{45}}{2S^2}+\frac{Q_{45}}{S^2}
+                  +T_{45}+\frac{\rho}{10^{12}}+.0025+.00004
+                         <1-.00230 .
+\end{equation}
+For the first row \((5411,\allowbreak{}5424,\allowbreak{}520,\allowbreak{}1952,\allowbreak{}1803254365,\allowbreak{}258682,\allowbreak{}53,\allowbreak{}153199167509)\), the group height is \(H=688\) and \(k=676,j=488,J=338\). The actual integer values are
+\[
+ \begin{array}{r|r}
+ D(k)&1376825392206\\
+ A_{45}&33868567936212952258985828916692\\
+ Q_{45}&101479333666925892298901046377
+ \end{array}
+\]
+The reflection example \eqref{fr:middle-first-cell} gives \(154822755240/10^{12}+d_N/2\), below the upper bound \(155699167509/10^{12}+d_N/2\). Inserting the ordinary integers, \(\tau=258682\) and \(v_{\rm int}=1803254365\) yields exact surplus \(0.0008153148\ldots>0.000815\).
+
+\subsection{Quantitative effect of the signed contraction}\label{early:sign}
+
+On the S02 sample used in \eqref{early:example02gap} fix the phase \(t=67\) and the original reciprocal and window integers. Write \(M_A(i)\) for the sum of the \(A\)-block coefficients of \eqref{early:tensor105} times \(B_i(x)\) on the complete unit group. In bin \(314\) only coordinate \(32\) has nonzero mass \(72992701\). The eight block sums are \(1094890515(1,1,-1,-1,-1,-1,1,1)\), giving signed bound zero. Taking absolute values after aggregation requires \(B_{\rm abs}(314)=182481753\).
+
+At the same phase use \(B_{\rm abs}(i)=\lceil\sum_A|M_A(i)|/48\rceil\) for every clipped bin. A nonnegative part of the ensuing full convolution already has exact numerator
+\[
+                 X_{\rm part}=8587395786622540287739821332937972558 .
+\]
+It is the sum of \(B_{\rm abs}(303+k)q_i r_jW^{(24)}_{(146-i-j-k)_+}\) over the following offset sets:
+\[
+\begin{split}
+ I&=(1,12,29,36,48,63,67,79),\\
+ J'&=(33,35,44,7,9,55,11,12,17,18,64,20,23,24,26,71,\\
+ &\hspace{1cm}28,29,77,103,83,39,85,86),\\
+ K'&=(11,18,7,28,20,24,33,56,35,9,44,12,17,23,53,26,71,29,52,39).
+\end{split}
+\]
+Upward convolution rounding can only increase its bound. Inserting \(X_{\rm part}/E\) in \eqref{early:check105} gives the integer lower bound
+\[
+ \left\lfloor\frac{6\cdot5650(28E^4+1280165X_{\rm part})}
+        {1600\cdot1280165 E^2\cdot3125000000}\right\rfloor
+                                      =597054772 .
+\]
+The same sufficient comparison as in \eqref{early:example02gap} now has surplus at most
+\begin{equation}\label{early:ablationgap}
+  1-.00230-\frac{18856952482+2\cdot597054772}{2\cdot10^{10}}
+                             =-.0048531013<0 .
+\end{equation}
+The two signs hold on the original integer data, as certified by
+\allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Early.}\allowbreak{}\ChenCode{LowAblation.}\allowbreak{}\ChenCode{cell_}\allowbreak{}\ChenCode{margin_}\allowbreak{}\ChenCode{sign_}\allowbreak{}\ChenCode{change_}\allowbreak{}\ChenCode{with_}\allowbreak{}\ChenCode{packet}\allowbreak{}. This measures the effect of signed aggregation on this particular bound comparison.
+
+All \(112,195,146\) ordinary rows satisfy their strict checks with the bounds on the reflected term at the same parameters. The first \(112+89\) reflected rows use \eqref{early:check105}, the next \(106\) use \eqref{early:shortfee}, and the last \(146\) use the grouped frame and the inactive-prime correction. Thus \eqref{early:sufficient} and its joint-bound form give \(R_1(N)+R_2(N)>0\) throughout \(14\le L<56\).
+

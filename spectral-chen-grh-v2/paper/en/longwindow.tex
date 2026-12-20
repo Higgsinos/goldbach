@@ -1,0 +1,782 @@
+\section{The long prime sum on the critical line}\label{sec:longwindow}
+
+The same family of logarithmic windows is used at each conductor.
+In this section \(h\) denotes a shoulder width. The height multiplying
+\(K\) in \eqref{eq:response} is held fixed elsewhere. For \(0<u=Y-h\),
+\(Y\le U\), \(v=U+h\), put
+\[
+ G(x)=\max\left(0,\min\left(1,\frac{x-u}{h},\frac{v-x}{h}\right)\right),
+ \qquad R_\chi(\tau)=
+       \sum_{p\in\PP}G(\log p)\chi(p)p^{-1/2-i\tau}.
+\]
+On the symmetric rectangle \(U=b-Z-Y\). The last range uses two
+additional windows, specified below. Let \(\chi\) be primitive
+nonprincipal of conductor \(f\) and let \(D_\tau=\log(f(4+|\tau|))\).
+We prove
+\begin{equation}\label{eq:long-envelope}
+       |R_\chi(\tau)|\le J D_\tau+B_1 .
+\end{equation}
+The parameters for the symmetric windows are as follows. The two
+cell-dependent choices are made by the rational tests in this section.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Range of \(L\)&\(h\)&lower bound on \(u\)&upper bound on \(v/u\)&\(J\)&\(B_1\)\\
+\midrule
+\([29.125,5411/128)\)&\(1/16\)&7.18&1.70&cell value&cell value\\
+\([5411/128,56)\)&\(1/64\)&15.2&1.58&0.492&0.961\\
+\([56,67)\)&\(1/64\)&19.79&1.599&0.465&0.962\\
+\([67,106)\)&\(1/64\)&23.4&1.605&0.446&0.962\\
+\([106,4600)\)&\(1/64\)&35.8&1.81&0.5&0.571\\
+\([4600,\infty)\)&1&1500&2&1&30\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row also has \(v\ge23\), the next two have \(v\ge24\),
+and the last has \(v/u\ge3/2\). The estimate with \(J=0.465\)
+applies across the split at \(62\). More precisely, on the part with
+\(u\ge21.92\) and \(v/u\le1.597\) one may take
+\(M=.4682,\ \alpha=.715,\ \beta=.188,\ \ell=78\) in the comparisons
+below. This gives \(J=.4515\), which is increased to \(.465\)
+to use the common bound.
+
+\subsection{The translated explicit formula}
+
+Set \(\phi(x)=G(x)/x\) on \([u,v]\), zero elsewhere, and put
+\(\Phi(t)=\int_u^v\phi(x)e^{itx}\dd x\).
+Apply \eqref{eq:quadratic-formula} with
+\(H(x)=\phi(x)e^{-(1/2+i\tau)x}\). This gives
+\begin{equation}\label{eq:long-explicit}
+ \begin{aligned}
+ \sum_{n\ge2}\frac{\Lambda(n)\chi(n)G(\log n)}
+                      {n^{1/2+i\tau}\log n}
+   &=-\sum_\rho\Phi(\gamma-\tau)\\
+   &\quad-\sum_{j\ge0}\int_u^v
+        \phi(x)e^{-(1/2+\kappa+2j+i\tau)x}\dd x .
+ \end{aligned}
+\end{equation}
+Each \(\rho=1/2+i\gamma\) occurs with its multiplicity.
+For \(r=|t|\) and \(w=|\Phi(t)|\),
+\begin{equation}\label{eq:long-transform}
+ w\le H_0=\log(v/u),\qquad rw\le d=2/u,\qquad
+ r^2w\le H_2=4/(hu)+5/u^2.
+\end{equation}
+Indeed \(\phi\) rises to \(1/Y\) and decreases thereafter.
+Its derivative has jumps of total size at most \(4/(hu)\).
+On the rising and falling pieces the derivatives are respectively
+\(u/(hx^2)\) and \(-v/(hx^2)\), each varying by at most
+\(2/u^2\). The middle piece adds at most \(1/u^2\).
+Two integrations by parts prove \eqref{eq:long-transform} and
+the zero count in Section~\ref{sec:quadratic} gives absolute
+convergence. These are the estimates in
+\code{smoothlimit\_window\_envelopes} and
+\code{smoothlimit\_gm\_window\_formula} of \code{BetaSharp.lean}.
+The trivial zeros contribute at most
+\[
+ \frac{(v/u-1)e^{-u/2}}{1-e^{-2u}} .
+\]
+In the six rows above we use respectively \(0.0625,0.002,0.002,
+0.002,0.001,2\), each an upper bound for this expression.
+
+\ifdefined\ChenCompact%
+\else%
+
+We record the endpoint calculation explicitly. On the three
+pieces, in increasing order of the argument, the formulas for
+\(\phi\) are
+\[
+ \frac1h(1-u/x),\qquad 1/x,\qquad \frac1h(v/x-1).
+\]
+With \(\phi=0\) on the two exterior rays these expressions
+join continuously. The first integration by parts gives
+\(it\Phi(t)=-\int\phi'(x)e^{itx}\dd x\), with the ordinary
+piecewise derivative, whose integral in absolute value is
+\(2/Y\). For the second integration one has
+\[
+ (it)^2\Phi(t)=
+ \int_{(u,Y)\cup(Y,U)\cup(U,v)}\phi''(x)e^{itx}\dd x
+ +\frac1h\left(\frac{e^{itu}}u-\frac{e^{itY}}Y
+             -\frac{e^{itU}}U+\frac{e^{itv}}v\right).
+\]
+When \(Y=U\) the middle two terms give one jump of size
+\(2/(hY)\). The integrals of \(|\phi''|\) on the two slopes
+are exactly
+\[
+ \frac{u}{h}(u^{-2}-Y^{-2})=\frac{Y+u}{uY^2},\qquad
+ \frac{v}{h}(U^{-2}-v^{-2})=\frac{v+U}{vU^2}.
+\]
+On the middle piece the integral is \(Y^{-2}-U^{-2}\).
+These expressions include every one-sided derivative, so the
+same proof covers a triangular window. At \(t=0\) only the first
+bound in \eqref{eq:long-transform} is needed. For a fixed
+translation \(\tau\) the bound by \(H_2/|\gamma-\tau|^2\) is
+used only when \(|\gamma-\tau|\ge1\), where the unit interval
+count ensures convergence. Finally, the trivial terms can be
+summed inside the integral after taking absolute values, since
+\[
+ \int_u^v \frac{G(x)}x
+      \frac{e^{-(1/2+\kappa)x}}{1-e^{-2x}}\dd x
+ \le \frac{v-u}u\frac{e^{-u/2}}{1-e^{-2u}} .
+\]
+
+\fi%
+\subsection{Poisson sums at arbitrary height}
+
+For \(a>0\) write \(P_a(r)=a/(a^2+r^2)\) and
+\(M_a(t)=\sum_\rho P_a(\gamma-t)\).
+For \(\sigma\ge1.83\) put
+\(E_\sigma(t)=\sum_{n\ge2}\Lambda(n)\chi(n)n^{-\sigma-it}\).
+We use
+\begin{equation}\label{eq:long-poisson}
+ M_{\sigma-1/2}(t)\le
+ \frac{\log f-\log(2\pi)}2+
+ \frac12\log(\sigma+C+|t|)+|E_\sigma(t)|,
+\end{equation}
+where \(C=2.5,2.3,2\) suffice for
+\(\sigma\ge1.83,1.9,2\), respectively.
+
+Here is a derivation of the height dependence. For \(B\ge\sigma\)
+use the difference of exponentials from
+\eqref{eq:quadratic-poisson}, now multiplied by \(e^{-itx}\),
+with the second real part \(B+2\). Writing \(T=|t|\),
+\(g(x)=x/(x^2+T^2)\) and \(a_0=\sigma+\kappa\), one obtains
+\[
+ \begin{aligned}
+ M_{\sigma-1/2}(t)-M_{B+3/2}(t)
+ &=\Re(E_{B+2}(t)-E_\sigma(t))\\
+ &\quad-\sum_{j\ge0}\bigl(g(a_0+2j)-g(B+2+\kappa+2j)\bigr).
+ \end{aligned}
+\]
+The cutoff and limiting steps are in
+\code{GlobalOrderedPoisson.lean} and \code{GlobalOrderedLimit.lean}.
+In particular the centered Poisson asymptotic applies at fixed \(t\)
+as \(B\to\infty\), since
+\(P_A(\gamma-t)/P_A(\gamma)=1+O_t(1/A)\) uniformly in \(\gamma\).
+
+For clarity, the correction in the last sum can also be bounded
+directly. The left sum of \(g\) on the mesh \(a_0+2j\), \(0\le j<n\),
+is at least
+\[
+ \tfrac14\log\frac{(a_0+2n)^2+T^2}{a_0^2+T^2}
+ -\begin{cases}0&T\le a_0,\\1/(2T)&T>a_0.\end{cases}
+\]
+The loss is bounded by the total increase up to the maximum of
+\(g\). For \(T>a_0\), squaring gives
+\(\sqrt{T^2+a_0^2}\le T+5a_0/12\), with a gap of at least
+\(a_0^2/144\) between the squares. Apply \(\log(1+x)\ge 2x/(2+x)\)
+with \(x=(12+7a_0)/(12T+5a_0)\). Then
+\[
+ \log\frac{T+a_0+1}{\sqrt{T^2+a_0^2}}
+ \ \ge\ \frac{2(7a_0+12)}{24T+17a_0+12}\ \ge\ \frac1T,
+\]
+since \(14a_0T\ge17a_0+12\) for \(T>a_0\ge1.83\).
+Thus the displayed lower bound is at least
+\(\tfrac12\log((a_0+2n)/(a_0+1+T))\).
+The second sum through \(n-1\) is at most
+\(\sum_{j<n}1/(B+2+2j)\le\tfrac12\log((B+2n)/B)\).
+Let \(n\to\infty\) and then \(B\to\infty\).
+This gives \eqref{eq:long-poisson} with \(C=2\), hence also
+the rounded allowances above. The formal proof uses the stepwise
+bounds in the three files \code{GlobalOrderedHeight.lean},
+\code{GlobalOrderedLowerHeight.lean} and
+\code{GlobalOrderedMicroHeight.lean}.
+
+\ifdefined\ChenCompact%
+\else%
+
+To quantify the limit in height, for \(A>0\) and every real
+\(\gamma\) write \(z=\gamma-t\). Then
+\[
+ \left|\frac{P_A(\gamma-t)}{P_A(\gamma)}-1\right|
+ =\frac{|2zt+t^2|}{A^2+z^2}
+ \le \frac{|t|}{A}+\frac{t^2}{A^2}.
+\]
+The mass difference is therefore \(o(1)\) for each fixed
+\(t\). In the two finite sums over \(j\), let \(S_n\) denote
+the first sum minus the second. The preceding mesh estimates give
+\[
+ S_n\ge\frac12\log\frac{B(a_0+2n)}
+                          {(a_0+1+T)(B+2n)}.
+\]
+It is legitimate to let \(n\to\infty\) on the left because
+\(g'(x)=(T^2-x^2)/(x^2+T^2)^2\) has modulus at most \(x^{-2}\).
+With \(B\) still fixed the difference at \(j\) is
+\(O_{\sigma,B}((1+j)^{-2})\). Hence
+\[
+ \begin{aligned}
+ M_{\sigma-1/2}(t)
+ &\le M_{B+3/2}(t)-\tfrac12\log B
+       +\tfrac12\log(a_0+1+T)\\
+ &\qquad+\Re E_{B+2}(t)-\Re E_\sigma(t).
+ \end{aligned}
+\]
+The first two terms together tend to \(\tfrac12\log(f/(2\pi))\),
+while \(E_{B+2}(t)\to0\) by dominated convergence.
+The sign in front of \(E_\sigma(t)\) is negative since the
+explicit formula uses \(-L'/L\) for the prime sum. Replacing
+\(-\Re E_\sigma(t)\) by \(|E_\sigma(t)|\) and using
+\(a_0+1\le\sigma+2\) completes the limit.
+
+\subsection{Euler series and the constants at the two widths}
+
+\fi%
+\ifdefined\ChenCompact
+At \(\sigma=2\) the sum \(\sum_{n\le9}\Lambda(n)/n^2\) is below \(0.468\).
+\fi
+The Euler bounds at \(1.83,1.9,2\) are \(1.474,1.24,0.85\).
+For the first two, the sum through \(9\) is at most \(0.50\)
+times \(1.46,1.25\), respectively, by comparison with the
+sum at \(2\). For \(n\ge10\) use
+\[
+ \frac{\log n}{n^\sigma}\le c_\sigma
+        \left(\frac1{\sqrt{n-1}}-\frac1{\sqrt n}\right),
+ \qquad (c_{1.83},c_{1.9})=(2.23,1.84).
+\]
+This follows by maximizing \((\log x)x^{3/2-\sigma}\).
+At \(2\) the integral tail is \((\log9+1)/9\).
+The upper bounds for the finite sums and tails are verified in
+\code{GlobalOrderedMicroEuler.lean},
+\code{GlobalOrderedLowerEuler.lean} and \code{GlobalOrderedEuler.lean}.
+For \(\sigma\ge20.7\) comparison with the sum at \(2\)
+gives \(0.85\cdot2^{2-\sigma}\le0.02\).
+\ifdefined\ChenCompact%
+\else%
+
+
+More explicitly, the finite sum at \(2\) is
+\[
+ \left(\tfrac14+\tfrac1{16}+\tfrac1{64}\right)\log2+
+ \left(\tfrac19+\tfrac1{81}\right)\log3+
+ \tfrac1{25}\log5+\tfrac1{49}\log7<0.468 .
+\]
+The integral tail is \(<0.356\), giving the bound \(0.85\)
+with room to spare. For \(1.83\) and \(1.9\), the loss on
+this finite sum is bounded by \(9^{0.17}<1.46\),
+\(9^{0.1}<1.25\), respectively, by raising to integral powers.
+Writing \(a'=\sigma-3/2>0\), use
+\[
+ \sup_{x\ge1}x^{-a'}\log x=\frac1{ea'},\qquad
+ \frac1{\sqrt{n-1}}-\frac1{\sqrt n}
+ =\int_{n-1}^n\frac{\dd x}{2x^{3/2}}\ge\frac1{2n^{3/2}}.
+\]
+Thus \(c_\sigma\ge2/(ea')\) suffices. The telescoping tail
+starts at \(1/\sqrt9=1/3\), giving
+\(0.50\cdot1.46+2.23/3<1.474\) and
+\(0.50\cdot1.25+1.84/3<1.24\).
+\fi%
+
+\subsection{Two kernels for each finite window}
+
+We bound \(w\) in \eqref{eq:long-transform} by
+\(\alpha P_a(r)+\beta P_\ell(r)\). Thus the critical zeros cost
+\(\alpha M_a(\tau)+\beta M_\ell(\tau)\).
+The following numbers specify the choices. In the first two
+rows the coefficients depend on the cell. The column \(M\)
+bounds \(H_0\).
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Lower end of \(L\)&\(a\)&\(\ell\)&\(M\)&\(\alpha\)&\(\beta\)&
+excess above \((\alpha+\beta)D_\tau/2\)\\
+\midrule
+29.125&1.33&\(20.7\)--32&\(\ge0.455\)&cell&cell&
+\(0.606\alpha+0.21\beta\)\\
+\(5411/128\)&1.4&\(58.5\)--70&\(\ge0.41\)&\(\le0.66\)&\(\le0.34\)&0.432\\
+56&1.5&78&0.4695&0.720&0.210&0.21\\
+67&1.5&88&0.4734&0.726&0.166&0.21\\
+106&1.5&128&0.594&0.9&0.1&0.04\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last column, insert \(\sigma=a+1/2,\ell+1/2\)
+in \eqref{eq:long-poisson}. Use
+\((\sigma+C+|t|)/(4+|t|)\le\max(1,(\sigma+C)/4)\)
+and \(\log(2\pi)\ge1.82\).
+The two separate excesses in the second row are at most
+\(0.355,0.58\), and in the next two rows at most \(0,0.85\).
+In the last row keep the saving \(-0.06\) at width \(1.5\)
+and use \(0.86\) at width \(128\).
+The four versions of \code{mass\_pair} are in
+\code{GlobalOrderedMicroMass.lean}, \code{GlobalOrderedLowerMass.lean},
+\code{GlobalOrderedMiddleHeight.lean} and \code{GlobalOrderedHeight.lean}.
+\ifdefined\ChenCompact%
+\else%
+
+
+The following intermediate calculations give the rounding
+directions in the table. If \(q=(\sigma+C)/4\), the excess
+for a single width is at most
+\[
+ |E_\sigma(t)|-0.91+\tfrac12\log\max(1,q).
+\]
+On the narrow side, use \(q=4.33/4,4.2/4,1\) respectively.
+On the broad side one can take \(C=2\) throughout.
+The following bounds for the logarithm are obtained from
+\eqref{eq:analytic-log} with \(m=12\), after reduction by powers
+of two.
+\[
+ \begin{array}{c|rrrrrrr}
+ 4q&4.33&4.2&34.5&72.5&80.5&90.5&130.5\\ \hline
+ \log q\ \le&0.080&0.049&2.155&2.898&3.003&3.120&3.486
+ \end{array}
+\]
+For the second group, the two coefficients need not attain
+their maxima in the same cell. The independent maxima suffice
+since \(0.355\cdot0.66+0.58\cdot0.34=0.4315\).
+For the next two groups \(0.85\cdot0.210<0.21\).
+For the last finite group the signed sum is
+\(-0.06\cdot0.9+0.86\cdot0.1=0.032\). Keeping the negative
+constant here is necessary for this calculation with \(0.04\).
+\fi%
+
+\subsection{Verification of the pointwise majorants}
+
+Here are the scalar checks behind the kernel choices. In the first
+four rows use \(d=2/u\). In the fifth row replace \(d\) by \(0.056\).
+Set \(H=32\) in the first row and \(H=128\) elsewhere.
+Then \(r^2w\le Dd\), where the successive values of \(D\) are
+\(32.36,128.17,128.14,128.14,128\).
+This follows from \eqref{eq:long-transform}, using \(H_2\le7.16\)
+in the last finite row. Choose \(R,c,\ell,\rho_0\) from the
+following table. For the first three groups \(c\) is the stated
+multiple of \(\alpha\).
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\(a\)&\(\ell\)&\(R\)&\(c\)&\(\rho_0\)&\(m\)\\
+\midrule
+1.33&20.7&2.8&\(1.08\alpha\)&2.8&14.59\\
+&23.7&3.5&\(1.13\alpha\)&3.5&15.30\\
+&27.5&4.4&\(1.16\alpha\)&4.4&15.81\\
+&29.9&5&\(1.18\alpha\)&5&15.96\\
+&32&5.5&\(1.19\alpha\)&5.5&16\\
+\midrule
+1.4&58.5&6&\(1.327\alpha\)&6.07&48.39\\
+&61.5&6&\(1.327\alpha\)&6.65&49.96\\
+&64&6&\(1.327\alpha\)&7.14&51.20\\
+&67&6&\(1.327\alpha\)&7.74&52.59\\
+&70&6&\(1.327\alpha\)&8.37&53.88\\
+\midrule
+1.5&78&10&\(1.46\alpha\)&10.2&56.8\\
+&88&10&\(1.46\alpha\)&12.4&59.7\\
+&128&20&1.33&23.75&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the cell-dependent choices let \([x]_6=10^{-6}\lceil10^6x\rceil\),
+\(d_*=[d]_6\) and \(z_*=[v/u]_6\).
+The bound \(\log z_*\le(z_*^3+1.545177448)/12\) follows by
+applying \(\log z\le z-1\) to \(z_*^3/4\).
+Round the right side up with \([\ ]_6\) to get \(M\), raising
+it to \(0.455\) if smaller in the first group.
+In the second group the cells already give \(M\ge0.41\).
+Take
+\[
+ \alpha=[aM+C_0d_*^2]_6,\qquad
+ C_0=\begin{cases}1.66&a=1.33,\\1.75&a=1.4.\end{cases}
+\]
+Within the group take the last entry satisfying
+\(\rho_0d_*\le c\), then set
+\(\beta=[\max(0,Dd_*-c)/m]_6\).
+Existence and the bounds on \(\alpha,\beta\) are checked by
+\code{verified\_price} in the two files
+\code{GlobalOrderedMicroTable.lean} and
+\code{GlobalOrderedLowerTable.lean}, applied to the current lists
+in \code{GlobalOrderedMicroRows.lean} and
+\code{GlobalOrderedLowerPacket.lean}.
+In the fixed rows use the displayed coefficients directly.
+
+\ifdefined\ChenCompact%
+\else%
+
+\paragraph{Reproducing the two variable sets of coefficients.}
+Write the right endpoint and the two logarithmic coordinates
+of a cell as \(b=n/400,\ Y=y/16,\ Z=z/16\). In the first
+group put \(d_0=y-1\), \(j=n/25-z-y+1\). The table coordinates
+make \(j\) integral. In the second put \(d_0=4y-1\), and use
+\(z=78\) for every cell with lower endpoint at least \(50\).
+For \(\lceil A/B\rceil\) with nonnegative integral \(A\) and
+positive integral \(B\) use \(\lfloor(A+B-1)/B\rfloor\).
+The integers \(h_0=10^6d_*,r_1=10^6z_*\) are respectively
+\[
+ \left(\left\lceil\frac{32\cdot10^6}{d_0}\right\rceil,
+       \left\lceil\frac{10^6j}{d_0}\right\rceil\right),
+ \quad
+ \left(\left\lceil\frac{128\cdot10^6}{d_0}\right\rceil,
+       \left\lceil\frac{10^6(4n+25-100y-100z)}{25d_0}\right\rceil\right).
+\]
+In both cases first compute
+\[
+ m_1=\left\lceil\frac{r_1^3+1545177448000000000}
+                            {12000000000000}\right\rceil.
+\]
+In the first group replace \(m_1\) by \(\max(m_1,455000)\).
+The integer \(10^6\alpha\) is the ceiling of
+\((133000000m_1+166h_0^2)/10^8\) or
+\((140000000m_1+175h_0^2)/10^8\), respectively. Select the width
+by the comparisons above in descending order and take the ceiling
+for \(10^6\beta\) only after subtraction. In particular,
+\(c\) itself is left unrounded. The active cells give the
+following extrema and counts, with the counts in order of
+increasing \(\ell\) within each group.
+\[
+ \begin{array}{c|cc}
+  &a=1.33&a=1.4\\ \hline
+ h_0 &[135022,195122]&[99457,131283]\\
+ r_1 &[1548388,1579882]&[1514286,1568982]\\
+ m_1 &[455000,457384]&[418128,450629]\\
+ 10^6\alpha &[635414,668351]&[606873,656838]\\
+ 10^6\beta &[225824,363328]&[226606,330835]\\
+ \# &(0,30,37,33,6)&(9,29,57,51,0)
+ \end{array}
+\]
+The first list uses the \(106\) cells beginning at
+\(11650/400\). Its final cell retains its original upper
+coordinate \(16950/400\), even when used only below \(5411/128\).
+For instance the first cell has \((n,z,y)=(11700,47,165)\),
+so \(d_0=164,j=257\). One obtains
+\((h_0,r_1,m_1)=(195122,1567074,455000)\),
+\(10^6\alpha=668351\). Width \(27.5\) fails since
+\(440\cdot195122>116\cdot668351\), while \(23.7\) passes.
+Thus \(10^6\beta=\lceil(3236\cdot195122-113\cdot668351)/1530\rceil
+=363328\). For the second list the \(146\) sets of parameters are
+matched to the physical cells by their \emph{upper} endpoints and
+their two cutoffs. With indices on scales \(128\) and \(400\)
+respectively the tests are
+\[
+ 25\,i_{\rm hi}=8n,\qquad i_Y=8y,\qquad i_Z=8z .
+\]
+The window estimate needs \(L\le b\) and has no lower-end
+dependence on \(L\) after this substitution. The first physical
+cell starts at \(5411/128\). In each row the two rounded coefficients
+satisfy \(10^6(\alpha+\beta)\le984000\). This is the simultaneous
+test \ChenCode{Second.Frames.shell_constants_checked}, and gives
+the uniform \(J=.492\).
+
+\fi%
+We give a common algebraic verification. Put \(r_0=d/M\).
+In each line
+\[
+ M(a^2+r_0^2)\le a\alpha,\qquad
+ (R+r_0)d\le a\alpha,\qquad
+ c(a^2+R^2)\le a\alpha R^2 .
+\]
+For the first inequality use \(C_0\ge1/(aM)\) in the first two
+groups. For the first two variable groups the second inequality follows
+from \(d\le0.279,0.132\), respectively, and \(c\ge\rho_0d\):
+writing \(k=c/\alpha\), check
+\((R+d/M)k\le a\rho_0\) in each line.
+For the three fixed widths \(78,88,128\) use the separate upper
+bounds \(d\le200/1979,10/117,0.056\), respectively. Direct rational
+substitution gives the following lower margins for the first
+two inequalities and for \(c\ge\rho_0d\):
+\[
+\begin{array}{c|rrr}
+ \ell & a\alpha-Ma^2-d^2/M & a\alpha-(R+d/M)d & c-\rho_0d\\
+ \hline
+ 78 & .0018 & .047 & .020\\
+ 88 & .0084 & .218 & .00013\\
+ 128 & .0082 & .224 & 0
+\end{array}
+\]
+These inequalities give \(w\le\alpha P_a(r)\) up to \(r=R\).
+Indeed use \(w\le M\) up to \(r_0\), then \(rw\le d\) and
+\[
+ d(r^2-r_0^2)\le a\alpha(r-r_0).
+\]
+For \(r\ge R\) the narrow kernel supplies
+\(r^2\alpha P_a(r)\ge c\). To treat the rest note that
+\[
+ (Dd-c)(\ell^2+H^2)\le\beta\ell H^2,\qquad
+ (H-\rho_0)^2\ell^2\le4\rho_0 H^3 .
+\]
+The first follows from \(Dd\le c+m\beta\) and
+\(m\le\ell H^2/(\ell^2+H^2)\), and the second is a rational
+check in each line. For \(r\ge H\) the first inequality gives
+\(r^2w\le c+\beta\ell r^2/(\ell^2+r^2)\) immediately.
+For \(R\le r\le H\) use \(r^2w\le dr\) and
+\[
+ \begin{aligned}
+ &(c-dr)(\ell^2+r^2)+\beta\ell r^2\\
+ &\quad\ge (H-r)
+ \left(dr^2+\frac{(c-Hd)\ell^2}{H^2}r+\frac{c\ell^2}{H}\right)
+ \ge0.
+ \end{aligned}
+\]
+For the last sign replace \(c\) by \(\rho_0d\) in the parentheses
+and use the discriminant bound. This proves the required domination
+at every frequency. The same comparisons are formalized in the
+three \code{GlobalOrdered} files ending in \code{MicroKernel.lean},
+\code{LowerKernel.lean}, \code{MiddleKernel.lean}, and in
+\code{GlobalOrderedDualKernel.lean} for the final finite range.
+\ifdefined\ChenCompact%
+\else%
+
+
+\paragraph{Margins in the rational comparisons.}
+For the variable coefficients put \(k=c/\alpha\).
+Since \(d/\alpha\le k/\rho_0\), the second inequality at
+the narrow kernel follows from
+\((R+d/M)k\le a\rho_0\).
+Replacing \(d/M\) by \(0.279/0.455\) for the first five
+widths leaves a margin of at least \(0.007\) on the right.
+For the next five use \(0.132/0.41\), leaving at least \(0.10\).
+The third inequality reduces to
+\(aR^2-k(a^2+R^2)\ge0\). The minimum in the first group
+is \(0.049588\) and in the second is \(0.02708\).
+For the three fixed widths one should use \(d\) at its actual
+upper bound in each row, since replacing the first two by the
+same bound would lose the condition \(c\ge\rho_0d\) at width
+\(88\). For those rows write
+\[
+ \Delta_1=a\alpha-Ma^2-d^2/M,\qquad
+ \Delta_2=a\alpha-(R+d/M)d .
+\]
+All four expressions in the last four columns decrease or
+remain constant as \(d\) increases. The entries are rational
+lower bounds.
+\[
+ \begin{array}{c|c|rrrr}
+ \ell&d\ \le&\Delta_1&\Delta_2&c-\rho_0d&c+m\beta-Dd\\ \hline
+ 78&200/1979&0.0018&0.047&0.020&0.029\\
+ 88&10/117&0.0084&0.218&0.00013&0.018\\
+ 128&0.056&0.0082&0.224&0&0.562
+ \end{array}
+\]
+For the broad kernel the two comparisons can both be made
+after clearing denominators. In table order, the minima by
+group of
+\[
+ \ell H^2-m(\ell^2+H^2),\qquad
+ 4\rho_0H^3-(H-\rho_0)^2\ell^2
+\]
+are \((0,635.8)\), \((0,5808.8636)\), and
+\((0,532879.36)\), grouping the three fixed widths together.
+In particular, equality is allowed in the first comparison.
+The polynomial factorization in the intermediate range comes
+from inserting the expression
+\((Hd-c)(\ell^2+H^2)/H^2\) as a lower bound for
+\(\beta\ell\). After multiplying out, the resulting expression
+vanishes at \(H\), and division by \(H-r\) gives the displayed
+quadratic.
+\fi%
+
+\subsection{Removing higher powers}
+
+The left side of \eqref{eq:long-explicit} differs from
+\(R_\chi(\tau)\) by terms of total absolute value at most
+\[
+ \sum_{\substack{k\ge2,\ p\in\PP\\u<k\log p\le v}}
+       \frac1{k p^{k/2}}.
+\]
+For the first group put \(i=16u,\ j=16v\), integers on its grid.
+The squares contribute at most \(M_{ij}/(2\cdot10^9)\), where
+\(M_{ij}=\code{Shell.M}(i,j)\) bounds \(10^9\) times the sum
+of \(1/p\) for \(i/32<\log p\le j/32\).
+In \code{GlobalOrderedLowerCost.lean}, \code{mass} uses the
+sum of the individual bin bounds scaled by \(2^{-52}\), rounded
+up in billionths, with an additional \(0.00201\) when \(j>416\).
+\ifdefined\ChenCompact\else
+All \(106\) cells used in the first group have \(j\le372\), so
+the following finite calculation suffices. For \(i<k\le j\) put
+\[
+\begin{aligned}
+ c_k&=\left\lceil(103175/100000)^k\right\rceil,
+ & b_k&=\sum_{e^{(k-1)/32}<p\le e^{k/32}}
+                  \left\lceil\frac{10^{14}}{p-2}\right\rceil,\\
+ T_k&=\left\lceil\frac{2^{52}b_k(c_k-2)}{10^{14}c_k}\right\rceil,
+ & M_{ij}&=\left\lceil\frac{10^9}{2^{52}}\sum_{i<k\le j}T_k\right\rceil .
+\end{aligned}
+\]
+Indeed \(e^{1/32}\le1.03175\) implies \(p\le c_k\), whence
+\(1/p\le(c_k-2)/(c_k(p-2))\). Rounding up preserves this direction
+at each step. For the first cell \(M_{164,257}=435426263\),
+giving \(B_1=0.943532718\) in the formula below.
+\fi
+For \(p\le1024\) the sum over \(k\ge3\) before division by \(k\)
+is bounded by the geometric sum with first term
+\(\min(1/32,p^{-3/2})\) and ratio \(p^{-1/2}\).
+Rounding \(\sqrt p\) down to four decimals gives a total at most
+\(0.481\) over these primes, verified by \code{check\_fees}
+and \code{GlobalOrderedMicroAverage.lean}.
+For \(p>1024\) the bound per prime is at most
+\(2.08((p-1)^{-1/2}-p^{-1/2})\), whose sum over all integers
+above \(1024\) is \(0.065\). Division by \(3\) gives \(0.182\).
+Thus the first group uses
+\[
+ J=(\alpha+\beta)/2,\qquad
+ B_1=0.606\alpha+0.21\beta+0.2445+
+          10^{-9}\lceil M_{ij}/2\rceil .
+\]
+Here \(0.2445=0.0625+0.182\). The integer identity is checked in
+\code{GlobalOrderedMicroBand}.
+
+In the next four groups the squares contribute at most
+\[
+ \frac1u\sum_{e^{u/2}<n\le e^{v/2}}\frac{\Lambda(n)}n
+ \le\frac{(v-u)/2+1.9}{u}.
+\]
+Indeed \(\sum_{n\le m}\Lambda(n)/n\) lies between
+\(\log m-1\) and \(\log m+0.8\), with \(m\ge65536\)
+needed only for the upper bound. The estimates follow by comparing
+\(m\sum_{n\le m}\Lambda(n)/n\) with
+\(\log(m!)=\sum_{n\le m}\lfloor m/n\rfloor\Lambda(n)\).
+For the upper bound the fractional parts contribute at most
+\(\Psi(m)\le1.6m\), as in \code{ReciprocalMangoldt.lean}.
+Rounding \(e^{u/2}\) down costs at most \(0.1\) in the logarithm.
+
+For \(u\ge15.2,\ v/u\le1.58\) the square bound is \(0.415\).
+Before division by \(3\), the higher powers at \(p\) contribute at most
+\[
+ 0.00224\one_{p<17}+0.00075\one_{p<145}
+    +1.1p^{-3/2}\one_{p\ge145}.
+\]
+Use a geometric series with initial term at most \(0.00056\)
+when \(p<145\), and at most \(p^{-3/2}\) otherwise.
+The sum of these bounds, even including the small integer indices
+from zero, is at most
+\(17\cdot0.00224+145\cdot0.00075+2.2/\sqrt{144}<0.336\).
+Hence the total for powers is at most \(0.527\).
+Adding \(0.432+0.002\) gives \(B_1=0.961\), again with
+\(J=(\alpha+\beta)/2\).
+
+For \(u\ge19\) and \(k\ge3\) use
+\[
+ \frac{\log p}{p^{k/2}}
+ \le e^{-u/6}\frac{\log p}{p}\,0.8^{k-3}
+ \qquad(k\log p>u).
+\]
+Here \(p^{-1/3}<0.8\). The inequality
+\(\sum_{p\le m}(\log p)/p\le2\log m\) follows by counting
+multiples in \(m!\) and using \(\lfloor m/p\rfloor\ge m/(2p)\).
+Summing the geometric series with \(p\le e^{v/3}\)
+and dividing by \(u\) gives \(0.17v/u\) for \(u\ge19\)
+and \(0.01v/u\) for \(u\ge35.8\), using \(e^{-u/6}\le0.05\)
+and \(0.003\), respectively. Together with squares the bounds
+are \(0.75\) for \(v/u\le1.7\) and \(0.53\) for
+\(u\ge35.8,\ v/u\le1.81\).
+Thus \(0.21+0.002+0.75=0.962\) and
+\(0.04+0.001+0.53=0.571\).
+The estimates for the four types of finite window are assembled
+in \code{micro\_T5}, \code{lower\_T5}, \code{middle\_T5} and
+\code{finite\_T5\_refined}.
+
+For an imprimitive character of modulus \(d<e^{3u}\) the difference
+between the two prime sums is supported on primes dividing \(d\) in
+the interval \((e^u,e^v)\). There are at most two, by the product
+bound. Thus for \(u\ge35.8\) one may replace \(f\) by \(d\) and
+\(B_1=.571\) by \(.571+2e^{-u/2}\le.60\). This separate allowance
+is used when the complete modulus has a prime factor in the long
+window. When the whole window is supported on units no allowance
+is required.
+
+\subsection{The unbounded range}
+
+Now \(h=1,\ Z=0.089L,\ Y=L/3\), so \(u=L/3-1\) and
+\(v=L-Z-Y+1\). At \(L\ge4600\) these satisfy
+\(u\ge1500\) and \(3/2\le v/u\le2\).
+For this longer window sum \eqref{eq:long-transform} directly
+against the local zero count
+\[
+ n_\tau(t)=\#\{\rho:|\gamma-\tau|\le t\}
+ \le(0.637t+1)(D_\tau+\log(1+t/4))+13 .
+\]
+Zeros are counted with multiplicity. The lemma
+\code{spectrum\_window\_sum\_le} in \code{BetaSharp.lean}
+uses the centered counts at the upper and lower heights of the
+interval in \(|\gamma|\). It gives \(\log(f(4+|\tau|+t))\)
+in place of the logarithmic factor above. The larger factor
+follows from \(4+|\tau|+t\le(4+|\tau|)(1+t/4)\).
+Counting both signs of the ordinate is permitted in this upper
+bound.
+
+\ifdefined\ChenCompact%
+\else%
+
+Here is the endpoint argument for the centered count. Set
+\(q=|\tau|+t,\ p=|\tau|-t\), \(D=\log(f(4+q))\).
+When \(p>2\) the required count is bounded by
+\(n_\chi(q)-n_\chi(p-)\), where \(p-\) denotes a left limit.
+Taking this limit in the lower estimate is legitimate by
+continuity of the comparison functions. Between \(p\) and \(q\),
+\(F'(x)\le D/\pi\) with \(F\) as in
+Section~\ref{sec:quadratic}. Hence the count is at most
+\((2t/\pi+0.70)D+13\). This argument also allows \(t=0\).
+For \(p\le2\), put \(Q=\max(2,q)\le2+2t\).
+Counting everything up to \(Q\), and using \(F(Q)\le QD/\pi\),
+gives
+\[
+ n_\tau(t)\le ((2+2t)/\pi+0.35)D+6.5
+ \le (0.637t+1)D+13 .
+\]
+Thus the constant term in the coefficient covers small heights
+even when the interval meets the real axis. In passing to the
+decreasing envelope below, one can sum
+\(m(r)=\int_r^\infty(-m'(x))\dd x\) first by Tonelli.
+This includes the full mass at \(r=0\). In a subsequent
+integration by parts with the smooth count majorant, its
+boundary contribution at infinity is zero by \(m(x)=O(x^{-2})\).
+
+\fi%
+Write \(x=d/H_0\), \(y=H_2/d=2+5/(2u)\). Then \(0<x<y\le3\).
+The decreasing majorant
+\(m(t)=\min(H_0,d/t,H_2/t^2)\), with \(m(0)=H_0\),
+has integral
+\[
+ I=H_0x+d\log(y/x)+H_2/y.
+\]
+Integrating the count against \(-m'(t)\dd t\) gives
+\[
+ \sum_\rho|\Phi(\gamma-\tau)|
+ \le (0.637 I+H_0)D_\tau+13H_0+0.887I
+       +0.637\left(I\log(1+y/4)+H_2/y\right).
+\]
+Indeed the derivative of \((0.637t+1)\log(1+t/4)\)
+is bounded by \(0.637\log(1+t/4)+0.887\).
+To integrate the logarithm against \(m\), bound it by
+\(\log(1+y/4)\) up to \(y\) and add \(\log(t/y)\) beyond \(y\).
+The latter integral is \(H_2/y\).
+
+We have \(1/4\le H_0\le3/4,\ d\le1/750\).
+From \(\log(y/x)\le y/(32x)+4\) we get
+\(d\log(y/x)\le yH_0/32+4d\le0.085\).
+Hence \(I\le0.1\), and the last display is bounded by
+\(D_\tau+11\). The trivial zeros add at most \(2\).
+For all prime powers of exponent at least two use
+\[
+ \sum_{p^k\le e^v,\ k\ge2}\frac{\log p}{p^{k/2}}
+ \le4\sum_{p\le e^v}\frac{\log p}{p}\le8v .
+\]
+The bound after division by \(u\) is at most \(16\).
+This proves \(|R_\chi(\tau)|\le D_\tau+30\).
+The bounds are \code{critical} and \code{window} in
+\code{GlobalOrderedZeros.lean}, \code{sum\_error} in
+\code{GlobalOrderedPowers.lean}, and \code{tail\_T5} in
+\code{GlobalOrderedPrime.lean}.
+
+
+\paragraph{The two unequal windows.}
+In the \(BBH\) rectangle the plateaux of the last two variables are
+\([L/6,L/3]\) and \([L/3,2L/3]\), each with shoulders of width one.
+The second interval is forced by the two factors above \(e^{L/6}\).
+We require the same computation with
+\[
+ u\ge765,\qquad 3/2\le v/u\le2.01,\qquad J=1,\qquad B_1=32 .
+\]
+The endpoint inequalities follow at \(L=4600\) and are preserved
+as \(L\) increases. Now \(d\le1/382\),
+\(1/4\le H_0\le3/4\), \(y\le3\). The inequality
+\(yH_0/32+4d<.085\) still holds, so \(I\le.1\) and the
+zero sum is at most \(D_\tau+11\). For the trivial zeros use
+\(\int_u^v e^{-(1/2+2j)x}\dd x/x\le (v/u)e^{-u/2-2ju}\)
+and sum the geometric series, with upper bound four.
+The prime powers contribute at most \(8v/u<17\). This gives
+\(11+4+17=32\). With \(d_{\rm mod}<e^{3u}\) the induced
+character adds at most \(2e^{-u/2}\le1\). Thus all three
+long windows on the half-line satisfy the uniform actual-modulus
+bound \(\log(d_{\rm mod}(4+|\tau|))+33\). This is the window estimate
+in \ChenCode{Second.Frames.frame_T5}.

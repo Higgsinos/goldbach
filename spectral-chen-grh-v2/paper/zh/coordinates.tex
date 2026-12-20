@@ -1,0 +1,121 @@
+
+\section{从素因子到谱坐标}\label{sec:coordinates}
+下面给出两种坐标。第一种的相位空间有两个点，第二种把对数尺度映到一个圆周。
+两种情形的算子均把一个中心坐标连接到\emph{因子对}空间。
+若有非零特征值，就恰为~\eqref{eq:pencil} 中的那一对。
+
+\subsection{剩余类坐标}
+设 \(P\) 为 \(m\) 在 \(C\) 或 \(B\) 带指定子区间内的不同素因子集合。
+对 \(i=1,2\) 记 \(P_i=\{q\in P:q\equiv i\bmod3\}\)，
+取 \(P_1\times P_2\) 上各坐标为一的向量。其平方范数为
+\[
+ |P_1|\,|P_2|
+  =\tfrac14\left((|P_1|+|P_2|)^2-(|P_1|-|P_2|)^2\right)
+  \le |P|^2/4 .
+\]
+单因子时此值为零。带中恰有两个因子时，取值为零或一。
+每带各取一个这样的向量，选定的窗口为空时用空向量。
+由 \(|P|\le18\) 可知质量至多为 \(81\)。
+这里 \(\theta\le1/15000\)，而
+\(81\cdot8/15000<.896\)、\(81/14999<.0055\)。
+故这些区间满足~\eqref{eq:paircaps}。
+
+\subsection{三频恒等式}
+取 \(9.875\le Z<T\le M\)，\(L<13Z\)。置
+\[
+ \mathcal W=\{q\in\PP:e^Z<q\le e^T,\ q\nmid N\},\quad
+ R=\log(T/Z),\qquad
+ \psi(q)=\frac{2\pi}{R}\log\frac{\log q}{Z}.
+\]
+定义
+\[
+ g(x)=\frac2{\sqrt3}\left(\sin(x/2)+\tfrac16\sin(3x/2)\right).
+\]
+对 \(\mathcal W\) 中整除 \(m\) 的素数所组成的有序对，取
+\(u_{qr}=g(\psi(q)-\psi(r))/\sqrt2\)，并令 \(u_B=0\)。
+向量中的 \(1/\sqrt2\) 使每个无序对在
+\[
+ D_C(m)=\tfrac12\sum_{\substack{q,r\in\mathcal W\\q\mid m,\ r\mid m}}
+                         g(\psi(q)-\psi(r))^2
+\]
+中计一次。相对迹中的因子 \(2\) 来自正负两个频率。
+令 \(c=\cos x\)，则
+\begin{equation}\label{eq:skew-identity}
+ g(x)^2=\frac{(1-c)(7+2c)^2}{54}
+   =\frac{37}{54}-\frac49\cos x-\frac29\cos(2x)-\frac1{54}\cos(3x).
+\end{equation}
+第一个等号来自 \(\sin(3y)=3\sin y-4\sin^3y\)。
+将 \(1-g(x)^2\) 通分至分母 \(54\) 后，分子为 \((2c+1)^2(5+c)\)。
+所以 \(g(0)=0\) 且 \(g^2\le1\)，这就证明了~\eqref{eq:paircaps}
+对一个或两个素因子的要求。
+
+给定实数 \(a_q\)，记 \(H_j=\sum_{q\in\mathcal W}a_q e^{ij\psi(q)}\)。
+展开 \(|H_j|^2\) 得
+\begin{equation}\label{eq:three-frequencies}
+ \frac12\sum_{q,r\in\mathcal W}a_qa_r g(\psi(q)-\psi(r))^2
+ =\frac12\left(\frac{37}{54}H_0^2-\frac49|H_1|^2
+               -\frac29|H_2|^2-\frac1{54}|H_3|^2\right).
+\end{equation}
+先取 \(a_q=\one_{q\mid m}\)。因 \(m\le N<e^{13Z}\)，
+至多有十二个这样的因子。舍去三个非正项得到 \(D_C\le37\cdot12^2/108<50\)。
+再用 \(8\theta\le8\cdot11/5000\) 得 \(\delta^2D_C<.896\)。
+至此，式~\eqref{eq:paircaps} 中各项均已由实际因子给出。
+不论使用多少个谐波来构造坐标，式~\eqref{eq:pencil}
+对整个有序对向量都严格成立。
+
+\subsection{在素数窗口上改用相反方向的估计}
+现取 \(a_q=1/q\)。刚才舍去的三个项需要从另一侧估计。我们证明
+\begin{equation}\label{eq:skew-power}
+ H_0\ge R-.019,\qquad
+ |H_1|\le .060,\qquad |H_2|\le .102,\qquad |H_3|\le .144 .
+\end{equation}
+在移去高次幂前，相位坐标 \(y_n=\log(\log n/Z)\) 的加权分布对
+\(0\le u\le R\) 满足
+\begin{equation}\label{eq:skew-discrepancy}
+ \left|\sum_{e^Z<n\le\exp(Z e^u)}
+          \frac{\Lambda(n)}{n\log n}-u\right|\le .0066.
+\end{equation}
+确实，第~\ref{sec:primecontrol} 节推导~\eqref{eq:prime-envelope}
+时的两次分部积分给出此左开区间上的绝对误差至多为
+\((.08 Z+.12)e^{-Z/2}\)，因为 \(v e^{-v/2}\) 在 \(v\ge2\)
+时递减。该界至多为 \((.08\cdot9.875+.12)\cdot.00718<.0066\)。
+
+\FullOnly{为移去 \(p^k\)、\(k\ge2\)，对每个素数底记最小可取指数为 \(a\)。
+该底的贡献至多为
+\[
+ \sum_{j\ge a}\frac1{2p^j}
+       =\frac{p}{2(p-1)p^a}
+       \le\min\left(e^{-Z},\frac1{2p(p-1)}\right).
+\]
+对 \(p\le D=\lfloor e^{Z/2}\rfloor\) 用第一项，总和至多为
+\(e^{-Z/2}\)。对更大的素数底用第二项，即使将所有大于 \(D\)
+的整数都计算在内，总和也只有 \(1/(2D)\)。这里 \(D\ge139\)。
+由 \(L<13Z\)，还须移去的整除 \(N\) 的素数至多十二个，每个贡献至多为 \(e^{-Z}\)。}
+\BriefOnly{高次幂 \(p^k\)、\(k\ge2\) 的几何级数对每个底至多为
+\(\min(e^{-Z},1/(2p(p-1)))\)。在 \(\lfloor e^{Z/2}\rfloor\ge139\)
+处分段求和。另有至多十二个素数整除 \(N\)。}
+总损失至多为
+\[
+               .00718+1/(2\cdot139)+12(.00718)^2<.0116 .
+\]
+当 \(j\ge1\) 时，\(e^{2\pi ijy/R}\) 在 \([0,R]\) 上对 \(dy\) 的积分为零。
+对~\eqref{eq:skew-discrepancy} 的偏差作分部求和，得到移去相应项之前的
+Fourier 系数的模至多为 \(.0066(1+2\pi j)\)，其中常数一来自上端点。
+加上 \(.0116\)，利用 \(\pi<3.1416\) 即得~\eqref{eq:skew-power}。
+也可在余弦与正弦构成的实平面上向各单位方向投影，再取上确界。
+
+令 \(w_t\) 为支集在 \(2\le N-t\le N\) 中的任意实权。设对
+\(\mathcal W\) 中不同的 \(q,r\)，恒有
+\(\sum_{qr\mid N-t} w_t\ge\beta/\varphi(qr)\)，其中 \(\beta\ge0\)。
+则对 \(0\le A\le R-.019\) 有
+\begin{equation}\label{eq:skew-energy}
+ \sum_t w_t D_C(N-t)\ \ge\
+ \frac{\beta}{2}\left(\frac{37}{54}A^2-\frac49(.060)^2
+                -\frac29(.102)^2-\frac1{54}(.144)^2\right).
+\end{equation}
+事实上，对角项为零。交换两个有限求和后，每个有序对的贡献是
+\(g^2/2\) 乘相应的等差数列和。先用共同的下界，再用
+\(1/\varphi(qr)\ge1/(qr)\)，最后应用~\eqref{eq:three-frequencies}
+和~\eqref{eq:skew-power}。若在上述支集上将 \(w_t\) 换为 \(w'_t\)，
+损失至多为 \(50\sum_t|w_t-w'_t|\)。整个推导对各个 \(w_t\)
+的符号都没有要求。

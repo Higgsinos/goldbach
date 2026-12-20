@@ -1,0 +1,79 @@
+\ifdefined\ChenCompact
+  \documentclass[10pt,a4paper]{article}
+\else
+  \documentclass[11pt,a4paper]{article}
+\fi
+\usepackage{fontspec}
+\ifdefined\ChenChinese
+  \usepackage[scheme=plain,fontset=fandol,heading=false]{ctex}
+\fi
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,geometry,booktabs,xcolor,graphicx,array,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{longtable}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\ifdefined\ChenCompact
+  \geometry{left=20mm,right=20mm,top=20mm,bottom=22mm,headheight=14pt,headsep=7mm}
+\else
+  \geometry{left=27mm,right=27mm,top=27mm,bottom=29mm,headheight=14pt,headsep=7mm}
+\fi
+\usepackage[unicode,hypertexnames=false,bookmarksnumbered,bookmarksopen=false]{hyperref}
+\definecolor{Ink}{RGB}{22,47,78}
+\definecolor{Sea}{RGB}{0,98,100}
+\hypersetup{pdfauthor={Zhe Wei},colorlinks=true,linkcolor=Ink,citecolor=Sea,urlcolor=Sea}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\frenchspacing
+\numberwithin{equation}{section}
+\ifdefined\ChenChinese
+  \renewcommand{\contentsname}{目录}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\abstractname}{摘要}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\proofname}{证明}
+  \newtheorem{theorem}{定理}[section]
+  \newtheorem{proposition}[theorem]{命题}
+  \newtheorem{lemma}[theorem]{引理}
+  \newtheorem{corollary}[theorem]{推论}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{定义}
+  \newtheorem{remark}[theorem]{注}
+  \setlength{\parindent}{2em}
+\else
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{Definition}
+  \newtheorem{remark}[theorem]{Remark}
+\fi
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\pr}{\mathbb P}
+\let\oldtexttt\texttt
+\renewcommand{\texttt}[1]{\textnormal{\fontsize{9.15}{11}\selectfont\oldtexttt{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\manuscripttitle}[1]{%
+  \begin{center}
+  {\fontsize{21}{25}\selectfont\color{Ink}#1\par}
+  \vspace{11pt}
+  {\large Zhe Wei\par}
+  \end{center}}
+\newcommand{\edition}[2]{\ifdefined\ChenChinese #2\else #1\fi}
+\newcommand{\FullOnly}[1]{\ifdefined\ChenCompact\else #1\fi}
+\newcommand{\ChenCode}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\BriefOnly}[1]{\ifdefined\ChenCompact #1\fi}
+\setcounter{tocdepth}{1}
+\providecommand{\texorpdfstring}[2]{#1}
+\hypersetup{pdfsubject={Analytic number theory, Dirichlet characters and the two-layer Chen problem},pdfkeywords={Chen's theorem, resolvent, Fourier transform, Mellin transform, GRH, Lean 4}}
+\pagestyle{plain}

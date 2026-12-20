@@ -1,0 +1,288 @@
+\section{Ordinary and reflected estimates on the remaining range}
+\label{sec:finish}
+
+\paragraph{Compact cells and the margin.}
+On each compact cell $[a,b)$ containing $L$, take
+\begin{equation}\label{fin:compact-parameters}
+ Z\le L/10,\quad M=\max(Z,b/2-Y),\quad b\le19Z,\quad L<13Z,
+ \quad h=16384,\quad\theta=B_* /(10000Nb).
+\end{equation}
+The actual $C,B$ vectors of Section~\ref{sec:coordinates}
+are the residue vectors in the windows $(Z,M]$, $(M,Y]$.
+Each squared mass is at most $81$, since at most 18 distinct
+factors give at most $d_1d_2\le81$ pairs across the two
+nonzero residue classes. Write $F_t=F(hK)$, $V_t=V(hK)$.
+Interchanging finite sums gives
+\begin{equation}\label{fin:mark-expand}
+ \begin{split}
+ \langle JV_t\rangle_*={}&
+ c_-\sum_{Z<\log q\le Y,\ q\nmid N}\mathcal M_q(V_t)\\
+ &+2\theta\sum_{Z<\log q\le M,\ q\nmid N}\mathcal M_q(V_t)
+  +\sum_{Z<\log q,\ q\nmid N}(1-c(q))\mathcal M_{q^2}(V_t).
+ \end{split}
+\end{equation}
+Here all sums have the same starred normalization, since the
+base of a coprime marked prime cannot contribute a deleted
+prime power on its marked progression.
+Put $T_0=1.6\cdot10^{-11}+D/S$,
+$A_0=(1+2\cdot10^{-13})A/S^2$, with $D,A$ upper
+upper bounds for $D_-(i),\mathcal A(i,e,y)$.
+From \eqref{flow:compact-window} and \eqref{flow:ordinary},
+\begin{equation}\label{fin:ordinary-compact}
+  \langle F_t\rangle_*\ge1-T_0,\qquad
+  \langle JV_t\rangle_*\le(1+2\theta)B_0,\qquad
+  B_0=A_0/2+Q_\square,
+\end{equation}
+where $Q_\square$ bounds the square sum. On the first middle
+group $b\le67$, replace $A_0$ here by $A_0-I_N$, with
+$I_N=\sum_{Z<\log q\le Y,\,q\mid N}(q-1)^{-1}$;
+the reflection bound has the extra $I_N/2$. By \eqref{eq:restore},
+the simultaneous restoration error is at most $13r_*$, where
+\begin{equation}\label{fin:rest}
+ r_*=\frac{L(\lfloor\sqrt N\rfloor+e^Z+1)}{4B_*},
+ \qquad 13r_*<1/50000=:R_0.
+\end{equation}
+This follows from $v\ge.001$ and $56\le L$,
+as $13r_*\le58500 L e^{-L/2}$.
+If $F_3\le F_0$, the sufficient condition is
+\begin{equation}\label{fin:gap}
+                   T_0+B_0+F_0+R_0<.99770 .
+\end{equation}
+Indeed $B_0+F_0\le1$ and $0<\theta\le1/15000$, leaving
+$.00230-2/15000>.00210$ after the factor $1+2\theta$.
+With $C_*=Nb/(4B_*)$ we have $\theta C_*=1/40000$.
+The loss from the other response terms in
+\eqref{eq:read}--\eqref{eq:comparison}, using the actual
+vector masses, $G_3\le C_*/3$, $F_t\ge-10^{-6}$,
+$V_t\le1$ and $1/(576h^4)\le10^{-6}$, is at most
+$(2\cdot81\cdot10^{-6}+(503/500)81(1+10^{-6})+2)/40000
+<.00210$. Thus \eqref{fin:gap} implies positivity.
+
+\paragraph{Finite ordinary and reflected bounds.}
+From a reciprocal interval estimate
+$\sum_{e^t<q\le e^u}(q-1)^{-1}\le\log(u/t)+\delta$,
+partial summation bounds the square sum by
+$(1/t+\delta)e^{-t}$. The finite reciprocal data and RH
+give coefficients $.23,.18,.16,.10$ for the four lower
+endpoints $t=j/32$ with $j\ge156,200,232$, and $t\ge11$,
+respectively.
+
+For $56\le L<106$ each row has rational endpoints
+$a=l/128,b=r/128$, $Z=e/32,Y=y/32$, $i=\lfloor l/8\rfloor$,
+and $K_0=32,k=8$. If $b\le67$, let
+$J=(y-160)/2,\ U=(y+96)/2$,
+$\tau=J/32,\upsilon=U/32$.
+Apply \eqref{flow:resolved-square} up to the two cutoffs and
+\eqref{flow:large-square} thereafter. The resulting allowance is
+\begin{equation}\label{fin:mid-square-two}
+ \begin{split} Q_\square={}&.23e^{-Z}(1+D_+(i-2J)/S+2\cdot10^{-13})
+ \\&+.16e^{-\tau}(1+D_+(i-2U)/S+2\cdot10^{-13})
+ \\&+\frac{3b}{2v_{\rm lo}}\,.1e^{-\upsilon}. \end{split}
+\end{equation}
+For $67<b\le106$ put $U=y/2,\upsilon=U/32$ and use
+$.18e^{-Z}(1+D_+(i-2U)/S+2\cdot10^{-13})
+ +(3b/(2v_{\rm lo}))\, .1e^{-\upsilon}$.
+The upper exponentials and lower Euler bound $v_{\rm lo}$ are
+rounded in units $10^{-10}$. The upper bound from
+\eqref{fr:mid-fee} is $f/10^9$, with the additional $I_N/2$ if
+$b\le67$. It cancels the ordinary credit. The actual rational
+test is therefore
+\begin{equation}\label{fin:mid-gap}
+ 1.6\cdot10^{-11}+D/S+(1+2\cdot10^{-13})A/(2S^2)
+                  +Q_\square+f/10^9+1/50000<.99770 .
+\end{equation}
+
+For $106\le L<4600$ the ordinary intervals have endpoints of
+denominator 128 and reflected subcells of denominator 256,
+with identical $Z,Y$; use the subcell's $b$ in the geometry.
+Here $i=\lfloor lK_0/256\rfloor$, $Z=e/K_0$, $Y=y/K_0$,
+$Z\ge9.875$, $Y\ge35.875$, $Y\ge.3b$, and
+$D_+(i-y)/S\le3$. The resolved square-term bound is at most
+$.18e^{-Z}(4+2\cdot10^{-13})<10^{-4}$, and the unresolved
+contribution is at most $(.15/.738)(10/9)Y^2e^{-Y/2}<10^{-4}$, using
+$v_{\rm lo}=.738/Z$. A common allowance $.000640201$ is used.
+With the actual subcell reflection bound $f$ of \eqref{fr:compact-fee}, the
+integer test after clearing denominators is
+\begin{equation}\label{fin:high-gap-int}
+ \begin{split}
+ 320S^2+2S\,10^{13}D+(10^{13}+2)A\\
+ &\quad +(660201+f)2S^2 10^4<9977\cdot2S^2 10^9.
+ \end{split}
+\end{equation}
+
+The 332 middle and 724 high ordinary intervals have no gaps.
+The 1283 reflected subcells cover $[106,4600)$.
+For reproducibility, the consecutive group endpoints,
+with cell counts, are
+\[
+\begin{array}{c|rrrrrrrr}
+ {[a,b)} &56:57&57:58&58:59&59:60&60:61&61:62&62:64&64:67\\
+ \# &16&16&16&16&16&16&32&48\\
+ {[a,b)} &67:68&68:70&70:74&74:80&80:89&89:99&99:106&\\
+ \#&4&8&16&24&36&40&28&\\
+ {[a,b)} &106:112&112:122&122:132&132:160&160:228\\
+ \#&59&39&37&127&224\\
+ {[a,b)} &228:350&350:502&502:900&900:1600&1600:4600\\
+ \#&44&29&41&39&85
+\end{array}
+\]
+Use $H=b$ of each group, $(K_0,k)=(32,8)$ through 228,
+then $(16,8),(8,8),(8,2),(4,2),(2,1)$ respectively.
+The integer checks are the monotone coverage and geometry,
+the directed ordinary profile upper bounds from \eqref{flow:affine}
+and \eqref{flow:tags}, the extra middle square upper bounds,
+and the foregoing strict comparisons with the matching
+bound on the actual reflected terms. The minimum margins in
+\eqref{fin:mid-gap}, \eqref{fin:high-gap-int} (after division
+by $2S^2 10^{13}$ in the latter) are respectively above
+$.001381440$ and $.000418475$. The exact checks are in
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{Compact.}\allowbreak\ChenCode{cell_prices_middle} and
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{Compact.}\allowbreak\ChenCode{cell_prices}.
+
+The effect of \eqref{flow:shift} is measurable on the very
+same high subcell $[122.25,122.5)$, with
+\[
+ (H,K_0,k,e,i,y)=(132,32,8,364,1952,1320),
+\]
+$Z=1456/128,Y=5280/128$ and $f=205613321$.
+Starting from the same state after slot 249, run slots
+250--364 and the terminal slot at 364 with the actual
+attenuations, or with only those attenuation integers
+replaced by $S$. Read $D=D_-(i)+100$ and
+$A=\mathcal A(i,e,y)+10^{19}$. The computed values with attenuation are
+$D=3680907583610$, $A=32053941942817223342492085602397$.
+Let $C$ be the left integer in \eqref{fin:high-gap-int},
+$C_{\max}$ its right side and $J_0=2S^2 10^7$.
+The exact counterfactual comparison is
+\begin{equation}\label{fin:sign}
+ C_{\rm measured}+418J_0<C_{\max},\qquad
+ C_{\max}+200J_0<C_{\rm unit}.
+\end{equation}
+Thus the actual margin exceeds 418 ppm and the unit-attenuation
+margin is below $-200$ ppm. Both runs retain the actual reflected
+bound, all mass and height bounds and the same initial state.
+
+\paragraph{The whole half-line.}
+For $L\ge4600$, choose
+\begin{equation}\label{fin:infinite-parameters}
+ Z=.089L,\quad M=L/6,\quad Y=L/3,\quad T=.135L,\quad
+ h=L^2,\quad b=L,\quad\theta=.001675 .
+\end{equation}
+The $C$ vector is the harmonic skew vector on $(Z,T]$ and
+the $B$ vector is zero. We have $v_0\ge.738/Z$, state cap
+$L^2$, and $\epsilon_1\le10^{-12}$. Use height
+$x=.496L-\log Q$ with reserve $18.4$ in the primitive box.
+Its bounds are $6e^{-.004L-x}(.601+\eta(.496L-x+\ell(A)))$
+for $\ell(A)\le x+18.4$, hence all complete moduli
+$Qd_A\le e^{.496L+18.4}\le\sqrt N$.
+This is the box \eqref{flow:box} at
+$H'=2(.496L+18.4)$, $x'=x+18.4$ and
+$\beta'=\beta e^{18.4-.004L}$. All 128 modes on
+$I_7=\{3,5,7,11,13,17,19\}$ are constrained there. Their short
+source is at most $256(1.000002)L e^{-.004L-x}\le .013e^{-x}$.
+Use negative cap $1.002$.
+
+For a prefix $I$ containing $I_7$, put
+$v_I=\prod_I(1-g_p)$, $B=1.0051Zv_0$, $s=xv_I/B$.
+The reciprocal prime-product bound gives
+$v_{<p}\log p<1.005Zv_0<B$; above 16383 this follows from
+$\sum_{p\le q\le e^Z}(q-2)^{-1}\le\log(Z/\log p)+.00417$,
+and below it by the finite prime products.
+Also $B/v_{I_7}>3.24$. Use the singleton channels
+$u_p=1-1/(100p^2)$ and normalize bounds by
+$1.002\gamma_I$, $\gamma_I=\prod_{I\setminus I_7}u_p^{-1}
+\le1900/1899$. The normalized bounds $G^\sigma$ satisfy
+\begin{equation}\label{fin:inf-step}
+ v_{\le p}G^\sigma(x,I_{\le p})\le
+ v_{<p}G^\sigma(x,I_{<p})
+    +g_pv_{<p}G^{-\sigma}(x-\log p,I_{<p}) .
+\end{equation}
+The coefficients follow from
+$(u_p+r_p^{-1})(1-g_p)\le1$ and $r_p^{-1}(1-g_p)=g_p$.
+The negative cap is one after normalization. At scale $s$ the
+previous scale is $t>s$ and the opposite shifted scale
+exceeds $t-1$. For the upper envelope $E_\sigma(s)$ over
+the finite recursion tree at scales at least $s$, summing
+the unshifted branches and comparing the opposite term to
+the rectangle on $[s,t]$ yields
+\begin{equation}\label{fin:integral-comparison}
+ \begin{split}
+ E_+(s)&\le .01e^{-2s}
+  +\{(3-s)_++\int_{\max(2,s-1)}^\infty E_-(y)\dd y\}/s,\quad s\ge1,\\
+ E_-(s)&\le .01e^{-2s}+\{\int_{s-1}^\infty E_+(y)\dd y\}/s,\quad s\ge2.
+ \end{split}
+\end{equation}
+The source is bounded by $.013e^{-3.24t_0}/1.002$ at
+its scale $t_0$, and $t_0e^{-2t_0}\le se^{-2s}$ for
+$t_0\ge s\ge1$. All shifted positive heights are at least one
+on the negative branch, and the negative cap supplies the
+other branch below scale two.
+
+Set $r=32/33$, $(i_+,i_-)=(32,64)$,
+$j=\max(i_{-\sigma},i-32)$, $d_+=(96-i)_+$, $d_-=0$.
+The rational cumulative certificate
+$A_\sigma(i)=a_\sigma(i)r^i/10^9$ satisfies
+\[
+ r^i/100+(d_\sigma+A_{-\sigma}(j))/i
+                     \le w_\sigma(i):=A_\sigma(i)-A_\sigma(i+1).
+\]
+It implies $E_\sigma(i/32)\le w_\sigma(i)$: the greatest
+ratio above one, if it existed, is attained in the finite
+tree envelope. Applying the integral bounds at this ratio
+and summing the upper rectangles telescopes to $A_{-\sigma}$.
+The strict positive source then contradicts the extremal ratio.
+The inequality is verified on the integer array for $i<288$,
+and for $i\ge288$ by $a_\sigma(i)=640000000$ and
+$r^{-32}<3$, since $.01+.64(3)/288\le.64/33$.
+The point certificates $P_\sigma(i)/10^9$ upper bound
+$w_\sigma(i)$ through index 180. Consequently
+\begin{equation}\label{fin:inf-readout}
+ \begin{split}
+ \varphi(Q)\mathcal M_Q(F_t)&\ge1-10^{-12}-1.003P_-(i)/10^9,\\
+ \varphi(Q)\mathcal M_Q(V_t)&\le1+1.003P_+(i)/10^9+10^{-12},
+ \quad i/32\le(.496L-\log Q)/(1.0051Z).
+ \end{split}
+\end{equation}
+The unmarked index is 177, $P_-(177)=612550$, giving
+$\langle F_t\rangle_*\ge1-.000616$.
+For the single marks use 64 strips with endpoints
+$n_jL/192000$, $n_j=17088+733j$,
+$i_j=\lfloor3200(95232-n_{j+1})/1717344\rfloor$.
+Their height inequalities hold in \eqref{fin:inf-readout}.
+The reciprocal weight of strip $j$ is at most $733/n_j+10^{-12}$.
+The directed bounds for the half-sums
+\[
+ C_j=1+\left\lfloor
+ \frac{(200000000000+201P_+(i_j))(733\cdot10^{12}+n_j)}
+      {400000000000000\,n_j}\right\rfloor
+\]
+sum to $797726086$, so half the positive marked sum is at most
+$.797726086$. Square marks contribute at most $2L^2e^{-Z}<10^{-12}$
+by the integer count; $r_*<10^{-20}$. Thus
+$\langle JV_t\rangle_*<.8005$ and the diagonal restoration
+error is at most $12r_*$.
+
+For the actual distinct product marks $Q=qr$ of the skew
+window, $\log Q\le.270L$; index 80 is allowed with
+$P_-(80)=456101905$, giving
+$\mathcal M_{qr}(F_t)\ge.54/\varphi(qr)$.
+By \eqref{eq:skew-energy}, on interchanging the actual
+factor-pair sum and the physical sample,
+\[
+ \langle D_CF_t\rangle_*\ge
+ \frac{.54}{2}\left(37(.3)^2/54-4(.060)^2/9
+                 -2(.102)^2/9-(.144)^2/54\right)>.015 .
+\]
+The restoration error is at most $50r_*$, so $\langle D_CF_t\rangle\ge0$.
+This uses both distinct large factors through their actual
+product modulus. The reflected estimates \eqref{fr:half-fees}
+are $F_3\le.190$ and $G_3\le.25$. Therefore
+\eqref{eq:read}--\eqref{eq:comparison} give the uniform margin
+\begin{equation}\label{fin:inf-gap}
+ 1-.000616-.8005-12\cdot10^{-20}
+                -(1+2\theta)\,.190-6\theta\,.25>.0057.
+\end{equation}
+This applies to the finite tensor for every even $N$ with
+$L\ge4600$. Together with the compact range and the early
+bounds, it implies $R_1(N)+R_2(N)\ge1$ for each even $N$
+with $\log N\ge14$.

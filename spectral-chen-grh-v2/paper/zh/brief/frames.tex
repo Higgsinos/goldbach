@@ -1,0 +1,359 @@
+\section{反射三素数谱}\label{sec:frames}
+
+反射比较项把三个素因子放在前面计算。在闭网格 $a\le L\le b$ 上令 $X=N/6$、$z=e^Z$、$B_*=XV_N(z)$，采用第~\ref{sec:response} 节的修正核 $W_b$。对称的 $F_3$ 估计中，短变量遍历 $z<q\le Q_0=\lfloor e^{b-2Y}\rfloor$ 且 $q\nmid N$ 的素数，另外两个变量位于同一个平滑长窗 $A$ 内，平台为 $[Y,b-Z-Y]$，斜坡为 $\eta$。给每个三元组 $i=(q,r,s)$ 赋乘积 $n_i=qrs$ 和密度 $\rho_i=(b/4)A(\log r)A(\log s)W_b(n_i/N)$。对 $G_3$，短变量覆盖对数单位下的 $(M,Y]$，两个长平台分别覆盖 $(M,Y]$、$(Y,2Y]$，密度因子为 $b/6$。由于 $qrs<N$ 且非对称覆盖满足 $2(M+Y)\ge b$，这些矩形包括所有相关有序三元组。第一类的两种或六种次序以及第二类的两种次序恰有上述权重。放大的矩形可以含额外非负项。
+
+对任一乘积集合 $\mathcal I$，令 $\mathcal L_N(f)=\sum_i\rho_i f(n_i)$，令 $\mathcal L_D$ 为其作用于 $\one_{\{n:N-n\text{ prime},\ N-n>D\}}$ 的值。行响应中的对数素数权由 $bW_b$ 控制，因 $w(t/N)\log t\le bW_b(1-t/N)$。不同素数 $t=N-n_i$ 对应的乘积映射纤维互不相交。先对这些纤维中的三元组求和，并将省略的素数 $t\le D$ 用 $bD$ 控制，得到
+
+\begin{equation}
+ F_3\le \frac{bD+\mathcal L_D^{,F}}{B_*},
+ \qquad
+ G_3\le \frac{bD+\mathcal L_D^{,G}}{B_*}.
+ \label{fr:cover}
+\end{equation}
+
+\subsection{物理样本上的 Gram 分解}\label{fr:gram-space}
+
+设 $K$ 为奇平方自由基，素因子集合为 $\mathcal B$，并设所有乘积坐标都是模 $K$ 的单位。对 $p\in\mathcal B$，当 $p\mid N$ 时令 $\alpha_p=1$，否则取 $1-1/(p-1)$。令 $\alpha=\prod_p\alpha_p$、$\omega_i=\rho_i\one_{(N-n_i,K)=1}/(\alpha X)$。取 $U\le D$ 且 $D$ 至少为每个基素数，则选中信号 $s=\one_{N-n_i\text{ prime},\,N-n_i>D}$ 的加权范数平方为 $y=\mathcal L_D/(\alpha X)$。在合格素数 $3\le p\le U,\ p\nmid KN$ 中取所有模数 $|d|=\prod_{p\in d}p\le U$ 的子集 $d$（小窗则仅取单素数及空标号）。记此标号族为 $\mathcal J_D$。令
+
+\begin{align}
+ h_p&=\frac1{\sqrt{p-2}},\qquad
+ c_p(n)=h_p\bigl(\one_{p\nmid n}
+                   -(p-1)\one_{p\mid N-n}\bigr),\\
+ h_d&=\prod_{p\in d}h_p,\qquad
+ u_d(i)=\prod_{p\in d}c_p(n_i),\\
+ \mathfrak G&=\sum_{d\in\mathcal J_D}h_d^2.
+ \label{fr:columns}
+\end{align}
+
+局部列在模 $p$ 单位群上的均值为零、均方为一。选中的行满足 $u_d(i)=h_d\one_{(n_i,|d|)=1}$。记 $Tv=\sum_dv_du_d$、$\Gamma_{de}=\sum_i\omega_i u_d(i)u_e(i)$，故 $\|Tv\|_\omega^2=v^{\mathsf T}\Gamma v$。真实单位群的主频贡献为 $\delta_{de}P_d$，其中 $0\le P_d\le A_0=\mathcal L_N(1)/X$（下文 $A_0$ 也可表示已核验的较大数）。设剩余矩阵元的绝对值由对称非负矩阵 $A_{de}$ 控制。定义 $B_d=h_d^{-1}\sum_e A_{de}h_e$、$D_d=A_0+B_d$、$\bar B=\sum_dh_d^2 B_d/\mathfrak G$。应用加权对不等式 $2|v_dv_e|\le(h_e/h_d)v_d^2+(h_d/h_e)v_e^2$，并在非负平方 $\|s-Tv\|_\omega^2$ 中取 $v_d=(T^*s)_d/D_d$，得原与对偶 Gram 不等式
+
+\begin{align}
+ \|Tv\|_\omega^2&\le \sum_d D_d v_d^2,
+ &\sum_d\frac{(T^*s)_d^2}{D_d}&\le \|s\|_\omega^2.
+ \label{fr:gram}\\
+ \text{If }\sum_{d,e} A_{de}^2&\le \Lambda^2,\quad \Lambda\ge0,
+ &\|Tv\|_\omega^2&\le(A_0+\Lambda)\sum_d v_d^2,
+ \label{fr:HS}\\
+ &&\sum_d(T^*s)_d^2&\le(A_0+\Lambda)\|s\|_\omega^2.
+ \label{fr:HSdual}
+\end{align}
+
+若矩阵元平方和至多 $\Lambda^2$，则对双重和使用 Cauchy--Schwarz，同一证明给出一致常数 $A_0+\Lambda$。真实选中指标满足 $(T^*s)_d=yh_d(1-\vartheta_d)$，其中 $\vartheta_d$ 为选中质量中 $n_i$ 在该标号处非单位的比例。从标号中删去 $p$ 表明包含 $p$ 的列权平方和至多 $\mathfrak G/(p-1)$。一个漏列必含 $n_i$ 的三个因子之一，故 $\sum_dh_d^2\vartheta_d\le\varepsilon\mathfrak G$：当 $U\le z$ 时取 $\varepsilon=0$；当两个长素数都超过 $U$ 时取 $1/(z-1)$；一般情形取 $3/(z-1)$。逆对角恒等式及 $(1-\vartheta_d)^2\ge1-2\vartheta_d$ 给出下列首个估计；对 $(h_d)$ 使用 Cauchy--Schwarz 得第二个。
+
+\begin{equation}
+ \frac{\mathcal L_D}{B_*}
+ \le \frac{\alpha}{V_N(z)\mathfrak G}
+    \frac{A_0+\bar B}{1-2\varepsilon(1+\bar B/A_0)} .
+ \label{fr:diagread}
+\end{equation}
+
+\begin{equation}
+ \frac{\mathcal L_D}{B_*}
+ \le\frac{\alpha}{V_N(z)\mathfrak G}
+                 \frac{A_0+\Lambda}{(1-\varepsilon)^2}.
+ \label{fr:uniformread}
+\end{equation}
+
+这些应用的全部分母均核验为正。上述估计也具有正二次型的表示；这里的推导明确了真实的选中素数信号及需要估计的逐项谱误差。
+
+\subsection{完整模数与导子估计}\label{fr:local-fourier}
+
+在模 $p$ 的单位上，$c_p$ 的 Fourier 系数在主频为 0，在其余频率为 $-h_p\overline{\chi(N)}$。$c_p^2$ 的相应系数为 1 及 $(p-3)\overline{\chi(N)}/(p-2)$。故 $d,e$ 的并模数系数由 $S_{de}=\prod_{p\in d\triangle e}h_p$ 控制。根据 CRT，实际模数为 $K\ell$，其中 $\ell=|d\cup e|$。归一化基掩码的局部绝对值上界为 $\frac{p-3}{p-2}\one_{\psi=1}+1/(p-2)$。将其乘积展开成由 $C\subseteq\mathcal B$ 标号的分块，其模数为 $k_C=\prod_{p\in C}p$，权为 $b_C=\prod_{p\in C}1/(p-2)\prod_{p\in\mathcal B\setminus C}(p-3)/(p-2)$。非零权分块为模 $k_C\ell$ 的完整群，而全主频项恰为前述对角元，保留了短变量上的单位指标。
+
+对 $\nu=1/2+i\tau$，令 $P_\xi=\sum_q\xi(q)q^{-\nu}$ 及 $R_{j,\xi}=\sum_r A_j(\log r)\xi(r)r^{-\nu}$ 分别为短和两个长变换。取 $K_N(\tau)=N^\nu\widehat W_b(\nu)$ 的 Mellin 反演给出
+
+\begin{equation}
+ \mathcal L_N(\xi)=\gamma b
+  \int_{\RR} K_N(\tau)P_\xi(\tau)R_{1,\xi}(\tau)R_{2,\xi}(\tau)
+                                  \frac{\dd\tau}{2\pi}.
+ \label{fr:product-mellin}
+\end{equation}
+
+这里 $\gamma=1/4$ 或 $1/6$。修正核由 $\sqrt N/(\tau^2+15/4)$ 控制，故有限三重和可与积分交换。事实上写 $r_j=[(j+\nu)(j+1+\nu)]^{-1}$，$W_b$ 的变换为 $r_1$ 与 $r_1-r_{j+1}$（$1\le j\le4$）的凸组合，系数为 $1-25/(12b)$ 及 $1/(jb)$。各自模长不超过 $(\tau^2+15/4)^{-1}$。于是长窗包络的高度积分为
+
+\begin{equation}
+ \mathcal P(C,J)=0.259 C^2+1.296 CJ+1.884 J^2 .
+ \label{fr:momentpoly}
+\end{equation}
+
+\begin{equation}
+ \int_{\RR} (C+J\log(4+|\tau|))^2|K_N(\tau)|
+                    \frac{\dd\tau}{2\pi}
+ \le\sqrt N\,\mathcal P(C,J).
+ \label{fr:T8}
+\end{equation}
+
+系数来自 $|\tau|\le3$ 时 $\log(4+|\tau|)\le2$、否则 $\le2+\log(|\tau|/3)$。整个有理核的归一化质量为 $1/\sqrt{15}<0.259$；两个尾项的增量使用 $j=1,2$ 时 $\int_3^\infty(\log(t/3))^j\,dt/t^2=j!/3$。长频输入 \eqref{eq:long-envelope} 作用于导子 $f$ 的本原特征，对任一变换给出 $B+J\log f+J\log(4+|\tau|)$。在实际模数处，从本原信号过渡到诱导信号时仅可能删去整除实际模数的素数。在短段和中段，长窗中没有这样的删除；在 106 以上完整模数小于长窗下支持端的立方，故至多删去两个素数。其归一化权由下文放大的 $B$。
+
+由乘法 Parseval，模 $m$ 完整群上的短能量恰等于单位余数类信号的平方和。对于奇短素数，同一余数类相邻两项至少相隔 $2m$。在递增列表 $q_i$ 中于是有 $m/\sqrt{q_i}\le\sqrt{q_i}-\sqrt{q_{i-1}}$。作望远镜求和并计入两种次序，证明
+
+\begin{equation}
+ \sigma_0=\sum_{q\in\mathcal Q}\frac1q,qquad
+ \Sigma_0=2\sum_{q\in\mathcal Q}\left(\sqrt{Q_0/q}-1\right).
+ \label{fr:spacing-def}
+\end{equation}
+
+\begin{equation}
+ \frac1{\varphi(m)}\sum_{\chi\bmod m}|P_\chi|^2
+ \le\sigma_0+\frac{\Sigma_0}{m}.
+ \label{fr:T9}
+\end{equation}
+
+短信号中乘有固定基特征时该界仍成立，因其绝对值至多为一。碰撞估计使用的是完整群的模数，导子只进入长变换。在基分块 $k$ 的分组计算中，取 $R_{2,k}^2\ge\mathbb E_\psi(B+J\log\operatorname{cond}\psi)^2$、$R_{4,k}^2\ge\mathbb E_\psi(B+J\log\operatorname{cond}\psi)^4$，其中 $\psi$ 遍历模 $k$ 群。由 CRT 得 $\log f\le\log\operatorname{cond}\psi+\log\ell$。在 $k\ell$ 的完整群上应用 Cauchy--Schwarz，再用 \eqref{fr:T8}，其中使用
+
+\[
+ P_k(x)=\mathcal P(R_{2,k}+Jx,J)+0.259\max(0,R_{4,k}-R_{2,k}^2).
+\]
+
+事实上对非负常数 $u$，加上它之后的四阶矩平方根以 $R_{4,k}+2R_{2,k}u+u^2$ 控制，这是对一阶矩和三阶矩使用 Cauchy--Schwarz 得到的。记 $\sigma\ge\sigma_0$、$\Sigma_0\le\beta e^{b-2Y}$，得
+
+\begin{align}
+ |\Gamma_{de}-\delta_{de}P_d|
+ &\le S_{de}\frac{3b}{2}e^{-a/2}\varphi(\ell)\,
+                 \mathcal C(\ell),\\
+ \mathcal C(\ell)
+ &=\sum_{C\subseteq\mathcal B}
+       b_C\varphi(k_C)
+       \sqrt{\sigma+\frac{\beta e^{b-2Y}}{k_C\ell}}
+                             P_{k_C}(\log\ell).
+ \label{fr:grouped-entry}
+\end{align}
+
+此式用于对称窗。对称或非对称窗也可固定基特征、在模 $\ell$ 上取平均，并使用基系数质量至多为 $2^{|\mathcal B|}$ 的上界。将 $B_{\rm full}$ 放大以计入删除，一致矩阵元上界为
+
+\begin{align}
+ |\Gamma_{de}-\delta_{de}P_d|
+ &\le \frac{6\gamma b}{\sqrt N}2^{|\mathcal B|}
+ S_{de}\varphi(\ell)\sqrt{\sigma_0+\Sigma_0/\ell}\,
+                  \mathcal P(B_{\rm full}+J\log(K\ell),J).
+ \label{fr:uniform-entry}
+\end{align}
+
+因子 $\gamma b$ 和归一化 $1/X$ 作用于真实乘积密度信号。应用这些估计时，在使用非主频长 T5 包络之前已分离主项。短能量只作为上界使用，可以包含主频。
+
+\subsection{有限区间的反射项上界}\label{fr:finite}
+
+主质量 $A_0$ 在未作选择的有序乘积上独立计算。对短单元，使用宽度为 $1/64$、尺度 $E=10^{10}$ 的素数倒数分箱向上分子 $\operatorname{raw}(i)$。
+沿用第~\ref{sec:early} 节的单元键 $(h_1,z_i,y_i)$，令 $z=4z_i,y=4y_i-4,d=4h_1/25$，$a_0=d-2y-8-z,b_0=d-z-2y,J_0=(834-y)_+$。
+短窗与长窗分箱的上界分别为 $q_i=\operatorname{raw}(z+i)$（$i<a_0$，其余为零），以及
+\[
+ r_j=\begin{cases}
+ \min(4,j+1)\operatorname{raw}(y+j),&y+j<834,\\
+ 4\lceil E/(y+j)\rceil,&y+j\ge834 .
+ \end{cases}
+\]
+长窗肩的实际权值至多为整数斜坡除以 $4$。
+令 $W_k$ 为分箱差 $k$、五个分箱宽度下 $xW_b(x)$ 的尺度 $E$ 向上分子。窗验证用尺度 $10^9$ 向外舍入的端点、$x^2(1-x)$ 的最大值与修正因子 $1-(x_-+x_-^2/2+x_-^3/3+x_-^4/4)/43$。其数字至多为 $1481481482$，零数字为零，峰值指标为 31。记
+\[
+ f(k)=\sum_{j<b_0}r_jW_{(k-j)_+}
+        +\one_{k>J_0}\,4\cdot18000000\cdot1481481482 .
+\]
+这里用早段分箱的标量倒数偏差，对长窗斜坡乘以四。对 $D\in\{d,d-2,d-4,d-6\}$，记 $k_0=D-z-2y$，第二长坐标与短坐标给出
+\begin{equation}\label{fr:short-principal}
+ \begin{split}
+ P_D={}&\sum_{i<a_0,\ j<b_0}q_i r_j f((k_0-i-j)_+)\\
+   &+4\cdot18000000\left(\sum_{i<(b_0-J_0)_+}q_i\right)
+             \operatorname{Var}_+(f,(b_0-J_0)_+) ,
+ \end{split}
+\end{equation}
+其中 $\operatorname{Var}_+(f,m)=\sum_{i<m}(f(i+1)-f(i))_+$。
+两次卷积使用精确打包整数乘积，并分别核验基 $2^{88}$ 和 $2^{144}$ 上无进位。
+由 $W_b(qrs/N)=N(qrs/N)W_b(qrs/N)/(qrs)$，归一化之前的主质量至多为 $bNP_D/(64E^4)$。证书在四个有向端点上均核验 $6h_1 P_D2^{52}\le64\cdot400 E^4m$，给出整个单元上的 $A_0=m/2^{52}$。内部倒数和窗尺度为 $E$，质量界包含两个窗肩的分母 $16$。
+
+对中高网格令 $A=Y-1/64$、$w=b-2Y$。在放大长支持集上的单素数 RH 比较给出加权和 $\sum_{r\le R}A_1(\log r)W_b(r/R)$ 相对主积分的上误差至多 $1.32R/(Ae^{A/2})$。其中斜坡由斜率为 $64e^{-A}$、截在与 1 相交处的线性上升函数控制。迭代比较并对素数倒数变量积分，得双长变量对角质量。主双积分的切片核在 $v\le0$ 时为 $K_A(v)=0$，在所需正区间为 $A^{-1}\log(1+v/A)/(1+v/(2A))$。在高段网格中，积分位移之后核的自变量由 $\max(v-0.7,8v/15)$ 控制，凹性允许小区间估计；九个小区间在对数均值处使用切线积分。余项使用短素数倒数质量上界。在各情形中，这一步是在施加反射素性之前的正素数窗积分。
+
+对 $29.125\le L<42.2734375$ 的 106 个短网格，取
+
+\begin{equation}
+ \mathcal B=\{3,5,7,11\},\quad K=1155,\quad
+ W=\lfloor e^Z\rfloor<221,\quad 1\le U\le W .
+ \label{fr:short-frame}
+\end{equation}
+
+选中截止值为 $D=W$，标号族由空标号与单素数标号构成，且 $\varepsilon=0$。八个非零基分块的模数为 $3,15,21,33,105,165,231,1155$。各分块的矩在局部导子支持集上以重数 $\prod_{p\mid f}(p-2)$ 求和，并除以 $\varphi(k)$；将二阶幂和四阶幂与每行有向平方根矩界比较。\eqref{fr:grouped-entry} 中成对求和再以 $h_dh_e$ 加权，所得至多为 $(3b/2)e^{-a/2}\mathcal S$，其中
+
+\[
+ \mathcal S=\mathcal C(1)+3\sum_{p}\frac{p-1}{p-2}\mathcal C(p)
+   +\sum_{p\ne r}\frac{(p-1)(r-1)}{(p-2)(r-2)}\mathcal C(pr),
+\]
+
+其中 $11<p,r\le U$ 为素数。系数 3 计入并集含有一个素数的三种配对。约消基因子后，列迹比至多为包含全部素数 $P_W=\{p\in\mathbb P:11<p\le W\}$ 时的比，因为插入权为 $u>0$ 的因子使分子乘以 $1+u$，分母至多增加 $u$。在 \eqref{fr:diagread} 中取 $\bar B\le(3b/2)e^{-a/2}\mathcal S$ 并计入端点 $10^{-7}$，得
+
+\begin{equation}
+ F_3\le10^{-7}
+  +\frac{\prod_{p\in P_W}(1+1/(p-2))}
+        {1+\sum_{p\in P_W,\ p\le U}1/(p-2)}
+       \left(A_0+\tfrac32be^{-a/2}\mathcal S\right).
+ \label{fr:short-fee}
+\end{equation}
+
+该界的显式网格核验见第~\ref{sec:early} 节。对 $42.2734375\le L<106$，取 $K=15$、$\eta=1/64$、$D=U$ 且 $U\le e^{Y-\eta}$。使用全部平方自由标号，故 $\varepsilon=1/(z-1)$。两个非零基分块 $k=3,15$ 的 $b_C\varphi(k)=4/3,8/3$。三个连续区间的常数为
+
+\begin{equation}
+\begin{array}{c|rrr}
+  \text{lower endpoint }a & B&J&\beta\\ \hline
+  a<56 &0.961&0.492&0.22\\
+  56\le a<67 &0.962&0.465&0.162\\
+  67\le a<106&0.962&0.446&0.12
+\end{array}
+\label{fr:mid-inputs}
+\end{equation}
+
+导子 $1,3$ 的重数为 $1,1$，导子 $1,3,5,15$ 的重数为 $1,1,3,3$。通过显式对数上界即可核验各矩。令 $Q_0=(4/3)P_3+(8/3)P_{15}$、$Q_1=4P_3/(3\sqrt3)+8P_{15}/(3\sqrt{15})$。将标号对拆为交集 $g$ 和独有部分 $j,k$。因为 $\varphi(\ell)h_dh_e S_{de}=E(g)E(j)E(k)$，其中 $E(d)=\prod_{p\in d}(p-1)/(p-2)$，故误差乘 $h_dh_e$ 的总和由下式控制
+
+\[
+ \Delta=\tfrac32 b\big(\sqrt{\sigma}e^{-a/2}C_0+
+                \sqrt\beta e^{(b-2Y-a)/2}C_1\big),
+\]
+\[
+ C_i=\sum_{|g|\le U}\ \sum_{|j|,|k|\le U/|g|}
+               E(g)E(j)E(k)n^{-i/2}Q_i(\log n),\quad n=|g||j||k|.
+\]
+
+扩大的求和区域舍去互不相交限制，求上界时可采用未排除 $N$ 素因子的标号。以下界 $G_0$ 控制的全标号列迹，其减少因子至多为列删除积 $\mathcal D_N=\prod_{p\mid N,p>5}(p-1)/(p-2)$。对于列迹比，不超过 $z$ 的删除素数与 $V_N(z)$ 中相应因子约消，仅剩 $\mathcal T_N=\prod_{p\mid N,z<p\le U,p>5}(p-1)/(p-2)$。使用 $\alpha/(V_N(z)\mathfrak G)\le3\mathcal T_N/(8V_0G_0)$，其中 $V_0\le V_1(z)$，并选取 $D_0\ge\Delta\mathcal D_N/G_0$、$\epsilon_0\ge1/(z-1)$，则
+
+\begin{align}
+ T_0&=\frac{3(A_0+D_0)}
+ {8V_0G_0[1-2\epsilon_0(1+D_0/A_0)]},&
+ E_0&\ge\frac{6bUe^{-a}}{V_0},&
+ d_0&=\frac bZ\epsilon_0.
+ \label{fr:mid-core}
+\end{align}
+
+每网格均有 $d_0\le0.30$，且 $b\le67$ 的网格有 $T_0\le0.30$。令 $d_N=\sum_{p\mid N,Z<\log p\le Y}1/(p-1)$。因 $U\le e^Y$，有 $\mathcal T_N\le (1-d_N)^{-1}\le(1-d_0)^{-1}$，当 $T_0,d_N\le0.30$ 时有 $T_0/(1-d_N)\le T_0+d_N/2$。故
+
+\begin{equation}
+ F_3\le
+ \begin{cases}
+ E_0+T_0+d_N/2,&b\le67,\\
+ E_0+T_0/(1-d_0),&b>67 .
+ \end{cases}
+ \label{fr:mid-fee}
+\end{equation}
+
+另对\emph{整个}模数核验其大小。基模数 \(k=3,15\)，并集乘积 \(\ell\le U^2\)。
+记左端点为 \(a=l/128\)，置 \(m=\lfloor l/256\rfloor\)。三组分别含
+\(146,212,120\) 个单元的表逐行满足
+\begin{equation}\label{fr:mid-modulus}
+ 15U^2\,10^m\le27^m,\qquad
+ k\ell\le15U^2\le(27/10)^m\le e^{a/2}\le\sqrt N .
+\end{equation}
+只需对第一个不等式查表。即便谱包络使用右端点，此处的检验也始终用左端点。
+
+普通样本中非活跃素数的标记恰能补偿同一 $N$ 的 $d_N/2$ 项。
+在 $L=76$ 以下，两组网格各有 $146$ 和 $212$ 个单元。对
+\[
+ E(g)|g|^{-i/2}(\log |g|)^\nu,\qquad i=0,1,\quad 0\le\nu\le2
+\]
+计算有向舍入的前缀和，不符合条件的整数赋权零。按相同商 $\lfloor U/|g|\rfloor$ 将 $g$ 分块，使两个内前缀在各块保持常值。展开正对数多项式
+\[(\log |g|+\log |j|+\log |k|)^\nu\]
+并加总所得矩乘积。素性、权重、取整对数、端点及全部分子不等式均在相应整数精度核验。首格端点精度为 128，截止值为 $U=210$，
+\[(l,h,z_i,y_i)=(5411,5424,520,1952).\]
+得到上界
+
+\begin{equation}
+ F_3\le 154822755240/10^{12}+d_N/2
+         < 155699167509/10^{12}+d_N/2 .
+ \label{fr:middle-first-cell}
+\end{equation}
+
+在 76 至 106 的 120 格上采用解析列矩。概述共同的列迹论证，令 $H(d)=h_d^2$、$D'=\{p:p\mid KN\}$、$\rho=\prod_{p\in D'}(1-1/p)$，$P$ 为合格素数。列迹控制 $\sum_{|r|\le U} H(r)H_{D'}(U/|r|)/|r|$，其中 $H_{D'}$ 是与 $D'$ 互素整数的调和和。将各项按对应 $|r|$ 倍数的平方自由核归组；每个核的全素数幂几何和为 $H(d)$。当 $2,3,5\in D'$ 时，从模 30 调和下界 $(4/15)(\log x+2.22-32/\sqrt x)$，并对进一步删除使用注入 $n\mapsto n/p$，证明
+
+\[
+ \mathfrak G\ge\rho[E_P(\log U+2.05)-32E'_P/\sqrt U],
+\quad
+ E_P=\prod_{p\in P}(1+1/[p(p-2)]),\quad
+ E'_P=\prod_{p\in P}(1+1/[\sqrt p(p-2)]).
+\]
+
+此处对数矩至多 $0.17$。中段完整标号集（删除前）满足 $E_P\ge1.0645$、$E'_P\le1.36$。展开 $E(j)=\sum_{r\subset j}H(r)$，并使用模 30 的整数计数及倒数平方根和估计。至 $x$ 的内和 $E(j)$、$E(j)/\sqrt{|j|}$ 分别由 $Ax+B\sqrt x$、$2A\sqrt x+B$ 控制，其中 $A=0.285,B=1.632$。外矩 $E(g)/|g|^j$ 三种次幂对应的欧拉上界为 $C_2=1.06$、$C_{3/2}=1.336$、$C_1=A(\log U+2.3)$。这些给出 $C_0\le U^2Q_0(2\log U)m_0$、$C_1^{\rm triple}\le UQ_1(2\log U)m_1$，其中
+
+\begin{align}
+ m_0&= A^2 C_2+2AB C_{3/2}U^{-1/2}+B^2 C_1/U,\\
+ m_1&=4 A^2 C_{3/2}+4AB C_1 U^{-1/2}
+              +B^2(2A U^{-1/2}+B/U).
+ \label{fr:tailmom}
+\end{align}
+
+乘积使用至 293 的素数以及初等尾项。在这里删除积至多 $2.472$，采用初始合格素数序列且其下一乘积超过 $e^b/2$ 的核验。因此全部 120 个上界计算只需在 \eqref{fr:mid-core}--\eqref{fr:mid-fee} 中使用 $\log U$、幂与平方根的有理区间。$56\le L<106$ 的中段上界为核验整数除以 $10^9$，当 $b\le67$ 时保留不活跃素因子修正项。核验匹配各行键，包括真实长窗与物理系数 $b/4$。
+
+\subsection{高段网格及无穷半线}\label{fr:compact}
+
+对 $106\le L<4600$ 的每个细化网格，取 $K=15$、$D=U=\lfloor e^{H/2}\rfloor$，其中 $H\ge36$、$Z+1\le H/2$ 且 $H+3.402\le a/2$。已核验的限制 $H+3.402<3(Y-1/64)$ 允许对真实模数 $15\ell$ 采用放大长窗包络 $B_{\rm full}=0.60,J=1/2$（本原常数 $0.571$ 加上至多两个素数的删除）。取 $x=\ell/U^2$ 和 $\Sigma_0\le0.12e^{b-2Y}$，使用一致矩阵元估计，得误差上界 $6b\mathcal P(c,1/2)e^{H-a/2}S_{de}\sqrt{\sigma x^2+0.12e^{b-2Y-H}x}$，其中 $c=0.60+(H+3.402)/2$。
+
+对列上的平方和，仍将成对标号拆为交集 $g$ 和各独有部分。对 $t=1,2$ 有
+\begin{gather*}
+ I_t(g)=\sum_{|j|\le U/|g|}(|j||g|/U)^t H(j),\\
+ \sum_{d,e}x^t S_{de}^2\le\sum_g I_t(g)^2/|g|^t.
+\end{gather*}
+为控制内和，把 $|j|H(j)$ 展开为正因子和，系数为 $\prod_{p\mid r}2/(p-2)$。对应次幂 $1,1/2$ 的两个欧拉积，以小素数及初等尾项分别控制为 $1.14,2$。模 30 下，不超过 $x$ 的合格整数计数和一阶矩分别由 $4x/15+1$、$2x^2/15+12x/5$ 控制。由此得
+
+\[
+ I_1(g)\le\min(1.14,(4/15)1.14+2\sqrt{|g|/U}),\qquad
+ I_2(g)\le(2/15)1.14+4.8\sqrt{|g|/U}.
+\]
+
+对第二式使用欧氏三角不等式，对第一式在 $|g|=U/2000$ 处分割。由 $\sum_g |g|^{-2}\le1.04^2$ 及 $U\ge16000000$ 得
+
+\begin{align}
+ \sum_{d,e}x^2 S_{de}^2&\le0.17^2,\\
+ \sum_{d,e}x S_{de}^2&\le C_{\mathrm{HS}}(U)
+   =\frac4{15}\big[0.36^2(\log U+2.3)+8.01(1.14)^2\big].
+ \label{fr:compactHS}
+\end{align}
+
+\begin{equation}
+ \Lambda=6b\mathcal P(c,1/2)e^{H-a/2}
+      \sqrt{\sigma\,0.17^2+0.12e^{b-2Y-H}C_{\mathrm{HS}}(U)}.
+ \label{fr:compactLambda}
+\end{equation}
+
+因此 $\Lambda$ 为算子范数误差上界。真实合格素数上的列迹卷积给出 $\mathfrak G\ge\rho E_P(\log U+2.03)$，因为 $E'_P\le2$ 且 $U$ 较大。恒等式 $(1-1/(p-1))(1+1/[p(p-2)])=1-1/p$ 在基、$V_N(z)$ 与列迹间约消局部因子。具体为 $\alpha\rho_z\rho_{\rm tail}\le V_N(z)\rho E_P$，其中 $\rho_z=\prod_{p\le z}(1-1/p)$、$\rho_{\rm tail}=\prod_{p\mid15N,p>z}(1-1/p)$。这里由参考积下界知 $\rho_z\ge1/(1.79Z)$，因 $Z\ge9.875$ 且尾素数至多 12 个，得 $\rho_{\rm tail}\ge0.99936$。端点误差至多 $10^{-8}$，使用漏列 $3/(z-1)$ 的 \eqref{fr:uniformread} 给出
+
+\begin{equation}
+ F_3\le10^{-8}+
+ \frac{1.322}{0.738}\frac{Z}{\log U+2.03}
+ \frac{A_0+\Lambda}{(1-3/(z-1))^2}.
+ \label{fr:compact-fee}
+\end{equation}
+
+对全部 1283 个细化网格，$H$ 为整数除以 $10^6$，$\sigma,A_0$ 为精度 $2^{52}$ 的有向主项上界，负指数及平方根按精度 $10^{12}$ 向上舍入。已核验的差距 $b^3e^{H-a/2}\le0.368$ 及取整界 $\log U+2.03\ge H/2+2.0299999$ 将 \eqref{fr:compact-fee} 化为逐格的单一有理上界计算。该上界为核验整数除以 $10^9$。这些界就是 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{CompactPrincipal.}\allowbreak{}\ChenCode{NumericRow.}\allowbreak{}\ChenCode{reflected_F3}\allowbreak{} 的实际算术行的上界。
+
+最后对 $L\ge4600$，使用
+
+\begin{gather}
+ Z=0.089L,\qquad M=L/6,\qquad Y=L/3,\qquad b=L,\\
+ U=\lfloor e^{0.2425L}\rfloor,\qquad K=15.
+ \label{fr:halfgeom}
+\end{gather}
+
+所有斜坡宽度为一。对称短窗为 $(Z,Y]$；非对称短窗为 $(M,Y]$，中长、高长平台分别为 $[M,Y]$、$[Y,2Y]$。两种情形均有 $15U^2<e^{3(L/6-1)}$、$\log(15\ell)\le L/2$，本原长窗包络取 $B=32,J=1$，完整界取 33 以计入删除。由素数倒数和与初等和 $\sum_{n\le Q}n^{-1/2}\le2\sqrt Q$，短变量矩满足 $\sigma_0\le2$、$\Sigma_0\le4e^{L/3}\le4U^2$。因 $\mathcal P(33+\log(15\ell),1)\le L^2$，归一化矩阵元误差至多为
+
+\begin{equation}
+ \left|\Gamma_{de}-\delta_{de}P_d\right|
+ \le 6L^3e^{-0.015L}S_{de}\sqrt{6\ell/U^2}.
+ \label{fr:halfentry}
+\end{equation}
+
+由 $I_1(g)\le2$ 和调和和界，$\sum_{d,e}xS_{de}^2\le4(1+\log U)$。故误差平方和至多为 $216L^7e^{-0.03L}$，在 $L\ge4600$ 时递减，并且至多 $216(4600)^7/(2.7)^{138}<10^{-28}$。这给出整个半线的一致误差 $10^{-14}$。
+
+对角估计来自 RH 多项式矩：支持于 $p\le T$ 的 $\mathcal T_T(p)=\log p(p/T+1/6000)(1-p/T)$ 的和至多 $1.00052T/6$。对称框架中，$\log r+\log s=L-\log q+\log x$，其中 $x=qrs/N$。因 $\log r,\log s\ge1500$，$-x\log x\le1/2$ 的额外损失由 $(\log r+\log s)/6000$ 吸收。因此
+
+\begin{equation}
+ B G(r)G(s)W_L(x)\le
+           \mathcal T_{N/(qr)}(s)+\mathcal T_{N/(qs)}(r).
+ \label{fr:halfprincipal-sym}
+\end{equation}
+
+其中 $G$ 为公共长窗，$B=L-\log q$、$A=L/3-1$。利用对称性及 $r\le N/(qe^A)$ 对双长变量求和；未选中主质量除以 $X$ 后的上界为 $(1.00052/2)$ 乘以权 $(L/B)(\log((B-A)/A)+10^{-9})$ 下的素数倒数质量。在等距网格 $i/42000$（$3738\le i<14000$）上，以左端点控制对数因子，以右端点控制 $L/B$。小区间的素数倒数质量至多 $1/i+10^{-12}$。有向对数及有限有理和给出加权质量的上界 $0.56247$，故主系数至多 $0.2814$。对于非对称框架，将多项式矩只用于高变量，并除以 $\log s\ge L/3-1$。其余两个倒数质量分别由 $0.694,0.696$ 控制。因密度系数为 $L/6$，除以 $X$ 后得 $A_0\le(1.00052/6)(0.694)(0.696)(3.003)<0.245$。
+
+与 \eqref{fr:compact-fee} 相同的欧拉因子约消，使用粗列迹 $\mathfrak G\ge\rho E_P(\log U-1)$ 和 $\log U-1\ge0.242L$，给出 $\alpha/(V_N(z)\mathfrak G)\le1.80(0.089)/0.242$。此处 $z\ge12000$ 且 $\varepsilon\le0.001$。根据 \eqref{fr:uniformread}，大反射素数的归一化质量上界分别至多 $0.187$、$0.163$。由 $zV_N(z)\ge1$，端点 $bU/B_*\le6Le^{-0.6685L}<0.001$。故
+
+\begin{equation}
+ \boxed{\quad F_3\le0.190,\qquad G_3\le0.25
+             \qquad(L\ge4600).\quad}
+ \label{fr:half-fees}
+\end{equation}
+
+由 \eqref{fr:cover}，这些上界适用于区间内每个偶数 $N$ 的真实互异因子 $F_3,G_3$ 行，形式化证明见 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{halfF_row_bound}\allowbreak{} 和 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{halfG_row_bound}\allowbreak{}。
+

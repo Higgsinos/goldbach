@@ -1,0 +1,48 @@
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+ font=\small,>=Stealth,
+ box/.style={draw=Ink!55,line width=.45pt,rounded corners=2pt,inner sep=5pt,
+             text width=.396\linewidth,align=center,fill=Ink!2},
+ both/.style={box,text width=.828\linewidth,draw=Sea!70,fill=Sea!4},
+ a/.style={->,line width=.7pt,draw=Sea},
+ b/.style={->,line width=.6pt,draw=Ink!80}]
+\node[both] (m) at (0,0)
+ {\edition{Prime sample}{素数样本}\enspace \(m=N-p\qquad \Omega(m)=1,2\ \mid\ \Omega(m)\ge3\)};
+\node[both,below=4.5mm of m] (sp)
+ {\edition{Factor pairs}{因子对}\ \(\to S_w\to\mathrm{tr}\big((aI+tS_w)^{-1}-a^{-1}I\big)\to\mathcal R(m)\)};
+\node[box,below=5.5mm of sp.south,xshift=-.221\linewidth] (left)
+ {\edition{Moments on the prime sample}{素数样本上的矩}\\[2pt]
+  \(F,\ JV,\ D_C F,\ D_B V\)};
+\node[box,below=5.5mm of sp.south,xshift=.221\linewidth] (right)
+ {\edition{Four triple configurations}{四类三因子构型}\\[2pt]
+  \(p+qrs=N\)};
+\node[box,below=4.5mm of left] (d)
+ {\edition{Tensor Fourier coefficients}{张量 Fourier 系数}\\[2pt]
+  \edition{progressions and zero sums}{等差数列与零点和}};
+\node[box,below=4.5mm of right] (e)
+ {\edition{Unit-group Gram matrices}{单位群 Gram 矩阵}\\[2pt]
+  \edition{Mellin integrals and conductors}{Mellin 积分与导子}};
+\node[box,below=4.5mm of d] (f)
+ {\edition{Lower bound for }{下界\quad}\(\langle\mathcal R\rangle\)};
+\node[box,below=4.5mm of e] (g)
+ {\edition{Upper bound for }{上界\quad}\((1+2\theta)F_3+6\theta G_3\)};
+\node[both,below=5mm of f.south,xshift=.221\linewidth] (result)
+ {\(0<\langle\mathcal R\rangle-(1+2\theta)F_3-6\theta G_3
+       \le \dfrac{L}{4B_*}\big(R_1(N)+R_2(N)\big)\)};
+\draw[a] (m)--(sp);
+\draw[b] (sp.south -| left.north)--(left.north);
+\draw[b] (sp.south -| right.north)--(right.north);
+\draw[b] (left)--(d);\draw[b] (right)--(e);
+\draw[b] (d)--(f);\draw[b] (e)--(g);
+\draw[a] (f.south)--(result.north -| f.south);
+\draw[a] (g.south)--(result.north -| g.south);
+\end{tikzpicture}
+\caption{\edition{The two estimates for a fixed even integer with \(L=\log N\ge14\).
+The two sides use the same windows and the same normalisation \(B_*\).
+Below \(14\) a finite binary certificate gives \(R_1(N)>0\) directly.}
+{对固定偶数的两侧估计，适用于 \(L=\log N\ge14\)。两侧的窗口和归一化因子
+\(B_*\) 一致。\(L<14\) 时由有限二素数证书直接得到 \(R_1(N)>0\)。}}
+\label{fig:route}
+\end{figure}

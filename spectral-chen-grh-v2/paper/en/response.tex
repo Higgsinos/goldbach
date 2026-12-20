@@ -1,0 +1,277 @@
+
+\section{A resolvent on pairs of prime factors}\label{sec:response}
+Fix an even \(N\ge4\) and put \(X=N/6\), the mass of \(w(t/N)\,dt\) on \(0<t<N\),
+where \(w(x)=x(1-x)\). Our prime sample and its normalised sum are
+\begin{align}
+ \mathcal P_N&=\{p\in\PP:53<p<N,\ p\nmid N,\ N-p\ge2\},\notag\\
+ \langle f\rangle&=\frac{1}{B_*}\sum_{p\in\mathcal P_N}
+      \omega_p f(p),\qquad \omega_p=(\log p)w(p/N).
+ \label{eq:sample}
+\end{align}
+The notation \(\langle f\rangle\) will also be used when \(f\) is
+displayed as a function of \(m=N-p\). In each application the
+normalisation is
+\[
+ B_*=Xv,\qquad
+ v=V_N(e^Z)=\prod_{\substack{3\le q\le e^Z\\ q\in\PP,\ q\nmid N}}
+                    \left(1-\frac1{q-1}\right)>0 .
+\]
+The pointwise arguments in this section require only \(B_*>0\).
+Every \(m\) in \eqref{eq:sample} is coprime to \(N\), since
+\((N-p,N)=(p,N)=1\). Its prime divisors are odd.
+
+\subsection{The pencil and its two eigenvalues}
+For a finite real vector \(u=(u_i)_{i\in I}\), write \(D=\|u\|^2\).
+On \(\RR\oplus\RR^I\) put
+\[
+ S_u=\begin{pmatrix}0&u^t\\u&0\end{pmatrix},\qquad
+ \mathcal T(a,t;u)=
+ \mathrm{tr}\big((aI+tS_u)^{-1}-a^{-1}I\big).
+\]
+The letter \(I\) in a matrix denotes the identity of the indicated size.
+For \(D>0\) the vectors \((\sqrt D,u)\), \((-\sqrt D,u)\)
+are orthogonal and have eigenvalues \(\sqrt D,-\sqrt D\). Their common
+orthogonal complement consists of the vectors \((0,y)\) with \(y\perp u\).
+For \(D=0\) the operator vanishes. Thus for \(a>0\), \(t^2D<a^2\),
+the pencil is positive definite and
+\begin{equation}\label{eq:pencil}
+ \mathcal T(a,t;u)
+ =\frac1{a+t\sqrt D}+\frac1{a-t\sqrt D}-\frac2a
+ =\frac{2t^2D}{a(a^2-t^2D)} .
+\end{equation}
+This formula holds also on the zero space of coordinates, by direct
+evaluation of the relative trace.
+\FullOnly{In particular the mass in \eqref{eq:pencil} counts the square
+of the positive frequency once. Counting both signs gives
+\(\mathrm{tr}(S_u^2)=2D\). For a direct check in finite matrix algebra,
+\(S_u^2=\mathrm{diag}(D,uu^t)\), whence \(S_u^3=DS_u\) and
+\[
+ (aI+tS_u)^{-1}=a^{-1}I-\frac{t}{a^2-t^2D}S_u+
+               \frac{t^2}{a(a^2-t^2D)}S_u^2 .
+\]
+Taking the trace and using \(\mathrm{tr}(S_u)=0\) gives the same value.
+This identity permits the evaluation of the trace with the
+one-coordinate vector \((\sqrt D)\), even when the original coordinates
+are indexed by a long list of factor pairs. The equality is exact and
+survives multiplication by either sign.}
+
+\subsection{The arithmetic coordinates}
+A cell supplies real parameters
+\begin{equation}\label{eq:rowdomain}
+\begin{gathered}
+ 0<Z\le M\le Y,\qquad L\le b\le\min(19Z,Z+3Y,2M+2Y),\\
+             h\ge64,\qquad 0\le\theta\le 11/5000 .
+\end{gathered}
+\end{equation}
+The distinct prime divisors \(q\) of \(m\) fall into four bands.
+\[
+\begin{array}{c|cccc}
+ \log q&(-\infty,Z]&(Z,M]&(M,Y]&(Y,\infty)\\ \hline
+ \text{band}&\text{low}&C&B&H\\
+ \text{count}&K&\ell_C&\ell_B&\ell_H
+\end{array}
+\]
+Since the product of the distinct factors divides \(m<N\),
+\(\ell_C Z+\ell_B M+\ell_H Y<b\), and hence
+\(\ell_C+\ell_B+\ell_H\le18\).
+
+Use vectors \(u_j\) on pairs from the band \(C\) and a vector \(u_B\)
+on pairs from \(B\), as specified in Section~\ref{sec:coordinates}.
+Write
+\[
+ \begin{gathered}D_j=\|u_j\|^2,\quad D_C=\sum_jD_j,\quad D_B=\|u_B\|^2,\\
+ c_\pm=\tfrac12\pm\theta,\quad
+ \delta^2=\frac{8\theta}{1+4\theta},\quad
+ \epsilon^2=\frac{\theta}{1-\theta},\quad
+ \kappa=\frac{c_+\delta^2}{2}.\end{gathered}
+\]
+We use the nonnegative square roots. The data satisfy
+\begin{equation}\label{eq:paircaps}
+\begin{aligned}
+ \delta^2D_C&\le .896,& \epsilon^2D_B&\le .0055,& D_B&\le81,\\
+ D_C&=0\quad(\ell_C\le1),&& D_B=0\quad(\ell_B\le1),\\
+ D_C&\le1\quad(\ell_C=2),&& D_B\in\{0,1\}\quad(\ell_B=2).
+\end{aligned}
+\end{equation}
+Empty lists are allowed. For \(\log q>Z\) let \(c(q)\) equal
+\(c_+,c_-,0\) on \(C,B,H\) respectively. Set
+\begin{align}
+ E_C&=c_+\ell_C-2c_+\sum_j\mathcal T(2,\delta;u_j),&
+ E_B&=c_-\ell_B+c_-\mathcal T(1,\epsilon;u_B),\notag\\
+ E_\square&=\sum_{\substack{q\in\PP,\ q^2\mid m\\\log q>Z}}(1-c(q)),&
+ J&=c_+\ell_C+c_-\ell_B+E_\square .\label{eq:charges}
+\end{align}
+With \(s=hK\), define
+\begin{equation}\label{eq:response}
+\begin{aligned}
+ F(s)&=\frac{1-s}{1+16s(s-1)(s-\tfrac12)^2},&
+ V(s)&=\frac{1-s^2/16}{(1+s^2)(1+4s^2)(1+9s^2)},\\
+ \mathcal R(m)&=F(s)-V(s)(E_C+E_B+E_\square).
+\end{aligned}
+\end{equation}
+\FullOnly{The two forms of the dependence on a low factor serve different
+purposes. At zero both functions are one. On the other admissible
+values of \(s\), the first is negative of order \(s^{-3}\), whereas
+the second is negative of order \(s^{-4}\). The extra power makes the
+sign of a row with a low factor insensitive to the remaining dimensions.
+The same functions have controlled mixed differences on the product
+space in Section~\ref{sec:flow}.}
+
+\subsection{The two directions of the trace inequality}
+Put \(A_C=c_+\ell_C-E_C,\ A_B=E_B-c_-\ell_B\). By \eqref{eq:pencil},
+\begin{align}
+ A_C&=\kappa\sum_j\frac{D_j}{1-\delta^2 D_j/4},
+ & A_B&=\frac{(1-2\theta)\theta D_B}{1-\theta-\theta D_B}.
+ \label{eq:charges-evaluated}
+\end{align}
+In particular
+\begin{equation}\label{eq:charges-caps}
+ \kappa D_C\le A_C\le1.3\kappa D_C,\qquad
+ 0\le A_B\le \frac{503}{500}\theta D_B .
+\end{equation}
+Indeed \(1/(1-.896/4)<1.3\) and
+\((1-2\theta)/(1-\theta)\le1\), \(1/(1-.0055)<503/500\).
+For \(\ell_C=2\) one has
+\[
+ A_C\le\frac{\kappa}{1-\delta^2/4}=2\theta.
+\]
+Thus \(E_C\ge1\) in dimension two. For \(\ell_C\ge3\) this follows
+from \(A_C\le 2c_+\cdot .896/(4-.896)<.30\).
+For \(\ell_C\le1\) the correction vanishes. Likewise \(E_B\ge c_-\ell_B\),
+and \(A_B=\theta D_B\) when \(\ell_B=2\).
+These inequalities give \(0\le E_C+E_B+E_\square\le40\).
+\FullOnly{For the upper bound, \(E_\square\le18\), the linear terms
+sum to at most \(18c_+\), and \(A_B\le(503/500)(11/5000)81<1\).
+For the lower bound the only negative contribution is \(-A_C\),
+already absorbed in \(E_C\).}
+
+For \(s\ge64\), comparison of the denominators gives
+\begin{equation}\label{eq:signlow}
+ -10^{-6}\le F(s)\le-\frac1{18s^3},\qquad
+ -\frac1{576s^4}\le V(s)<0.
+\end{equation}
+\FullOnly{For example,
+\[
+ |F(s)|=\frac1{1/(s-1)+16s(s-1/2)^2}.
+\]
+The denominator lies between \(15s^3\) and \(18s^3\) for \(s\ge64\).
+For \(V\) the denominator is at least \(36s^6\), and the absolute
+numerator is at most \(s^2/16\).}
+Hence \(\mathcal R\le1\) on all rows, with \(\mathcal R<0\) for
+\(K\ge1\) since \(40/(576s^4)<1/(18s^3)\).
+
+For a lower bound, at \(s=0\) use \(A_C\ge\kappa D_C\).
+At \(s\ge64\) use \(A_C\le1.3\kappa D_C\) and \(F(s)\le1.3V(s)<0\).
+Both cases give \(A_C V\ge\kappa D_C F\). Write \(e_h=1/(576h^4)\).
+The inequalities \(V+e_h\ge0\) and \(A_B\ge0\) yield
+\(A_B V\le(503/500)\theta D_B(V+e_h)\).
+Averaging the identity
+\(\mathcal R=F-JV+A_C V-A_B V\) now gives
+\begin{equation}\label{eq:read}
+ \boxed{\begin{aligned}
+ \langle\mathcal R\rangle\ \ge{}&
+ \langle F\rangle-\langle JV\rangle+\kappa\langle D_C F\rangle\\
+ &-\frac{503}{500}\theta
+       \big(\langle D_B V\rangle+e_h\langle D_B\rangle\big).
+ \end{aligned}}
+\end{equation}
+The sign change of \(V\) accounts for both the \(F\) in the third
+term and the \(e_h\) in the last one.
+
+\subsection{Which positive rows must be reflected?}
+Suppose \(\mathcal R(m)>0\). Then \(K=0\) and
+\(E_C+E_B+E_\square<1\). Thus \(\ell_C\le1\) and
+\(\ell_B\le2\) since \(3c_->1\). Both bands cannot be occupied
+simultaneously, as \(c_++c_-=1\). If \(q^2\mid m\), the square
+coordinate contributes \(1-c(q)\) and the other terms already supply
+at least \(c(q)\). So \(m\) is squarefree. If four or more factors
+remain and three of them are in \(H\), the sum of their logarithms
+exceeds \(Z+3Y\). Otherwise there must be two \(B\)'s and two
+\(H\)'s, with sum greater than \(2M+2Y\). Both contradict
+\eqref{eq:rowdomain}.
+
+Consequently at \(\Omega(m)\ge3\) a positive row is one of the
+following squarefree triples with \(K=0\).
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+configuration&upper bound for \(\mathcal R\)&\(f_3\)&\(g_3\)&
+\((1+2\theta)f_3/4+6\theta g_3/6\)\\\midrule
+\(CHH\)&\(c_-\)&2&0&\(c_+\)\\
+\(BHH\)&\(c_+\)&2&0&\(c_+\)\\
+\(HHH\)&1&6&0&\(3c_+\)\\
+\(BBH\)&\(2\theta-\theta D_B\)&0&2&\(2\theta\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(f_3\) counts orders with the last two factors in \(H\),
+and \(g_3\) counts orders with the first two in \(B\) and the last
+in \(H\). Both counts vanish elsewhere. The last column dominates
+the second. On the legal row \(HH\), both counts vanish and
+\(\mathcal R=1\). On \(BH\), they vanish and \(\mathcal R=c_+\).
+These are precisely the examples in Section~\ref{sec:intro}.
+The comparison places no restriction on which legal row is present.
+
+Set \(x=m/N\) and
+\[
+ \begin{gathered}W_b(x)=w(x)\left(1-\frac{x+x^2/2+x^3/3+x^4/4}{b}\right),\quad
+ v_p=bW_b(x),\\
+ (F_3,G_3)=\frac1{B_*}\sum_{p\in\mathcal P_N}v_p
+             \left(\frac{f_3}4,\frac{g_3}6\right).\end{gathered}
+\]
+Since \(\log p=L+\log(1-x)\) and \(w(1-x)=w(x)\), the first four
+terms of \(-\log(1-x)\) give \(\omega_p\le v_p\). For a legal
+row \(\omega_p\mathcal R\le L/4\). For a remaining positive row
+apply the table and for a nonpositive row use \(v_p\ge0\). Summing,
+then enlarging the legal count to all first primes, yields
+\begin{equation}\label{eq:comparison}
+ \boxed{\langle\mathcal R\rangle-(1+2\theta)F_3-6\theta G_3
+ \le\frac{L}{4B_*}\big(R_1(N)+R_2(N)\big).}
+\end{equation}
+
+\subsection{Passage to the prime-power sample}
+For \(2\le t<N\) put
+\[
+ \omega^*(t)=w(t/N)\Lambda(t)
+   \one_{\{\,P^-(t)>e^Z,\ P^-(t)\nmid N\,\}},\qquad
+ \langle f\rangle^*=\frac1{B_*}\sum_{2\le t<N}\omega^*(t)f(t),
+\]
+where \(P^-\) is the least prime factor and \(\Lambda\) the von
+Mangoldt function. When \(Z\ge\log53\) and \(|f|\le A\), we have
+\begin{equation}\label{eq:restore}
+ \left|\langle f\rangle-\langle f\rangle^*\right|
+ \le \frac{AL}{4B_*}\big(\lfloor\sqrt N\rfloor+e^Z+1\big).
+\end{equation}
+Indeed, for every prime base \(r\le\sqrt N\) the total of
+\(\log r\) over its powers below \(N\) is at most \(L\).
+The other discrepancies occur at primes \(\le e^Z\) and at \(N-1\).
+Apply \(w\le1/4\).
+\FullOnly{When \(Z\le L/10\), dividing by \(B_*=Nv/6\) bounds
+the right hand side by
+\[
+ A\frac{3L}{2v}\left(e^{-L/2}+e^{-9L/10}+e^{-L}\right).
+\]
+In a progression \(Q\mid N-t\) the further restriction
+\(P^-(t)\nmid Q\) changes no term with \(\omega^*(t)\ne0\).
+A common prime divisor of \(t\) and \(Q\) would divide \(N\), and
+\(t\) has only one prime base on this support.
+For the shorter cells we use the more precise estimates of
+Section~\ref{sec:early}.}
+
+\subsection{A sufficient gap on the short range}
+For \(14\le L<56\) set \(\theta=B_*/(10000Nb)\).
+With \(D_C,D_B\le81\), a sufficient condition is
+\begin{equation}\label{eq:shortgap}
+ \langle F\rangle-\langle JV\rangle-(1+2\theta)F_3>.00210 .
+\end{equation}
+To check it, put \(U=Nb/(4B_*)\), so \(\theta U=1/40000\).
+The mass is at most \(U\) and \(G_3\le U/3\) by \(g_3\le2\).
+From \(\kappa\le2\theta\), \(F\ge-10^{-6}\), \(V\le1\)
+and \(e_h\le10^{-6}\), all remaining losses in
+\eqref{eq:read} and \eqref{eq:comparison} together are at most
+\[
+ \frac{2\cdot81\cdot10^{-6}+(503/500)81(1+10^{-6})+2}{40000}
+ < .00210 .
+\]
+This establishes the implication from \eqref{eq:shortgap} to
+\eqref{eq:goal}.

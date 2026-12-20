@@ -1,0 +1,186 @@
+\section{全张量的普通谱估计}\label{sec:flow}
+
+\paragraph{实际谱。}
+令 $\mathcal P=\{p:3\le p\le e^Z,\ p\in\PP\}$，
+$\mathcal I=\{p\in\mathcal P:p\nmid N\}$，
+$g_p=1/(p-1)$，$r_p=p-2$。素数 $p$ 的占据状态的分布为 $\pi_p=(1-g_p,g_p)$，特征值为 $Y_p=(1/r_p,-1)$。
+记 $\tau=\bigotimes_p\tau_p$ 为其单位重数迹，
+$Y_A=\prod_{p\in A}Y_p$，
+$v_0=\prod_{\mathcal P}(1-g_p)$，
+$v=\prod_{\mathcal I}(1-g_p)$，
+$B_*=Xv$，$X=N/6$。乘积 $Y_A$ 构成正交基，$\tau Y_A^2=\prod_{p\in A}r_p^{-1}$。
+对与 $N$ 互素、各素因子大于 $e^Z$ 的外部模数 $Q=1,q,q^2,qr$，从 $w(t/N)\Lambda(t)$ 中删去至多为 $e^Z$ 以及整除 $NQ$ 的素数底数，得 $u_Q(t)$。
+设
+\[
+ \mathcal M_Q(f)=B_*^{-1}\sum_{Q\mid N-t}u_Q(t)f(t),
+ \qquad W_Q(t)=\varphi(Q)\one_{Q\mid N-t}u_Q(t)/X .
+\]
+在 $\{0,1\}^{\mathcal P}$ 上的实际占据密度为
+\begin{equation}\label{flow:density}
+ \rho_Q(a)=\sum_{t<N} W_Q(t)
+      \prod_{p\in\mathcal I}
+        \frac{\one_{a_p=\one_{p\mid N-t}}}{\pi_p(a_p)} ,
+\end{equation}
+非活动坐标独立按局部分布赋值。
+计数 $Q\prod_{a_p=1,\,p\in\mathcal I}p$ 的倍数，并利用权上界 $L/4$，得 $0\le\rho_Q\le3L/(2v_0)$、$\tau\rho_Q\le3L/2$。
+事实上每个命中坐标的系数 $\pi_p(1)^{-1}/p$ 小于 $\pi_p(0)^{-1}$。
+
+对于活动坐标，在非零项上有精确单位群特征恒等式
+\[
+ Y_p=-\frac1{p-2}\sum_{\chi\bmod p,\ \chi\ne\chi_0}
+                       \overline{\chi(N)}\chi(t).
+\]
+每坐标的系数总质量为一。乘积 $Y_A$ 使用无平方因子模数 $d_A=\prod_{p\in A}p$，展开外层同余条件后的完整模数为 $Qd_A$。含非活动坐标的非空模的迹为零。记 $\ell(A)=\log d_A$、
+$c_A(\rho)=\tau((\rho-1)Y_A)$。
+由 \eqref{eq:quadratic-primitive}，配合初等素数底数删除及每个本原导子的诱导，当 $L\ge42$、$Z\le L/10$ 及 $d\le\sqrt N$ 时，
+\[
+ \left|\sum_{t<N}u_Q(t)\chi(t)-\one_{\chi\ {\rm principal}}X\right|
+       \le\sqrt N(.601+\eta\log d),\qquad\eta=50/193 .
+\]
+于是若 $H\ge L$、$\log Q+x\le L/2$、$\ell(A)\le x$，实际系数的绝对值至多为 $P_x(A)=6e^{-x}(c+\eta(H/2-x+\ell(A)))$，其中 $c=.601$。还可保留系数 $\varphi(Q)/Q$。一般使用
+\begin{equation}\label{flow:box}
+ \mathcal A_{x,\beta}=
+ \{\rho:0\le\rho\le D,\quad
+ |c_A(\rho)|\le\beta P_x(A)\quad(\ell(A)\le x)\}.
+\end{equation}
+当 $x<0$ 时只给出状态区间。若有更强初始估计，可替换 $c$。受约束模由高度条件满足 $Qd_A\le\sqrt N$。其他所有模都经由状态区间处理。
+
+\paragraph{完整混合符号界与实际还原。}
+令 $T_f=f(hJ)/v_0$，其中 $f=F,V$，$J=\sum_p a_p$。将多线性插值展开为 $\sum_A C_{f,A}Y_A$。在 $R$ 中的混合导数配合其余振幅 $0\le\lambda_p\le1$ 为
+$U_{f,R,\lambda}=\sum_{A\supseteq R}C_{f,A}
+\prod_{p\in A\setminus R}\lambda_pY_p$。
+全振幅的顶点处，该值等于 $\Delta^r f(hk)/v_R$，其中 $\Delta b(k)=b(k)-b(k+1)$，$r=|R|$，$k$ 为自由坐标占据数，$v_R=\prod_{p\notin R}(1-g_p)$。
+
+一致有限差分界来自两个初等半范数 $P=\max_{j\le r}|\Delta^j b(k)|$（$k\ge1$）和 $Q_r=\sum_{j<r}|\Delta^j b(1)|$。
+令 $s=hk$，有 $h^{-1}\Delta^j(sb)(k)=(k+j)\Delta^j b(k)-j\Delta^{j-1}b(k)$。
+故 $1/s$ 的乘法在 $P$ 中的范数界为 $\alpha=1/h$，在 $Q_r$ 中则为 $\alpha=(1+\cdots+1/r)/h$。除以 $1-a/s$ 的半范数放大因子至多为 $(1-|a|\alpha)^{-1}$，由吸收项 $(a/s)b$ 得到。把此界以及相应二次分母界用于分解
+\[
+ F=-\frac{s^{-3}}{16(1-1/(2s))^2+s^{-3}/(s-1)},\quad
+ V=\frac{(s^{-2}-1/16)s^{-4}}
+            {(1+s^{-2})(4+s^{-2})(9+s^{-2})}.
+\]
+分别得到界
+\[
+ \frac{\alpha^3}{16(1-\alpha/2)^2-\alpha^4/(1-\alpha)},
+ \qquad
+ \frac{(\alpha^2+1/16)\alpha^4}
+      {(1-\alpha^2)(4-\alpha^2)(9-\alpha^2)} .
+\]
+当 $\alpha\le .03$ 时两式均至多为 $\alpha^3/15$。在零处使用 $\Delta^r f(h\cdot)(0)=1-\sum_{j<r}\Delta^j f(h\cdot)(1)$。
+记 $\epsilon_0=((1+Z)/h)^3/15$、$\epsilon_1=1/(15h^3v_0)$，将归一化空态顶点与混合导数比较并取平均，得
+\[
+ |C_{f,R}-1|\le\epsilon_0+\epsilon_1,\quad
+ U_{f,R,\lambda}\ge-\epsilon_1,\quad
+ 1-\epsilon_1\le\tau T_f\le1.
+\]
+故在 $h=16384$、$D=10^7$、$Z\le460$、$L\le4600$ 时，可取 $|C_{f,R}|\le1.000002$、$\epsilon_1\le1.6\cdot10^{-11}$，负支撑上限 $1.0005$，因为
+$-\tau((\rho-1)U)\le|C_{f,R}|+D\epsilon_1$。
+设 $D_-,D_+$ 分别控制 $-\tau((\rho_Q-1)T_F)$、$\tau((\rho_Q-1)T_V)$，则实际还原为
+\begin{equation}\label{flow:readout}
+ \begin{split}
+ \varphi(Q)\mathcal M_Q(F(hK))&\ge1-\epsilon_1-D_-,\\
+ \varphi(Q)\mathcal M_Q(V(hK))&\le
+                  1+D_++3L/(2v_0\,576h^4).
+ \end{split}
+\end{equation}
+无虚拟命中的概率为 $v_0/v$，它对 $\tau(\rho_Q T_f)$ 的贡献恰为 $\varphi(Q)\mathcal M_Q(f(hK))$。
+其余项对 $F$ 非正，对 $V$ 的绝对值则由 $j\ge1$ 时 $|V(hj)|\le1/(576h^4)$ 控制。
+
+\paragraph{两个正通道。}
+当 $0<u<1$ 时，$B_{p,u}=1-ur_pY_p$ 的特征值 $1-u$ 和 $1+ur_p$ 均严格为正，且其迹为一。因此两个映射
+\begin{equation}\label{flow:channel}
+ \mathcal R_p\rho=\tau_p\rho,\qquad
+ \mathcal L_{p,u}\rho=\tau_p(B_{p,u}^{1/2}\rho B_{p,u}^{1/2})
+\end{equation}
+保持 $[0,D]$ 及参考元一。若 $p\notin A$，其中心化系数分别为 $c_A$ 和 $c_A-ur_pc_{A\cup\{p\}}$，而 $p\in A$ 时均为零。
+若 $d\ge\log p$，则在 $\ell(A)\le x-d$ 时，两源价均至多为 $e^{-d}P_{x-d}(A)$。因此
+\begin{equation}\label{flow:shift}
+ \mathcal R_p\mathcal A_{x,\beta}\subseteq\mathcal A_{x,\beta},
+ \quad
+ \mathcal L_{p,u}\mathcal A_{x,\beta}
+              \subseteq\mathcal A_{x-d,\beta a_p(d)},\qquad
+ a_p(d)=(1+ur_p)e^{-d}<1.
+\end{equation}
+振幅的精确导数为 $\tau((\rho-1)Y_pU_p)$，其中
+$U_p=U_{f,R\cup\{p\},\lambda}$。条件迹把它精确表示为
+$[\tau((\mathcal R_p\rho-1)U_p)-\tau((\mathcal L_{p,u}\rho-1)U_p)]/(ur_p)$。
+对完整混合族的方向支撑，记初始仿射上界为 $A+\beta B$，移位高度处的异号上界为 $A'+\beta B'$。
+增加振幅 $w_p$，其中 $m_p=w_p/(ur_p)$、$\sum m_p\le m$ 且 $\sum m_pa_p(d)\le mb$。
+当 $\alpha\ge e^m-1$ 时，积分给出新的上界
+\begin{equation}\label{flow:step}
+ A+\alpha(A+A')+\beta\{B+\alpha(B+bB')\}.
+\end{equation}
+实际上，沿直线振幅路径，同号上界至多为其初值与沿途 $m$ 乘当前上界加 $m(A'+\beta bB')$ 的积分之和。导数恒等式在每个状态及混合导数上成立，因而迭代此积分不等式即得指数界，无需对取极值的状态求导。
+单坐标情形的导数独立于该振幅，可以用 $m$ 代替 $\alpha$，并采用两个已有上界。
+当只有 $I$ 的振幅非零且 $x\ge\ell(I)$ 时，对其受约束模求和给出初始上界
+$\beta\,6C_0\,2^{|I|}e^{-x}
+(c+\eta(H/2-x+\ell(I)/2))$，其中 $C_0\ge\max |C_{f,A}|$。
+
+\paragraph{整数比较与各标记。}
+令 $S=2^{52}$。保存 $(A,B)$ 表示 $(A+\beta B)/S$。采用质量整数 $m$ 与衰减整数 $b$ 的舍入推进为
+\begin{equation}\label{flow:affine}
+ (A,B)\longmapsto
+ \left(A+\left\lceil\frac{m(A+A')}{S}\right\rceil,\;
+ B+\left\lceil\frac{m(B+\lceil bB'/S\rceil)}{S}\right\rceil\right).
+\end{equation}
+选择总和 $A+B$ 最小的有效系数对。同步槽使用已先计算的新较小高度异号价，单坐标使用旧系数对。负上限在负高度时仍适用。
+指数因子使用 $P=2^{160}$、
+$L_0=P+\lfloor aP/(2^{72}b)\rfloor$ 与
+$L_{j+1}=\lfloor L_j^2/P\rfloor$ 舍入。记 $\mathcal L(a,b)=L_{72}$，则 $P/\mathcal L(a,b)\ge e^{-a/b}$。初始估计用相同舍入，系数上界为 $1.00001$。
+
+在 $56\le L<4600$ 取 $u=4989/5000$。至 113 的 29 个素数逐个激活，对数先在 $1/32$ 刻度上向上舍入，再在间距 $1/k$ 的高度刻度上舍入。直到第七个素数都提供完整前缀源。对后续素数，令 $K_0\mid32$ 为素数刻度分母，$e=K_0Z$。
+至对数端点 13，使用区间 $((l-1)/32,l/32]$ 的整数上矩 $t_l,a_l$，在尺度 $10^{14}$ 上分别对应 $\sum(p-2)^{-1}$ 与 $\sum(p-1)/(p-2)$。
+将其分组为质量整数 $T_j=\lceil S\sum t_l/10^{14}\rceil$ 与第二矩 $A_j=\sum a_l$。
+在 $13K_0$ 以后取
+\[
+ R_j=\left\lceil\frac{S(13K_0)^5}{1000j^5}\right\rceil,\quad
+ C_j=\left\lceil\frac{S(6j^2-3j+2)}{6j^3}\right\rceil,\quad
+ T_j=C_{j-1}+R_{j-1}-R_j,\quad T^{\rm end}(e)=2R_e .
+\]
+素数包络给出任一槽 $u$ 至 $e$ 的质量上界 $(\sum_{j=u}^eT_j+T^{\rm end}(e))/S$。事实上当 $t\ge13$ 时端点误差由 $(13/t)^5/1000$ 控制，且
+$\log(1+1/j)\le j^{-1}-1/(2j^2)+1/(3j^3)$。
+将每个倒数质量分配至不小于其所需对数高度的槽，允许分割。由大高度向下分配，终端不等式保证容量充足。
+
+对于 $j_0/K_0$ 处原质量 $M/S$ 的槽，记
+$j=\lceil j_0k/K_0\rceil$、$m_0=\lceil M/u\rceil$、
+$m=m_0+\lceil m_0^2/(2(S-2m_0))\rceil$。
+检验 $2Sm_0+m^2\le2Sm$ 可推出 $m/S\ge e^{M/(uS)}-1$。
+使用适用的最小向上衰减界
+\[
+ b/S\ \ge\ \frac{\sum_p m_pa_p(j/k)}{M/(uS)},\quad
+ \frac{\sum_p m_pa_p(j/k)}{M/(uS)}
+ \le\min\left(1,\ u e^{j_0/K_0-j/k},
+ e^{-j/k}\bigl(u S A_{j_0}/(10^{14}M)+1-u\bigr)\right).
+\]
+远端槽不使用最后一个候选值，并使用单独终端槽。这样完成每个高度的递推。
+取前缀包络，令 $D_\sigma(i)$ 为高度 $\lfloor ik/K_0\rfloor/k$ 的总整数。
+根据 \eqref{flow:readout}，当 $\log Q+i/K_0\le L/2$ 时，
+\begin{equation}\label{flow:compact-window}
+ \begin{split}
+ \varphi(Q)\mathcal M_Q(F(16384K))&\ge1-1.6\cdot10^{-11}-D_-(i)/S,\\
+ \varphi(Q)\mathcal M_Q(V(16384K))&\le1+D_+(i)/S+2\cdot10^{-13}.
+ \end{split}
+\end{equation}
+素数标记 $q$ 使用剩余高度 $i-\lceil K_0\log q\rceil$，平方标记 $q^2$ 则扣除两倍实际对数模数。特别地，设 $Y=y/K_0$，相同槽分配给出整数
+\begin{equation}\label{flow:tags}
+ \mathcal A(i,e,y)=
+   \sum_{j=e+1}^y T_j(S+D_+(i-j))+
+             T^{\rm end}(y)(S+D_+(i-y)).
+\end{equation}
+对 $Z<\log q\le Y$ 中的任一实际活动标记子集，有
+\begin{equation}\label{flow:ordinary}
+ \sum_q\mathcal M_q(V(16384K))
+      \le(1+2\cdot10^{-13})\mathcal A(i,e,y)/S^2 .
+\end{equation}
+同一上界还能控制一个不相交非活动素数子集的 $\sum(q-1)^{-1}$。
+当 $2\log q\le R/K_0\le i/K_0$ 时，平方标记响应的上界为
+\begin{equation}\label{flow:resolved-square}
+ \mathcal M_{q^2}(V)\le
+   \frac{1+D_+(i-R)/S+2\cdot10^{-13}}{\varphi(q^2)} .
+\end{equation}
+较大的平方由整数等差数列计数给出
+\begin{equation}\label{flow:large-square}
+ \mathcal M_{q^2}(V)\le
+ 3L/(2vq^2)\le3b/(2v_{\rm lo}\varphi(q^2)),
+ \quad 0<v_{\rm lo}\le v .
+\end{equation}

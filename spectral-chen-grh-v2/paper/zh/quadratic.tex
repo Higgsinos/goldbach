@@ -1,0 +1,411 @@
+\section{素数变量上的二次窗}\label{sec:quadratic}
+
+记 \(L=\log N\)，\(X=N/6\)。令 \(w(x)=x(1-x)\)（\(0\le x\le1\)），在区间外取零。
+先估计冯·曼戈尔特函数的加权和。投影到剩余类之前，将指定素数的全部正整数次幂 \(p,p^2,\ldots\) 一并删去，便于随后将特征归约到本原导子。
+
+\begin{proposition}\label{prop:quadratic}
+假设 \(\zeta\) 函数与所有本原非主狄利克雷特征的 \(L\) 函数在开临界带内的零点均位于临界线上。
+设 \(\chi\) 为导子 \(f\) 的本原特征，允许 \(f=1\)。记
+\[
+ Q_\chi(N)=\sum_{1\le n<N}\Lambda(n)\chi(n)w(n/N),\qquad
+ \delta_f=\one_{f=1},\qquad
+ C_f=\frac{50}{193}\log f-\frac1{16}+\frac35\delta_f.
+\]
+则对每个正整数 \(N\)，有
+\begin{equation}\label{eq:quadratic-primitive}
+ \left|Q_\chi(N)-\delta_f X\right|
+ \le C_f\sqrt N+\frac12+(\log f+70)N^{-1/4}.
+\end{equation}
+\end{proposition}
+
+\subsection{零点测度}
+
+本原主特征的导子为一。对于由 \(\chi\) 诱导的特征，其 \(L\) 函数在略去的素数处多出欧拉因子 \(1-\chi(p)p^{-s}\)。
+当 \(\Re s>0\) 时，\(|\chi(p)p^{-s}|<1\)，故这些因子均不为零。
+结合 \(\Re s=1\) 上的狄利克雷非消失定理和该直线右侧的欧拉乘积，由假设可知，除主特征的极点外，所有特征的 \(L\) 函数在 \(\Re s>1/2\) 上均不为零。
+这一步见 \code{RightHalf.lean} 中的 \code{GRH.complete}。
+
+先设 \(f>1\)。将 \(L(s,\chi)\) 的非平凡零点写作 \(\rho=1/2+i\gamma\)。以下对零点求和均计重数。
+满足 \(|\gamma|\le T\) 的零点数 \(n_\chi(T)\) 满足
+\[
+ \left|n_\chi(T)-\frac T\pi\log\frac{fT}{2\pi e}\right|
+ \le 0.35\log(fT)+6.5\qquad(T\ge2).
+\]
+此处采用 \code{GmDirichletZeroCount} 已证明的估计，参见 \cite[定理~1.1]{BMOR}。特别地，泊松和
+\[
+ M_\chi(a)=\sum_\rho\frac{a}{a^2+\gamma^2}\qquad(a>0)
+\]
+\ifdefined\ChenCompact%
+收敛。固定 \(f\)，由分部求和知，当 \(a\to\infty\) 时，
+\(M_\chi(a)=\tfrac12\log(fa/(2\pi))+o(1)\)。
+事实上，对主项的导数积分，作代换 \(T=au\)，再用
+\(\int_0^\infty\log u\,\dd u/(1+u^2)=0\)，即得上述主项。
+将零点计数的误差与 \(2aT/(a^2+T^2)^2\) 相乘后积分，其贡献在 \(a\ge2\) 时为 \(O_f((1+\log a)/a)\)。
+这一推导也包含可能出现的虚部为零的零点。
+\else%
+收敛。
+对于复特征，零点的计数约定尤其重要。将零点作复共轭时，特征也要由 \(\chi\) 换成 \(\bar\chi\)。即使所有非平凡零点都在临界线上，论证中也无须假定同一特征的正、负纵坐标个数相等。特别地，若 \(1/2\) 是 \(m\) 重零点，则对一切 \(T\ge0\)，它对 \(n_\chi(T)\) 的贡献都是 \(m\)。绝对高度恰为 \(T>0\) 的零点也计入全部重数。
+
+现由文献 \cite[定理~1.1]{BMOR} 推出所用的数值常数。记 \(q_0=\log(f(T+2)/(2\pi))\)，\(F(t)=(t/\pi)\log(ft/(2\pi e))\)，\(F(0)=0\)。当 \(q_0>1.567\) 时，该定理采用相同的端点约定，给出
+\[
+ |n_\chi(T)-F(T)+\chi(-1)/4|
+ \le 0.22737q_0+2\log(1+q_0)-0.5.
+\]
+对 \(x\ge0\)，利用 \(1+x=17\) 处的切线，有
+\(2\log(1+x)\le2\log17+2(x-16)/17\)。再用 \(q_0\le\log(fT)\)，并计入 \(1/4\) 即可。
+若 \(q_0\le1.567\)，由该定理得 \(n_\chi(T)=0\)。此时 \(fT<31\)，\(T<16\)，且
+\(-2/f\le F(T)\le(16/\pi)\log(31/(2\pi e))<4\)，其中最小值可由求导得到。这就证明了两种情形的估计。
+
+下文还需用到，任意区间 \([r-1,r+1]\) 中的纵坐标个数为 \(O(\log(f(4+|r|)))\)。
+若 \(|r|>3\)，将 \(|r|+1\) 处的计数减去 \(|r|-1\) 处的左极限，并用 \(F'(t)=\pi^{-1}\log(ft/(2\pi))\)。
+若 \(|r|\le3\)，直接用 \(n_\chi(4)\)。因此按单位区间分组得
+\[
+ \sum_\rho(1+|\gamma-t|)^{-2}<\infty\qquad(t\in\RR).
+\]
+为确定泊松渐近式的常数项，令 \(P_a(x)=a/(a^2+x^2)\)，使用恒等式
+\[
+ \sum_\rho P_a(\gamma)
+ =\int_0^\infty n_\chi(x)\frac{2ax}{(a^2+x^2)^2}\dd x.
+\]
+事实上，每个权都可写成从 \(|\gamma|\) 起对 \(-P_a'\) 的积分，故可应用托内利定理。对 \(a\ge2\)，\(n_\chi-F\) 在 \([0,2]\) 上的贡献为 \(O_f(a^{-3})\)。在 \([2,\infty)\) 上，按 \(a\) 缩放变量后，误差的绝对值至多为
+\[
+ \frac1a\int_0^\infty
+ \frac{2y}{(1+y^2)^2}
+ \bigl(0.35\log(fa)+6.5+0.35|\log y|\bigr)\dd y .
+\]
+对主项分部积分时，由于 \(F(0)=0\)，且 \(x\to\infty\) 时 \(P_a(x)F(x)\to0\)，故无边界项。其贡献恰为
+\[
+ \frac1\pi\int_0^\infty
+ \frac{\log(fa/(2\pi))+\log y}{1+y^2}\dd y
+ =\frac12\log\frac{fa}{2\pi}.
+\]
+含 \(\log y\) 的积分在 \(y\mapsto1/y\) 下相消。取此极限时固定导子，因而最终估计中无须保留任何依赖于 \(f\) 的非显式误差项。
+\fi%
+
+设连续函数 \(H\) 的支集包含于 \((0,\infty)\) 的某个紧子区间，记
+\(\mathcal H(s)=\int_{\RR}H(u)e^{su}\dd u\)。
+若 \(\sum_\rho|\mathcal H(\rho)|<\infty\)，则显式公式给出
+\begin{equation}\label{eq:quadratic-formula}
+ \sum_{n\ge1}\Lambda(n)\chi(n)H(\log n)
+ =-\sum_\rho\mathcal H(\rho)
+  -\sum_{j\ge0}\mathcal H(-\kappa-2j),
+\end{equation}
+其中 \(\chi(-1)=(-1)^\kappa\)，\(\kappa\in\{0,1\}\)。
+\ifdefined\ChenCompact%
+光滑实值情形见 \code{GmSmoothedExplicitFormula}。
+利用线性推广至复值情形后，将 \(H\) 与一列积分为一、支集收缩到原点的非负光滑函数卷积。
+这些光滑函数的拉普拉斯变换在临界线上一致有界且逐点趋于一。
+卷积的支集与原点保持正距离，故平凡零点项有共同的几何级数上界。
+由此得到 \code{BetaSharp.lean} 中连续检验函数的显式公式。
+\else%
+
+\subsection{对数支集位于正半轴时的显式公式}
+
+下面给出移动积分线的细节。支集位于正半轴，因而伽马因子的全部贡献可用收敛的几何级数计算。记
+\[
+ \mathcal L_\chi(s)=
+ (f/\pi)^{(s+\kappa)/2}\Gamma((s+\kappa)/2)L(s,\chi).
+\]
+先说明上述完备函数为何是阶至多为一的整函数，且在临界带边界上没有额外零点。令 \(e(x)=\exp(2\pi i x)\)，并记
+\[
+ \Theta_\chi(y)=\sum_{n\in\mathbb Z} n^\kappa\chi(n)
+ e^{-\pi n^2y/f},\qquad
+ \epsilon_\chi=i^{-\kappa}f^{-1/2}
+       \sum_{r\bmod f}\chi(r)e(r/f).
+\]
+零处的项规定为零。频率 \(m\) 处的有限傅里叶和等于频率 \(1\) 处的值乘以 \(\bar\chi(m)\)。若 \(m\) 可逆，换元即得。若 \(p\mid(m,f)\)，由本原性，必有可逆元 \(d\equiv1\bmod(f/p)\) 使得 \(\chi(d)\ne1\)，否则 \(\chi\) 可由模 \(f/p\) 的特征诱导。将求和变量乘以 \(d\) 保持加性特征不变，从而有限和只能为零。再由 \(\mathbb Z/f\mathbb Z\) 上的帕塞瓦尔恒等式得 \(|\epsilon_\chi|=1\)。对每个剩余类上的 \(x^\kappa\exp(-\pi x^2y/f)\) 应用泊松求和公式，得到
+\[
+ \Theta_\chi(y)=\epsilon_\chi y^{-1/2-\kappa}
+                           \Theta_{\bar\chi}(1/y).
+\]
+奇特征情形中多出的 \(y^{-1}\) 和 \(i^{-1}\) 来自对高斯函数的傅里叶变换求导。在 \((0,\infty)\) 上作梅林积分，先设 \(\Re s>1\)，即得
+\[
+ 2\mathcal L_\chi(s)=\int_1^\infty\!
+ \left(\Theta_\chi(y)y^{(s+\kappa)/2}
+    +\epsilon_\chi\Theta_{\bar\chi}(y)y^{(1-s+\kappa)/2}\right)
+ \frac{\dd y}{y}.
+\]
+在这条半轴上两个西塔函数均为 \(O_f(e^{-\pi y/f})\)。积分定义整函数，且在 \(|s|\le R\) 上，与伽马积分比较可知其绝对值至多为 \(\exp(O_f((R+2)\log(R+2)))\)。因为 \(\epsilon_\chi\epsilon_{\bar\chi}=1\)，故上式给出
+\(\mathcal L_\chi(s)=\epsilon_\chi\mathcal L_{\bar\chi}(1-s)\)。由 \(\Re s\ge1\) 上的非消失性，完备函数在 \(\Re s\le0\) 上也无零点。因此伽马因子在 \(-\kappa-2j\) 处的单极点恰由 \(L\) 的单零点抵消，偶特征在原点的零点也包括在内。
+
+先设 \(H\) 光滑，支集包含在 \([\eta,V]\) 内，\(0<\eta<V\)。用 \(\int_{(c)}\) 表示沿实部为 \(c\) 的直线向上积分。在 \(c=2\) 上应用傅里叶反演得
+\[
+ \frac1{2\pi i}\int_{(2)}
+      -\frac{L'}{L}(s,\chi)\mathcal H(s)\dd s
+ =\sum_{n\ge1}\Lambda(n)\chi(n)H(\log n).
+\]
+这是因为 \(e^{2u}H(u)\) 的傅里叶变换可积，而 \(\sum_n\Lambda(n)n^{-2}\) 收敛。写 \(s=2+is'\) 时，反演所用的核为 \(e^{-is'\log n}\)，这也确定了下文频率平移的符号。反复分部积分表明，在每个固定竖带上，\(\mathcal H(s)\) 关于 \(|\Im s|\) 的衰减一致快于任意负幂。
+
+为说明移动积分线合法，对完备函数作阿达马因子分解。在避开零点的紧集上一致绝对收敛的展开式为
+\[
+ \frac{\mathcal L_\chi'}{\mathcal L_\chi}(s)
+ =b_\chi+\sum_\rho\left(\frac1{s-\rho}+\frac1\rho\right).
+\]
+在固定竖带内减去 \(2+i\Im s\) 处的值。在差式中，满足 \(|\gamma-\Im s|\ge1\) 的项逐项为
+\(O_{\rm strip}((1+|\gamma-\Im s|)^{-2})\)，由单位区间计数，总和为 \(O_{\rm strip}(\log(f(4+|\Im s|)))\)。由斯特林公式与欧拉级数，实部为 \(2\) 的直线上也有同样的界。对每个充分大的整数 \(m\)，分别选取绝对值在 \([m,m+1]\) 内的上、下边高度，使它们到所有纵坐标的距离均至少为 \(c/\log(f(4+m))\)。只要绝对常数 \(c>0\) 足够小，所排除的区间总长便小于一，故这样的高度存在。剩余各项的总贡献为 \(O_{\rm strip}(\log^2(f(4+m)))\)，足以使两条水平边上的积分趋于零。减去伽马因子的对数导数后该上界仍成立。
+
+将积分线移至 \(-B\)，其中 \(B=2k+1/2\)，\(k\ge1\)。在 \(m_\rho\) 重零点处，\(-L'/L\) 的留数为 \(-m_\rho\)。由函数方程，新直线上的 \(L'/L\) 可用 \(1-s\) 处收敛的欧拉级数、常数项和两个双伽马函数表示。对左半平面内的自变量应用
+\(\psi(1-z)-\psi(z)=\pi\cot(\pi z)\)，因其实部与整数保持正距离，故余切项有界。整条直线上的上界由此为 \(O(\log(f(2+B+|\Im s|)))\)。另一方面，
+\[
+ |\mathcal H(-B+it)|\le
+ \frac{e^{-B\eta}}{B^2+t^2}\int_\eta^V |H''(x)|\dd x.
+\]
+故令 \(k\to\infty\) 时，新竖线上的积分趋于零。留数和恰给出式 \eqref{eq:quadratic-formula}。对非主特征，\(1\) 处没有留数。
+
+对满足上述条件的连续 \(H\)，取积分为一、支集包含在 \([-\epsilon,\epsilon]\) 中的非负光滑函数 \(j_\epsilon\)，其中 \(\epsilon<\eta/2\)。卷积使变换乘以 \(\int j_\epsilon(x)e^{sx}\dd x\)，此因子逐点趋于一，且在临界线上以 \(e^{\epsilon/2}\) 为界。由假设的绝对可和性，可在临界线上的和中取极限。各平凡零点项的共同上界为 \(\|H\|_1e^{-(\kappa+2j)\eta/2}\)。算术和中只出现不超过 \(e^{V+\eta/2}\) 的整数，而卷积一致趋于 \(H\)。这就证明了所需的连续检验函数公式。
+
+\subsection{泊松恒等式中的常数项}
+\fi%
+
+对实数 \(\sigma>1\)，相应的泊松恒等式为
+\begin{equation}\label{eq:quadratic-poisson}
+ M_\chi(\sigma-1/2)
+ =\frac12\log\frac f\pi
+  +\frac12\psi\left(\frac{\sigma+\kappa}{2}\right)
+  +\Re\frac{L'}{L}(\sigma,\chi),
+\end{equation}
+\ifdefined\ChenCompact%
+其中 \(\psi=\Gamma'/\Gamma\)。为确定常数项，取 \(R>\sigma\)，在 \(u>0\) 上对
+\(e^{-\sigma u}-e^{-Ru}\) 作截断，应用显式公式。
+去掉截断后，变换为 \(1/(\sigma-s)-1/(R-s)\)。
+取差保证临界线上的零点和绝对收敛。由 \(\psi\) 的部分分式展开，平凡零点和可写为两个双伽马函数值之差。
+取实部，便得到式 \eqref{eq:quadratic-poisson} 分别在 \(\sigma\) 和 \(R\) 处取值之差。
+截断极限见 \code{poisson\_difference}。
+令 \(R\to\infty\)，利用 \(M_\chi\) 的渐近式、\(\psi(x)=\log x+o(1)\) 及
+\(L'/L(R,\chi)\to0\)，即得式 \eqref{eq:quadratic-poisson}。
+\else%
+其中 \(\psi=\Gamma'/\Gamma\)。
+
+下面处理截断极限，同时允许长窗所需的频率平移。设 \(1<\sigma<R\)，\(t\in\RR\)，令
+\[
+ D(x)=(e^{-\sigma x}-e^{-Rx})e^{-itx}\quad (x\ge0),\qquad
+ D(x)=0\quad(x<0).
+\]
+取光滑单调不减函数 \(\theta\)，使其在 \((-\infty,1]\) 上为零，在 \([2,\infty)\) 上为一。取 \(0<\epsilon<1/4\)，\(B>2\)，将显式公式用于
+\(D(x)\theta(x/\epsilon)(1-\theta(x/B))\)。在临界线上令 \(F(x)=e^{x/2}D(x)\)。当 \(x\) 从右侧趋于零时，\(F(x)=O(x)\)，\(F'(x)=O(1)\)。在无穷远，\(F,F',F''\) 的绝对值都按指数衰减。因此截断后的 \(F\) 的二阶导数具有一致有界的 \(L^1\) 范数。在 \([\epsilon,2\epsilon]\) 上，截断因子求导所产生的两项至多贡献
+\[
+ \frac{2\|\theta'\|_\infty}{\epsilon}
+        \int_\epsilon^{2\epsilon}|F'(x)|\dd x+
+ \frac{\|\theta''\|_\infty}{\epsilon^2}
+        \int_\epsilon^{2\epsilon}|F(x)|\dd x=O_{\sigma,R,t}(1).
+\]
+在 \(B\) 附近同类项趋于零。对远离零的频率分部积分两次，对小频率用一致的 \(L^1\) 界，即得临界线上各项的可和上界 \(O_{\sigma,R,t}((1+|\gamma|)^{-2})\)。在 \(-\kappa-2j\) 处变换的模至多为
+\[
+ \int_0^\infty (R-\sigma)x e^{-(\sigma+\kappa+2j)x}\dd x
+ =\frac{R-\sigma}{(\sigma+\kappa+2j)^2}.
+\]
+算术项由 \(\Lambda(n)n^{-\sigma}\) 控制。于是可去掉两端的截断，变换成为
+\[
+ \frac1{\sigma+it-s}-\frac1{R+it-s}.
+\]
+特别地，未经平移时，平凡零点之和为
+\[
+ \sum_{j\ge0}\left(\frac1{\sigma+\kappa+2j}
+                  -\frac1{R+\kappa+2j}\right)
+ =\frac12\left(\psi\left(\frac{R+\kappa}2\right)
+               -\psi\left(\frac{\sigma+\kappa}2\right)\right).
+\]
+因 \(\sigma\) 处的欧拉和等于 \(-L'/L(\sigma,\chi)\)，对恒等式取实部可知，
+\[
+ M_\chi(\sigma-1/2)-\frac12\psi\left(\frac{\sigma+\kappa}2\right)
+                     -\Re\frac{L'}{L}(\sigma,\chi)
+\]
+与 \(\sigma>1\) 无关。由前面的渐近式和 \(\psi(x)=\log x+o(1)\)，在 \(R\to\infty\) 时求得其值为 \(\tfrac12\log(f/\pi)\)，从而得证式 \eqref{eq:quadratic-poisson}。此处先取差再取实部。若将两个简单分式的虚部分别求和，未必有绝对收敛性。
+
+\subsection{实轴上的数值估计}
+\fi%
+
+取 \(\sigma=2.43\)，\(a=\sigma-1/2=1.93\)。
+无论特征的奇偶性如何，伽马因子项连同 \(-\tfrac12\log\pi\) 在内至多为 \(-0.448\)。
+欧拉项的绝对值满足上界
+\[
+ \sum_{n\le48}\frac{\Lambda(n)}{n^\sigma}
+ +\int_{48}^\infty\frac{\log t}{t^\sigma}\dd t
+ \le 0.3120548703+0.0126023887<0.3246573 .
+\]
+由于被积函数递减，积分给出了尾和的上界。
+伽马项与欧拉和的数值界均在 \code{BetaSharp.lean} 中证明。于是
+\begin{equation}\label{eq:quadratic-mass}
+ M_\chi(a)\le \tfrac12\log f-a/16 .
+\end{equation}
+
+为在完整外特征族上平均，须将奇偶项与部分欧拉项保留下来。现核对伽马因子的数值界。对 \(x>0\)，以单位区间上的梯形上和控制 \(1/(x+y)\) 的积分，得
+\[
+ \sum_{j=0}^{m-1}\frac1{x+j}\ge
+ \log\frac{x+m}{x}+\frac1{2x}-\frac1{2(x+m)} .
+\]
+从 \(\log m\) 中减去上式，在 \(\psi\) 的欧拉公式中取极限，得 \(\psi(x)\le\log x-1/(2x)\)。利用 \(\pi>3.14\)，偶、奇对应的两个参数分别为 \(x=243/200,343/200\)，它们满足
+\[
+ \log\frac{628}{243}+\frac{100}{243}>1.360,\qquad
+ \log\frac{628}{343}+\frac{100}{343}>0.896 .
+\]
+这两个对数只需以相应有理数 \(z\) 代入下界级数 \(2\sum_{j=0}^{19}q^{2j+1}/(2j+1)\)，其中 \(q=(z-1)/(z+1)\)。因此包括 \(-\frac12\log\pi\) 的伽马项对偶特征至多为 \(-0.680\)，对奇特征至多为 \(-0.447\)。这也给出前面所用的更强统一上界 \(-0.448\)。
+
+令 \(a_n=\Lambda(n)n^{-243/100}\)，\(S_\chi=\sum_{2\le n\le11}a_n(1+\Re\chi(n))\)。由欧拉级数及 \(1+\Re\chi(n)\ge0\)，
+\[
+ \begin{split}
+ \Re(L'/L)(2.43,\chi)
+    &=\sum_{n\ge2}a_n-\sum_{n\ge2}a_n(1+\Re\chi(n))\\
+    &\le .325-S_\chi,\qquad 0\le S_\chi\le .650 .
+ \end{split}
+\]
+于是对本原非主特征，
+\begin{equation}\label{eq:quadratic-parity}
+ \begin{split}
+ M_\chi(a)&\le\tfrac12\log f+\mathfrak f(\chi),\\
+ \mathfrak f(\chi)&=-.5635-.1165\Re\chi(-1)+.325-S_\chi,\\
+ -1.005&\le\mathfrak f(\chi)\le0.
+ \end{split}
+\end{equation}
+这些正是 \code{GlobalOrderedArchGamma.lean} 中本原标记质量估计的常数。
+
+\ifdefined\ChenCompact%
+\else%
+
+
+对正有理数，先提出二的整数次幂，再对 \(1\le z\le2\) 取 \(q=(z-1)/(z+1)\)，利用
+\begin{equation}\label{eq:analytic-log}
+ 0\le\log z-2\sum_{j=0}^{m-1}\frac{q^{2j+1}}{2j+1}
+ \le\frac{2q^{2m+1}}{(2m+1)(1-q^2)} .
+\end{equation}
+余项的上界由几何级数得到。取 \(z=2\) 也就给出了上述缩放所需的对数。计算有限欧拉和时取 \(m=20\)，记所得 \(\log n\) 的上界为 \(l_n\)，并定义
+\[
+ D_n=10^{-12}\max\{d\in\NN:d^{100}\le10^{1200}n^{243}\}.
+\]
+分母的比较只涉及整数。对每个素数 \(p\le47\)，将 \(l_p/D_{p^j}\) 对 \(j\ge1\) 且 \(p^j\le48\) 求和。只有 \(2,3,5\) 对应的指数能超过一，其最大指数依次为 \(5,3,2\)。所得总和小于 \(0.312054870\)。积分的上界为
+\[
+ \frac{48}{1.43D_{48}}\left(l_{48}+\frac1{1.43}\right)
+ <0.0126023887.
+\]
+最后，\(0.448-0.3246573>1.93/16\)。命题中的系数 \(50/193\) 就是选定 \(a\) 后的 \(1/(2a)\)。
+\fi%
+
+\subsection{梅林乘子与两个端点}
+
+当 \(N\ge2\) 时，令 \(b_v(u)=w(e^u/v)\)。线性组合
+\[
+ H(u)=b_N(u)-A b_{4/3}(u)-B_0 b_2(u),\qquad
+ A=\frac{8(2-N)}{3N^2},\qquad B_0=\frac{6(N-4/3)}{N^2}
+\]
+在 \(e^u\le4/3\) 上恒为零，在 \(4/3\le x=e^u\le2\) 上等于 \((N-2)x(3x-4)/(2N^2)\)，在 \(x\ge2\) 上等于 \(b_N(u)\)。
+因此 \(0\le H\le b_N\)，其支集包含于 \([\log(4/3),\log N]\)，而式 \eqref{eq:quadratic-formula} 的素数幂和恰为 \(Q_\chi(N)\)。
+对 \(\Re s>-1\) 直接积分得
+\[
+ \mathcal H(s)=
+ \frac{N^s-A(4/3)^s-B_0\,2^s}{(s+1)(s+2)} .
+\]
+在临界线上，由 \((8/3)\sqrt{4/3}+6\sqrt2<12\)，分子的模至多为 \(\sqrt N+12/N\)。又有
+\[
+ (a^2+\gamma^2)^2
+ \le (9/4+\gamma^2)(25/4+\gamma^2).
+\]
+故临界线上各零点项的绝对值之和至多为 \((\sqrt N+12/N)M_\chi(a)/a\)。
+首个平凡零点的贡献至多为 \(\int_{\RR} b_N(u)\dd u=1/2\)。
+对其余平凡零点，在支集内使用 \(H(u)\le e^u/N\)。
+位于 \(-\kappa-2(j+1)\) 的项的模至多为 \(3(9/16)^j/(4N)\)，故总和至多为 \(12/(7N)\)。
+由式 \eqref{eq:quadratic-formula} 和 \eqref{eq:quadratic-mass} 得
+\[
+ |Q_\chi(N)|\le C_f(\sqrt N+12/N)+1/2+12/(7N)
+ \qquad(f>1).
+\]
+若 \(N\ge16\)，使用 \(12C_f\le4\log f\) 及 \(4/N\le N^{-1/4}\)。
+若 \(N\le16\)，则 \(70N^{-1/4}\ge35\)，直接估计 \(|Q_\chi(N)|\le16\) 即可。
+这就证明了式 \eqref{eq:quadratic-primitive} 的非主特征情形。
+
+当 \(N\ge16\) 时，在临界零点和中代入 \eqref{eq:quadratic-parity} 作同样比较，可得
+\[
+ \begin{split}
+ |Q_\chi(N)|&\le
+   \sqrt N\left(\frac{50}{193}\log f+\frac{100}{193}\mathfrak f(\chi)\right)\\
+   &\quad+\frac12+(\log f+70)N^{-1/4},\qquad f>1 .
+ \end{split}
+\]
+由于 \(\mathfrak f(\chi)\le0\)，其对额外 \(12/N\) 乘子的贡献非正。第~\ref{sec:early} 节平均外特征时使用这一逐本原特征估计。
+
+
+\subsection{导子为一的情形}
+
+此时极点贡献为 \(X\)。令 \(U(t)=\sum_{n\le t}(t-n)\Lambda(n)\)。
+当 \(t\ge2\) 时，\(\zeta\) 函数的积分型显式公式给出
+\[
+ \left|U(t)-\frac{t^2}{2}
+       +\sum_{\rho_\zeta}\frac{t^{\rho_\zeta+1}}
+                                  {\rho_\zeta(\rho_\zeta+1)}\right|
+ \le4t .
+\]
+\ifdefined\ChenCompact%
+这是 \code{GoldbachRealPsi} 中的积分公式。在黎曼假设下，\code{SchoenfeldRH} 中的零点和满足
+\(\sum_{\rho_\zeta}|\rho_\zeta|^{-2}\le1/20\)。由 \(|\rho_\zeta+1|\ge|\rho_\zeta|\)
+\else%
+
+为完整起见，记
+\(\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2\)。如前应用泊松求和即可得到该函数的西塔积分。令 \(\Theta(y)=\sum_{n\in\mathbb Z}e^{-\pi n^2y}\)，将零处的一项单独取出，得到
+\[
+ \xi(s)=\frac12+\frac{s(s-1)}4\int_1^\infty
+   (\Theta(y)-1)\left(y^{s/2}+y^{(1-s)/2}\right)\frac{\dd y}y.
+\]
+因此 \(\xi\) 是阶至多为一的整函数，在 \(s\mapsto1-s\) 下不变，在 \(0,1\) 两处均非零。其零点恰为 \(\zeta\) 的非平凡零点。将阿达马乘积在 \(1\) 和 \(0\) 处的对数导数相减。由黎曼假设有 \(1-\rho_\zeta=\bar\rho_\zeta\)，故
+\[
+ \sum_{\rho_\zeta}\frac1{|\rho_\zeta|^2}
+ =\sum_{\rho_\zeta}\left(\frac1{1-\rho_\zeta}+\frac1{\rho_\zeta}\right)
+ =2\frac{\xi'}{\xi}(1)=2+\gamma_E-\log(4\pi)<\frac1{20}.
+\]
+这里 \(\gamma_E\) 为欧拉常数。最后一个等式用到 \(\zeta(1+s)=1/s+\gamma_E+O(s)\)，以及由倍元公式得到的 \(\psi(1/2)=-\gamma_E-2\log2\)。末步只需 \(\gamma_E\le\sum_{j=1}^{1000}1/j-\log1000<0.578\) 及 \(\log(4\pi)>2.53\)。
+
+积分型公式的反演核为
+\[
+ \frac1{2\pi i}\int_{(2)}\frac{y^s}{s(s+1)}\dd s
+ =\begin{cases}1-y^{-1}&y>1,\\0&0<y\le1.\end{cases}
+\]
+当 \(y>1\) 时向左闭合，当 \(y<1\) 时向右闭合，在 \(1\) 处用控制收敛定理。乘以 \(t\)，取 \(y=t/n\)，再以 \(\Lambda(n)\) 为权求和，即得被积函数为 \(-(\zeta'/\zeta)(s)t^{s+1}/(s(s+1))\) 的积分。沿用前面的移线论证，在估计对数导数时改用 \(\xi\)。所需的单位区间零点计数可由 \(\xi'/\xi(2+iT)\) 的实部直接得到。事实上，在阿达马展开中，每个随 \(T\) 变化的项贡献
+\[
+ \frac{3/2}{9/4+(T-\Im\rho_\zeta)^2},
+\]
+在 \(|T-\Im\rho_\zeta|\le1\) 时至少为 \(6/13\)。由前面的恒等式，常数项的实部之和收敛，而对数导数为 \(O(\log(4+|T|))\)。故在所选高度，水平边的贡献为 \(O_{B,t}(\log^2(4+|T|)/T^2)\)。直线 \(\Re s=-B\) 上的积分为 \(O(t^{1-B}\log(2+B)/B)\)。留数展开为
+\[
+ \begin{aligned}
+ U(t)={}&\frac{t^2}2-\sum_{\rho_\zeta}
+        \frac{t^{\rho_\zeta+1}}{\rho_\zeta(\rho_\zeta+1)}
+       -t\log(2\pi)+\frac{\zeta'}{\zeta}(-1)\\
+       &-\sum_{j\ge1}\frac{t^{1-2j}}{2j(2j-1)}.
+ \end{aligned}
+\]
+原点和 \(-1\) 处的留数分别用到
+\((\zeta'/\zeta)(0)=\log(2\pi)\) 和
+\((\zeta'/\zeta)(-1)=\log(2\pi)-1+\gamma_E-(\zeta'/\zeta)(2)\)，两式均由函数方程在相应点展开得到。从 \(2\) 起与积分比较得 \(\sum_{n\ge2}(\log n)/n^2<1.1\)，故后一常数的模小于 \(3\)。当 \(t\ge2\) 时，平凡零点之和至多为 \(t^{-1}/(2(1-t^{-2}))\le1/3\)。因此除极点和非平凡零点外，其余各项的总贡献小于 \(4t\)。
+
+由 \(|\rho_\zeta+1|\ge|\rho_\zeta|\)
+\fi%
+及 \(|t^{\rho_\zeta+1}|=t^{3/2}\) 得 \(|U(t)-t^2/2|\le t(\sqrt t/20+4)\)。
+对 \(U\) 中的各个线性项逐项积分再求和，得
+\[
+ Q_1(N)=\frac{U(N)}N-\frac2{N^2}\int_2^N U(t)\dd t
+ \qquad(N\ge2).
+\]
+其中 \(t^2/2\) 的贡献为 \(X+8/(3N^2)\)，故 \(|Q_1(N)-X|\le\sqrt N/10+9\)。
+当 \(2\le N\le7^4\) 时，\(70N^{-1/4}\ge10\)。
+超过这一范围后，\(\sqrt N\ge49\)，将 \(\sqrt N\) 的系数增大至 \(3/5-115/386\) 即可吸收常数 \(9\)。
+该系数小于 \(C_1\)。\(N=1\) 的情形显然成立。
+这说明了式 \eqref{eq:quadratic-primitive} 中统一余项 \(70N^{-1/4}\) 的来源。
+导子为一的论证见 \code{PrincipalFrozen.lean}，两种情形在 \code{TrueWindow.lean} 的 \code{GRH.quadratic} 中合并。
+
+
+\subsection{完整特征和的支集}\label{sec:base-cost}
+二次窗内以素数 \(r\) 为底的各次幂合计至多贡献
+\[
+ g_r=\min\left(\frac L4,\ 
+                  \log r\left(\frac14+\frac1{r-1}\right)\right).
+\]
+第一项利用幂的个数至多为 \(L/\log r\)。第二项把最后一项用
+\((\log r)/4\) 估计，其余各项用 \(w(r^k/N)\le r^k/N\) 按几何级数求和。
+给定素数集 \(E\)，在底不属于 \(E\) 的素数幂上令
+\(a_E(t)=w(t/N)\Lambda(t)\)，其余处置零。若 \(d\) 的素因子均在
+\(E\) 中，则模 \(d\) 的特征 \(\chi\) 和诱导它的导子为 \(f\) 的本原特征
+\(\chi^*\) 在 \(a_E\) 的支集上完全相同。于是
+\begin{equation}\label{eq:quadratic-deleted}
+ \left|\sum_{t<N}a_E(t)\chi(t)-\delta_f X\right|
+ \le C_f\sqrt N+\tfrac12+(\log f+70)N^{-1/4}
+                  +\sum_{r\in E}g_r .
+\end{equation}
+完整特征展开因此可以采用本原导子对应的误差。集合 \(E\) 在进行特征求和之前
+选定，并包含外部标记的所有素因子。

@@ -1,0 +1,825 @@
+{
+  "root": "Second.all_even_chen",
+  "kernel_declarations": 153339,
+  "kernel_theorems": 119406,
+  "body_reachable": 152455,
+  "modules": 3547,
+  "shared_declarations": 7924,
+  "shared_modules": 279,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "paths": {
+    "Second.binary_small_positive": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.binary_small_positive"
+    ],
+    "Second.Early.low_true_mass_le_gram": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.low02_reflected_fee",
+      "Second.Early.row_low_reflected",
+      "Second.Early.packet_low_reflected",
+      "Second.Early.frame_F3_gram105",
+      "Second.Early.low_true_mass_le_gram"
+    ],
+    "Second.Early.tensorCancellation105": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.low02_reflected_fee",
+      "Second.Early.row_low_reflected",
+      "Second.Early.packet_low_reflected",
+      "Second.Early.low_integral",
+      "Second.Early.low_double_inner",
+      "Second.Early.low_inner",
+      "Second.Early.lowSpectral_mass_bound",
+      "Second.Early.lowBinSpectralMass_le",
+      "Second.Early.tensorCancellation105"
+    ],
+    "Second.Early.lowLocalSpectrum": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.low02_reflected_fee",
+      "Second.Early.row_low_reflected",
+      "Second.Early.packet_low_reflected",
+      "Second.Early.low_integral",
+      "Second.Early.low_double_inner",
+      "Second.Early.low_inner",
+      "Second.Early.atom_spectral_bound",
+      "Second.Early.unitResponse105_bounds",
+      "Second.Early.tensorResponse105_read",
+      "Second.Early.lowLocalSpectrum"
+    ],
+    "Second.Early.checked02": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.checked02"
+    ],
+    "Second.Early.checked03": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Early.checked03"
+    ],
+    "Second.Early.checked45": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.checked45"
+    ],
+    "Second.Early.late03_reflected_fee": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Early.late03_reflected_fee"
+    ],
+    "Second.Early.ShortBesselRows.checked": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Early.late03_reflected_fee",
+      "Second.Early.ShortBesselRows.checked"
+    ],
+    "Second.Frames.short_reflected_read": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Early.late03_reflected_fee",
+      "Second.Frames.short_reflected_read"
+    ],
+    "Second.Frames.forty_reflected_fee": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.forty_reflected_fee"
+    ],
+    "Second.Frames.forty_exact_lookup": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.forty_reflected_fee",
+      "Second.Frames.forty_exact_lookup"
+    ],
+    "Second.Frames.bessel_diagonal": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Early.late03_reflected_fee",
+      "Second.Frames.short_reflected_read",
+      "Second.Frames.short_source_reflected",
+      "Second.Frames.short_actual_reflection",
+      "Second.Frames.ordered_physical_no_loss",
+      "Second.Frames.physical_diagonal_bound",
+      "Second.Frames.bessel_diagonal"
+    ],
+    "Second.Frames.joint_gram_expansion": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Early.late03_reflected_fee",
+      "Second.Frames.short_reflected_read",
+      "Second.Frames.short_source_reflected",
+      "Second.Frames.short_actual_reflection",
+      "Second.Frames.full_joint_bound",
+      "Second.Frames.joint_nonprincipal_weighted",
+      "Second.Frames.joint_gram_expansion"
+    ],
+    "Second.Frames.ExactMiddleRow.exact_reflected_row": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.forty_reflected_fee",
+      "Second.Frames.ExactMiddleRow.reflected_row",
+      "Second.Frames.ExactMiddleRow.exact_reflected_row"
+    ],
+    "Second.Frames.ExactMiddleRow.allLowRows_checked": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.forty_reflected_fee",
+      "Second.Frames.ExactMiddleRow.allLowRows_checked"
+    ],
+    "Second.Frames.ExactMiddleRow.allMidRows_checked": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.mid_reflected_fee",
+      "Second.Frames.ExactMiddleRow.allMidRows_checked"
+    ],
+    "Second.Frames.ExactMiddleRow.good_of_modes": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.mid_reflected_fee",
+      "Second.Frames.ExactMiddleRow.allMidRows_checked",
+      "Second.Frames.ExactMiddleRow.rows106_good",
+      "Second.Frames.ExactMiddleRow.item106_1_good",
+      "Second.Frames.ExactMiddleRow.good_of_modes"
+    ],
+    "Second.Frames.ExactMiddleRow.four_append": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.mid_reflected_fee",
+      "Second.Frames.ExactMiddleRow.allMidRows_checked",
+      "Second.Frames.ExactMiddleRow.rows106_good",
+      "Second.Frames.ExactMiddleRow.item106_1_good",
+      "_private.Second.Frames.MiddleExactBundle101.0.Second.Frames.ExactMiddleRow.item106_1_values",
+      "Second.Frames.ExactMiddleRow.four_append"
+    ],
+    "Second.Frames.MiddlePrefixHigh.read_allHigh": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.mid_reflected_fee",
+      "Second.Frames.ExactMiddleRow.allMidRows_checked",
+      "Second.Frames.ExactMiddleRow.rows106_good",
+      "Second.Frames.ExactMiddleRow.item106_1_good",
+      "Second.Frames.MiddlePrefixHigh.read_allHigh"
+    ],
+    "Second.Frames.QuotientBlock.price_read": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.forty_reflected_fee",
+      "Second.Frames.ExactMiddleRow.reflected_row",
+      "Second.Frames.ExactMiddleRow.exact_reflected_row",
+      "Second.Frames.ExactMiddleRow.feeD_read",
+      "Second.Frames.ExactMiddleRow.delta_read",
+      "Second.Frames.quotientModeMajor_read",
+      "Second.Frames.quotientTriple_price",
+      "Second.Frames.QuotientBlock.price_read"
+    ],
+    "Second.Frames.MiddleSourceRow.longRows_valid": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.forty_reflected_fee",
+      "Second.Frames.ExactMiddleRow.reflected_row",
+      "Second.Frames.MiddleSourceRow.principal_and_short",
+      "Second.Frames.MiddleSourceRow.longRows_valid"
+    ],
+    "Second.Frames.TailMiddleRow.allTailRows_checked": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.mid_reflected_fee",
+      "Second.Frames.TailMiddleRow.allTailRows_checked"
+    ],
+    "Second.Frames.TailMiddleRow.reflected_row": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.mid_reflected_fee",
+      "Second.Frames.TailMiddleRow.reflected_row"
+    ],
+    "Second.Frames.middle_exact_lookup": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.mid_reflected_fee",
+      "Second.Frames.middle_exact_lookup"
+    ],
+    "Second.Frames.mid_reflected_fee": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.mid_reflected_fee"
+    ],
+    "Second.Rows.Cell.comparison": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.positive_count_real_weight",
+      "Second.Rows.Cell.positive_count",
+      "Second.Rows.Cell.comparison"
+    ],
+    "Second.Rows.Cell.short_positive_count": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_mid_positive_of_reflection",
+      "Second.Flow.Compact.compact_mid_positive_of_prices",
+      "Second.Flow.Compact.shortPhysical_positive",
+      "Second.Rows.Cell.short_positive_count"
+    ],
+    "Second.Flow.Compact.compact_high_positive": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_high_positive"
+    ],
+    "Second.Flow.Compact.compact_mid_positive_of_reflection": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_mid_positive_of_reflection"
+    ],
+    "Second.Flow.Compact.cell_prices": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_high_positive",
+      "Second.Flow.Compact.cell_prices"
+    ],
+    "Second.Flow.Compact.Data09.verified": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_high_positive",
+      "Second.Flow.Compact.cell_prices",
+      "Second.Flow.Compact.group_verified",
+      "Second.Flow.Compact.Data09.verified"
+    ],
+    "Second.Flow.infinite_positive": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive"
+    ],
+    "Second.Frames.halfF_row_bound": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Frames.halfF_row_bound"
+    ],
+    "Second.Frames.halfG_row_bound": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Frames.halfG_row_bound"
+    ],
+    "Second.Operators.inverse_formula": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed",
+      "Second.Rows.ModeRow.lower_value",
+      "Second.Rows.ModeRow.EB_eval",
+      "Second.Operators.readB_eq",
+      "Second.Operators.star_read",
+      "Second.Operators.relative_formula",
+      "Second.Operators.inverse_formula"
+    ],
+    "Second.Operators.star_cube": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed",
+      "Second.Rows.ModeRow.lower_value",
+      "Second.Rows.ModeRow.EB_eval",
+      "Second.Operators.readB_eq",
+      "Second.Operators.star_read",
+      "Second.Operators.star_cube"
+    ],
+    "Second.Operators.star_trace_sq": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed",
+      "Second.Rows.ModeRow.lower_value",
+      "Second.Rows.ModeRow.EB_eval",
+      "Second.Operators.readB_eq",
+      "Second.Operators.star_read",
+      "Second.Operators.star_trace_sq"
+    ],
+    "Second.Operators.relative_formula": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed",
+      "Second.Rows.ModeRow.lower_value",
+      "Second.Rows.ModeRow.EB_eval",
+      "Second.Operators.readB_eq",
+      "Second.Operators.star_read",
+      "Second.Operators.relative_formula"
+    ],
+    "Second.Operators.readC_eq": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed",
+      "Second.Rows.ModeRow.lower_value",
+      "Second.Rows.ModeRow.EC_eval",
+      "Second.Operators.readC_eq"
+    ],
+    "Second.Operators.readB_eq": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed",
+      "Second.Rows.ModeRow.lower_value",
+      "Second.Rows.ModeRow.EB_eval",
+      "Second.Operators.readB_eq"
+    ],
+    "Second.Rows.ModeRow.EC_eval": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed",
+      "Second.Rows.ModeRow.lower_value",
+      "Second.Rows.ModeRow.EC_eval"
+    ],
+    "Second.Rows.ModeRow.EB_eval": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed",
+      "Second.Rows.ModeRow.lower_value",
+      "Second.Rows.ModeRow.EB_eval"
+    ],
+    "Second.Rows.row_price": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.positive_count_real_weight",
+      "Second.Rows.Cell.positive_count",
+      "Second.Rows.Cell.comparison",
+      "Second.Rows.row_price"
+    ],
+    "Second.Rows.ModeRow.positive_illegal": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.positive_count_real_weight",
+      "Second.Rows.Cell.positive_count",
+      "Second.Rows.Cell.comparison",
+      "Second.Rows.row_price",
+      "Second.Rows.ModeRow.positive_illegal"
+    ],
+    "Second.Frames.CompactPrincipal.NumericRow.reflected_F3": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_high_positive",
+      "Second.Flow.Compact.compact_high_positive_of_prices",
+      "Second.Frames.CompactPrincipal.NumericRow.reflected_F3"
+    ],
+    "Second.Frames.AsymFrame.joint_gram_expansion": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_high_positive",
+      "Second.Flow.Compact.compact_high_positive_of_prices",
+      "Second.Frames.CompactPrincipal.NumericRow.reflected_F3",
+      "Second.Frames.compactF_actual_mass",
+      "Second.Frames.compact_entry",
+      "Second.Frames.AsymFrame.concrete_matrix_bound_all",
+      "Second.Frames.AsymFrame.joint_nonprincipal_bound",
+      "Second.Frames.AsymFrame.joint_gram_expansion"
+    ],
+    "Second.Frames.hilbertSchmidt_gram": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_high_positive",
+      "Second.Flow.Compact.compact_high_positive_of_prices",
+      "Second.Frames.CompactPrincipal.NumericRow.reflected_F3",
+      "Second.Frames.compactF_actual_mass",
+      "Second.Frames.compact_reflected_mass",
+      "Second.Frames.compact_gram_uniform",
+      "Second.Frames.hilbertSchmidt_gram"
+    ],
+    "Second.Frequencies.three_measurement": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Flow.infinite_pair_nonneg",
+      "Second.Rows.HighRows.actual_high_pair",
+      "Second.Frequencies.three_measurement"
+    ],
+    "Second.Frequencies.mellin_discrepancy": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Flow.infinite_pair_nonneg",
+      "Second.Rows.HighRows.actual_high_pair",
+      "Second.Frequencies.three_measurement",
+      "Second.Frequencies.active_total",
+      "Second.Frequencies.mellin_discrepancy"
+    ],
+    "Second.Frequencies.cumulative_mellin": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Flow.infinite_pair_nonneg",
+      "Second.Rows.HighRows.actual_high_pair",
+      "Second.Frequencies.three_measurement",
+      "Second.Frequencies.mode_bound",
+      "Second.Frequencies.cumulative_mellin"
+    ],
+    "Second.Flow.actual_star_modulus": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.forty_range_of_checked",
+      "Second.Early.forty_row_of_checked",
+      "Second.Early.forty_cell_positive_credited",
+      "Second.Early.forty_plain_cell_lower",
+      "Second.Early.forty_star_plain_price",
+      "Second.Early.forty_box",
+      "Second.Rows.ActualDensity.high_uniform_band",
+      "Second.Flow.actual_star_modulus"
+    ],
+    "Second.Flow.transition_eig": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.very_short_range_of_checked",
+      "Second.Early.very_short_cell_positive",
+      "Second.Early.very_short_plain_lower",
+      "Second.Flow.compact_symbol_bounds",
+      "Second.Flow.symbol_tensor_bounds",
+      "Second.Flow.analytic_observable_split_lower",
+      "Second.Flow.observable_vertex_lower",
+      "Second.Flow.observable_damped",
+      "Second.Flow.damp_mode",
+      "Second.Flow.transition_eig"
+    ],
+    "Second.Early.atom_spectral_bound": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.low02_reflected_fee",
+      "Second.Early.row_low_reflected",
+      "Second.Early.packet_low_reflected",
+      "Second.Early.low_integral",
+      "Second.Early.low_double_inner",
+      "Second.Early.low_inner",
+      "Second.Early.atom_spectral_bound"
+    ],
+    "Second.Early.lowSpectral_mass_bound": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.low02_reflected_fee",
+      "Second.Early.row_low_reflected",
+      "Second.Early.packet_low_reflected",
+      "Second.Early.low_integral",
+      "Second.Early.low_double_inner",
+      "Second.Early.low_inner",
+      "Second.Early.lowSpectral_mass_bound"
+    ],
+    "Second.Early.low_inner": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.low02_reflected_fee",
+      "Second.Early.row_low_reflected",
+      "Second.Early.packet_low_reflected",
+      "Second.Early.low_integral",
+      "Second.Early.low_double_inner",
+      "Second.Early.low_inner"
+    ],
+    "Second.Early.low_integral": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.low02_reflected_fee",
+      "Second.Early.row_low_reflected",
+      "Second.Early.packet_low_reflected",
+      "Second.Early.low_integral"
+    ],
+    "Second.Flow.Compact.Data02.segment014": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_high_positive",
+      "Second.Flow.Compact.cell_prices",
+      "Second.Flow.Compact.group_verified",
+      "Second.Flow.Compact.Data02.verified",
+      "Second.Flow.Compact.Data02.segment014"
+    ],
+    "Second.Flow.Compact.Data02.verified": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_high_positive",
+      "Second.Flow.Compact.cell_prices",
+      "Second.Flow.Compact.group_verified",
+      "Second.Flow.Compact.Data02.verified"
+    ],
+    "Second.Flow.actual_compact_box": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_mid_positive_of_reflection",
+      "Second.Flow.Compact.compact_mid_positive_of_prices",
+      "Second.Flow.Compact.compact_ordinary_prices",
+      "Second.Flow.Compact.compact_profile_F",
+      "Second.Flow.compact_F_reading",
+      "Second.Flow.actual_compact_price",
+      "Second.Flow.actual_compact_box"
+    ],
+    "Second.Flow.actual_infinite_box": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Flow.infinite_unmarked",
+      "Second.Flow.infinite_F_reading",
+      "Second.Flow.infinite_actual_price",
+      "Second.Flow.actual_infinite_box"
+    ],
+    "Second.Flow.infinite_cell_positive": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive"
+    ],
+    "Second.Frames.complete_group_price": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Early.late03_reflected_fee",
+      "Second.Frames.short_reflected_read",
+      "Second.Frames.short_source_reflected",
+      "Second.Frames.short_actual_reflection",
+      "Second.Frames.full_joint_bound",
+      "Second.Frames.complete_group_price"
+    ],
+    "Second.Frames.coprimeH_lower": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Frames.halfG_row_bound",
+      "Second.Frames.half_large_price",
+      "Second.Frames.half_trace_ratio",
+      "Second.Frames.column_trace_lower",
+      "Second.Frames.coprimeH_lower"
+    ],
+    "Second.Frames.half_modulus_bound": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Frames.halfG_row_bound",
+      "Second.Frames.half_large_price",
+      "Second.Frames.frame_gram_uniform",
+      "Second.Frames.frame_T5",
+      "Second.Frames.halfG_T5all",
+      "Second.Frames.half_modulus_bound"
+    ],
+    "Second.Frequencies.activeSignal_cap": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Frequencies.highMode_DC",
+      "Second.Frequencies.highMode",
+      "Second.Frequencies.highMode._proof_6",
+      "Second.Frequencies.activeSignal_cap"
+    ],
+    "Second.Frequencies.highMode": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Frequencies.highMode_DC",
+      "Second.Frequencies.highMode"
+    ],
+    "Second.Rows.ActualDensity.high_band_price": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_mid_positive_of_reflection",
+      "Second.Flow.Compact.compact_mid_positive_of_prices",
+      "Second.Flow.Compact.compact_ordinary_prices",
+      "Second.Flow.Compact.compact_profile_F",
+      "Second.Flow.compact_F_reading",
+      "Second.Flow.actual_compact_price",
+      "Second.Flow.actual_compact_box",
+      "Second.Rows.ActualDensity.high_band_price"
+    ],
+    "Second.Rows.Cell.diagonal_restore": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_mid_positive_of_reflection",
+      "Second.Flow.Compact.compact_mid_positive_of_prices",
+      "Second.Flow.Compact.shortPhysical_positive",
+      "Second.Rows.Cell.diagonal_restore"
+    ],
+    "Second.Rows.Cell.lower_observed": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed"
+    ],
+    "Second.Rows.Cell.pair_restore_lower": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Flow.infinite_pair_nonneg",
+      "Second.Rows.HighRows.actual_high_pair",
+      "Second.Rows.Cell.pair_restore_lower"
+    ],
+    "Second.Rows.HighRows.actual_high_pair": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Flow.infinite_pair_nonneg",
+      "Second.Rows.HighRows.actual_high_pair"
+    ],
+    "Second.Rows.ModeRow.lower_value": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Rows.Cell.lower_observed",
+      "Second.Rows.ModeRow.lower_value"
+    ],
+    "Second.Rows.residueMode": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.forty_reflected_fee",
+      "Second.Rows.residueRows",
+      "Second.Rows.residueMode"
+    ],
+    "Second.Rows.true_star_error": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_mid_positive_of_reflection",
+      "Second.Flow.Compact.compact_mid_positive_of_prices",
+      "Second.Flow.Compact.shortPhysical_positive",
+      "Second.Rows.Cell.diagonal_restore",
+      "Second.Rows.true_star_error"
+    ],
+    "Second.Rows.zeroMode": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.forty_reflected_fee",
+      "Second.Rows.residueRows",
+      "Second.Rows.zeroMode"
+    ],
+    "SignedReflection.FiniteBits.below14": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.binary_small_positive",
+      "SignedReflection.FiniteBits.below14"
+    ],
+    "SignedReflection.FiniteBits.single": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.binary_small_positive",
+      "SignedReflection.FiniteBits.single"
+    ],
+    "SignedReflection.Targets.GRH.primitive": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Early.late03_reflected_fee",
+      "Second.Frames.short_reflected_read",
+      "Second.Frames.short_source_reflected",
+      "SpectralChen.Intervals.Rows.Ordered.Micro.T5'",
+      "SpectralChen.Intervals.Rows.Ordered.Cell.micro_T5",
+      "SignedReflection.Targets.GRH.complete",
+      "SignedReflection.Targets.GRH.primitive"
+    ],
+    "SignedReflection.Targets.GRH.quadratic": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.very_short_range_of_checked",
+      "Second.Early.very_short_cell_positive",
+      "Second.Early.very_short_plain_lower",
+      "Second.Early.actual02_support",
+      "Second.Early.very_short_box",
+      "Second.Early.plain_cost_band",
+      "SignedReflection.Targets.GRH.quadratic"
+    ],
+    "SignedReflection.Targets.induced_star": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.very_short_range_of_checked",
+      "Second.Early.very_short_cell_positive",
+      "Second.Early.very_short_plain_lower",
+      "Second.Early.actual02_support",
+      "Second.Early.very_short_box",
+      "Second.Early.plain_cost_band",
+      "SignedReflection.Targets.induced_star"
+    ],
+    "SpectralChen.Intervals.Rows.Ordered.Cell.weak_survival": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.combine_ranges",
+      "Second.Flow.infinite_positive",
+      "Second.Flow.infinite_cell_positive",
+      "Second.Frames.halfG_row_bound",
+      "Second.Frames.half_endpoint",
+      "SpectralChen.Intervals.Rows.Ordered.Cell.weak_survival"
+    ],
+    "SpectralChen.Intervals.Rows.Ordered.Moment.T8": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Flow.Compact.compact_high_positive",
+      "Second.Flow.Compact.compact_high_positive_of_prices",
+      "Second.Frames.CompactPrincipal.NumericRow.reflected_F3",
+      "Second.Frames.compactF_actual_mass",
+      "Second.Frames.compact_entry",
+      "Second.Frames.AsymFrame.concrete_matrix_bound_all",
+      "Second.Frames.AsymFrame.T8_T9_all",
+      "SpectralChen.Intervals.Rows.Ordered.Moment.T8"
+    ],
+    "SpectralChen.Intervals.Fourier.mellin": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Frames.forty_reflected_fee",
+      "Second.Frames.ExactMiddleRow.reflected_row",
+      "SpectralChen.Intervals.Rows.Ordered.Cell.T5",
+      "SpectralChen.Intervals.Rows.Ordered.Cell.smooth",
+      "SpectralChen.Intervals.Fourier.mellin"
+    ],
+    "Conjectures.Goldbach.GmDirichletZeroCountAux.DirichletCircleMajorant.dir_zero_count_all": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.Early.late03_reflected_fee",
+      "Second.Frames.short_reflected_read",
+      "Second.Frames.short_source_reflected",
+      "SpectralChen.Intervals.Rows.Ordered.Micro.T5'",
+      "SpectralChen.Intervals.Rows.Ordered.Cell.micro_T5",
+      "SpectralChen.Intervals.Rows.Ordered.Micro.window",
+      "SmoothingLimit.smoothlimit_gm_window_formula",
+      "SmoothingLimit.smoothlimit_gm_window_charge",
+      "spectrum_weighted_tsum_le",
+      "spectrum_weighted_sum_le",
+      "spectrum_window_sum_le",
+      "_private.BetaSharp.0.spectrum_centered",
+      "Conjectures.Goldbach.GmDirichletZeroCount",
+      "Conjectures.Goldbach.GmDirichletZeroCountAux.DirichletCircleMajorant.dir_zero_count_all"
+    ],
+    "Second.Flow.observable_damped": [
+      "Second.all_even_chen",
+      "Second.all_even_positive",
+      "Second.short_spectral_of_prices",
+      "Second.Early.very_short_range_of_checked",
+      "Second.Early.very_short_cell_positive",
+      "Second.Early.very_short_plain_lower",
+      "Second.Flow.compact_symbol_bounds",
+      "Second.Flow.symbol_tensor_bounds",
+      "Second.Flow.analytic_observable_split_lower",
+      "Second.Flow.observable_vertex_lower",
+      "Second.Flow.observable_damped"
+    ]
+  }
+}

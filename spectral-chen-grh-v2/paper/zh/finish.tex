@@ -1,0 +1,657 @@
+\section{剩余区间的普通侧与反射侧估计}\label{sec:finish}
+
+本节把第~\ref{sec:response} 节的实际行不等式、第~\ref{sec:flow} 节的普通估计和第~\ref{sec:frames} 节的反射估计结合起来。首先以有限多个对数单元覆盖紧区间 $56\le L<4600$。在剩余半轴上，以全维度的两个普通带符号界的解析比较以及两项反射框架估计完成证明。
+
+\subsection{紧区间的共同几何与普通带符号估计}
+
+紧区间中每个单元的实际对数区间记为 $[a,b)$，其中 $a\le L<b$。取参数
+\begin{equation}\label{fin:compact-parameters}
+ \begin{gathered}
+  Z\le L/10,\qquad Z\le Y,\qquad
+  M=\max(Z,b/2-Y),\qquad h=16384,\\
+  \theta=\frac{B_*}{10000Nb},\qquad B_*=Xv .
+ \end{gathered}
+\end{equation}
+下列几何均满足 $Z\le M\le Y$、$b\le Z+3Y$、$b\le2M+2Y$、$b\le19Z$ 以及 $L<13Z$。因此，每个样本中大于 $e^Z$ 的不同素因子至多有 12 个。在整个单元上，较宽松的关系 $b\le19Z$ 又给出至多 18 个的界。这个区间中 $D_C$ 和 $D_B$ 的实际向量均为第~\ref{sec:coordinates} 节构造的剩余类向量，分别使用 $N-t$ 在 $(Z,M]$ 与 $(M,Y]$ 中的素因子。每对分属模 3 两个非零剩余类的素因子对应一个坐标。若两类分别有 $d_1,d_2$ 个因子，则向量的平方质量为 $d_1d_2$。由 $d_1+d_2\le18$ 可知其至多为 $81$。向量始终对应实际窗口。我们对这些窗口的带权平均采用普通估计和反射估计，并在取上界时适当放大某些非负上界。
+
+为简便起见，记 $F_t=F(hK(N-t,Z))$、$V_t=V(hK(N-t,Z))$，以 $\langle\cdot\rangle_*$ 表示共同权 $u_1(t)$ 和归一化因子 $B_*$ 定义的星号平均。回顾 $J=c_+\ell_C+c_-\ell_B+E_\square$，按实际带标记等差数列展开得精确恒等式
+\begin{equation}\label{fin:mark-expand}
+ \begin{split}
+ \langle JV_t\rangle_*={}&
+     c_-\!\sum_{\substack{Z<\log q\le Y\\q\nmid N}}
+                    \mathcal M_q(V_t)
+    +2\theta\!\sum_{\substack{Z<\log q\le M\\q\nmid N}}
+                    \mathcal M_q(V_t)\\
+    &+\sum_{\substack{Z<\log q\\q\nmid N}}
+          (1-c(q))\mathcal M_{q^2}(V_t).
+ \end{split}
+\end{equation}
+末和中的素数标记可以限制于 $q<N$。交换 $\ell_C,\ell_B,E_\square$ 的有限和与整数 $t$ 的有限和即得此式。
+在每一个 $q\mid N-t$、$q\nmid N$ 的非零项中，权 $u_1(t)$ 与 $u_q(t)$ 相同；对于平方标记则与 $u_{q^2}(t)$ 相同。这是因为此处的 $t$ 不可能是 $q$ 的幂。整除 $N$ 的素数已从非零权的支撑中删除，因而不会产生标记。上述恒等式在每一项使用同一个星号归一化。一个指定因子对的观测量也有类似恒等式，我们将在无限区间中使用它。
+
+令 $D_0=D_-(i)/S$ 为紧谱轮廓的根高度处的量，并记
+\[
+ A_0=(1+2\cdot10^{-13})\mathcal A(i,e,y)/S^2 .
+\]
+设 $Q_\square\ge0$ 是 \eqref{fin:mark-expand} 末和的上界。把 \eqref{flow:compact-window} 用于 $Q=1$，把 \eqref{flow:ordinary} 用于两个实际子集，得到
+\begin{equation}\label{fin:ordinary-compact}
+ \begin{split}
+ \langle F_t\rangle_*&\ge1-1.6\cdot10^{-11}-D_0,\\
+ \langle JV_t\rangle_*&\le
+             (1+2\theta)(A_0/2+Q_\square).
+ \end{split}
+\end{equation}
+事实上 $c_-\ge0$ 且 $c_-+2\theta=\frac12+\theta$，可以按相应的实际系数组合前两项上界。由于 $Q_\square\ge0$，其前增加系数 $1+2\theta$ 也保持不等式。不需要假设任何单个等差数列上平均值的符号。
+
+在中段的第一组，即 $b\le67$ 时，还使用非活动素数的倒数和
+\[
+  I_N(Z,Y)=\sum_{\substack{Z<\log q\le Y\\q\mid N}}
+                                         \frac1{q-1}.
+\]
+根据 \eqref{flow:ordinary} 的加强形式，可以把 \eqref{fin:ordinary-compact} 中第二式右端替换为
+$(1+2\theta)((A_0-I_N(Z,Y))/2+Q_\square)$。
+将相应估计用于空的活动子集可得 $A_0-I_N(Z,Y)\ge0$。同一个非活动素数项也将出现在反射项上界中，在最终比较时以相反的符号相消。
+
+接下来恢复实际素数样本。使用 \eqref{eq:restore} 的恢复误差，其在当前归一化下是
+\begin{equation}\label{fin:rest}
+    r_* =\frac{(L/4)(\lfloor\sqrt N\rfloor+e^Z+1)}{B_*}.
+\end{equation}
+所有小底数已经删除，额外的素数幂链与末行都计入此量。该紧几何在扩展样本上给出有限维度界 $0\le J\le12$。由 $|F_t|,|V_t|\le1$，同时恢复 $F_t-JV_t$ 的上界至多为 $13r_*$，故
+\[
+ \langle F_t\rangle-\langle JV_t\rangle
+       \ge\langle F_t\rangle_*-\langle JV_t\rangle_*-13r_* .
+\]
+在整个 $56\le L<4600$ 上均有 $v\ge v_0\ge .001$、$Z\le L/10$，因此
+\begin{align*}
+ 13r_*&\le13\frac{3L}{2v}
+       \bigl(e^{-L/2}+e^{-9L/10}+e^{-L}\bigr)\\
+       &\le58500 L e^{-L/2}
+       \le58500\cdot56 e^{-28}
+       <1/50000 .
+\end{align*}
+倒数第二式来自 $Le^{-L/2}$ 在 $L\ge56$ 时的单调性，末式例如由 $e^{28}>10^{12}$ 验证。将共同的误差上界 $1/50000$ 记为 $R_0$。
+
+下面给出明确的余量要求。紧区间的参数 $\theta$ 严格为正且至多为 $1/15000$。令 $T_0=1.6\cdot10^{-11}+D_0$、$B_0=A_0/2+Q_\square$，以及第~\ref{sec:frames} 节中的反射项上界 $F_0\ge0$。若 $b\le67$，则改用
+\[
+ B_0=(A_0-I_N(Z,Y))/2+Q_\square,\qquad
+ F_0=f_0+I_N(Z,Y)/2 ,
+\]
+其中 $f_0$ 是独立于非活动素数项的反射项估计的一部分。否则 $F_0=f_0$。下面的充分条件是
+\begin{equation}\label{fin:gap}
+          T_0+B_0+F_0+R_0<1-.00230 .
+\end{equation}
+四项均非负，故 $B_0+F_0\le1$。剩余的余量计算为
+\begin{align*}
+ &\langle F_t\rangle-\langle JV_t\rangle
+                     -(1+2\theta)F_3\\
+ &\quad\ge1-T_0-(1+2\theta)(B_0+F_0)-R_0\\
+ &\quad>.00230-2\theta(B_0+F_0)
+           \ge .00230-2/15000>.00210 .
+\end{align*}
+现在回顾 \eqref{eq:read} 和 \eqref{eq:comparison} 的其余各项。令 $C_*=Nb/(4B_*)$，以 $B_*$ 归一化的带权总质量至多为 $C_*$。
+有 $F_t\ge-10^{-6}$、$V_t\le1$，且 $1/(576h^4)\le10^{-6}$。
+$D_C,D_B$ 均在零和 81 之间，$\kappa\le2\theta$。一般反射计数有 $G_3\le C_*/3$，因为其在每个实际行上的有序出现次数至多为二。由 $\theta C_*=1/40000$，扣除普通亏损和 $(1+2\theta)F_3$ 后，\eqref{eq:read} 与 \eqref{eq:comparison} 的其他损失至多为
+\[
+ \frac1{40000}\left(
+    2\cdot81\cdot10^{-6}
+     +\frac{503}{500}\,81(1+10^{-6})+2\right)<.00210 .
+\]
+因此 \eqref{fin:gap} 蕴含 \eqref{eq:comparison} 的左端严格为正，进而推出正的计数。因子对项与反射 BBH 项均用实际维度和该单元严格为正的 $\theta$ 同时控制。
+
+\subsection{平方模数的倒数和估计与中段单元}
+
+我们先给出紧区间估计所用的平方界，这些界只依赖通常的素数倒数和估计。设对某个 $t>0,\delta\ge0$，每个初始区间满足
+\[
+ B(u)=\sum_{e^t<q\le e^u}\frac1{q-1}
+                 \le\log(u/t)+\delta \qquad(u\ge t).
+\]
+将上式的上界放宽为 $(u-t)/t+\delta$，经 Abel 求和，对任何 $(e^t,e^b]$ 中素数的子集得
+\begin{equation}\label{fin:square-abel}
+ \sum_q\frac1{\varphi(q^2)}
+    =\sum_q\frac{e^{-\log q}}{q-1}
+        \le(1/t+\delta)e^{-t}.
+\end{equation}
+其中边界项为 $e^{-b}B(b)$，积分为 $\int_t^b e^{-u}B(u)\,\dd u$。将 $B(u)$ 代以上述线性式后，两项之和至多为 $(1/t+\delta)e^{-t}$。故此不等式对每个有限上端点均成立。
+
+我们使用上述初始界的以下实例。当 $t=j/32$、$156\le j<316$ 时，可取 $\delta=.021$。当 $200\le j<316$ 时，可取 $\delta=.02$。当 $t\ge9.875$ 时可取 $\delta=.003$。前两项来自所示格点的有限向上舍入的素数倒数界，并在其有限终点之后接上 RH 的素数区间估计。特别地，在前两个区间关于 $1/q$ 的初始上界分别是 $.0125$ 和 $.006$，由有限倒数数据检验。要转到 $1/(q-1)$，只需使用初等伸缩求和公式
+$\sum_q1/(q(q-1))\le1/(127)$ 或 $1/(255)$，因为 $e^{156/32}>128$、$e^{200/32}>256$。最后一个区间直接运用 RH 倒数和估计，并加上大于 2000 时的伸缩修正。这些都是 \eqref{eq:prime-envelope}--\eqref{eq:analytic-abel} 类型的有限端点与通常素数和结论。
+由 \eqref{fin:square-abel} 得到以下四个有效上界
+\begin{equation}\label{fin:squaretail}
+ \begin{array}{c|c}
+ \text{对数下端点 }t&\text{平方权和的上界}\\ \hline
+ t=j/32,\ j\ge156 & .23 e^{-t}\\
+ t=j/32,\ j\ge200 & .18 e^{-t}\\
+ t=j/32,\ j\ge232 & .16 e^{-t}\\
+ t\ge11           & .10 e^{-t}.
+ \end{array}
+\end{equation}
+例如在 $t=7.25$ 时上界系数 $1/t+.021$ 小于 $.16$，在 $t=11$ 时系数 $1/t+.003$ 小于 $.10$。这些平方界关于上端点和所选的素数子集均一致成立。
+
+先考察 $56\le L<106$。该区间的有限普通格取 $K_0=32,k=8$。一个单元记录整数端点 $l,r,z_0,y_0$，满足
+\[
+ \begin{gathered}
+   a=l/128,\quad b=r/128,\quad
+   Z=z_0/128=e/32,\quad Y=y_0/128=y/32,\\
+   i=\lfloor l/8\rfloor,\quad e=z_0/4,\quad y=y_0/4 .
+ \end{gathered}
+\]
+数表确保 $z_0,y_0$ 可被 4 整除，$y$ 为偶数。根高度 $i/32\le a/2$，且下式所需的 $y+96\le i$ 成立。轮廓的可用高度上界 $H$ 是满足 $b\le H\le106$ 的整数。解析几何包括 $Z\ge4.875$ 与 $Z\le L/10$。
+
+当 $b\le67$ 时使用两个初始的平方截点和一个未解析的尾部
+\begin{equation}\label{fin:mid-square-cut}
+  J=(y-160)/2,\quad U=(y+96)/2,\qquad
+  \tau=J/32,\quad \upsilon=U/32 .
+\end{equation}
+整数条件为 $J\ge232$、$U\ge352$、$J\le U$、$2U\le i$。
+在 $Z<\log q\le\tau$ 上将 \eqref{flow:resolved-square} 用于剩余刻度 $i-2J$；在 $\tau<\log q\le\upsilon$ 上使用剩余刻度 $i-2U$。其余平方用 \eqref{flow:large-square}。
+记 $u_1=D_+(i-2J)/S$、$u_2=D_+(i-2U)/S$，则 \eqref{fin:mark-expand} 的末和上界为
+\begin{equation}\label{fin:mid-square-two}
+ \begin{split}
+ Q_\square={}&.23e^{-Z}(1+u_1+2\cdot10^{-13})
+ \\&+.16e^{-\tau}(1+u_2+2\cdot10^{-13})
+       +\frac{3b}{2v_{\rm lo}}\,.10e^{-\upsilon}.
+ \end{split}
+\end{equation}
+系数 $1-c(q)$ 在应用逐标记的非负上界之后放宽至一。
+在 $67<b\le106$ 时有 $e\ge200$，使用单截点 $U=y/2\ge352$，于是
+\[
+ \upsilon=U/32=Y/2,\qquad
+ u_1=D_+(i-2U)/S,\qquad
+ Q_\square=.18e^{-Z}(1+u_1+2\cdot10^{-13})
+               +\frac{3b}{2v_{\rm lo}}\,.10e^{-\upsilon}.
+\]
+同样，每个直接估计的平方的完整模数都从根高度中扣除，剩余尾部则使用整数等差数列计数上界。
+
+实际数表保存分母为 $10^{10}$ 的 $v_{\rm lo}$ 的整数分子，$e^{-Z},e^{-\tau},e^{-\upsilon}$ 的向上指数界也使用同一分母。
+若 $e<316$，Euler 因子界取 $e^{e/32}$ 以下精确素数集合上的有限乘积，并向下舍入。当 $e\ge316$ 时，验证 $v_{\rm lo}\le.738/Z$ 即可。
+$e^{-a/32}$ 的拟议上界分子 $E_a$ 由
+\[
+ 10^{10}P\le E_a\mathcal L(a,32)
+\]
+检验，其中使用 \eqref{flow:expdirect}。这说明了有理上界 \eqref{fin:mid-square-two} 与单截点形式中的全部舍入，包括每个直接估计的平方的单独小迹修正。$v_{\rm lo}$ 的向下界很重要，因为它处于剩余平方项上界的分母。
+
+根据 \eqref{fr:mid-fee}，与上述端点和截点匹配的中段反射行给出
+\[
+ F_3\le f/10^9+
+   \begin{cases}I_N(Z,Y)/2,&b\le67,\\0,&b>67.\end{cases}
+\]
+在第一种情形应用 \eqref{fin:ordinary-compact} 及其非活动项修正，单元上实际检查的不等式为
+\begin{equation}\label{fin:mid-gap}
+ 1.6\cdot10^{-11}+\frac{D}{S}
+ +(1+2\cdot10^{-13})\frac{A}{2S^2}
+ +Q_\square+\frac{f}{10^9}+\frac1{50000}<.99770 .
+\end{equation}
+其中 $D,A$ 分别是 $D_-(i)$ 和 $\mathcal A(i,e,y)$ 的向上舍入的整数界，平方项估计使用相应正通道高度的已核验上界。
+非活动项在 \eqref{fin:gap} 中严格抵消。第二种情形没有这两个项。这是同一单元上的有理数比较，反射项上界与全部普通参数均彼此匹配。
+
+\subsection{较高紧区间的单元及有限证书}
+
+对 $106\le L<4600$，普通单元的整数端点仍为 $[l/128,r/128)$，截点 $Z=z_0/128$、$Y=y_0/128$，根高度 $i/K_0$，其中 $i=\lfloor lK_0/256\rfloor$，且 $Z=e/K_0$、$Y=y/K_0$。实际反射单元是普通单元的子单元，其端点 $a',b'$ 的分母为 256，满足
+\[
+   l/128\le a'\le L<b'\le r/128 .
+\]
+在 \eqref{fin:compact-parameters} 中使用实际的上端点 $b=b'$，从而保留实际切分 $M=\max(Z,b'/2-Y)$ 以及反射估计的真实因子窗口。普通谱估计的初始条件和截至 $Y$ 的累积标记上界可从包含该子单元的普通谱上界序列中取得，因为计算普通谱上界所用的区间下端点仍然适用。在子单元上 $\log Q+x\le L/2,H\ge L$ 仍成立。实际子单元的几何还给出
+\[
+  Z\ge9.875,\quad Y\ge35.875,\quad .30b\le Y,\quad
+  Z\le a'/10\le L/10,\quad e<y\le i .
+\]
+
+平方区间在 $Y/2$ 处分开。在正通道高度 $(i-y)/K_0$ 的预设上界给出 $D_+(i-y)/S\le3$。
+对 $Z<\log q\le Y/2$，在该高度应用直接估计的平方项上界，利用 $2\log q\le Y$。总和至多为
+\[
+  .18e^{-Z}(4+2\cdot10^{-13})<10^{-4},
+\]
+因为 $e^{-Z}\le1/8000$。
+对较大的平方，使用 \eqref{flow:large-square}，并取 $v_{\rm lo}=.738/Z$ 与 \eqref{fin:squaretail} 的最后一个界。由 $bZ\le(10/9)Y^2$，此项上界至多为
+\[
+ \frac{3b}{2(.738/Z)}\,.1e^{-Y/2}
+      \le\frac{.15}{.738}\frac{10}{9}
+                Y^2 e^{-Y/2} <10^{-4}.
+\]
+最后一个不等式来自 $Y\ge35.875>35$ 及 $t^2e^{-t/2}$ 在 $t\ge35$ 时的单调性，可用 $35^2e^{-35/2}\le35^2\cdot10^{-7}$ 验证。
+最终整数比较取更宽松的共同上界
+\begin{equation}\label{fin:high-square}
+          Q_\square=.000640201.
+\end{equation}
+因而该区间平方尾部估计无需额外的近似，也无需超出已受控的高度的特征信息。
+
+由 \eqref{fr:compact-fee}，高段反射子单元的实际反射框架的上界为 $f/10^9$，其端点载于反射数表。
+将它与 \eqref{fin:ordinary-compact}、\eqref{fin:high-square}、\eqref{fin:rest} 组合，得到特别简洁的有限正性测试。其整数形式为
+\begin{equation}\label{fin:high-gap-int}
+ \begin{split}
+  &320S^2+2S\,10^{13}D+(10^{13}+2)A\\
+  &\hspace{2em}+(660201+f)\,2S^2 10^4
+       < 9977\cdot2S^2 10^9 .
+ \end{split}
+\end{equation}
+除以 $2S^2 10^{13}$ 后即为 \eqref{fin:gap}，其中
+$T_0=1.6\cdot10^{-11}+D/S$，
+$B_0=(1+2\cdot10^{-13})A/(2S^2)+.000640201$，
+$F_0=f/10^9$，$R_0=1/50000$。
+这确定了较高紧区间的全部直接项与反射项的归一化。
+
+我们记录有限估计的精确覆盖与组织方式。共有 332 个普通中段单元和 724 个高段较粗单元，它们的有序端点覆盖 $[56,4600)$。普通刻度的参数见表~\ref{fin:groups}。表中各区间再分为有理单元。组内 $e$ 的最大值确定素数刻度的范围，在相应轮廓上读取该范围内所需的每个端点 $e$。整数高度上界 $H$ 是该组的上端点，每行使用自己的截点和根高度。高段的反射子单元与较粗单元通过精确端点与截点分子匹配。共 1283 个反射子单元，连续覆盖 $[106,4600)$。
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$a_{\rm grp}$&$b_{\rm grp}$&$H$&$K_0$&$k$&
+     $e_{\rm max}$&单元数\\ \midrule
+56&57&57&32&8&156&16\\
+57&58&58&32&8&156&16\\
+58&59&59&32&8&160&16\\
+59&60&60&32&8&160&16\\
+60&61&61&32&8&164&16\\
+61&62&62&32&8&164&16\\
+62&64&64&32&8&172&32\\
+64&67&67&32&8&180&48\\
+67&68&68&32&8&204&4\\
+68&70&70&32&8&208&8\\
+70&74&74&32&8&220&16\\
+74&80&80&32&8&240&24\\
+80&89&89&32&8&268&36\\
+89&99&99&32&8&296&40\\
+99&106&106&32&8&320&28\\ \midrule
+106&112&112&32&8&336&59\\
+112&122&122&32&8&364&39\\
+122&132&132&32&8&396&37\\
+132&160&160&32&8&488&127\\
+160&228&228&32&8&696&224\\
+228&350&350&16&8&528&44\\
+350&502&502&8&8&376&29\\
+502&900&900&8&2&680&41\\
+900&1600&1600&4&2&604&39\\
+1600&4600&4600&2&1&872&85\\ \bottomrule
+\end{tabular}
+\caption{紧区间的普通刻度分组。末列为细分反射子单元之前的单元数。}
+\label{fin:groups}
+\end{table}
+
+下述数值命题用于建立这些分组的正性测试，全部只是有限整数不等式组。
+\begin{enumerate}
+\item 单元有序，端点严格增加，每个单元与前一个单元之间没有间隙。截点与根高度是上述有理数。对于高段子单元，在较粗单元端点乘以二后进行比较，并检查同一缩放下两个截点分子的相等性。所有维度不等式及根高度与标记高度不等式均通过有理比较检查。
+\item 对每组构造第~\ref{sec:flow} 节的单坐标轮廓与连续各常规轮廓。在每个所需终端点附加独立终端步 \eqref{flow:terminal}，并取前缀包络。检查根高度负通道的总整数至多为预设上界 $D$、高度 $i-y$ 正通道的总整数至多为相应存储的预设上界，以及和式 \eqref{flow:tags} 至多为预设上界 $A$。对于中段，还检查平方高度 $i-2J,i-2U$ 的两个附加上界，截点改变后则检查 $i-2U$。单坐标移位、区间质量及衰减界、方向指数乘数均为第~\ref{sec:flow} 节已经建立的整数比较形式。
+\item 对中段检验 $v_{\rm lo}$ 的正下界与平方项上界的每个方向指数界，将平方分子与实际反射项上界代入 \eqref{fin:mid-gap}。对于每个高段子单元，在 \eqref{fin:high-gap-int} 中使用其带符号反射项上界和普通单元的预设上界。全部比较均在有理数中进行，或者在清去正分母后的整数中进行。
+\end{enumerate}
+
+每个常规轮廓的预设上界都用整数递推 \eqref{flow:affine} 和 \eqref{flow:blockrecurrence} 计算。为避免对每个终端重复同一个常规前缀，可以记录连续的常规状态，在某个端点独立执行终端更新及包络，读取所需高度及标记总和，再从原有前置状态继续常规序列。由于存储状态上的运算均是确定的，此过程与从初始条件独立求每个端点完全等价。由此也可见 \eqref{flow:tags} 为何有独立的额外终端项，以及最终测试所用的实际对数区间为何可以小于提供初始源的普通轮廓。
+
+例如，中段单元 $[76,76.25)$ 在 \eqref{fin:mid-gap} 的存储有理上界下的余量为 $.001381440389\ldots$。高段子单元 $[122.25,122.5)$ 在 \eqref{fin:high-gap-int} 除以 $2S^2 10^{13}$ 后的余量为 $.000418475535\ldots$。每个区间各上界的极值可以分别考察，但在实际比较中总是使用同一单元的上界，因而不需要把不同单元的各自最坏值求和。332 个中段单元与 1283 个高段子单元的余量最小值分别出现于上述两个单元。
+
+整数证书包含系数表、初始估计、离散尺度和终端上界。
+在 \ChenCode{Second.Flow.Compact} 中，\ChenCode{midFee_checked} 与
+\ChenCode{highPairs_checked} 核验区间数据。两组整数不等式分别由
+\ChenCode{cell_prices_middle} 和 \ChenCode{cell_prices} 给出。
+将这些界用于原样本与反射样本，得到
+\ChenCode{compact_mid_positive_of_reflection} 和
+\ChenCode{compact_high_positive}。合并两段即知，每个满足
+$56\le L<4600$ 的偶数 $N$ 都有 $R_1(N)+R_2(N)>0$。
+
+\subsection{严格本原收缩在一个单元上的作用}
+
+在同一高段单元上保持实际观测量不变，可以度量 \eqref{flow:shift} 中保留振幅的作用。考虑实际高段子单元
+\[
+  [a',b')=[122.25,122.5),\qquad
+  Z=1456/128,\quad Y=5280/128 .
+\]
+它属于包含该子单元的区间 $[122,122.5)$，普通轮廓参数为
+\[
+  (H,K_0,k,e,i,y)=(132,32,8,364,1952,1320).
+\]
+高度数组共有 $529$ 项。该实际子单元的反射项上界分子为 $f=205613321$，分母为 $10^9$。
+在普通递推中保留素数刻度第 249 槽之后的完整共同状态。对于第 250 至 364 槽以及 364 处的额外终端步，比较 \eqref{flow:blockrecurrence} 的两种执行方式。第一种使用 \eqref{flow:attenuation-integers} 的每个实测衰减整数，第二种将其中每个替换为 $S$。两次执行共享相同的初始状态、每个槽的质量上界 $m$、方向移位、负通道上限以及较小高度上的完整异号系数对取值方式。终端步之后都使用前缀包络。对两次执行分别令
+\[
+  D=D_-(1952)+100,\qquad
+  A=\mathcal A(1952,364,1320)+10^{19}.
+\]
+增加量即为较粗单元上预设的余量。在保留衰减的计算中所得的两个整数为
+\begin{equation}\label{fin:measured-integers}
+ \begin{split}
+        D&=3680907583610,\\
+        A&=32053941942817223342492085602397.
+ \end{split}
+\end{equation}
+这正是正性比较中的较粗单元整数。令 $C(D,A)$ 表示 \eqref{fin:high-gap-int} 保持同一 $f$ 时的左端整数，记 $C_{\max}=9977\cdot2S^2 10^9$、$J_0=2S^2 10^7$。
+上述两个递推分别给出严格比较
+\begin{equation}\label{fin:sign}
+ \begin{split}
+ C(D_{\rm measured},A_{\rm measured})+418J_0
+                                     &< C_{\max},\\
+ C_{\max}+200J_0&<
+                   C(D_{\rm unit},A_{\rm unit}).
+ \end{split}
+\end{equation}
+由于 $J_0/(2S^2 10^{13})=10^{-6}$，保留衰减时的余量超过百万分之 418，单位衰减试验的余量小于负百万分之 200。比较发生在同一个子单元，采用相同反射项上界与恢复误差，只把普通谱递推最后这些槽所携带的本原振幅折减替换掉。因此，如果在此格采用弱化的上界规则，实际证书的正不等式将失效。这是支撑上界递推的直接数值比较，无需改变算术假设或所估计的计数。
+
+与实际较粗单元数据的相等性和 \eqref{fin:sign} 两个严格整数比较由独立验证
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{Compact.}\allowbreak\ChenCode{ResponseTest.}\allowbreak\ChenCode{contraction_changes_sign}
+给出。其输入为相同的 29 坐标初始化、第 249 槽以前相同的常规上界状态、最后 115 槽中相同的常规质量整数和同一终端上界。这样便可将充分不等式的符号消失精确定位于普通导子衰减的缺失。
+\subsection{无限区间及其初始全张量上界}
+
+余下证明设 $L\ge4600$，取共同几何
+\begin{equation}\label{fin:infinite-parameters}
+ \begin{gathered}
+ Z=.089L,\quad M=L/6,\quad Y=L/3,\quad b=L,\\
+ T=.135L,\quad h=L^2,\quad \theta=.001675,\quad B_*=Xv .
+ \end{gathered}
+\end{equation}
+这里 $T$ 为谐波因子对信号的素数窗口端点，且 $Z<T<M$。$C$ 向量是在该窗口上的第~\ref{sec:coordinates} 节实际斜对称向量，$B$ 向量的质量为零。所需几何不等式由上述常数直接验证，尤其 $12Z>L$，$b=2M+2Y$。$K,F_t,V_t$ 与星号权的定义同第~\ref{sec:flow} 节。
+
+我们在新的 $h$ 刻度上构造整个半轴的直接估计。取 $D=L^2$。素数乘积估计给出 $v_0\ge .738/Z$，故 $(3L/2)/v_0\le L^2$。解析估计 \eqref{flow:diffpositive}--\eqref{flow:symbolbounds} 在 $L\ge4600$ 上一致给出
+\[
+ \epsilon_0=(1+Z)^3/(15L^6)<10^{-11},\quad
+ D\epsilon_1=\frac{L^2}{15L^6v_0}<10^{-11},\quad
+ \epsilon_1\le10^{-12}.
+\]
+事实上 $(1+.089L)/L^2\le1/50000$，且 $.089/(15\cdot.738 L^3)$ 是第二个表达式的上界并随 $L$ 减小。因此系数界仍可用 $C_0=1.000002$，负支撑的一致上限仍可取 $1.002$。另外 $(3L/2)/(576h^4v_0)\le10^{-12}$ 足以控制 $V$ 的虚坐标误差。
+
+实际的本原盒有一个额外高度储备。令 $k_0=18.4$ 及
+\[
+ x=.496L-\log Q\ge0,\qquad
+ P^\infty_x(A)=6e^{-.004L-x}
+       \bigl(.601+\eta(.496L-x+\ell(A))\bigr).
+\]
+在非负高度给满足 $\ell(A)\le x+k_0$ 的系数标价，在负高度仅保留状态区间。实际本原完整模数满足
+\[
+ \log(Qd_A)\le .496L+k_0\le .5L .
+\]
+\eqref{flow:star-char} 之前的删除底数计数界由 $Z=.089L\le L/10$ 保证，下文将它用于指定范围中的 $Q=1,q,qr$。
+又有 $\varphi(Q)/\sqrt N\le e^{-.004L-x}$，故 $\rho_Q$ 属于此高度的无限本原盒，取 $\beta=1$。
+一般高度 $x\ge0$ 上，该陈述的谱形式等价于原盒 \eqref{flow:box}，参数为
+\begin{equation}\label{fin:infinite-box}
+ H'=2(.496L+k_0),\qquad x'=x+k_0,\qquad
+ \beta'=\beta\,e^{k_0-.004L}.
+\end{equation}
+事实上，采用这些参数和中心 $.601$ 时有 $\beta P^\infty_x(A)=\beta'P_{x'}(A)$。这精确确定了两组受到约束的模及相应的上界。因此第~\ref{sec:flow} 节的正通道与单坐标比较都可用于此区间。移位高度仍非负时可将 \eqref{fin:infinite-box} 用于两个高度；负高度上仍可使用单边一致上限。
+
+令 $I_7=\{3,5,7,11,13,17,19\}$，其素数乘积为 $4849845<e^{18.4}$，空态系数为 $v_7=935/4096$。对每个 $x\ge0$，$I_7$ 上的全部 128 个模都在高度 $x+k_0$ 上标价。
+将短支撑公式 \eqref{flow:source} 写作 \eqref{fin:infinite-box} 的形式，给出最初七个坐标的两个带符号方向上界
+\[
+ \mathfrak E^{\sigma,\infty}_{x,1}(\one_{I_7})
+   \le 256\cdot1.000002\,L e^{-.004L} e^{-x}
+          \le .013 e^{-x}.
+\]
+在 $x\ge0$ 时全部支撑模的上界中的括号至多为 $L/3$。末常数在 $L=4600$ 时可由 $e^{18.4}\ge(2.718)^{18}(1.4)$ 及初等有理比较验证，此后 $Le^{-.004L}$ 单调减小。这个初始源包括支撑于 $I_7$ 上的每个混合导数和每个振幅向量。
+
+\subsection{单坐标转移的维度归一化}
+
+对于包含 $I_7$ 的完整坐标集的逐渐扩大的前缀 $I$，记
+\[
+ v_I=\prod_{p\in I}(1-g_p),\qquad
+ B=1.0051 Z v_0,\qquad
+ s(x,I)=xv_I/B .
+\]
+本节中的字母 $B$ 仅表示维度尺度。列表中每个 $p>19$ 的素数均满足由通常素数倒数刻度推出的
+\begin{equation}\label{fin:dimension-clock}
+          v_{<p}\log p <1.005\, Z v_0 <B .
+\end{equation}
+此处 $v_{<p}$ 的前缀包括最初七个素数。
+为说明 \eqref{fin:dimension-clock} 的来源，写
+$v_0=v_{<p}\prod_{p\le q\le e^Z}(1-1/(q-1))$。
+在 $\log p\ge\log16384$ 时，素数倒数估计给出
+\[
+ \sum_{p\le q\le e^Z}(q-2)^{-1}
+          \le\log(Z/\log p)+.00417 .
+\]
+在乘积中使用 $\log(1-1/(q-1))\ge-1/(q-2)$，得到 $Z$ 乘以该乘积的下界为 $.99583\log p$。对于 $19<p\le16383$ 则直接检查 $p$ 至 16383 的有限乘积，得到
+\[
+ \log p<9.7115
+           \prod_{p\le q\le16383}(1-1/(q-1)).
+\]
+结合 16383 以上的同一估计以及 $Z\ge409.4$、
+$1.005\cdot .99583\log16384>9.7115$，即可拼接上述区间。此即实际模列表中素数倒数乘积刻度的证明。有限乘积比较只在固定的素数列表上进行，与模样本无关，并使用实数区间上的绝对素数包络。又有
+\[
+ B/v_7\ge1.0051\cdot.738/(935/4096)>3.24 .
+\]
+
+现在让正通道参数依赖坐标，取
+\[
+ u_p=1-\frac1{100p^2},\qquad
+ \gamma_I=\prod_{p\in I\setminus I_7}u_p^{-1}.
+\]
+对每个前缀，乘积满足 $1\le\gamma_I\le1900/1899$。
+事实上，对 $a_p\in[0,1]$ 有 $\prod(1-a_p)\ge1-\sum a_p$，且
+\[
+ \sum_{p>19}\frac1{100p^2}
+    \le\frac1{100}\sum_{n\ge20}\frac1{n(n-1)}
+       =\frac1{1900}.
+\]
+把正负两方向的支撑上界用 $1.002\gamma_I$ 归一化，记高度 $x$ 和前缀 $I$ 的一对上界为 $G^\sigma(x,I)$。在最初七个坐标上取
+\[
+ G^+(x,I_7)=\frac{.013}{1.002}e^{-x},\qquad
+ G^-(x,I_7)=\min(1,G^+(x,I_7)).
+\]
+加入新素数 $p$ 时，令 $v_{\le p}=(1-g_p)v_{<p}$。移位 $d=\log p$ 的单坐标推进给出
+\begin{equation}\label{fin:inf-step}
+ v_{\le p}G^\sigma(x,I_{\le p})
+  \le v_{<p}G^\sigma(x,I_{<p})
+       +g_pv_{<p}G^{-\sigma}(x-\log p,I_{<p}).
+\end{equation}
+取右端除以 $v_{\le p}$ 为新的上界，负方向的上界截断在一。在尺度二以下，可以直接将负方向上界置为一。
+验证 \eqref{fin:inf-step} 时注意普通单坐标系数为 $1/(u_pr_p)$，移位振幅因子至多为一。将得到的正负两个方向的界除以 $1.002\gamma_{\le p}$，并乘以 $1-g_p$，同号和异号已有上界的系数分别为
+\[
+ (u_p+r_p^{-1})(1-g_p)\le1,\qquad
+                  r_p^{-1}(1-g_p)=g_p .
+\]
+这证明了该式，包括负方向的截断上限。此处为了利用 $\gamma_I$ 的一致维度归一化，便于把移位振幅放宽至一。由于 $u_p$ 的选择，通道仍具有严格为正的特征值。
+
+以前缀长度对有限前缀进行归纳，以 $I_7$ 上的源为基础，当正尺度至少为一或负尺度至少为二时，这些上界乘以 $1.002\gamma_I$ 就是实际方向本原支撑的上界。负方向上界在尺度二以下用直接上限。事实上，若新尺度 $s=s(x,I_{\le p})\ge1$，前一尺度 $t=s(x,I_{<p})$ 满足 $t>s$，而异号移位尺度
+\[
+ t'=s(x-\log p,I_{<p})=t-v_{<p}\log p/B>t-1
+\]
+由 \eqref{fin:dimension-clock} 确定。对于尺度至少为二的负方向上界，异号正方向上界对应的尺度大于一。对于尺度至少为一的正方向上界，异号负方向上界处于正高度，直接上限始终有效。因而本原盒的所有递归应用起于非负高度。所得估计对实际状态及所有导数指标一致成立。
+
+\subsection{半轴上的标量双移位比较}
+
+现在 \eqref{fin:inf-step} 的尺度形式给出有限维度比较，而其上解独立于维度。固定一次递推上界的计算，形成前置各前缀与移位高度的一棵有限树。对每个符号，令 $E_\sigma(s)$ 表示这棵树中尺度至少为 $s$ 的该符号数值的非负上包络。所得函数非增、分段常数且具有紧支撑。比较阈值以下的负方向上界均不超过一。下列两个不等式分别在其对应区间上成立
+\begin{equation}\label{fin:integral-comparison}
+ \begin{split}
+ E_+(s)&\le .01e^{-2s}+
+       \frac{(3-s)_+ +\int_{\max(2,s-1)}^\infty
+                                      E_-(y)\,\dd y}{s},
+                          \qquad s\ge1,\\
+ E_-(s)&\le .01e^{-2s}+
+             \frac{\int_{s-1}^\infty E_+(y)\,\dd y}{s},
+                          \qquad s\ge2.
+ \end{split}
+\end{equation}
+下面的推导包含两个移位。在初始尺度 $t$、终端尺度 $s$ 的一步上，将 \eqref{fin:inf-step} 乘以 $x/B$，得该状态的不等式
+\[
+ sG^\sigma(s)\le tG^\sigma(t)+(t-s)G^{-\sigma}(t'),
+     \qquad t'>t-1 .
+\]
+当 $y\in[s,t]$ 时，异号尺度超过 $y-1$。
+若 $\sigma=+$ 且 $y<3$，使用异号负方向上界的上限为一。正通道的其余区间或者 $\sigma=-$ 的全区间均可代以 $E_{-\sigma}(y-1)$，这是上包络在整棵有限树上的定义所保证的。
+沿未移位分支持续应用该不等式，得到其终端尺度与七素数源尺度之间的连续且互不重叠的区间。尺度 $t_0\ge s$ 的源满足
+$G^\sigma(t_0)\le .013 e^{-3.24t_0}/1.002$。当 $t_0\ge1$ 时它小于 $.01e^{-2t_0}$，且当 $t_0\ge s\ge1$ 时有 $t_0e^{-2t_0}\le se^{-2s}$。
+除以 $s$，再由非负性扩大积分区间，即得树中每个状态的 \eqref{fin:integral-comparison}。
+由于每个商式的分子非负且非增，右端关于 $s$ 非增。对所有尺度至少为 $s$ 的状态取非负上包络，得到所示不等式。特别地，该证明适用于每个有限维度，无需对张量取无限极限。
+
+双符号标量上解可由一个较短的有理证书验证。令 $r=32/33$、格点 $s_i=i/32$。取 $i_+=32,i_-=64$，并记
+\[
+ j_\sigma(i)=\max(i_{-\sigma},i-32),\qquad
+ d_+(i)=(96-i)_+,\quad d_-(i)=0 .
+\]
+选择非负累积上界 $A_\sigma(i)$，其差分 $w_\sigma(i)=A_\sigma(i)-A_\sigma(i+1)$ 为正，且满足
+\begin{equation}\label{fin:scalar-step}
+  \frac{r^i}{100}
+     +\frac{d_\sigma(i)+A_{-\sigma}(j_\sigma(i))}{i}
+      \le w_\sigma(i),\qquad i\ge i_\sigma .
+\end{equation}
+我们证明 $E_\sigma(s_i)\le w_\sigma(i)$。事实上 $e^{-2s_i}\le r^i$，由 $E_\sigma$ 的单调性，$[s_i,\infty)$ 上的积分可由宽 $1/32$ 的上矩形之和控制。
+假设某个比值 $E_\sigma(s_i)/w_\sigma(i)$ 大于一。包络具有紧支撑，因此在全部允许格点与两个符号上的最大比值 $C>1$ 取得。每个允许点均满足 $E_\sigma(s_i)\le Cw_\sigma(i)$。将矩形上界乘以 32 后进行伸缩求和，积分上界即为 $CA_\sigma(i)$。
+在取得最大值的点使用 \eqref{fin:integral-comparison} 并将 $d_\sigma(i)$ 乘以 $C$，得到
+\[
+ E_\sigma(s_i)
+   \le\frac{r^i}{100}
+       + C\frac{d_\sigma(i)+A_{-\sigma}(j_\sigma(i))}{i}
+      < C w_\sigma(i),
+\]
+其严格性来自 $C>1$ 与 $r^i>0$，与取得最大值矛盾。
+因此任何 \eqref{fin:scalar-step} 的证书都是每个有限递归系统以及两个符号标量区间各点的上解。
+
+实际证书取 $A_\sigma(i)=a_\sigma(i)r^i/10^9$，其中 $a_\sigma(i)$ 为非负整数，$i\ge256$ 时 $a_\sigma(i)=640000000$。
+记 $j=j_\sigma(i)$，\eqref{fin:scalar-step} 的整数形式为
+\begin{equation}\label{fin:scalar-int}
+ \begin{split}
+ &(10^7 i\,33+32i\,a_\sigma(i+1))32^i33^j\\
+ &\quad +(10^9 d_\sigma(i)33^j+
+                  a_{-\sigma}(j)32^j)33^{i+1}\\
+ &\qquad\le33i\,a_\sigma(i)32^i33^j .
+ \end{split}
+\end{equation}
+对 $i_\sigma\le i\le180$，独立选择的点整数 $P_\sigma(i)$ 由
+\[
+ 33a_\sigma(i)32^i\le
+       33P_\sigma(i)33^i +32a_\sigma(i+1)32^i
+\]
+验证，即 $w_\sigma(i)\le P_\sigma(i)/10^9$。
+上述检验对两个符号小于 288 的每个允许指标进行。共同几何尾部 $A_\sigma(i)=.64r^i$ 证明 $i\ge288$ 的 \eqref{fin:scalar-step}，此时 $j=i-32$、$d_\sigma(i)=0$，且 $r^{-32}<3$，故命题化为 $.01+.64\cdot3/288\le.64/33$。
+该整数证书的一些参考点如下
+\[
+\begin{array}{c|r|r}
+ \sigma&i&P_\sigma(i)\\ \hline
+ - &64&1066202406\\
+ - &80&456101905\\
+ - &177&612550\\
+ - &180&483169
+\end{array}
+\]
+非负累积整数与两个符号的逐点上界由
+\ChenCode{SpectralChen.}\allowbreak\ChenCode{Resolvent.}\allowbreak\ChenCode{coeff} 和
+\ChenCode{SpectralChen.}\allowbreak\ChenCode{Resolvent.}\allowbreak\ChenCode{points} 的表给出，有限比较则是
+\ChenCode{SpectralChen.}\allowbreak\ChenCode{Resolvent.}\allowbreak\ChenCode{checked}。
+这是对 \eqref{fin:integral-comparison} 的标量有理比较，其初始条件来自七坐标完全本原源。
+
+在完整列表 $I=\mathcal P$ 上有 $1.002\gamma_I\le1.003$。结合标量比较与有限维度归一化，对 $x=.496L-\log Q$ 以及满足
+\begin{equation}\label{fin:infheight}
+       i/32\le\frac{.496L-\log Q}{1.0051Z}
+\end{equation}
+的适当指标 $i\le180$，带符号支撑的上界至多为 $1.003P_\sigma(i)/10^9$，其中各符号使用相应的 $i_\sigma$。
+再由 \eqref{flow:readout} 的虚坐标还原，得到
+\begin{equation}\label{fin:inf-readout}
+ \begin{split}
+  \varphi(Q)\mathcal M_Q(F_t)
+     &\ge 1-10^{-12}-1.003\,P_-(i)/10^9,\\
+  \varphi(Q)\mathcal M_Q(V_t)
+     &\le 1+1.003\,P_+(i)/10^9+10^{-12}.
+ \end{split}
+\end{equation}
+每行使用其符号和起始指标。这就是 $h=L^2$ 时实际带符号观测量的整个半轴普通估计。在其上解中，无论小素数坐标的个数多大，只需要一个显式的有限标量比较。
+
+\subsection{无标记、单标记及乘积标记的上界}
+
+在无标记情形 $Q=1$ 时，\eqref{fin:infheight} 对 $i=177$ 成立，$P_-(177)=612550$。
+因此 \eqref{fin:inf-readout} 的第一个界给出
+\begin{equation}\label{fin:inf_F}
+             \langle F_t\rangle_*\ge1-.000616.
+\end{equation}
+
+对区间 $Z<\log q\le Y$ 中的单个活动标记 $q$，使用 64 个有限对数条带。设
+\[
+ n_j=17088+733j,\qquad a_j=n_j/192000
+                  \quad(0\le j\le64).
+\]
+它们从 $a_0=.089$ 延伸至 $a_{64}=1/3$。对 $0\le j<64$ 取
+\[
+     i_j=\left\lfloor
+                 \frac{3200(95232-n_{j+1})}{1717344}
+                                  \right\rfloor.
+\]
+高度条件的余量使用实际系数 $1.0051$ 检验
+\[
+ 2683617 i_j+5000 n_{j+1}\le5000\cdot95232 .
+\]
+特别地 $32\le i_j\le180$，且当 $a_jL<\log q\le a_{j+1}L$ 时有 $i_j/32\le(.496L-\log q)/(1.0051Z)$。
+将 \eqref{fin:inf-readout} 的第二式除以 $\varphi(q)=q-1$，得
+\[
+ \max(0,\mathcal M_q(V_t))
+       \le\frac{1+1.005 P_+(i_j)/10^9}{q-1}.
+\]
+系数 $1.003$ 与 $1.005$ 之间的余量吸收了 $10^{-12}$ 的还原修正。
+
+对每个条带，由 $a_jL\ge409.4$ 时的素数倒数估计得到
+\[
+ \sum_{a_jL<\log q\le a_{j+1}L}\frac1{q-1}
+       \le \log(n_{j+1}/n_j)+10^{-12}
+       \le 733/n_j+10^{-12}.
+\]
+此估计适用于每个子集，包括指定偶数上活动标记的集合。于是第 $j$ 个条带的整个非负和的一半的上界为方向整数 $C_j/10^9$，其中
+\[
+ C_j=1+\left\lfloor
+ \frac{(200000000000+201P_+(i_j))
+                  (733\cdot10^{12}+n_j)}
+                  {400000000000000\,n_j}
+                     \right\rfloor .
+\]
+素数倒数包络的有理不等式以及整数舍入可以用所示正分母交叉相乘。将 64 个整数求和得 $797726086$，于是两个实际标记子集上的估计均满足
+\begin{equation}\label{fin:inf-mark}
+ \frac12\sum_{\substack{Z<\log q\le Y\\q\nmid N}}
+                  \max(0,\mathcal M_q(V_t))
+                   \le .797726086.
+\end{equation}
+同一个上界也适用于截至 $M=L/6$ 的子集。在规定 $L\ge4600$ 后，此条带计算已不依赖 $L$。
+
+在无限区间全部平方标记都用初等上界 \eqref{flow:countcap} 标价，因为 $(3L/2)/v\le L^2$。它给出
+\[
+ Q_\square\le L^2\sum_{q>e^Z}q^{-2}
+       \le\frac{L^2}{e^Z-1}\le2L^2e^{-Z}<10^{-12}.
+\]
+中间的估计是将和式扩大到 $e^Z$ 以上的全体正整数，再对 $1/(n(n-1))$ 作伸缩求和。
+所有常数在 $L\ge4600$ 上一致。恢复量 \eqref{fin:rest} 满足
+\[
+ r_*\le L^2(e^{-L/2}+e^{-.9L}+e^{-L})
+                      \le3L^2 e^{-Z}<10^{-20}.
+\]
+例如 $L^2e^{-.089L}$ 从 $4600$ 起减小，在该点的值低于 $10^{-48}$，后一式可用 $e^{409.4}>2.7^{409}$ 检查。
+对新的几何使用 \eqref{fin:mark-expand}，用非负上界控制各个带标记的等差数列，并利用 \eqref{fin:inf-mark}，得
+\begin{equation}\label{fin:inf_J}
+ \langle JV_t\rangle_*\le
+    (1+2\theta)\,.797726086+10^{-12}
+                      <.8005 .
+\end{equation}
+因为 $L<12Z$，故 $J\le11$，所以同时恢复 $F_t-JV_t$ 的对角项误差至多为 $12r_*$。
+
+该区间也度量真正的双因子等差数列。对不同的活动素数 $q,r$，若 $Z<\log q,\log r\le T=.135L$，则 $Q=qr$ 且 $\log Q\le .270L$。
+因此在 \eqref{fin:infheight} 中可以使用指标 $80$，因为 $(.496-.270)/(1.0051\cdot.089)>80/32$。由 \eqref{fin:inf-readout} 的第一行及 $P_-(80)=456101905$，得
+\begin{equation}\label{fin:pair}
+      \mathcal M_{qr}(F_t)\ge\frac{.54}{\varphi(qr)} .
+\end{equation}
+这一估计的导子估计包含了两个实际素因子以及全部受约束的内部模。特别地，对指定 $N$ 的实际活动窗口中的每一对不同素数，它同时成立。
+
+在这个精确窗口上应用谐波计算 \eqref{eq:skew-energy}。三个非零频率质量的上界为 $.060,.102,.144$，活动窗口的倒数质量至少为 $\log(T/Z)-.019\ge.3$。准确的因子对信号是其实际不同因子对上斜对称坐标平方的和。先将此和式与星号样本交换，然后应用 \eqref{fin:pair} 和 $1/\varphi(qr)\ge1/(qr)$，得到它的下界
+\begin{equation}\label{fin:pair-credit}
+ \langle D_CF_t\rangle_*
+   \ge.54\,\frac{37(.3)^2/54
+          -4(.060)^2/9-2(.102)^2/9-(.144)^2/54}{2}.
+\end{equation}
+这正是实际因子对核在三条谐波上的投影。等价地，$\frac12\sum_{q,r}g(\psi(q)-\psi(r))^2/(qr)$ 中每个项都获得了等差数列的同一个下界系数 $.54$。系数 $1/2$ 使无序对只计一次；斜对称函数在对角线上为零，故无对角贡献。
+转回真正样本的误差至多为 $50r_*$，因实际平方信号在每行至多为 50。\eqref{fin:pair-credit} 的右端严格大于 $.015$，恢复误差则小于 $50\cdot10^{-20}$。特别地
+\begin{equation}\label{fin:pair-nonneg}
+                 \langle D_CF_t\rangle\ge0 .
+\end{equation}
+这一步使用实际乘积标记 $qr$ 的普通估计，控制完整响应中的非负谐波系数。两项整除条件 $q\mid N-t,r\mid N-t$ 之间无须任何独立性假设。
+
+\subsection{在半轴上闭合不等式}
+
+实际无限几何 \eqref{fin:infinite-parameters} 的反射界为
+\[
+                 F_3\le.190,\qquad G_3\le.25 ,
+\]
+由 \eqref{fr:half-fees} 证明。$B$ 向量平方质量为零，故在 \eqref{eq:read} 中与它有关的两项消失。由 \eqref{fin:pair-nonneg}，$C$ 谐波项的系数 $\kappa\ge0$ 给出非负贡献。
+将 \eqref{fin:inf_F}、\eqref{fin:inf_J} 和同时恢复对角项的误差代入 \eqref{eq:read}--\eqref{eq:comparison}，得到式 \eqref{eq:comparison} 左端的下界
+\begin{equation}\label{fin:inf-gap}
+ \begin{split}
+  &1-.000616-.8005-12\cdot10^{-20}\\
+  &\qquad -(1+2\theta)\,.190-6\theta\,.25
+       >.0057>0,\qquad\theta=.001675 .
+ \end{split}
+\end{equation}
+因此对每个满足 $\log N\ge4600$ 的正偶数，均有 $R_1(N)+R_2(N)>0$。半轴比较不涉及 $N$ 的极限过程，其解析界和标量证书都适用于每个这样的整数的有限张量。主要普通命题形式化于
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{infinite_grid_support}、
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{infinite_mark_sum} 和
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{infinite_pair_reading}，与实际反射估计组合的命题为
+\ChenCode{Second.}\allowbreak\ChenCode{Flow.}\allowbreak\ChenCode{infinite_positive}。
+
+紧区间与无限区间在 4600 衔接，后者包含端点本身。结合第~\ref{sec:early} 节的低段结论，对所有满足 $\log N\ge14$ 的正偶数均得严格正性。每种情形中的不等式作用于第~\ref{sec:response} 节精确实际行的带权和。由 \eqref{eq:comparison} 的严格正性可知整数 $R_1(N)+R_2(N)$ 至少为一。

@@ -1,0 +1,388 @@
+\section{对数区间上的素数和}\label{sec:primecontrol}
+
+下文需用两类误差项不同的估计。对区间内的素数求和时，须分别控制两个端点的误差。
+对于反射中的两个长窗变量，则可利用窗函数在起始段的线性增长，再作一次分部求和以减小误差。
+
+\subsection{倒数和与局部乘积}
+
+记 \(\Psi(x)=\sum_{n\le x}\Lambda(n)\)，\(U(x)=\sum_{n\le x}(x-n)\Lambda(n)\)。
+由黎曼假设得
+\[
+ |\Psi(e^u)-e^u|\le0.0398\,u^2 e^{u/2}\quad(u\ge9),\qquad
+ |U(x)-x^2/2|\le x(\sqrt x/20+4)\quad(x\ge2).
+\]
+第一个估计由舍恩费尔德在 \(x\ge73.2\) 时的估计~\cite[定理~10，式 (6.2)]{Schoenfeld} 及 \(1/(8\pi)<0.0398\) 得出，见 \code{ReciprocalPsi.lean}。
+第二个估计已在第~\ref{sec:quadratic} 节证明。
+当 \(v\ge u\ge\log 16384\) 时，对 \([e^u,e^v]\) 内素数的任意子集，均有
+\begin{equation}\label{eq:prime-envelope}
+ \sum_p\frac1p\le\log(v/u)+(0.04u+0.12)e^{-u/2}
+                  +0.04v e^{-v/2}+e^{-u}.
+\end{equation}
+为证此式，令 \(a=e^u,\ c=e^v,\ f(t)=1/(t\log t)\)，\(g=-f'\)，\(h=-g'\)。
+若 \(a\) 为素数，其贡献为 \(1/a\)。在 \((a,c]\) 上将所有素数幂都计入，赋以权 \(\Lambda(n)f(n)\)。
+所得和减去 \(\int_a^c f(t)\dd t\) 等于
+\[
+ [f(t)(\Psi(t)-t)]_a^c+[g(t)(U(t)-t^2/2)]_a^c
+       +\int_a^c h(t)(U(t)-t^2/2)\dd t .
+\]
+当 \(\log t\ge9.7\) 时，利用
+\(|U(t)-t^2/2|\le0.1t^{3/2}\)、\(0\le t^2g(t)\le0.2\) 和 \(0\le t^3h(t)\le0.5\)，
+可知后两项之和至多为 \(0.02(a^{-1/2}+c^{-1/2})+0.1(a^{-1/2}-c^{-1/2})\)。
+式 \eqref{eq:prime-envelope} 得证。
+
+当 \(u\ge15\) 时，记 \(\delta(u)=u^2 e^{-u/2}/25\)。
+对两个素数和的乘积积分时，将用到另一形式的上界
+\begin{equation}\label{eq:prime-uniform}
+ \sum_p\frac1p\le(1+\delta(u))\log(v/u)+2\delta(u)/u .
+\end{equation}
+事实上，整个区间上都有 \(\Psi(t)\le(1+\delta(u))t\)。
+作一次分部求和后，将此界用于上端点项和积分项。
+在下端点，由于 \(0.0002u e^{u/2}\ge1\)，\(0.04\) 与 \(0.0398\) 之差足以吸收 \(e^{-u}\)。
+这就是 \code{Reciprocal.lean} 中的 \code{z3}。
+
+\paragraph{端点约定与两次分部积分。}
+记 \(E(t)=\Psi(t)-t,\ V(t)=U(t)-t^2/2\)。
+约定 \(\Psi\) 右连续，则 \(E\) 在素数幂 \(n\) 处有大小为 \(\Lambda(n)\) 的跳跃，而 \(V\) 连续。由 \(U(t)=\sum_n(t-n)_+\Lambda(n)\) 知，在每个紧区间上 \(V\) 绝对连续，且几乎处处 \(V'=E\)。对所考察范围内任意实数 \(a<c\) 和 \([a,c]\) 上的任意二阶连续可微函数 \(F\)，有
+\begin{equation}\label{eq:analytic-abel}
+ \begin{aligned}
+ \sum_{a<n\le c}\Lambda(n)F(n)-\int_a^c F(t)\dd t
+ &= [FE]_a^c-\int_a^c F'(t)E(t)\dd t\\
+ &= [FE-F'V]_a^c+\int_a^c F''(t)V(t)\dd t.
+ \end{aligned}
+\end{equation}
+第一式由代入 \(F(n)=F(c)-\int_n^cF'(t)\dd t\) 并交换有限求和与积分得到。第二式是通常的分部积分。若 \(F\) 连续而导数在 \(m\) 处有跳跃，将上式分别用于两个相邻区间便会产生 \((F'(m+)-F'(m-))V(m)\)。即使 \(m\) 恰为素数幂，其权也只在第一个区间中计入一次。
+
+\ifdefined\ChenCompact%
+\else%
+
+对 \(F=f\)，记 \(s=\log t\)。上文的导数界来自
+\[
+ t^2g(t)=s^{-1}+s^{-2},\qquad
+ t^3h(t)=2s^{-1}+3s^{-2}+2s^{-3}.
+\]
+两个表达式在 \(s>0\) 上均递减。从 \(16384\) 起还有 \(|V(t)|/t^{3/2}\le1/20+4/128<0.1\)。因此 \(V\) 引入的误差之和至多为 \(0.12/\sqrt a-0.08/\sqrt c\)，舍去负项后，上端点系数仍为 \(0.04v\)。对于一致形式，恒等式
+\[
+ c f(c)+\int_a^c t g(t)\dd t=\log(v/u)+1/u
+\]
+给出了两端项的合并方式。由于 \(s^2e^{-s/2}\) 在 \(s\ge4\) 上递减，故 \(E(c)\) 和含 \(E\) 的积分共贡献至多 \(\delta(u)(\log(v/u)+1/u)\)。下端点至多贡献 \(0.0398u e^{-u/2}+e^{-u}\le\delta(u)/u\)。
+
+\fi%
+若左端点不计入求和范围，则可将估计推广至更小的对数尺度。具体而言，
+\begin{equation}\label{eq:prime-interval}
+ \sum_{e^u<p\le e^v}\frac1p-\log(v/u)\le
+ \begin{cases}
+ 0.0018 & (v\ge u\ge\log439999),\\
+ 0.002 & (v\ge u\ge9.875).
+ \end{cases}
+\end{equation}
+当 \(t\ge\log439999\) 时，\(te^{-t/2}\le13/660\) 且 \(e^{-t/2}\le1/660\)。
+将其代入式 \eqref{eq:prime-envelope} 即得第一行。
+对 \(18999\) 至 \(439999\) 的有限计算表明，任意子区间上的超额至多为 \(0.00106\)，
+而以 \(439999\) 为右端点时，超额至多为 \(903952/10^{10}+0.00006<0.0002\)。
+核验证书依次考察各奇数，记录以该数为右端点的所有区间中的最大超额。
+每向前一步，扣除 \(\log\log t\) 的增量，再计入可能出现的素数权。
+参见 \code{GlobalOrderedGridState.lean} 中的 \code{State.next\_prefix} 和
+\code{GlobalOrderedGridTail.lean} 中的 \code{finish}、\code{tail}、\code{T15}。
+对跨过 \(439999\) 的区间在该点分段，即得第二行。
+\ifdefined\ChenCompact%
+\else%
+
+
+\paragraph{任意实端点的有限递推。}
+短区间计算在每个奇数 \(n\) 处只需记录两个整数。取 \(Q=10^{10}\)，从 \(n=18999\) 开始，初值为 \(l=98550000000,\ b=0\)。令 \(m=n+2\)，用试除至 \(\lfloor\sqrt m\rfloor\) 的方法判定素性，按下列顺序更新。
+\[
+ \begin{aligned}
+ l'&=l+\left\lceil\frac{2Q}{n}\right\rceil,&
+ D_m&=\left\lfloor\frac{2Q^2}{m l'}\right\rfloor,\\
+ C_m&=\one_{m\in\PP}\left\lceil\frac Qm\right\rceil,&
+ b'&=\max(0,b+C_m-D_m).
+ \end{aligned}
+\]
+将 \((n,l,b)\) 换成 \((m,l',b')\)，重复至 \(439999\)。第一个不变量为 \(\log n\le l/Q\)。初始不等式由式 \eqref{eq:analytic-log} 得到，归纳步用 \(\log(m/n)\le2/n\)。减项的依据为
+\[
+ \log\log m-\log\log n
+ \ge\frac{\log m-\log n}{\log m}
+ \ge\frac2{m\log m}\ge D_m/Q .
+\]
+对实下端点 \(y\in[18999,n]\)，第二个不变量为
+\[
+ \sum_{y<p\le n}p^{-1}-\log\log n+\log\log y
+       \le b/Q+0.00006 .
+\]
+若 \(y\le n\)，推进至 \(m\) 时左端至多增加 \((C_m-D_m)/Q\)。若 \(n<y\le m\)，区间中至多有素数 \(m\)，此时 \(1/m<0.00006\)，所以可将递推值的下限设为零。若上端点严格位于 \(n\) 与 \(m\) 之间，则没有新素数，偏差只会减小，或区间中没有素数。因此两个不变量控制了任意实端点，无须将端点舍入至素数。
+
+下列数值便于分段核对整数计算。\(b\) 的最大值为 \(9131001\)，出现在 \(24137\)，小于允许的 \(10^7\)。
+\[
+ \begin{array}{r|rr@{\qquad}r|rr}
+ n&l&b& n&l&b\\ \hline
+ 39999&105994962704&3144690&299999&126144491294&53669\\
+ 99999&115158185057&1945418&399999&129021353665&1106280\\
+ 199999&122089781867&1219404&439999&129974470013&903952
+ \end{array}
+\]
+若区间跨过 \(439999\)，两个主项
+\(\log\log(439999)-\log\log y\) 和
+\(\log\log x-\log\log(439999)\) 恰好相加，分点只在左段计入。与 \(0.0018\) 相加时须用表内较小的末端误差。
+\fi%
+
+将 \(1/p\) 换成 \(1/(p-2)\) 时，把两者的差从 \(\lceil e^u\rceil\) 起对所有整数求和，所得增量至多为 \(2/(e^u-2)\)。
+特别地，当 \(v\ge u\ge13\) 时，
+\begin{equation}\label{eq:prime-far}
+ \begin{aligned}
+ \sum_{e^u\le p\le e^v}\frac1{p-2}
+  &\le\log(v/u)+\epsilon(u)+\epsilon(v),\\
+ \epsilon(t)&=(0.04t+0.12)e^{-t/2}+e^{-t}
+                       +\frac2{e^t-2}
+      \le 0.001(13/t)^5\qquad(t\ge13).
+ \end{aligned}
+\end{equation}
+为证最后一个不等式，两边乘以 \(t^5\)。左边各项从 \(13\) 起递减，且 \(e^{13/2}>660\)。
+在步长为 \(1/K\) 的对数网格上记 \(E_j=\lceil 2^{52}(13K/j)^5/1000\rceil\)。
+在 \(x=1/(j-1)\) 处将 \(2^{52}(x-x^2/2+x^3/3)\) 向上取整，得到 \(2^{52}\log(j/(j-1))\) 的上界。
+给这一上界加上 \(E_{j-1}-E_j\)。
+在任意满足 \(i\ge13K\) 的末段 \(i<j\le J\) 上，这些增量求和后相消为 \(E_i-E_J\)。
+仅在最后一个指标处再加一次 \(2E_J\)，即同时覆盖两个端点的误差。
+由此得到对非负递增权作分部求和所需的全部末段和上界，见 \code{GlobalOrderedBins.lean} 中的 \code{far\_interval}。
+若 \(v\ge u\ge200\)，则由式 \eqref{eq:prime-envelope} 及相邻两项的差分求和还可得
+\begin{equation}\label{eq:one-shift}
+ \sum_{e^u\le p\le e^v}\frac1{p-1}\le\log(v/u)+10^{-24},
+\end{equation}
+这里用了 \(t\ge200\) 时的估计 \(te^{-t/2}\le10^{-26}\)。
+\ifdefined\ChenCompact%
+\else%
+
+
+为说明只控制末段和已经足够，记第 \(j\) 格中的实际质量为 \(\mu_j\)，所配给的数值除以 \(2^{52}\) 后为 \(B_j\)，其中在 \(j=J\) 处先加 \(2E_J\) 再除。对 \(0\le q_{i+1}\le\cdots\le q_J\)，由分部求和得
+\[
+ \begin{aligned}
+ \sum_{j=i+1}^J q_j(B_j-\mu_j)
+ &=q_{i+1}\sum_{j=i+1}^J(B_j-\mu_j)\\
+ &\quad+\sum_{k=i+2}^J(q_k-q_{k-1})
+                    \sum_{j=k}^J(B_j-\mu_j)\ge0 .
+ \end{aligned}
+\]
+此论证对单项差 \(B_j-\mu_j\) 的符号没有要求。无论多少格中含有素数，上端点都只需计费一次。分母平移的误差来自下列精确尾和
+\[
+ \sum_{n=m}^{\infty}\left(\frac1{n-k}-\frac1n\right)
+ =\sum_{j=1}^k\frac1{m-j}\le\frac{k}{m-k},
+ \qquad m>k,\quad k=1,2 .
+\]
+\fi%
+
+对奇素数集 \(S\)，记 \(D(S)=\prod_{p\in S}(1-1/(p-1))\)。
+于是 \(-\log D(S)\le\sum_{p\in S}1/(p-2)\)。
+利用式 \eqref{eq:prime-envelope} 中较精确的下端点误差，可得两个推论。
+其一为
+\begin{equation}\label{eq:prime-product}
+ V_N(e^v)\ge0.738/v\qquad(v\ge15).
+\end{equation}
+事实上，取遍不超过 \(32767\) 的奇素数，乘积至少为 \(0.07125\)。
+令 \(u=\log32768\)。其余素数的平移倒数和超出 \(\log(v/u)\) 的部分至多为
+\[
+ 0.003+0.04(0.01)+1/32768+2/32766<0.0035.
+\]
+这里 \(10.397\le u\le10.398\)，\(e^{u/2}\ge181\)，且 \(ve^{-v/2}\le0.01\)。
+因此 \(vV_N(e^v)\) 至少为 \(0.07125\cdot0.9965\cdot10.397>0.738\)。
+略去整除 \(N\) 的素数只会增大乘积。
+有限乘积的下界及合并后的估计分别见 \code{ReciprocalProduct.lean} 中的 \code{finite\_lower} 和 \code{V\_lower}。
+
+其二为相对时钟估计。设 \(v\ge200\)，\(t\) 为满足 \(t=19\) 或 \(t\ge21\) 的素数，并且 \(\log t\le v\)。
+对由满足 \(p\ge21\) 和 \(t\le p\le e^v\) 的素数组成的任意集合 \(S\)，有
+\begin{equation}\label{eq:clock}
+ \begin{cases}3 & (t=19),\\ \log t & (t\ge21)\end{cases}
+ \quad < 1.005\,vD(S).
+\end{equation}
+当 \(u\ge\log16384\) 时，平移倒数和的超额至多为 \(0.5082/128+0.04\cdot10^{-26}+1/16384+2/16382<0.00417\)。
+故 \([e^u,e^v]\) 上的乘积至少为 \(0.99583u/v\)。
+若 \(t\le16383\)，则 \code{ReciprocalClockSmall.lean} 中的有限证书 \code{small\_clock} 给出
+式 \eqref{eq:clock} 左端的上界，即 \(S\) 中不超过 \(16383\) 的素数所对应乘积的 \(9.7115\) 倍。
+又 \(9.7115<1.005\cdot0.99583\cdot9.704\)，且 \(\log16384>9.704\)，故此情形也成立。
+参见 \code{ReciprocalClock.lean} 中的 \code{Clock.bound}。
+\ifdefined\ChenCompact%
+\else%
+
+
+\paragraph{有限乘积的整数算法。}
+为验证至 \(32767\) 的乘积下界，初取 \(r=712500000\)，由 \(32767\) 递减至 \(3\) 遍历奇数。若 \(n\) 在 \([2,\lfloor\sqrt n\rfloor]\) 中有整数因子，便跳过。对其余的 \(n\) 作更新
+\[
+ r\longleftarrow\left\lceil r\frac{n-1}{n-2}\right\rceil .
+\]
+共更新 \(3511\) 次，末值为 \(9996959404<10^{10}\)。递推值始终不小于 \(712500000\) 除以截至当时的素数乘积因子之积。因此 \(712500000/10^{10}=0.07125\) 确为乘积下界。即使多计某个合数也只会增大递推值，故每个跳过的整数只需提供一个非平凡真因子作为证据。
+
+对式 \eqref{eq:clock} 的有限部分，从 \(r=10^8\) 出发，自 \(16383\) 递减至 \(21\)，作同一更新。每次计入素数 \(n\) 后立即检验 \(r\log n\le971150000\)。为避免实数运算，先由 \(2^{k_0}\le n^{128}<2^{k_0+1}\) 确定 \(k_0\)，再对 \(k=k_0,k_0+1\) 分别检验下式，至少一式成立即可
+\[
+ r\bigl(693147181\, k\,2^k+10^9 n^{128}\bigr)
+ \le (128\cdot971150000+ r)10^9\,2^k.
+\]
+由
+\(128\log n\le k\log2+n^{128}/2^k-1\) 和
+\(\log2<0.693147181\) 即知这是充分条件。全部 \(1892\) 次更新都通过检验，末值 \(r=299095961\)，满足 \(t=19\) 时所需的 \(3r<971150000\)。在 \(t=n\) 的不等式中，\(r/10^8\) 是 \(t\) 至 \(16383\) 之间含两端的所有素数所对应乘积的倒数上界。删去部分素数只会使该倒数减小，故此比较同样适用于 \(S\) 的相应部分。
+\fi%
+
+\subsection{两个长窗素数和的主项}
+
+取 \(b\ge42\)，\(h=1/64\)，\(A=Y-h\ge15.16\)，\(a=e^A\)。
+使用取值在 \([0,1]\) 内的梯形窗 \(G\)，其左侧从 \(A\) 起以斜率 \(1/h\) 上升。
+记 \(P(x)=\sum_{j=1}^4x^j/j\)，\(W(x)=w(x)(1-P(x)/b)\)。
+当 \(T\ge a\) 时，
+\begin{equation}\label{eq:prime-long}
+ \sum_p G(\log p)W(p/T)
+ \le\int_a^T W(t/T)\frac{\dd t}{\log t}
+       +\lambda_A T,\qquad \lambda_A=\frac{1.32}{Ae^{A/2}} .
+\end{equation}
+为证此式，在 \([a,T]\) 上令 \(F(t)=W(t/T)/\log t\)，再令
+\(m=\min(T,65a/64)\)，\(R(t)=64(t-a)/a\)。
+由 \(\log(t/a)\le t/a-1\)，对测度 \(\sum_n\Lambda(n)\delta_n\) 积分时，
+在 \([a,m]\) 上可用 \(RF\) 作上界，在 \((m,T]\) 上可用 \(F\) 作上界。
+两段函数均非负，其通常积分之和不超过 \(\int_a^T F(t)\dd t\)。
+
+在每一段上，函数 \(f\) 的加权和与其通常积分之差为
+\[
+ [f(t)(\Psi(t)-t)-f'(t)(U(t)-t^2/2)]_{\text{两端点}}
+       +\int f''(t)(U(t)-t^2/2)\dd t .
+\]
+由于 \(\sqrt a\ge1950\)，积分型误差的绝对值至多为 \(0.0521t^2/\sqrt a\)。
+在各闭区间上求导，得
+\[
+ tF(t)\le\frac{4T}{27A},\quad |F'(t)|\le\frac{1.1}{TA},
+ \quad t^2|F''(t)|\le\frac{2.5}A,\quad
+ t^2|(RF)''(t)|\le\frac{148}A\quad(a\le t\le m).
+\]
+前三个上界直至 \(T\) 均成立，利用多项式段上的 \(xW(x)\le4/27\)、\(|W'|\le1.025\) 及 \(|W''|\le2.25\) 即得。
+最后一个上界利用 \(2R'F'+RF''\) 和 \(t^2\le65aT/64\)。
+含 \(\Psi(t)-t\) 的项在分段处相消，在两端均为零。
+以 \(0.0521T/(A\sqrt a)\) 为单位，含 \(R'F\) 的两个端点项各自至多贡献 \(65(4/27)\)。
+在 \(T\) 处剩下的导数项至多贡献 \(1.1\)。若 \(m=T\)，该项的系数仅为 \(R(T)\le1\)。
+因 \(m-a\le T/64\)，合并后的系数满足
+\[
+ 0.0521\bigl(2\cdot65\cdot4/27+1.1+148/64+2.5\bigr)<1.32.
+\]
+这就是 \code{ReciprocalEdge.lean} 中的 \code{weighted\_bound}。
+\ifdefined\ChenCompact%
+\else%
+
+
+\paragraph{起始斜坡上的计算。}
+为导出式 \eqref{eq:prime-long} 的常数，只需考察多项式段，并在两端取单侧导数。记 \(x=t/T\)，\(s=\log t\)。在 \(0\le x\le1\) 上，\(P(x)\le25/12\)，\(0\le P'(x)\le4\)，\(0\le P''(x)\le6\)。因此 \(0\le W\le w\le\min(x,1/4)\)，并且
+\[
+ \begin{aligned}
+ W'&=(1-2x)(1-P/b)-wP'/b,\\
+ W''&=-2(1-P/b)-2(1-2x)P'/b-wP''/b .
+ \end{aligned}
+\]
+两式的绝对值分别不超过 \(1+1/b\) 和 \(2+9.5/b\)。\(xw(x)\) 在 \(2/3\) 处达到最大值。对 \(F=W(x)/s\) 求导得
+\[
+ \begin{aligned}
+ TF'&=W'/s-W/(xs^2),\\
+ t^2F''&=x^2W''/s-2xW'/s^2+W/s^2+2W/s^3 .
+ \end{aligned}
+\]
+故 \(TA|F'|\le1.025+1/A<1.1\)，
+\(At^2|F''|\le2.25+3.05/A+2/A^2<2.5\)。
+在起始斜坡上有 \(R\le1\) 和
+\(At^2|2R'F'|\le128\cdot1.1\cdot65/64=143\)。积分余项中的因子来自
+\[
+ |V(t)|\le\frac{t^2}{\sqrt a}
+               \left(\frac1{20}+\frac4{\sqrt a}\right)
+          \le 0.0521\,\frac{t^2}{\sqrt a}.
+\]
+当 \(a<m<T\) 时，式 \eqref{eq:analytic-abel} 中除两个二阶导数积分外，恰好剩下以下各项
+\[
+ R'F(a)V(a)-R'F(m)V(m)-F'(T)V(T).
+\]
+在 \(m\) 处的符号由导数跳跃 \(F'(m)-(RF)'(m)\) 决定。若 \(m=T>a\)，则由 \(F(T)=0\) 知中间项为零，末项变为 \(-R(T)F'(T)V(T)\)。在 \(t=a\) 和 \(t=m\) 两处均有 \(At^2R'F(t)/T\le(64t/a)(4/27)\)，这正是以 \(65\cdot4/27\) 估计的两项。当 \(T=a\) 时，求和与比较积分均为零。
+\fi%
+
+令 \(v=\log T-2A\)。当 \(s\ge0\) 时，定义 \(K_A(s)=2\log(1+s/A)/(2A+s)\)，当 \(s<0\) 时取零。
+若 \(v<0\)，则两个长窗变量的二重和为零。若 \(0\le v\le A\)，则有
+\begin{equation}\label{eq:principal-loss}
+ \begin{aligned}
+ \frac1T\sum_{r,s\in\PP}G(\log r)G(\log s)W(rs/T)
+ &\le\frac{1-0.7/b}{6}\,K_A(k(v))+\varepsilon_A,\\
+ k(v)&=\max(v-0.7,8v/15).
+ \end{aligned}
+\end{equation}
+其中可取 \(\varepsilon_A=1.42\lambda_A\)。
+当 \(A\ge35.8\) 且 \(b\ge106\) 时，也可取 \(24\cdot10^{-6}/(27A)\)。
+
+先将式 \eqref{eq:prime-long} 用于 \(T/r\)，再在积分号内对另一变量应用该式。
+除以 \(T\) 后，第一次估计的误差之和至多为 \(\lambda_A\sum_{a<r\le T/a}1/r\)。
+第二次估计的误差贡献为 \(\lambda_A\int_a^{T/a}\dd t/(t\log t)\)。
+由式 \eqref{eq:prime-uniform}，总误差至多为
+\[
+ \lambda_A\left((2+\delta(A))\log(1+v/A)+2\delta(A)/A\right).
+\]
+当 \(A\ge15.16\) 时，\(\delta(A)\le0.01\)，且 \(\log2<0.694\)，由此得到系数 \(1.42\)。
+当 \(A\ge35.8\) 时，\(e^{A/2}\ge52000000\)，且 \(\delta(A)\le10^{-6}\)。
+将括号内的量以 \(3\) 为上界，即得后一估计。
+
+在剩余的二重积分中令 \(x=rs/T\)。
+当区间非空时，将 \(\dd r/(r\log r\log(Tx/r))\) 从 \(a\) 积分到 \(Tx/a\)，得到 \(K_A(v+\log x)\)。
+因此归一化后的积分等于 \(\int_0^1 W(x)K_A(v+\log x)\dd x\)。
+为估计此积分，令 \(m_0(y)=P(y)-0.675y^8\)，\(c=\min(1,2v/3)\)。
+当 \(0\le y\le1\) 时，有 \(0\le m_0(y)\le3/2\)。
+为证上界，取 \(r_0=0.92\)，使用 \(P(y)\le y+13y^2/12\) 以及平方根函数和四次幂函数在 \(r_0^2\) 处的切线不等式，得到
+\[
+ m_0(y)\le r_0/2+2.025r_0^8+
+       \left(1/(2r_0)+13/12-2.7r_0^6\right)y^2<3/2.
+\]
+下界由 \(y^8\le y\) 得出。因 \(m_0(1-x)\le-\log x\)，有
+\[
+ \max(0,v+\log x)-k(v)\le c(0.7-m_0(1-x)).
+\]
+\(K_A\) 在 \(k(v)\in[0,A]\) 处的切线斜率非负，且在整个 \([0,\infty)\) 上给出 \(K_A\) 的上界。
+事实上，在 \(t\) 处的切线斜率为 \((2/(A+t)-K_A(t))/(2A+t)\)。
+两边乘以正分母后，切线不等式可由 \(\log z\le z-1\) 和平方项非负推出。
+线性修正项的积分非正，这是因为
+\[
+ \int_0^1 W(x)(0.7-m_0(1-x))\dd x
+ \le\int_0^1 w(x)
+ \left(0.7-\left(1-\frac{25x}{12\cdot42}\right)m_0(1-x)\right)
+ \dd x\le0.
+\]
+第一个不等式用到 \(P(x)\le25x/12\)。
+第二个不等式由 \(\int_0^1 w(x)x^j\dd x=1/((j+2)(j+3))\) 对多项式逐项积分得到。
+最后，\(\int_0^1 W(x)\dd x=1/6-79/(630b)\le(1-0.7/b)/6\)。
+这就证明了式 \eqref{eq:principal-loss}。
+相应的声明见 \code{ReciprocalDouble.lean} 中的 \code{pair\_bound}、
+\code{ReciprocalFinite.lean} 中的 \code{main\_eq}、\code{ReciprocalSmallT16.lean} 中的 \code{t16}，
+以及 \code{ReciprocalSmallPrice.lean} 和 \code{ReciprocalS09Price.lean} 中的 \code{price15}、\code{price35}。
+\ifdefined\ChenCompact%
+\else%
+
+\paragraph{二重积分及其切线上界。}
+第一次使用单变量估计时固定 \(a<r\le T/a\)，其积分区间为 \(a\le t\le T/r\)。交换关于 \(r\) 的有限和与该积分后，余下的和取遍 \(a<r\le T/t\)，可对它用参数 \(T/t\) 再作一次估计。这两次换序都只涉及有界区域上的非负函数。连续项除以 \(T\) 后为
+\[
+ \frac1T\int_a^{T/a}\int_a^{T/t}
+       \frac{W(rt/T)}{\log r\log t}\dd r\dd t
+ =\int_{a^2/T}^1 W(x)\int_A^{\log(Tx)-A}
+       \frac{\dd z}{z(\log(Tx)-z)}\dd x .
+\]
+这里 \(x=rt/T\)，\(z=\log t\)。记 \(D=\log(Tx)\)，将 \(1/z\) 与 \(1/(D-z)\) 相加并除以 \(D\)，即可得内层积分为 \(2\log((D-A)/A)/D\)。将其延拓为零，便恰好得到前述的 \(K_A\)，在 \(D=2A\) 处也一致。
+
+为直接验证切线不等式，固定 \(0\le t\le A\)，令 \(k=K_A(t)\)，\(d=(2/(A+t)-k)/(2A+t)\)。由
+\(k\le(\log2)/A<1/A\le2/(A+t)\) 得 \(d\ge0\)。
+对 \(s\ge0\)，设 \(z=(A+s)/(A+t)\)。直接相减得
+\[
+ (2A+s)\bigl(k+d(s-t)-K_A(s)\bigr)
+ =2(z-1-\log z)+d(s-t)^2\ge0 .
+\]
+应用此式时取 \(t=k(v)=v-0.7c\)。记 \(y=1-x\)，\(s=\max(0,v+\log x)\)。由于
+\(c\,m_0(y)\le(3/2)c\le v\) 且
+\(c\,m_0(y)\le m_0(y)\le-\log x\)，故
+\(v-s=\min(v,-\log x)\ge c\,m_0(y)\)。因此与斜率相乘的量至多为 \(c(0.7-m_0(y))\)，该量可正可负。保留其符号进行多项式积分，得到
+\[
+ \int_0^1 w(x)m_0(1-x)\dd x=\frac{33059}{277200},\qquad
+ \int_0^1 xw(x)m_0(1-x)\dd x=\frac{12559}{277200}.
+\]
+其中第二个矩用到
+\(\int_0^1 x^2(1-x)^{j+1}\dd x=2/((j+2)(j+3)(j+4))\)。
+所以在线性修正项乘以 \(cd\) 之前，其积分上界为
+\[
+ \frac7{60}-\frac{33059}{277200}
+ +\frac{25}{504}\frac{12559}{277200}
+ =-\frac{48401}{139708800}.
+\]
+由此可见，自变量向左平移 \(0.7c\) 与多项式因子对 \(w\) 总质量的削减可以同时使用。在 \(v=0\) 时，平移量和积分同时为零。
+
+\fi%

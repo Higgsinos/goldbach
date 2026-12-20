@@ -1,0 +1,88 @@
+\section{有限平移与定理的证明}\label{sec:conclusion}
+
+\subsection{有限区间的平移计算}
+置 \(U=1\,210\,000=1100^2\)。以 \([A]_j\) 表示非负整数 \(A\) 的第 \(j\) 个二进制位，从 \(j=0\) 起算。把一个整数视为 \(\NN\) 的有限子集的编码，乘以 \(2^p\) 就是把集合平移 \(p\)。以下用 \(\vee,\ \&,\ \oplus\) 分别表示逐位取并、取交与异或。对 \(d,k\ge1\) 定义
+\[
+ S(d,k)=\frac{2^{dk}-1}{2^d-1}=\sum_{i=0}^{k-1}2^{di},
+ \qquad A_d=2^{2d} S(d,\lfloor U/d\rfloor+1).
+\]
+在 \(0\le j\le U\) 上，\([A_d]_j=1\) 当且仅当 \(d\mid j\) 且 \(j\ge2d\)。构造两个整数
+\[
+ A=3\ \vee\!\!\!\bigvee_{\substack{2\le d\le1100\\d\in\PP}}\!\!\! A_d,
+ \qquad C=(2^{U+1}-1)\oplus A .
+\]
+若 \(j\le U\) 且 \([C]_j=1\)，则 \(j\) 为素数。事实上，\(A\) 的最低两位排除了 \(0,1\)，而每个不超过 \(U\) 的合数 \(j\) 都有一个满足 \(2d\le j\) 的素因子 \(d\le1100\)。平移量取 \(2d\)，正好保留了素数 \(d\) 本身。
+
+\begin{lemma}\label{lem:bits}
+对每个满足 \(4\le N\le U\) 的偶数，均有 \(R_1(N)>0\)。
+\end{lemma}
+\begin{proof}
+取 \(D\) 为不超过 \(601\) 的 \(110\) 个素数组成的集合。直接作整数运算得
+\begin{equation}\label{eq:bits}
+ [C]_p=1\quad(p\in D),\qquad
+ \left(\bigvee_{p\in D}2^p C\right)\mathbin{\&}J=J,\qquad
+ J=2^4 S(2,(U-4)/2+1).
+\end{equation}
+整数 \(J\) 恰好标记了 \([4,U]\) 内的 \(604\,999\) 个偶数。若 \([J]_N=1\)，由并集可取 \(p\in D\)，使 \(p\le N\) 且 \([C]_{N-p}=1\)。故 \(p,N-p\) 均为素数。
+\end{proof}
+
+\FullOnly{%
+下面给出式 \eqref{eq:bits} 的完整计算方法。所有数均可采用任意精度整数存储。因 \(34^2>1100\)，检验除数时只需用 \(2,\ldots,33\)。共有 \(184\) 个值通过检验，其中前 \(110\) 个用于平移。
+\begin{center}
+\begin{minipage}{.91\linewidth}
+\small
+\begin{tabbing}
+\hspace{1.8em}\=\hspace{1.8em}\=\hspace{1.8em}\=\kill
+\(A\gets3,\quad D\gets\varnothing\)\\
+依次取 \(d=2,\ldots,1100\)\\
+\>若对 \(2\le e\le\min(33,d-1)\) 均有 \(e\nmid d\)\\
+\>\>\(A\gets A\vee A_d\)\\
+\>\>若 \(d\le601\)，将 \(d\) 加入 \(D\)\\
+\(C\gets(2^{U+1}-1)\oplus A,\quad W\gets0\)\\
+依次取 \(p\in D\)\\
+\>检验 \([C]_p=1\)，再置 \(W\gets W\vee 2^p C\)\\
+返回 \((W\mathbin{\&}J)\oplus J\)。
+\end{tabbing}
+\end{minipage}
+\end{center}
+返回值为零。例如，分别平移 \(2,43,41\) 后的三个位置给出
+\[
+   4=2+2,\qquad 1\,202\,604=43+1\,202\,561,\qquad
+   1\,210\,000=41+1\,209\,959.
+\]
+整数 \(A_d\) 可以在第 \(U\) 位以上还有非零位。所有平移都使指标增加，因此这些高位不影响 \eqref{eq:bits}。形式化的整数计算使用了八组互不相交的首素数，第一组即为 \(D\)，从第 \(4\) 位开始检验。后七组从第 \(100\,000\) 位开始。此处的存在性结论由第一组即得。}
+
+\subsection{各区间的衔接}
+\begin{proof}[定理~\ref{thm:main} 的证明]
+任取偶数 \(N\ge4\)。若 \(L=\log N<14\)，则
+\[
+ N<e^{14}<(2719/1000)^{14}<1\,210\,000.
+\]
+此时用引理~\ref{lem:bits}。对 \(L\ge14\)，按下表选取估计。相邻区间的公共端点归入右侧。
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\(L\) 的范围 & 对此 \(N\) 使用的估计\\
+\midrule
+\([14,21)\) & 第一组短区间，模 \(105\) 完整单位群\\
+\([21,11650/400)\) & 第二组短区间，同一投影\\
+\([11650/400,5411/128)\) & 第二组短区间，配对的特征估计\\
+\([5411/128,56)\) & 分组标架与非活跃素数的补偿\\
+\([56,106)\) & 平方项与式 \eqref{fin:mid-gap}\\
+\([106,4600)\) & 紧区间单元与式 \eqref{fin:high-gap-int}\\
+\([4600,\infty)\) & 一致估计 \eqref{fin:inf-gap}\\
+\bottomrule
+\end{tabular}
+\end{center}
+第二组短区间延伸至 \(16950/400\)，严格超过 \(5411/128\)。在前四个区间上，第~\ref{sec:early} 节给出 \eqref{eq:shortgap}，再由第~\ref{sec:response} 节得 \eqref{eq:core}。在后三个区间上，第~\ref{sec:finish} 节直接证明了 \eqref{eq:core}。故由 \eqref{eq:comparison}，
+\[
+ R_1(N)+R_2(N)\ \ge\
+ \frac{4B_*}{L}\big(\langle\mathcal R\rangle
+                    -(1+2\theta)F_3-6\theta G_3\big)>0.
+\]
+左侧为整数，故至少为一。由唯一分解，它的两项分别对应定理~\ref{thm:main} 中的两类表示。
+\end{proof}
+
+\FullOnly{%
+最后一步扩大了首素数集合。加权样本外的表示也计入 \eqref{eq:goal}。在样本内，\(HH\) 型乘积的响应为一，两项三次成本均为零。\(BH\) 型乘积的响应为 \(1/2+\theta\)，同样不承担三次成本。因此同一比较把这两类乘积都保留在正项中。伙伴含有重复素因子时，平方坐标负责相应的估计，素数平方在 \eqref{eq:comparison} 的右端恰计一次。整个论证不必为给定的 \(N\) 预先指定成功的因子层。}

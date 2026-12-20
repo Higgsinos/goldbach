@@ -1,0 +1,180 @@
+\section{Formal proof and verification}\label{sec:lean}
+
+The module \ChenCode{Second.Statement} gives two forms of
+Theorem~\ref{thm:main}. The first, \ChenCode{Second.all_even_omega},
+uses Mathlib's arithmetic function \(\Omega\) \cite{Mathlib}.
+Both sets of first primes lie in \(\{0,\ldots,N-1\}\) and both
+predicates require \(2\le N-p\). The second,
+\ChenCode{Second.all_even_chen}, states the disjunction of representations. Each theorem takes the two critical-line statements
+as explicit arguments. The finite certificate, estimates for actual
+primes, evaluations of the interval tables and the bound on the
+infinite interval are proved in Lean~4 \cite{Lean}.
+
+\FullOnly{%
+\subsection{How the hypotheses enter}
+For a complex function \(F\) define
+\[
+ \operatorname{OnLine}(F)=
+ \big[\ \forall s\in\CC,\ 0<\Re s<1\ \Longrightarrow\
+                 (F(s)=0\ \Longrightarrow\ \Re s=1/2)\ \big].
+\]
+The hypotheses are \(\operatorname{OnLine}(\zeta)\) and
+\[
+ \forall f\ge1\quad\forall\chi\bmod f,\quad
+ \chi\text{ primitive},\ \chi\ne1
+        \ \Longrightarrow\ \operatorname{OnLine}(L(\cdot,\chi)).
+\]
+The functions in Lean are \ChenCode{riemannZeta} and
+\ChenCode{DirichletCharacter.LFunction}. Inside the proof their
+conjunction supplies the two cases of the explicit formula. For the
+principal case one first uses conductor one, then removes prime
+powers supported on the actual modulus. For the other characters
+one estimates the twist by the inducing primitive character and
+accounts separately for the Euler factors. This is the distinction
+between the two moduli used in Sections~\ref{sec:quadratic}
+and~\ref{sec:frames}.
+
+The analytic library includes nine files from the Change of Basis
+Project \cite{CoB}, including five from Goldbach Proofs
+\cite{GoldbachProofs}. They supply the zero counts, explicit formulae
+and principal-character results. The release records the source
+revision and digest of each of the nine files. The calculation
+\eqref{eq:bits} in the present proof is made locally by natural-number
+evaluation in the kernel.
+
+\subsection{From operator equalities to instantiated estimates}
+The transfer from the displayed operators to the finite calculation
+has two steps. First \(S_u^3=DS_u\) and
+\(\mathrm{tr}(S_u^2)=2D\) give \eqref{eq:pencil}. The relative trace
+on a vector with one entry \(\sqrt D\) equals that on the entire
+pair vector, including the case \(D=0\). It therefore makes sense to
+store just one squared positive frequency in a row having a single
+pair vector. This replacement is an equality even at an argument
+where \(V\) is negative. Next the coordinate formula of
+Section~\ref{sec:coordinates} evaluates \(D\) on each actual
+factorisation. The bounds on \(D\), the denominators of the
+resolvents and the signed comparison are then theorems about that
+row. This order also specifies the matrix used in the high range.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.56\linewidth}@{}}
+\toprule
+Calculation & Representative declaration below \ChenCode{Second}\\
+\midrule
+Relative trace \eqref{eq:pencil} & \ChenCode{Operators.relative_formula}\\
+Pair coordinates & \ChenCode{Frequencies.activeSignal_cap}\\
+Two signed evaluations & \ChenCode{Rows.ModeRow.EC_eval}, \ChenCode{Rows.ModeRow.EB_eval}\\
+Prime-power transfer & \ChenCode{Rows.true_star_error}\\
+Physical pair progression & \ChenCode{Rows.HighRows.actual_high_pair}\\
+Tensor evolution & \ChenCode{Flow.transition_eig}, \ChenCode{Flow.observable_damped}\\
+Three-frequency estimate & \ChenCode{Frequencies.three_measurement}\\
+Mellin transform & \ChenCode{Frequencies.mellin_discrepancy}\\
+Reflected projection & \ChenCode{Frames.joint_gram_expansion}\\
+Hilbert--Schmidt estimate & \ChenCode{Frames.hilbertSchmidt_gram}\\
+Signed contraction at \(105\) & \ChenCode{Early.tensorCancellation105}\\
+Integer upper bounds & \ChenCode{Flow.Compact.cell_prices}\\
+Infinite interval & \ChenCode{Flow.infinite_positive}\\
+Joint comparison & \ChenCode{Rows.Cell.comparison}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The integer inequalities play a specific logical role. The real
+estimates for a cell have premises on its two endpoints, on its
+cutoffs and on upper and lower rational evaluations. For an upper
+product bound, each factor has the required sign before upward
+rounding. A denominator replaced by a lower approximation comes
+with a strict positivity proof. The resulting integer predicate is
+evaluated on the finite list. The proof that these predicates
+imply inequalities for every \(N\) in the cell also checks that
+the keys of the ordinary and reflected evaluations coincide.
+For example, the credit \(d_N/2\) in \eqref{fr:mid-fee} is still a
+function of \(N\) when the keys are matched. Its cancellation
+precedes evaluation of the final rational comparison. On the
+infinite interval the integer assertions instead majorise the
+functions in \eqref{fin:integral-comparison} at every real scale.
+
+\subsection{Reading a proof graph}
+Two relations on declarations are useful. The kernel relation
+contains constants needed to type-check a declaration, including
+those in its type and the accompanying inductive and recursor
+data. The body relation follows occurrences in proof terms and
+definition bodies. Thus an estimate mentioned only in the
+statement of a theorem supplies no edge of the second kind.
+Starting at \ChenCode{Second.all_even_chen}, one path along body
+edges reads as follows, with namespace prefixes suppressed.
+\[
+\begin{aligned}
+ &\mathtt{all\_even\_chen}\to\mathtt{all\_even\_positive}
+       \to\mathtt{combine\_ranges}\to\mathtt{infinite\_positive}\\
+ &\quad\to\mathtt{infinite\_cell\_positive}\to\mathtt{lower\_observed}
+       \to\mathtt{lower\_value}\to\mathtt{EB\_eval}\\
+ &\quad\to\mathtt{readB\_eq}\to\mathtt{star\_read}
+       \to\mathtt{relative\_formula}\to\mathtt{inverse\_formula}.
+\end{aligned}
+\]
+A second path runs from the compact high theorem through the actual
+mass bound for \(F_3\) to \ChenCode{hilbertSchmidt_gram}. In the
+lower range a path runs through the true reflected row to
+\ChenCode{tensorCancellation105}. The single-root table contains
+the two edge sets for each declaration. The accompanying index
+gives \(86\) paths of the second kind. They distinguish the lemmas
+used to prove the result from supplementary identities, such as
+the numerical comparisons of Sections~\ref{early:sign}
+and~\ref{sec:finish} with one estimate weakened.
+
+The project has \(1\,177\) Lean modules and \(233\,508\) source
+lines, of which \(789\) modules and \(138\,614\) lines are in
+\ChenCode{Second}. When the dependencies of the main theorem are
+followed into the shared project library, \(7\,924\) declarations
+from \(279\) modules occur in its kernel closure. Of these,
+\(7\,915\) occur on body paths. The supporting tables list the
+declaration names, the incoming calls and the mathematical role
+of each source module.
+
+\subsection{The replay}
+}
+The verification uses Lean \(4.36.0\) and the Mathlib revision
+\texttt{fc4f59e5}. The closure of
+\ChenCode{Second.all_even_chen} comprises \(153\,339\)
+declarations including \(119\,406\) theorems. The four public
+conclusions and seventeen companion results together have
+\(153\,710\) declarations, of which \(119\,704\) are theorems.
+The only axioms are \ChenCode{propext},
+\ChenCode{Classical.choice} and \ChenCode{Quot.sound}.
+The replay starts in an empty kernel environment and compares
+every regenerated declaration with its input.
+\FullOnly{%
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Roots & Declarations & Theorems & Origin modules\\
+\midrule
+Main representation & \(153\,339\)&\(119\,406\)&\(3\,547\)\\
+All verification entries & \(153\,710\)&\(119\,704\)&\(3\,573\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The module counts in this table include dependencies from Lean
+and Mathlib. For the main root, \(152\,455\) declarations are
+reachable using just the body relation. The larger verification
+set adds, in particular, the explicit operator realisations,
+the bounds on actual moduli and the two calculations with
+weakened estimates. The three additional quotient primitives
+are produced when the quotient declaration is replayed and
+are compared with the corresponding original declarations.
+
+With the pinned dependencies installed, the command\nopagebreak[4]
+\begin{center}
+\texttt{lake env python -B scripts/replay.py --kernel}
+\end{center}
+builds the local modules, produces the single-root table, checks
+the body paths and performs the joint replay. The verifier
+rejects unsafe or partial declarations in the selected closure
+and axioms outside the displayed list. All comparisons of large
+integers affecting the theorem are part of the checked proof
+terms. The external program arranges compilation and tabulates
+dependencies. The logical check uses the Lean kernel and its
+primitive reduction rules.}

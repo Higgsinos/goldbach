@@ -1,0 +1,100 @@
+\section{形式化证明及核验}\label{sec:lean}
+
+定理~\ref{thm:main} 的两种表述分别收录于 \ChenCode{Second.Statement}。
+其中 \ChenCode{Second.all_even_omega} 使用 Mathlib \cite{Mathlib} 的算术函数 \(\Omega\)。两个计数都是集合 \(\{0,\ldots,N-1\}\) 的子集的基数，两个谓词均包含 \(2\le N-p\)。
+另一条定理 \ChenCode{Second.all_even_chen} 直接给出两类表示的析取。
+两条定理都把关于临界线的两个命题作为显式参数。有限区间的证书、真实素数上的估计、各区间表的计算和无限区间上的界均在 Lean~4 \cite{Lean} 中证明。
+
+\FullOnly{%
+\subsection{零点假设的使用位置}
+对复函数 \(F\) 定义
+\[
+ \operatorname{OnLine}(F)=
+ \big[\ \forall s\in\CC,\ 0<\Re s<1\ \Longrightarrow\
+                 (F(s)=0\ \Longrightarrow\ \Re s=1/2)\ \big].
+\]
+两条假设为 \(\operatorname{OnLine}(\zeta)\) 及
+\[
+ \forall f\ge1\quad\forall\chi\bmod f,\quad
+ \chi\text{ 本原},\ \chi\ne1
+        \ \Longrightarrow\ \operatorname{OnLine}(L(\cdot,\chi)).
+\]
+公开定理将这两个参数按 \ChenCode{riemannZeta} 和
+\ChenCode{DirichletCharacter.LFunction} 的全称量词展开。在证明中，它们的合取分别用于显式公式的两种情形。对主特征先用导子一的估计，再扣除底数整除实际模数的素数幂。对其他特征先用诱导它的本原特征估计扭和，再单独计算相应的 Euler 因子。这解释了第~\ref{sec:quadratic} 节和第~\ref{sec:frames} 节中两个模数的分工。
+
+解析部分有九个源文件来自 Change of Basis Project \cite{CoB}，其中五个源自 Goldbach Proofs \cite{GoldbachProofs}。这些文件提供零点计数、显式公式与主特征估计。随文清单记录了各文件的来源版本和摘要值。式 \eqref{eq:bits} 的整数计算在本证明中由内核直接求值。
+
+\subsection{从算子恒等式到实际样本}
+从算子到有限计算分两步。先由 \(S_u^3=DS_u\) 与
+\(\mathrm{tr}(S_u^2)=2D\) 得 \eqref{eq:pencil}。将完整的因子对向量换成单坐标向量 \((\sqrt D)\)，相对迹完全相同，\(D=0\) 也包含在内。因此只有一个因子对向量的行只需存储一个正频率的平方值。即便 \(V\) 在该处为负，替换仍是等式。再用第~\ref{sec:coordinates} 节的坐标公式，逐个实际分解求出 \(D\)。对该行证明 \(D\) 的界、预解式分母的正性及带符号比较。这也明确了高段所用的矩阵。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.56\linewidth}@{}}
+\toprule
+数学步骤 & \ChenCode{Second} 下的代表性声明\\
+\midrule
+相对迹 \eqref{eq:pencil} & \ChenCode{Operators.relative_formula}\\
+因子对坐标 & \ChenCode{Frequencies.activeSignal_cap}\\
+带符号的两项求值 & \ChenCode{Rows.ModeRow.EC_eval}，\ChenCode{Rows.ModeRow.EB_eval}\\
+素数幂转移 & \ChenCode{Rows.true_star_error}\\
+实际因子对的进程 & \ChenCode{Rows.HighRows.actual_high_pair}\\
+张量演化 & \ChenCode{Flow.transition_eig}，\ChenCode{Flow.observable_damped}\\
+三频估计 & \ChenCode{Frequencies.three_measurement}\\
+Mellin 变换 & \ChenCode{Frequencies.mellin_discrepancy}\\
+反射投影 & \ChenCode{Frames.joint_gram_expansion}\\
+Hilbert--Schmidt 估计 & \ChenCode{Frames.hilbertSchmidt_gram}\\
+模 \(105\) 带符号收缩 & \ChenCode{Early.tensorCancellation105}\\
+整数上界 & \ChenCode{Flow.Compact.cell_prices}\\
+无限区间 & \ChenCode{Flow.infinite_positive}\\
+联合比较 & \ChenCode{Rows.Cell.comparison}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+整数比较的逻辑作用可以精确说明。一个单元的实数估计对两端点、截点和有理上下界提出条件。在求乘积上界时，先确定每个因子的符号，再向上舍入。用下界替换分母前还要证明下界严格为正。由此得到一个可在有限列表上求值的整数谓词。把它转回该单元上每个 \(N\) 都满足的不等式时，还要逐一核对普通计算和反射计算使用的参数。例如在 \eqref{fr:mid-fee} 中，即使确定了单元，补偿项 \(d_N/2\) 仍是 \(N\) 的函数。先将它抵消，才能对最后的有理数比较求值。在无限区间上，整数断言给出的是 \eqref{fin:integral-comparison} 中各函数在所有实尺度上的上界。
+
+\subsection{如何读取证明依赖图}
+在声明集上考虑两种关系。内核依赖包括类型检查所需的常量，涵盖类型中的常量及相关归纳类型与递归原理的数据。证明体依赖沿证明项与定义体中出现的常量追踪。仅在定理的陈述中提到一个估计，不会由此产生第二种边。以 \ChenCode{Second.all_even_chen} 为根，沿证明体的边可得到下面这条路径。为便于阅读略去命名空间前缀。
+\[
+\begin{aligned}
+ &\mathtt{all\_even\_chen}\to\mathtt{all\_even\_positive}
+       \to\mathtt{combine\_ranges}\to\mathtt{infinite\_positive}\\
+ &\quad\to\mathtt{infinite\_cell\_positive}\to\mathtt{lower\_observed}
+       \to\mathtt{lower\_value}\to\mathtt{EB\_eval}\\
+ &\quad\to\mathtt{readB\_eq}\to\mathtt{star\_read}
+       \to\mathtt{relative\_formula}\to\mathtt{inverse\_formula}.
+\end{aligned}
+\]
+另一条路径从紧区间高段的正性定理，经 \(F_3\) 的实际质量界到达
+\ChenCode{hilbertSchmidt_gram}。在低段则经真实反射行到达
+\ChenCode{tensorCancellation105}。单根依赖表列出了每个声明的两种出边，随附索引给出 \(86\) 条证明体路径。由此可以区分主证明所用的引理和补充验证，例如第~\ref{early:sign} 节与第~\ref{sec:finish} 节中削弱一项估计后的数值对照。
+
+项目有 \(1\,177\) 个 Lean 模块、\(233\,508\) 行源代码，其中
+\ChenCode{Second} 下有 \(789\) 个模块、\(138\,614\) 行。沿主定理依赖进入项目的公共引理库，其内核闭包涉及 \(279\) 个公共模块中的 \(7\,924\) 个声明，其中 \(7\,915\) 个可沿证明体路径到达。随附各表列出具体声明、直接调用关系与相应模块的数学用途。
+
+\subsection{空环境重放}
+}
+验证使用 Lean \(4.36.0\) 与 Mathlib 版本 \texttt{fc4f59e5}。
+\ChenCode{Second.all_even_chen} 的闭包含 \(153\,339\) 个声明，其中 \(119\,406\) 个为定理。四条公开结论和十七条配套结论的联合闭包含 \(153\,710\) 个声明，其中 \(119\,704\) 个为定理。所用公理仅有
+\ChenCode{propext}、\ChenCode{Classical.choice} 与 \ChenCode{Quot.sound}。
+重放从空内核环境开始，每个重新生成的声明都与其输入逐项比较。
+\FullOnly{%
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+根节点 & 声明数 & 定理数 & 来源模块数\\
+\midrule
+主表示定理 & \(153\,339\)&\(119\,406\)&\(3\,547\)\\
+全部验证入口 & \(153\,710\)&\(119\,704\)&\(3\,573\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+表中的来源模块包括 Lean 和 Mathlib 的依赖。单取主定理为根，沿证明体依赖可到达 \(152\,455\) 个声明。较大的验证集合还包括算子的具体实现、实际模数上界及两项比较中的弱化计算。商类型声明在重放时生成另三个商类型原语，这些原语也分别与原声明比较。
+
+安装锁定的依赖后，执行\nopagebreak[4]
+\begin{center}
+\texttt{lake env python -B scripts/replay.py --kernel}
+\end{center}
+即可编译本地模块、生成单根依赖表、核验各条证明体路径并进行联合重放。核验程序拒绝所选闭包中不安全的声明、部分定义及上述清单以外的公理。影响主定理的大整数比较均包含在受检的证明项中。外部程序负责编译调度与依赖制表，逻辑核验由 Lean 内核及其原始归约规则完成。}

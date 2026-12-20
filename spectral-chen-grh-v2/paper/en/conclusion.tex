@@ -1,0 +1,127 @@
+\section{Finite translations and completion of the proof}\label{sec:conclusion}
+
+\subsection{A finite translation calculation}
+Let \(U=1\,210\,000=1100^2\). For a nonnegative integer \(A\), denote
+its \(j\)-th binary digit by \([A]_j\), starting with \(j=0\). In the
+following computation an integer encodes a finite subset of \(\NN\).
+Multiplication by \(2^p\) is translation through \(p\). The symbols
+\(\vee,\ \&,\ \oplus\) mean digitwise union, intersection and exclusive
+or. For \(d,k\ge1\) define
+\[
+ S(d,k)=\frac{2^{dk}-1}{2^d-1}=\sum_{i=0}^{k-1}2^{di},
+ \qquad A_d=2^{2d} S(d,\lfloor U/d\rfloor+1).
+\]
+On \(0\le j\le U\), the digit \([A_d]_j\) equals one exactly when
+\(d\mid j\) and \(j\ge2d\). Form the two integers
+\[
+ A=3\ \vee\!\!\!\bigvee_{\substack{2\le d\le1100\\d\in\PP}}\!\!\! A_d,
+ \qquad C=(2^{U+1}-1)\oplus A .
+\]
+For \(j\le U\), \([C]_j=1\) implies that \(j\) is prime. Indeed the
+lowest two digits of \(A\) exclude \(0,1\), and every composite
+\(j\le U\) has a prime divisor \(d\le1100\) with \(2d\le j\).
+The shift by \(2d\) leaves the prime \(d\) itself available.
+
+\begin{lemma}\label{lem:bits}
+For every even \(4\le N\le U\) one has \(R_1(N)>0\).
+\end{lemma}
+\begin{proof}
+Let \(D\) consist of the \(110\) primes up to \(601\). Direct integer
+evaluation gives
+\begin{equation}\label{eq:bits}
+ [C]_p=1\quad(p\in D),\qquad
+ \left(\bigvee_{p\in D}2^p C\right)\mathbin{\&}J=J,\qquad
+ J=2^4 S(2,(U-4)/2+1).
+\end{equation}
+The last word marks exactly the \(604\,999\) even integers in
+\([4,U]\). If \([J]_N=1\), the union supplies a \(p\in D\) with
+\(p\le N\) and \([C]_{N-p}=1\). Thus \(p,N-p\) are primes.
+\end{proof}
+
+\FullOnly{%
+The following is a reproducible evaluation of \eqref{eq:bits}. The
+words may be stored as integers of arbitrary precision. In the
+divisor loop the test on \(2,\ldots,33\) suffices because
+\(34^2>1100\). It accepts \(184\) values, of which the first \(110\)
+enter the union of translates.
+\begin{center}
+\begin{minipage}{.91\linewidth}
+\small
+\begin{tabbing}
+\hspace{1.8em}\=\hspace{1.8em}\=\hspace{1.8em}\=\kill
+\(A\gets3,\quad D\gets\varnothing\)\\
+For \(d=2,\ldots,1100\)\\
+\>If \(e\nmid d\) for \(2\le e\le\min(33,d-1)\)\\
+\>\>\(A\gets A\vee A_d\)\\
+\>\>If \(d\le601\), append \(d\) to \(D\)\\
+\(C\gets(2^{U+1}-1)\oplus A,\quad W\gets0\)\\
+For \(p\in D\)\\
+\>Check \([C]_p=1\), then set \(W\gets W\vee 2^p C\)\\
+Return \((W\mathbin{\&}J)\oplus J\).
+\end{tabbing}
+\end{minipage}
+\end{center}
+The return value is zero. For instance the translates by \(2,43,41\)
+supply the three digits
+\[
+   4=2+2,\qquad 1\,202\,604=43+1\,202\,561,\qquad
+   1\,210\,000=41+1\,209\,959.
+\]
+The words \(A_d\) can extend above digit \(U\). Every translation is
+to the right on the integer index line, so digits above \(U\) cannot
+contribute to \eqref{eq:bits}. In the formal evaluation the first of
+eight disjoint lists of first primes is \(D\). Its starting digit is
+\(4\). Subsequent lists start at digit \(100\,000\), and the argument
+for the present theorem uses just the first list.}
+
+\subsection{Joining the intervals}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take any even \(N\ge4\). If \(L=\log N<14\), then
+\[
+ N<e^{14}<(2719/1000)^{14}<1\,210\,000.
+\]
+Lemma~\ref{lem:bits} applies. For \(L\ge14\) the following is the
+order in which we use the estimates. At a shared endpoint the
+interval on its right takes effect.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Range of \(L\) & Estimate used at \(N\)\\
+\midrule
+\([14,21)\) & First short family, full group modulo \(105\)\\
+\([21,11650/400)\) & Second short family, same projection\\
+\([11650/400,5411/128)\) & Second family, paired character bounds\\
+\([5411/128,56)\) & Grouped frames and inactive primes\\
+\([56,106)\) & Square terms and \eqref{fin:mid-gap}\\
+\([106,4600)\) & Compact cells and \eqref{fin:high-gap-int}\\
+\([4600,\infty)\) & Uniform estimate \eqref{fin:inf-gap}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second short family extends to \(16950/400\), which is strictly
+greater than \(5411/128\). Section~\ref{sec:early} gives
+\eqref{eq:shortgap} on the first four intervals. By
+Section~\ref{sec:response} this implies \eqref{eq:core}.
+Section~\ref{sec:finish} proves \eqref{eq:core} on the last three
+intervals. Hence by \eqref{eq:comparison}
+\[
+ R_1(N)+R_2(N)\ \ge\
+ \frac{4B_*}{L}\big(\langle\mathcal R\rangle
+                    -(1+2\theta)F_3-6\theta G_3\big)>0.
+\]
+The sum is an integer, so it is at least one. Unique factorisation
+identifies its two summands with the two alternatives in
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\FullOnly{%
+The last step enlarges the set of first primes. In particular a
+representation outside the weighted sample is still a representation
+in \eqref{eq:goal}. On the sample, a product in \(HH\) contributes
+one to the response and zero to both cubic terms. A product in \(BH\)
+contributes \(1/2+\theta\) with both cubic terms again zero. The same
+comparison thus keeps both of these rows on the positive side. A
+repeated prime in the partner is handled by the square coordinate
+and is counted once on the right of \eqref{eq:comparison}. The proof
+uses no choice of a preferred layer for the given \(N\).}
