@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Proof/BetaSharp.lean": "97218484a65dc847a3dd6ff392507e06071a6c4c470748fb91585f6dcf2e61c2",
+    "Proof/Conjectures/Goldbach/GmDirichletZeroCount.lean": "9756151bed109329ae94e58a39b9805c7be72a0203a935ceb2bf3c499be7b92c",
+    "Proof/Conjectures/Goldbach/GmSmoothedExplicitFormula.lean": "e800cfc6d63d6d765f84077e213087c9f0bccc6f6b5fc7f04a89595b4e14afa5",
+    "Proof/Conjectures/Goldbach/GmSmoothingKernelMellin.lean": "9af9f58903b8e9d6f098da953fcfa41f1f0547a0eabce6045ccdad740d786833",
+    "Proof/Conjectures/Goldbach/RhSchoenfeldPsi.lean": "38c15e15136891a5b176ff2c76542d646740b7487c552f0c2000cdd0693641db",
+    "Proof/Conjectures/Goldbach/ZetaTruncatedExplicitPsi.lean": "392d822c5f1f4d82a0abd5272741f54cc026f085d5f8fa790965b1f09cb0d022",
+    "Proof/OnePlusTwoGRH/Release/IndependentAnalytic.lean": "7d7eba46e3fa4c042de637d28f51d3804cc488d4a96a1e59a0202b4ac21eae31",
+    "Proof/OnePlusTwoGRH/Release/PrincipalFrozen.lean": "0f1d463576fbe1ca02fec4804415936e29e2065dd492fe05ac1b13b2bdc8294d",
+    "Proof/OnePlusTwoGRH/Release/PrincipalQuadratic.lean": "c8583dc7d6e0b7240b47c56c3103f6c50ae05f3a18b14ef26efd1bece756bd17"
+  },
+  "revision": "386c0473ece2a12587eaa507856d592db79d7045",
+  "url": "https://github.com/change-of-basis-project/prime-plus-p2-grh-4e18"
+}

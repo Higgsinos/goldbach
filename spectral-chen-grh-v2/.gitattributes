@@ -1,0 +1,11 @@
+* text=auto eol=lf
+Proof/** -text
+scripts/** -text
+third-party/** -text
+lean-toolchain -text
+lake-manifest.json -text
+lakefile.toml -text
+LICENSE -text
+NOTICE -text
+*.pdf binary
+*.gz binary

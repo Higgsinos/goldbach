@@ -1,0 +1,16 @@
+Character spectra and Chen representations of every even integer under GRH
+Zhe Wei
+
+The Lean sources, manuscripts and verification tools are distributed
+under the Apache License, Version 2.0. See LICENSE.
+
+This distribution includes nine unmodified Lean modules from the
+Change of Basis Project's A Kernel-Checked Finite-Range Chen-Type
+Theorem under GRH, including five modules from Goldbach Proofs.
+The upstream notice is preserved in third-party/NOTICE. The source
+files retain their copyright, attribution and permission notices.
+
+See third-party/ATTRIBUTION.md for the corresponding paths, source
+revisions and credits, and third-party/sources.json for the SHA-256
+digests of the nine files. The upstream license text is identical
+to the license at the root of this repository.

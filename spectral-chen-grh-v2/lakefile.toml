@@ -1,0 +1,14 @@
+name = "globalChen"
+defaultTargets = ["Chen"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Chen"
+srcDir = "Proof"
+roots = ["Second", "Chen", "SpectralChen", "Conjectures", "OnePlusTwoGRH", "BetaSharp"]
+globs = ["Second.Statement", "Second.Checks"]
+moreLeanArgs = ["--tstack=131072"]
