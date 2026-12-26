@@ -1,4 +1,5 @@
-\section{Finite translations and completion of the proof}\label{sec:conclusion}
+\FullOnly{\clearpage}
+\section{Proof of Theorem~\ref{thm:main} for every even integer}\label{sec:conclusion}
 
 \subsection{A finite translation calculation}
 Let \(U=1\,210\,000=1100^2\). For a nonnegative integer \(A\), denote
@@ -74,7 +75,8 @@ eight disjoint lists of first primes is \(D\). Its starting digit is
 \(4\). Subsequent lists start at digit \(100\,000\), and the argument
 for the present theorem uses just the first list.}
 
-\subsection{Joining the intervals}
+\FullOnly{\clearpage}
+\subsection{The global lower bound}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Take any even \(N\ge4\). If \(L=\log N<14\), then
 \[
@@ -110,18 +112,21 @@ intervals. Hence by \eqref{eq:comparison}
  \frac{4B_*}{L}\big(\langle\mathcal R\rangle
                     -(1+2\theta)F_3-6\theta G_3\big)>0.
 \]
-The sum is an integer, so it is at least one. Unique factorisation
-identifies its two summands with the two alternatives in
-Theorem~\ref{thm:main}.
+Here \(B_*>0\). The right-hand side is strictly positive for the
+given \(N\), and the left-hand side is an integer. Combining this
+with Lemma~\ref{lem:bits} proves the asserted lower bound on the
+whole range.
+\[
+ \boxed{\quad\boldsymbol{R_1(N)+R_2(N)\ge 1}
+                \qquad (N\ge4,\ N\ \text{even}).\quad}
+\]
+Thus \(N=p+q\) or \(N=p+qr\) for primes \(p,q,r\), with \(q=r\) allowed.
 \end{proof}
 
 \FullOnly{%
-The last step enlarges the set of first primes. In particular a
-representation outside the weighted sample is still a representation
-in \eqref{eq:goal}. On the sample, a product in \(HH\) contributes
-one to the response and zero to both cubic terms. A product in \(BH\)
-contributes \(1/2+\theta\) with both cubic terms again zero. The same
-comparison thus keeps both of these rows on the positive side. A
-repeated prime in the partner is handled by the square coordinate
-and is counted once on the right of \eqref{eq:comparison}. The proof
-uses no choice of a preferred layer for the given \(N\).}
+The two layers enter the last inequality together. A product of two distinct primes in \(H\)
+has response \(1\), and a product in \(BH\) has response
+\(1/2+\theta\). Both cubic terms vanish on either product.
+The square coordinate accounts for repeated factors in the comparison,
+while the count on the left includes a prime square once. Enlarging
+the weighted sample to all first primes can only increase the count.}

@@ -1,4 +1,3 @@
-
 \section{How the estimates meet}\label{sec:context}
 
 \subsection{The local question and the uniform one}
@@ -160,19 +159,19 @@ are the pointwise explicit formulae of Sections~\ref{sec:quadratic}
 and~\ref{sec:longwindow} and the prime-measure estimates of
 Section~\ref{sec:primecontrol}.
 
+\FullOnly{\newpage}
 \subsection{Background and analytic sources}
-Chen \cite{Chen} proved the sufficiently large assertion
-unconditionally. The change of order from a prime with a triple
+Chen \cite{Chen} proved the theorem unconditionally for all sufficiently large even integers. The change of order from a prime with a triple
 partner to a triple with a prime reflection makes three
 multiplicative variables available. This is the switching step used
-here. The explicit results of Bordignon, Johnston and Starichkova
-\cite{BJS} and Bordignon and Starichkova \cite{BS} give thresholds
-\(\exp(\exp(32.7))\) unconditionally and \(\exp(\exp(14))\)
-under GRH, respectively. In the present calculation \(14\) is a
-cutoff for \(\log N\).
+here. Bordignon, Johnston and Starichkova \cite{BJS} obtain the
+unconditional threshold \(\exp(\exp(32.7))\). Under GRH, the
+published version of Bordignon and Starichkova
+\cite[Corollary~1]{BS} gives \(\exp(\exp(14))\).
+In this paper the spectral estimates start at \(\log N=14\).
 
-The global problem is also treated in the project report of Li and
-Shen \cite{OurProof} and in the preprint of Liu \cite{Liu}.
+Two recent treatments of the all-even problem are the report
+of the Our Proof Project \cite{OurProof} and the preprint of Liu \cite{Liu}.
 The former studies the version with distinct factors in the second
 layer. The latter treats multiplicities and uses estimates for mixed
 Selberg denominators. Here the response at \(N-p\) is determined by
@@ -188,5 +187,10 @@ The formal analytic library uses the explicit formulae and
 zero-count estimates of the Change of Basis Project and Goldbach
 Proofs \cite{CoB,GoldbachProofs}. Sections~\ref{sec:quadratic}--\ref{sec:longwindow}
 give the analytic estimates at the precision required by the
-two samples. The last section describes how one can follow the
-proof of Theorem~\ref{thm:main} from its single Lean declaration.
+two samples. Section~\ref{sec:conclusion} assembles the proof of
+Theorem~\ref{thm:main}. Section~\ref{sec:lean} explains how to
+trace its formal dependencies. Throughout the paper, file and
+declaration names refer to the separate Lean project linked on
+the first page. Its
+\href{https://github.com/Higgsinos/goldbach/blob/main/spectral-chen-grh-v2/verification/equations.md}{formula index}
+locates the corresponding statements by equation number.

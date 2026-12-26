@@ -84,7 +84,9 @@
 \end{equation}
 事实上，\(D_*+f_3\le1\) 的膨胀损失至多为 \(2/15000\)。扣除恢复项后，负配对响应及反射三次校正由 \eqref{eq:shortgap} 的 \(0.00210\) 余量控制。差值 \(0.00230-2/15000-0.00210\) 为正。若直接给出 \(\langle JV(hK)\rangle_*+(1+2\theta)F_3\) 的联合上界，则同一论证仍适用。最后一类单元将借此处理无效素因子的精确相消。
 
-普通谱流的三类单元列于表~\ref{early:families}，其对数区间均为左闭右开。第二类的反射规则在 \(11650/400=29.125\) 处改变，而普通规则保持一致。第二类与第三类有一段交叠，这是因为相关解析谱源在略大的区间内成立。
+表~\ref{early:families} 列出普通谱流的三类单元。各对数区间均为左闭右开。
+在第二类单元中，反射估计以 \(11650/400=29.125\) 为分界，普通估计则沿用同一规则。
+相应的谱估计在更大的区间上有效，所以第二类与第三类单元有一段交叠。
 
 \begin{table}[htbp]
 \centering\small
@@ -292,11 +294,10 @@ S45 & \(5411/128\le L<56\) & \(146\) & \(1/128\)\\
 \[
     Y=j/16,\qquad 75\le j\le113,\qquad l+1\le3j .
 \]
-第一行为 \(j=75\)，第二、第三行为 \(j=76\)。随 \(l\) 增大，规定的 \(j\) 在两或三个单元后递增一。等价地，完整序列起始为 \(75,76,76,77,77,77\)，随后每个整数 \(78,\ldots,112\) 各重复三次，最后 \(113\) 出现一次。利用精确序列及行参数核对 \(e^Y\) 与 \(y_0\)。\(11\) 到 \(1500\) 的素数列表为每项存储了经核验的对数上界。在对数刻度 \(J_0=10^{12}\) 上，坐标列表及其上对数为
+第一行为 \(j=75\)，第二、第三行为 \(j=76\)。随 \(l\) 增大，规定的 \(j\) 在两或三个单元后递增一。等价地，完整序列起始为 \(75,76,76,77,77,77\)，随后每个整数 \(78,\ldots,112\) 各重复三次，最后 \(113\) 出现一次。利用精确序列及行参数核对 \(e^Y\) 与 \(y_0\)。\(11\) 到 \(1500\) 的素数列表为每项存储了经核验的对数上界。取 \((p_1,p_2,p_3)=(3,5,7)\)，
+记 \(J_0=10^{12}\)。各 \(J_0\log p_i\) 的整数上界 \(l_i\) 取为
 \begin{equation}\label{early:s02logs}
-       (p_1,p_2,p_3)=(3,5,7),\qquad
-       (l_1,l_2,l_3)=(1098612288669,\ 1609437912435,\
-                          1945910149056).
+       (l_1,l_2,l_3)=(1098612288669,\,1609437912435,\,1945910149056).
 \end{equation}
 各前缀乘积为 \(P_0=1,P_1=3,P_2=15,P_3=105\)。
 
@@ -728,14 +729,12 @@ S03 的有限区间的参数括经核验的坐标列表、其对数移位、门�
  a_0=d-z-2y-2,\qquad b_0=d-z-2y,\qquad
  q_i=B^0_{\rm raw}(z+i)\quad(0\le i<a_0).
 \]
-有限区间的参数核验 \(0\le b_0<n\) 与相关分箱端点。对任一允许的 \(D\)，取 \(k=D-z-2y\)。所得完整整数上界为
+有限区间的参数核验 \(0\le b_0<n\) 与相关分箱端点。对两个允许的 \(D\) 都取 \(k=D-z-2y\)
+及 \(m_0=(b_0-J_0)_+\)。整数上界为
 \begin{equation}\label{early:pay105}
-\begin{split}
- P_D={}&\sum_{i<a_0}\sum_{j<b_0}q_i r_j f((k-i-j)_+)\\
-       &+2\cdot18000000
-            \left(\sum_{i<(b_0-J_0)_+}q_i\right)
-                         {\rm Var}_+(f,(b_0-J_0)_+).
-\end{split}
+ P_D=\sum_{i<a_0}\sum_{j<b_0}q_i r_j f((k-i-j)_+)
+       +36\,000\,000\Bigl(\sum_{i<m_0}q_i\Bigr)
+                      \operatorname{Var}_+(f,m_0).
 \end{equation}
 这是对 \eqref{early:oneinner} 中每个 \(q\) 箱应用 \eqref{early:var105}，并利用短 \(q\) 箱的非负已核验倒数上界所得。正变差使用整个区间的上指标，故覆盖两个 \(D\) 选择。主卷积采用底数 \(2^{144}\)。保护界
 \[
@@ -1244,10 +1243,10 @@ S03 的有限区间的参数括经核验的坐标列表、其对数移位、门�
 \end{equation}
 乘以正分母 \(10000\cdot2S^2\cdot100\cdot128\,v_{\rm int}\cdot10^{12}\)
 即得精确整数形式。全部 \(146\) 个实际键及整数比较均成立，因而
-得到 \eqref{early:sufficient} 的联合版本。独立的解析反射估计与
-实际普通递推在 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Early.}\allowbreak{}\ChenCode{forty_cell_positive_credited}\allowbreak{} 中结合；
-普通项中的相消项对应 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Early.}\allowbreak{}\ChenCode{actual_diagonal45_credited}\allowbreak{}，
-反射项上界求值对应 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{forty_reflected_fee}\allowbreak{}。
+得到 \eqref{early:sufficient} 的联合版本。
+在 \ChenCode{Second.Early} 中，\ChenCode{actual_diagonal45_credited} 给出普通项的修正，
+\ChenCode{forty_cell_positive_credited} 将修正后的递推与反射估计合并。
+反射项的上界由 \ChenCode{Second.Frames.forty_reflected_fee} 给出。
 
 \paragraph{一个实际 S45 行。}
 考虑 \(5411/128\le L<5424/128=42.375\)。行数据为
@@ -1292,8 +1291,8 @@ S03 的有限区间的参数括经核验的坐标列表、其对数移位、门�
 \]
 普通和的全素数证书已经计入无效素数项。第~\ref{sec:frames} 节
 \eqref{fr:middle-first-cell} 的相应反射例给出精确有向上界
-\(154822755240/10^{12}+d_N/2\)。其窗输入为同一行端点
-\(520/128,1952/128\)，反射截点 \(U=210\)。
+\(154822755240/10^{12}+d_N/2\)。该行的窗口参数为
+\(Z=520/128\)、\(Y=1952/128\)，反射截点为 \(U=210\)。
 在 \eqref{early:ref45} 中，选取的上界为
 \((153199167509+2500000000)/10^{12}+d_N/2\)，以正余量
 \(876412269/10^{12}\) 覆盖反射项的有向上界。
@@ -1456,4 +1455,3 @@ S03 普通格在行下端点小于 \(29.125\) 时与模 \(105\) 框架上界配�
 \]
 衔接定理为 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{short_spectral_of_prices}\allowbreak{}。
 下一节以相同的实际表示数及相应的较高谱单元处理 \(L\ge56\)。
-

@@ -1,4 +1,3 @@
-
 \section{两侧估计怎样衔接}\label{sec:context}
 
 \subsection{逐点解释与一致估计}
@@ -132,12 +131,12 @@
 陈景润~\cite{Chen} 无条件证明了充分大偶数的结论。
 将具有三因子伙伴的素数改按素数反射成立的三因子乘积来求和，
 便有了三个可以分别处理的乘法变量。本文采用了这一步换元。
-Bordignon、Johnston 和 Starichkova~\cite{BJS} 以及
-Bordignon 和 Starichkova~\cite{BS} 分别给出无条件显式起点
-\(\exp(\exp(32.7))\) 和 GRH 下的显式起点 \(\exp(\exp(14))\)。
+Bordignon、Johnston 和 Starichkova~\cite{BJS} 给出的无条件显式起点为
+\(\exp(\exp(32.7))\)。Bordignon 和 Starichkova 的正式发表版
+\cite[推论~1]{BS} 给出的 GRH 条件下的起点为 \(\exp(\exp(14))\)。
 本文的 \(14\) 则是 \(\log N\) 的截点。
 
-Li、Shen 等的 Our Proof 项目报告~\cite{OurProof}
+Our Proof 项目报告~\cite{OurProof}
 与 Liu 的预印本~\cite{Liu} 也讨论了全偶数问题。
 前者研究第二层两因子互异的版本，后者允许重数，并估计混合 Selberg 分母。
 本文在 \(N-p\) 上的响应由星形算子的两个特征值和低带因子数的有理函数决定，
@@ -149,3 +148,6 @@ Li、Shen 等的 Our Proof 项目报告~\cite{OurProof}
 的显式公式与零点计数结果~\cite{CoB,GoldbachProofs}。
 第~\ref{sec:quadratic} 至 \ref{sec:longwindow} 节按两侧样本各自所需的精度
 给出解析估计。文末说明如何从单个 Lean 声明追溯定理~\ref{thm:main} 的证明。
+
+文中的文件名与声明名均指首页所列的独立 Lean 项目。
+可依据论文公式编号在仓库的\href{https://github.com/Higgsinos/goldbach/blob/main/spectral-chen-grh-v2/verification/equations.md}{公式索引}中定位相应声明。

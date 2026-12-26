@@ -42,18 +42,13 @@ Write $F_t=F(hK(N-t,Z))$ and
 $V_t=V(hK(N-t,Z))$. Let $\langle\cdot\rangle_*$ denote
 the starred average with common weight $u_1(t)$ and
 normalizer $B_*$. Recall $J=c_+\ell_C+c_-\ell_B+
-E_\square$. The exact expansion into the corresponding
-physical marked progressions is
+E_\square$. Let \(\mathcal Q(u)\) denote the primes \(q\nmid N\)
+with \(Z<\log q\le u\). The marked progressions give
 \begin{equation}\label{fin:mark-expand}
- \begin{split}
- \langle JV_t\rangle_*={}&
-     c_-\!\sum_{\substack{Z<\log q\le Y\\q\nmid N}}
-                    \mathcal M_q(V_t)
-    +2\theta\!\sum_{\substack{Z<\log q\le M\\q\nmid N}}
-                    \mathcal M_q(V_t)\\
-    &+\sum_{\substack{Z<\log q\\q\nmid N}}
-          (1-c(q))\mathcal M_{q^2}(V_t).
- \end{split}
+\langle JV_t\rangle_* =
+ c_-\sum_{q\in\mathcal Q(Y)}\mathcal M_q(V_t)
+ +2\theta\sum_{q\in\mathcal Q(M)}\mathcal M_q(V_t)
+ +\sum_{q\in\mathcal Q(\infty)}(1-c(q))\mathcal M_{q^2}(V_t).
 \end{equation}
 Prime marks in the last sum can be bounded by $q<N$.
 This identity is finite summation interchanged between
@@ -97,14 +92,13 @@ use the inactive reciprocal credit
   I_N(Z,Y)=\sum_{\substack{Z<\log q\le Y\\q\mid N}}
                                          \frac1{q-1}.
 \]
-By the strengthened form of \eqref{flow:ordinary} the
-right side of the second inequality in
-\eqref{fin:ordinary-compact} may be replaced by
-$ (1+2\theta)((A_0-I_N(Z,Y))/2+Q_\square)$.
-In particular $A_0-I_N(Z,Y)\ge0$, by taking the empty
-active subset. This same inactive-prime term occurs in
-the reflection bound with the opposite sign in the
-final comparison.
+By \eqref{flow:ordinary} the second upper bound in
+\eqref{fin:ordinary-compact} improves to
+$(1+2\theta)((A_0-I_N(Z,Y))/2+Q_\square)$.
+The empty active subset gives $A_0-I_N(Z,Y)\ge0$.
+
+In the final comparison this credit cancels the inactive-prime
+term in the reflection bound.
 
 We next restore the actual prime sample. Use the
 restoration quantity of \eqref{eq:restore},
@@ -270,21 +264,18 @@ unresolved tail,
   J=(y-160)/2,\quad U=(y+96)/2,\qquad
   \tau=J/32,\quad \upsilon=U/32 .
 \end{equation}
-The integer conditions are $J\ge232$, $U\ge352$,
-$J\le U$ and $2U\le i$. On the range
-$Z<\log q\le\tau$, use
-\eqref{flow:resolved-square} at residual clock $i-2J$.
-On $\tau<\log q\le\upsilon$, use residual clock $i-2U$.
-For all larger squares use \eqref{flow:large-square}.
+Here $J\ge232$, $U\ge352$ and $J\le U\le i/2$.
+For $Z<\log q\le\tau$ and $\tau<\log q\le\upsilon$ apply
+\eqref{flow:resolved-square} at $i-2J$ and $i-2U$, respectively.
+
+For larger squares use \eqref{flow:large-square}.
 Writing $u_1=D_+(i-2J)/S$, $u_2=D_+(i-2U)/S$,
 the last sum of \eqref{fin:mark-expand} is bounded
 above by
 \begin{equation}\label{fin:mid-square-two}
- \begin{split}
- Q_\square={}&.23e^{-Z}(1+u_1+2\cdot10^{-13})
- \\&+.16e^{-\tau}(1+u_2+2\cdot10^{-13})
-       +\frac{3b}{2v_{\rm lo}}\,.10e^{-\upsilon}.
- \end{split}
+Q_\square=0.23e^{-Z}(1+u_1+2\cdot10^{-13})
+ +0.16e^{-\tau}(1+u_2+2\cdot10^{-13})
+ +\frac{3b}{2v_{\rm lo}}\,0.10e^{-\upsilon}.
 \end{equation}
 Coefficients $1-c(q)$ have been bounded by one
 after applying the nonnegative per-mark upper bounds.
@@ -377,8 +368,9 @@ The total is at most
   .18e^{-Z}(4+2\cdot10^{-13})<10^{-4},
 \]
 by $e^{-Z}\le1/8000$. For larger squares use
-\eqref{flow:large-square}, with $v_{\rm lo}=.738/Z$
-and the last bound of \eqref{fin:squaretail}. Since
+\eqref{flow:large-square} with $v_{\rm lo}=.738/Z$
+from \eqref{eq:prime-product} and the last bound in
+\eqref{fin:squaretail}. Since
 $bZ\le(10/9)Y^2$, this upper bound is at most
 \[
  \frac{3b}{2(.738/Z)}\,.1e^{-Y/2}
@@ -404,11 +396,8 @@ reflected table. Combining its bound with
 and \eqref{fin:rest}, the finite positivity test is
 particularly simple. In integer form it is
 \begin{equation}\label{fin:high-gap-int}
- \begin{split}
-  &320S^2+2S\,10^{13}D+(10^{13}+2)A\\
-  &\hspace{2em}+(660201+f)\,2S^2 10^4
+320S^2+2S\,10^{13}D+(10^{13}+2)A+(660201+f)\,2S^2 10^4
        < 9977\cdot2S^2 10^9 .
- \end{split}
 \end{equation}
 After division by $2S^2 10^{13}$ this is
 \eqref{fin:gap}, with
@@ -436,7 +425,8 @@ and cutoff numerators. There are 1283 reflected
 subcells in all, with consecutive endpoints covering
 $[106,4600)$.
 
-\begin{table}[htbp]
+\par
+\begin{table}[!htbp]
 \centering\small
 \begin{tabular}{rrrrrrr}
 \toprule
@@ -965,12 +955,11 @@ $a_\sigma(i)=640000000$ for $i\ge256$.
 Using $j=j_\sigma(i)$, the integer form of
 \eqref{fin:scalar-step} is
 \begin{equation}\label{fin:scalar-int}
- \begin{split}
- &(10^7 i\,33+32i\,a_\sigma(i+1))32^i33^j\\
- &\quad +(10^9 d_\sigma(i)33^j+
-                  a_{-\sigma}(j)32^j)33^{i+1}\\
- &\qquad\le33i\,a_\sigma(i)32^i33^j .
- \end{split}
+\begin{aligned}
+ &\bigl(33\cdot10^7 i+32i\,a_\sigma(i+1)\bigr)32^i33^j
+   +\bigl(10^9 d_\sigma(i)33^j+a_{-\sigma}(j)32^j\bigr)33^{i+1}\\
+ &\hspace{8em}\le 33i\,a_\sigma(i)32^i33^j .
+\end{aligned}
 \end{equation}
 The independently chosen point integers $P_\sigma(i)$,
 for $i_\sigma\le i\le180$, are verified by
@@ -1138,12 +1127,11 @@ we obtain
 The diagonal restoration error of $F_t-JV_t$ is bounded by
 $12r_*$ because $L<12Z$ and hence $J\le11$.
 
-The genuine two-factor progression is also measured on
-this range. For distinct active primes $q,r$ with
-$Z<\log q,\log r\le T=.135L$ we have
-$Q=qr$, $\log Q\le .270L$. In
-\eqref{fin:infheight} the index $80$ is consequently
-available, as
+For distinct active primes $q,r$ with $Z<\log q,\log r\le T=.135L$,
+take $Q=qr$. Then $\log Q\le .270L$.
+
+\roomfor{6}
+The index $80$ is admissible in \eqref{fin:infheight} since
 $(.496-.270)/(1.0051\cdot.089)>80/32$. The first
 line of \eqref{fin:inf-readout} and
 $P_-(80)=456101905$ give
@@ -1208,13 +1196,10 @@ $\kappa\ge0$ of the $C$ harmonic approach can be
 retained with its nonnegative contribution.
 Substitute \eqref{fin:inf_F}, \eqref{fin:inf_J} and
 the simultaneous diagonal restoration bound into
-\eqref{eq:read}--\eqref{eq:comparison}. The left side of \eqref{eq:comparison} is bounded from below by
+\eqref{eq:read}--\eqref{eq:comparison}. With \(\theta=0.001675\) the left-hand side of \eqref{eq:comparison} is at least
 \begin{equation}\label{fin:inf-gap}
- \begin{split}
-  &1-.000616-.8005-12\cdot10^{-20}\\
-  &\qquad -(1+2\theta)\,.190-6\theta\,.25
-       >.0057>0,\qquad\theta=.001675 .
- \end{split}
+1-0.000616-0.8005-12\cdot10^{-20}
+ -(1+2\theta)\,0.190-6\theta\,0.25>0.0057>0.
 \end{equation}
 It follows that $R_1(N)+R_2(N)>0$ for every
 positive even integer with $\log N\ge4600$.
@@ -1238,7 +1223,3 @@ of exactly the physical rows of
 Section~\ref{sec:response}. Strict positivity in
 \eqref{eq:comparison} implies that the integer
 $R_1(N)+R_2(N)$ is at least one.
-
-
-
-

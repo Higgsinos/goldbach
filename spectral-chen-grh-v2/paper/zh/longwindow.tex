@@ -112,8 +112,8 @@
  &\quad-\sum_{j\ge0}\bigl(g(a_0+2j)-g(B+2+\kappa+2j)\bigr).
  \end{aligned}
 \]
-截断和取极限的步骤见 \code{GlobalOrderedPoisson.lean} 和 \code{GlobalOrderedLimit.lean}。
-特别地，由于 \(P_A(\gamma-t)/P_A(\gamma)=1+O_t(1/A)\) 对 \(\gamma\) 一致成立，故固定 \(t\) 且 \(B\to\infty\) 时，仍可沿用以原点为中心的泊松和渐近公式。
+模块 \code{GlobalOrderedPoisson} 和 \code{GlobalOrderedLimit} 分别给出截断与取极限的步骤。
+由于 \(P_A(\gamma-t)/P_A(\gamma)=1+O_t(1/A)\) 对 \(\gamma\) 一致成立，故固定 \(t\) 且 \(B\to\infty\) 时，仍可沿用以原点为中心的泊松和渐近公式。
 
 最后一个和式中的修正项也可直接估计。在网格 \(a_0+2j\)，\(0\le j<n\) 上，\(g\) 的左端点取值之和至少为
 \[

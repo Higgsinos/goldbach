@@ -4,7 +4,7 @@
 
 | Edition | PDF | TeX entry | Pages |
 |---|---|---|---:|
-| English, full | [characters.pdf](characters.pdf) | [characters.tex](characters.tex) | 129 |
+| English, full | [characters.pdf](characters.pdf) | [characters.tex](characters.tex) | 127 |
 | English, concise | [concise.pdf](concise.pdf) | [concise.tex](concise.tex) | 34 |
 | 中文详本 | [characters-zh.pdf](characters-zh.pdf) | [characters-zh.tex](characters-zh.tex) | 110 |
 | 中文简本 | [concise-zh.pdf](concise-zh.pdf) | [concise-zh.tex](concise-zh.tex) | 31 |
@@ -22,7 +22,7 @@ tectonic characters-zh.tex
 tectonic concise-zh.tex
 ```
 
-With a full TeX Live installation one can instead run `latexmk -xelatex characters.tex`, and analogously for the other entries. A separate output directory keeps the source tree free of auxiliary files. The quoted page numbers refer to the accompanying PDFs.
+With a full TeX Live installation one can instead run `latexmk -xelatex characters.tex`, and analogously for the other entries. A separate output directory keeps the source tree free of auxiliary files. The English full article was compiled with XeLaTeX (TeX Live 2025). The other three PDFs were compiled with Tectonic. The page numbers refer to these PDFs.
 
 ## Source structure
 

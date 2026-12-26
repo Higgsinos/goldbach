@@ -202,7 +202,7 @@ $e^{-a/32}$ 的拟议上界分子 $E_a$ 由
   .18e^{-Z}(4+2\cdot10^{-13})<10^{-4},
 \]
 因为 $e^{-Z}\le1/8000$。
-对较大的平方，使用 \eqref{flow:large-square}，并取 $v_{\rm lo}=.738/Z$ 与 \eqref{fin:squaretail} 的最后一个界。由 $bZ\le(10/9)Y^2$，此项上界至多为
+对较大的平方，使用 \eqref{flow:large-square}，由式 \eqref{eq:prime-product} 取 $v_{\rm lo}=.738/Z$，并用式 \eqref{fin:squaretail} 的最后一个界。由 $bZ\le(10/9)Y^2$，此项上界至多为
 \[
  \frac{3b}{2(.738/Z)}\,.1e^{-Y/2}
       \le\frac{.15}{.738}\frac{10}{9}
@@ -518,10 +518,8 @@ $G^\sigma(t_0)\le .013 e^{-3.24t_0}/1.002$。当 $t_0\ge1$ 时它小于 $.01e^{-
  - &180&483169
 \end{array}
 \]
-非负累积整数与两个符号的逐点上界由
-\ChenCode{SpectralChen.}\allowbreak\ChenCode{Resolvent.}\allowbreak\ChenCode{coeff} 和
-\ChenCode{SpectralChen.}\allowbreak\ChenCode{Resolvent.}\allowbreak\ChenCode{points} 的表给出，有限比较则是
-\ChenCode{SpectralChen.}\allowbreak\ChenCode{Resolvent.}\allowbreak\ChenCode{checked}。
+\ChenCode{SpectralChen.Resolvent} 中的两张表 \ChenCode{coeff} 和 \ChenCode{points}
+分别给出非负累积整数和两个符号的逐点上界，\ChenCode{checked} 验证全部有限比较。
 这是对 \eqref{fin:integral-comparison} 的标量有理比较，其初始条件来自七坐标完全本原源。
 
 在完整列表 $I=\mathcal P$ 上有 $1.002\gamma_I\le1.003$。结合标量比较与有限维度归一化，对 $x=.496L-\log Q$ 以及满足

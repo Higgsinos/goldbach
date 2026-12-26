@@ -125,7 +125,10 @@ For unit primes \(q,r\), rotate by \(t=N(qr)^{-1}\bmod105\). At a base prime \(p
  R_t(x)=\frac1{48}\Re\prod_{p=3,5,7}(P_p+C_p(t,x)),
  \qquad (x,105)=1 .
 \end{equation}
-It is nonnegative and equals the residue projection in \eqref{early:gram105}. When a unit coordinate matches even one phase residue, the seven nonprincipal blocks sum to the negative of the principal block. The full clipped bin \(i=\lceil64\log s\rceil-1<834\) is measured by the vector of reciprocals grouped by residue. Each of its \(105\) entries is bounded by an integer \(B_i(x)/E\), \(E=10^{10}\), using odd candidates and certified proper divisors or upward reciprocal bounds. Then the signed contraction gives the upper bin \(B^t(i)\ge\sum_xB_i(x)R_t(x)\). Write \(B_{\rm raw}^0(i)=\sum_xB_i(x)\), \(s(t)=\prod_{p=3,5,7}(p-2+\one_{t=0\bmod p})\).
+It is nonnegative and equals the residue projection in \eqref{early:gram105}. When a unit coordinate matches even one phase residue, the seven nonprincipal blocks sum to the negative of the principal block. 
+
+\roomfor{4}
+In a clipped bin \mbox{\(i=\lceil64\log s\rceil-1<834\)}, group the reciprocals by residue. Each of its \(105\) entries is bounded by an integer \(B_i(x)/E\), \(E=10^{10}\), using odd candidates and certified proper divisors or upward reciprocal bounds. Then the signed contraction gives the upper bin \(B^t(i)\ge\sum_xB_i(x)R_t(x)\). Write \(B_{\rm raw}^0(i)=\sum_xB_i(x)\), \(s(t)=\prod_{p=3,5,7}(p-2+\one_{t=0\bmod p})\).
 
 For the interval data \((l,h_1,z,y,d,\Delta,C,n,N_0)\), put \(Z'=z/64,Y=(y+1)/64,b=d/64\). Use either \(D=d,d-\Delta\) with \(64L\le D\le64L+\Delta\). The window integers \(W^{(C)}_k\) bound \(E xW_b(x)\) on \([e^{-k/64},\min(1,e^{(\Delta+3-k)/64})]\), by the maximum of \(x^2(1-x)\) and the minimum of \(x+x^2/2+x^3/3+x^4/4\). The zero digit is zero. The stored envelope \(f(k)\), with \(f(0)=0\), satisfies for every phase and required index
 \begin{equation}\label{early:curve}
@@ -134,13 +137,11 @@ For the interval data \((l,h_1,z,y,d,\Delta,C,n,N_0)\), put \(Z'=z/64,Y=(y+1)/64
 \end{equation}
 By symmetry at least one of the two long bins lies below \(834\). For the other use \(r_j=B^0_{\rm raw}(y+j)\) below \(834\), and \(2\lceil E/(y+j)\rceil\) above. The scalar RH reciprocal discrepancy on any interval of the tail is at most \(2\cdot18000000\) on scale \(E\); summation by parts bounds it using the positive variation of \(f\). With \(q_i=B^0_{\rm raw}(z+i)\), \(a_0=d-z-2y-2\), \(b_0=d-z-2y\), \(J_0=834-y\), the complete upper estimate is
 \[
- \begin{split}
- P_D={}&\sum_{i<a_0,j<b_0}q_i r_j f((D-z-2y-i-j)_+)\\
- &+2\cdot18000000\sum_{i<(b_0-J_0)_+}q_i
-                          \operatorname{Var}_+(f,(b_0-J_0)_+).
- \end{split}
+ P_D=\sum_{i<a_0}\sum_{j<b_0}q_i r_j f((D-z-2y-i-j)_+)
+       +36\,000\,000\Bigl(\sum_{i<m_0}q_i\Bigr)
+                     \operatorname{Var}_+(f,m_0),
 \]
-The sums and convolution coefficients in these formulas are exact integers with no-carry guards. The reciprocal normalization yields \({\cal H}\le (b/4)(N/E^3)(s(N)/15)P_D\). Since \(v\ge(m_v/E)s(N)/15,\ N\ge N_0\), the certified row inequality for each of the two \(D\) is
+where \(m_0=(b_0-J_0)_+\). The sums and convolution coefficients in these formulas are exact integers with no-carry guards. The reciprocal normalization yields \({\cal H}\le (b/4)(N/E^3)(s(N)/15)P_D\). Since \(v\ge(m_v/E)s(N)/15,\ N\ge N_0\), the certified row inequality for each of the two \(D\) is
 \begin{equation}\label{early:check105}
               6h_1(28E^3+P_DN_0)\le1600 N_0 E m_v\rho .
 \end{equation}
@@ -204,7 +205,14 @@ The complete base-block vector of moment integers on scale \(10^{12}\) is
 1155&3742768234984&14747095895372
 \end{array}
 \]
-The resulting \(10^{12}C(d)\) for \(d=1,13,17,221\) are \(396751221521595,\allowbreak243783599363940,\allowbreak235150640583119,\allowbreak216620419600966\). The full energy is \(134816291520749517/55000000000000\), with \(V_W^{\rm inv}/G_U=3456/3247\). The endpoint is less than \(4.31\cdot10^{-10}\), and the directed bound is at most \(175689651451/10^{12}\). The ordinary computation uses seven low coordinates \(3,5,7,11,13,17,19\), \(H=1008,k=1004,j=712\). The exact integer coefficients are
+For each of the four moduli the integer in the energy calculation is
+\[
+\begin{array}{c|rrrr}
+d&1&13&17&221\\
+\hline
+10^{12}C(d)&396751221521595&243783599363940&235150640583119&216620419600966
+\end{array}
+\] The full energy is \(134816291520749517/55000000000000\), with \(V_W^{\rm inv}/G_U=3456/3247\). The endpoint is less than \(4.31\cdot10^{-10}\), and the directed bound is at most \(175689651451/10^{12}\). The ordinary computation uses seven low coordinates \(3,5,7,11,13,17,19\), \(H=1008,k=1004,j=712\). The exact integer coefficients are
 \[
  \begin{array}{r|r}
  D(k)&1358691716535\\
@@ -234,7 +242,9 @@ For the first row \((5411,\allowbreak{}5424,\allowbreak{}520,\allowbreak{}1952,\
  Q_{45}&101479333666925892298901046377
  \end{array}
 \]
-The reflection example \eqref{fr:middle-first-cell} gives \(154822755240/10^{12}+d_N/2\), below the upper bound \(155699167509/10^{12}+d_N/2\). Inserting the ordinary integers, \(\tau=258682\) and \(v_{\rm int}=1803254365\) yields exact surplus \(0.0008153148\ldots>0.000815\).
+By \eqref{fr:middle-first-cell}, \(154822755240/10^{12}+d_N/2<155699167509/10^{12}+d_N/2\).
+With the ordinary data, \(\tau=258682\) and \(v_{\rm int}=1803254365\),
+the surplus is \mbox{\(0.0008153148\ldots>0.000815\)}.
 
 \subsection{Quantitative effect of the signed contraction}\label{early:sign}
 
@@ -268,4 +278,3 @@ The two signs hold on the original integer data, as certified by
 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Early.}\allowbreak{}\ChenCode{LowAblation.}\allowbreak{}\ChenCode{cell_}\allowbreak{}\ChenCode{margin_}\allowbreak{}\ChenCode{sign_}\allowbreak{}\ChenCode{change_}\allowbreak{}\ChenCode{with_}\allowbreak{}\ChenCode{packet}\allowbreak{}. This measures the effect of signed aggregation on this particular bound comparison.
 
 All \(112,195,146\) ordinary rows satisfy their strict checks with the bounds on the reflected term at the same parameters. The first \(112+89\) reflected rows use \eqref{early:check105}, the next \(106\) use \eqref{early:shortfee}, and the last \(146\) use the grouped frame and the inactive-prime correction. Thus \eqref{early:sufficient} and its joint-bound form give \(R_1(N)+R_2(N)>0\) throughout \(14\le L<56\).
-

@@ -43,12 +43,10 @@ Square progressions outside \(q^2\le N\) are zero. Replacing the
 progressions by their nonnegative majorants first, and only then
 increasing the coefficients to the convenient common ones, gives
 \begin{equation}\label{early:diag}
-\begin{split}
- \langle J V(hK)\rangle_*\ \le (1+2\theta)\bigg(
- &\frac12\sum_{q\in{\cal Q}_Y}\overline{\cal P}_q\\
- &+\frac12\sum_{q\in{\cal Q}_Y}\overline{\cal P}_{q^2}
-  +\sum_{q\in{\cal Q}_H}\overline{\cal P}_{q^2}\bigg).
-\end{split}
+\langle J V(hK)\rangle_*\le (1+2\theta)\biggl(
+ \frac12\sum_{q\in{\cal Q}_Y}
+   \bigl(\overline{\cal P}_q+\overline{\cal P}_{q^2}\bigr)
+ +\sum_{q\in{\cal Q}_H}\overline{\cal P}_{q^2}\biggr).
 \end{equation}
 The ordinary coefficient \(c_+=1/2+\theta\), the square coefficient
 \(c_-\) in the first interval, and the coefficient \(1\) above \(Y\)
@@ -63,8 +61,10 @@ short cells. On the complete auxiliary star range \(0\le t<N\),
 the scalar function \(s(t)=F(hK)-J(t)V(hK)\) has \(-19\le s(t)\le1\).
 The lower bound follows from \(|F|,|V|\le1\) and \(0\le J\le18\);
 the upper bound is the response bound with just the signed diagonal
-term. For \(w_*(t)\) the star weight and \(w_{\rm p}(t)\) the physical
-prime weight, both nonnegative, the pointwise restoration inequality is
+term.
+
+Write \(w_*(t)\) and \(w_{\rm p}(t)\) for the nonnegative star and
+prime weights. The pointwise restoration inequality is
 \[
   (w_*(t)-w_{\rm p}(t))s(t)
     \le (w_*(t)-w_{\rm p}(t))_+
@@ -311,11 +311,10 @@ There are \(112\) values \(224\le l<336\). Here \(R\le e^{a/2}\), \(e^{b/2}<R'+1
 \[
     Y=j/16,\qquad 75\le j\le113,\qquad l+1\le3j .
 \]
-For the first row \(j=75\); for the second and third rows \(j=76\). As \(l\) increases the prescribed \(j\)'s advance by one after two or three rows. Equivalently the full list begins \(75,76,76,77,77,77\) and then contains three copies of each integer \(78,\dots,112\), followed by one copy of \(113\). The exact list and the row parameters check the endpoint \(e^Y\) against \(y_0\). The prime list between \(11\) and \(1500\) has a verified upper logarithm for each entry. With logarithms on scale \(J_0=10^{12}\), the coordinate list and its upper logarithms are
+For the first row \(j=75\); for the second and third rows \(j=76\). As \(l\) increases the prescribed \(j\)'s advance by one after two or three rows. Equivalently the full list begins \(75,76,76,77,77,77\) and then contains three copies of each integer \(78,\dots,112\), followed by one copy of \(113\). The exact list and the row parameters check the endpoint \(e^Y\) against \(y_0\). The prime list between \(11\) and \(1500\) has a verified upper logarithm for each entry. For \((p_1,p_2,p_3)=(3,5,7)\), let \(l_i\) be an integer upper bound for \(J_0\log p_i\)
+with \(J_0=10^{12}\). We use
 \begin{equation}\label{early:s02logs}
-       (p_1,p_2,p_3)=(3,5,7),\qquad
-       (l_1,l_2,l_3)=(1098612288669,\ 1609437912435,\
-                          1945910149056).
+       (l_1,l_2,l_3)=(1098612288669,\,1609437912435,\,1945910149056).
 \end{equation}
 The prefix products are \(P_0=1,P_1=3,P_2=15,P_3=105\).
 
@@ -484,7 +483,7 @@ In these rows the reflected term is at most \(\rho/S_2\) in Subsection~\ref{earl
 The factor two on \(T_2\), for example, corresponds to the full square bound above \(Y\). After division by \(10000\cdot2S_2\), this gives \eqref{early:sufficient} with the endpoint and physical restoration terms included. All \(112\) rows satisfy \eqref{early:check02}, using the exact directed root, logarithms, prime list and signed reflection certificate. The assertion is the finite integer calculation \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Early.}\allowbreak{}\ChenCode{checked02}\allowbreak{}, with the row conditions proved separately and all \(q\) and \(q^2\) progression bounds used by \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Early.}\allowbreak{}\ChenCode{very_short_cell_positive}\allowbreak{}.
 
 \paragraph{Fine reciprocal masses in S03.}
-The row parameters is \((l,h_1,z,y,\rho)\), and
+The row parameters are \((l,h_1,z,y,\rho)\), and
 \[
        a=l/400,\quad b=h_1/400,\quad Z=z/16,\quad Y=y/16 .
 \]
@@ -530,8 +529,7 @@ Define the actual integer dot products
  A_3&=\sum_{i<m\le j}a_mW_m
        +\one_{j>832}\,2\operatorname{up}(S832^5,1000j^5)W_j,\\
  Q_3&=\sum_{i<m\le J}b_mV_m,\\
- E_3&=360\operatorname{up}(SP,{\mathsf e}(l,800))\\
-    &\hspace{10mm}
+ E_3&=360\operatorname{up}(SP,{\mathsf e}(l,800))
              +11\operatorname{up}(SP,{\mathsf e}(\min(416,2y),32)).
 \end{split}
 \end{equation}
@@ -540,7 +538,7 @@ Then \(A_3/S^2\) is the ordinary marked bound, and \(Q_3/(2S^2)\) is the square 
       \frac{\widehat U}{2(e^{J/64}-2)}
                             \le 1.1\,\widehat U e^{-J/64}.
 \]
-The full square endpoint sum is at most \(12\widehat U e^{-L/2}\), and the weighted core and tail counts need at most \(3/2\) of this bound. Physical restoration losses at most another \(12\widehat U e^{-L/2}\), since \(B(N)+55+19 e^Z\le2\sqrt N\) for the present \(e^Z\le240\) and \(L\ge21\). Their total is bounded by \(30\widehat U e^{-L/2}\). The additional \(6\widehat U e^{-L/2}\) covers the symbol inflation and the \(16\cdot10^{-12}\) in the ordinary estimate, since \(\widehat U\ge5\), \(L<44\), and \(30/3^{22}>17\cdot10^{-12}\). These inequalities follow from \eqref{early:sqcap}, the actual endpoint counts bounded by \(\sqrt N\), the restoration numerator in \eqref{early:sufficient} and the row's \(\widehat U\ge5\). The exponent \(e^{-L/2}\) is at most the first directed reciprocal in \eqref{early:dot03}, and the exponent \(e^{-J/64}\) is at most the second reciprocal. This gives the coefficients \(360,11\) in that formula.
+The full square endpoint sum is at most \(12\widehat U e^{-L/2}\), and the weighted core and tail counts need at most \(3/2\) of this bound. Restoring the original sample costs at most another \(12\widehat U e^{-L/2}\), since \(B(N)+55+19 e^Z\le2\sqrt N\) for the present \(e^Z\le240\) and \(L\ge21\). Their total is bounded by \(30\widehat U e^{-L/2}\). The additional \(6\widehat U e^{-L/2}\) covers the symbol inflation and the \(16\cdot10^{-12}\) in the ordinary estimate, since \(\widehat U\ge5\), \(L<44\), and \(30/3^{22}>17\cdot10^{-12}\). These inequalities follow from \eqref{early:sqcap}, the actual endpoint counts bounded by \(\sqrt N\), the restoration numerator in \eqref{early:sufficient} and the row's \(\widehat U\ge5\). The exponent \(e^{-L/2}\) is at most the first directed reciprocal in \eqref{early:dot03}, and the exponent \(e^{-J/64}\) is at most the second reciprocal. This gives the coefficients \(360,11\) in that formula.
 
 The row bound to compare is therefore
 \begin{equation}\label{early:check03}
@@ -655,7 +653,7 @@ The bin weights in \eqref{early:vector105} are then bounded by these coordinates
    B^t(i)=\sum_{\substack{\xi\bmod105\\
                      \xi\ne t\pmod p\ (p=3,5,7)}}B_i(\xi).
 \]
-On unit residues this last equality is exact by \eqref{early:tensor105}, using the strict negative-block cancellation whenever it occurs. On nonunits the integer upper bounds can be included. This bound is used simultaneously for all \(105\) phases simultaneously. The uncontracted mass is denoted \(B^0_{\rm raw}(i)=\sum_\xi B_i(\xi)\). The \(738\) finite candidate-bin certificates are independently checked, together with the no-carry identity for extracting \(B^t(i)\) from the product of the bin word and the reversed \(0,1\) word of eligible residues. For \(i\ge256\) the required guard is \(105B^0_{\rm raw}(i)<2^{36}\). These finite residue-bin bounds do not use any hypothesis about prime distribution in arithmetic progressions.
+On unit residues this last equality is exact by \eqref{early:tensor105}, using the strict negative-block cancellation whenever it occurs. On nonunits the integer upper bounds can be included. The same bound holds for all \(105\) phases. The uncontracted mass is denoted \(B^0_{\rm raw}(i)=\sum_\xi B_i(\xi)\). The \(738\) finite candidate-bin certificates are independently checked, together with the no-carry identity for extracting \(B^t(i)\) from the product of the bin word and the reversed \(0,1\) word of eligible residues. For \(i\ge256\) the required guard is \(105B^0_{\rm raw}(i)<2^{36}\). These finite residue-bin bounds do not use any hypothesis about prime distribution in arithmetic progressions.
 
 \paragraph{The directed window.}
 For a reflected row let \(z=64Z'\), \(y=64Y-1\), and \(d=64b\), which are integers in the certificate. It has
@@ -750,14 +748,12 @@ Let
  a_0=d-z-2y-2,\qquad b_0=d-z-2y,\qquad
  q_i=B^0_{\rm raw}(z+i)\quad(0\le i<a_0).
 \]
-The finite interval comparisons verify \(0\le b_0<n\) and the relevant bin endpoints. For either allowed \(D\), set \(k=D-z-2y\). The resulting complete integer upper bound is
+The finite interval comparisons verify \(0\le b_0<n\) and the relevant bin endpoints. For either allowed \(D\) put \(k=D-z-2y\) and \(m_0=(b_0-J_0)_+\).
+The integer upper bound is
 \begin{equation}\label{early:pay105}
-\begin{split}
- P_D={}&\sum_{i<a_0}\sum_{j<b_0}q_i r_j f((k-i-j)_+)\\
-       &+2\cdot18000000
-            \left(\sum_{i<(b_0-J_0)_+}q_i\right)
-                         {\rm Var}_+(f,(b_0-J_0)_+).
-\end{split}
+ P_D=\sum_{i<a_0}\sum_{j<b_0}q_i r_j f((k-i-j)_+)
+       +36\,000\,000\Bigl(\sum_{i<m_0}q_i\Bigr)
+                      \operatorname{Var}_+(f,m_0).
 \end{equation}
 This follows by applying \eqref{early:var105} to each \(q\)-bin in \eqref{early:oneinner}, and using the nonnegative verified reciprocal bounds for the short \(q\)-bins. The positive variation uses upper indices on the entire interval, so it covers either choice of \(D\). For the main convolution use base \(2^{144}\). The guard
 \[
@@ -998,13 +994,12 @@ Thus \(R_{4,k}\) controls the square root of the fourth moment. The last inequal
 
 Put \({\cal W}={\mathsf u}(P/{\mathsf e}_{-}(h_1-50y,400))\), \(P=2^{160}\), a directed upper bound for \(e^{b-2Y}\). For a column modulus \(d\), put \(X_d=J\log_{\rm up}(d)\) and compute
 \begin{equation}\label{early:shortcost}
-\begin{split}
- C_k(d)&=\omega_k\,{\mathsf s}
-       \left(\sigma+\frac{\beta{\cal W}}{dk}\right)
-          \Bigl[.259(R_{4,k}+2R_{2,k}X_d+X_d^2)\\
-       &\hspace{35mm} +1.296 J(R_{2,k}+X_d)+1.884J^2\Bigr],\\
- C(d)&={\mathsf u}\left(\sum_k C_k(d)\right).
-\end{split}
+\begin{aligned}
+ P_k^*(x)&=0.259(R_{4,k}+2R_{2,k}x+x^2)
+          +1.296 J(R_{2,k}+x)+1.884J^2,\\
+ C_k(d)&=\omega_k\,{\mathsf s}\left(\sigma+\frac{\beta{\cal W}}{dk}\right)
+        P_k^*(X_d),\qquad C(d)={\mathsf u}\left(\sum_k C_k(d)\right).
+\end{aligned}
 \end{equation}
 The shifted polynomial of \eqref{fr:short-fee} contains
 \(0.259(R_{2,\allowbreak{}k}+J\log d)^2+0.259\max(0,\allowbreak{}R_{4,\allowbreak{}k}-R_{2,\allowbreak{}k}^2)\).
@@ -1168,7 +1163,10 @@ The numerator of \(Y\) is divisible by four, so \(j=y/4\) is an integer height i
 \]
 Here \(p_0\) is the last low prime. The actual vacant product is at least the indicated bound \(v_{\rm int}/10^{10}\), and \(v_0\ge.15\) in each row. The low list is the complete prefix of odd primes up to the indicated cutoff. Every ordinary mark is at least \(59\), so the source from the last line of Table~\ref{early:markconstant} applies.
 
-Let \(J=\min(416,\lfloor l/16\rfloor)=\min(416,\lfloor k/2\rfloor)\). The explicit prime list goes from the smallest possible final low prime to \(\lfloor e^7\rfloor\), with directed upper \(1/32\) logarithmic shifts \(j(q)\le224\). For \(m\ge225\), let \(a_m\) be the stored ordinary reciprocal bound at the \(1/32\) logarithmic grid. For \(m\le416\), \(a_m/S\) bounds the corresponding mass \((q-1)^{-1}\), using independently certified sums of \((q-2)^{-1}\). For \(m>416\) the RH prime envelope and its directed discrepancy, as in the preceding family, are used. More precisely, at grid width \(1/K_0\), \(K_0=32\) or \(64\), the analytic bound for \(m>13K_0\) is supplied by the integers
+Let \(J=\min(416,\lfloor l/16\rfloor)=\min(416,\lfloor k/2\rfloor)\). The explicit prime list goes from the smallest possible final low prime to \(\lfloor e^7\rfloor\), with directed upper \(1/32\) logarithmic shifts \(j(q)\le224\). For \(m\ge225\), let \(a_m\) denote the stored ordinary reciprocal bound on the grid of mesh \(1/32\). 
+
+\roomfor{5}
+For \(m\le416\), \(a_m/S\) bounds the corresponding mass \((q-1)^{-1}\), using independently certified sums of \((q-2)^{-1}\). For \(m>416\) the RH prime envelope and its directed discrepancy, as in the preceding family, are used. More precisely, at grid width \(1/K_0\), \(K_0=32\) or \(64\), the analytic bound for \(m>13K_0\) is supplied by the integers
 \[
  \begin{split}
  h_K(m)&=\operatorname{up}(S(13K_0)^5,1000m^5),\\
@@ -1178,18 +1176,14 @@ Let \(J=\min(416,\lfloor l/16\rfloor)=\min(416,\lfloor k/2\rfloor)\). The explic
 \]
 An upper bound for the bin is \(c(m-1)+h_K(m-1)-h_K(m)\) and the upper endpoint discrepancy is \(2h_K(m)\). These are the Taylor bound for the logarithmic reciprocal integral on a bin and the decreasing RH error of \eqref{eq:analytic-abel}. In particular the S45 integer \(a_m\) is compared to the directed bin bound and the stored \(e_m\) to the endpoint discrepancy. For \(m\le416\) only the finite upper mass is required and the discrepancy is zero. The discrepancy formula in the S03 dot product \eqref{early:dot03} is this rule with \(K_0=64\).
 
-Write \(W_m=S+U(k-m)\), as before. The square bound at admissible heights is \(W_{2m}\). The actual integer ordinary and square dot products are
+Write \(W_m=S+U(k-m)\), as before. The square bound at admissible heights is \(W_{2m}\). Writing \(\mathcal P_0=\{q\in\PP:p_0<q\le e^7\}\), the two integer dot products are
 \begin{equation}\label{early:dot45}
-\begin{split}
- A_{45}={}&\sum_{m=225}^{j}a_m W_m+e_jW_j
-       +\sum_{\substack{p_0<q\le e^7\\q\ {\rm prime}}}
-                       \operatorname{up}(S,q-1)W_{j(q)},\\
- Q_{45}={}&
-       \sum_{\substack{p_0<q\le e^7\\q\ {\rm prime}}}
-                       \operatorname{up}(S,q(q-1))W_{2j(q)}\\
-      &+\sum_{m=225}^{J}
-            \operatorname{up}(a_mP,{\mathsf e}(m-1,32))W_{2m}.
-\end{split}
+\begin{aligned}
+ A_{45}&=\sum_{m=225}^{j}a_m W_m+e_jW_j
+        +\sum_{q\in\mathcal P_0}\operatorname{up}(S,q-1)W_{j(q)},\\
+ Q_{45}&=\sum_{q\in\mathcal P_0}\operatorname{up}(S,q(q-1))W_{2j(q)}
+        +\sum_{m=225}^{J}\operatorname{up}(a_mP,{\mathsf e}(m-1,32))W_{2m}.
+\end{aligned}
 \end{equation}
 For the square bound in a core bin \(m\), \(1/q\le e^{-(m-1)/32}\) at each prime in the bin. Thus \(\operatorname{up}(a_mP,{\mathsf e}(m-1,32))\) controls the square mass at the same scale. We first replace the signed square progression value by a nonnegative majorant before including it with the full upper coefficient one. The explicit prime and bin lists meet at directed height \(224\), so every actual required prime \(q>e^Z\) is covered by the former below this height and by reciprocal bins above it. The ordinary heights satisfy \(j(q)\le k\) and the core squares \(2j(q)\le k\), giving the applicable progression bounds of \eqref{early:packedread}.
 
@@ -1271,8 +1265,8 @@ Consequently
  \end{split}
 \]
 The ordinary sum over all primes already supplies the inactive-prime
-correction. In \eqref{fr:middle-first-cell} the endpoints are
-\(520/128,1952/128\) and the cutoff is \(U=210\). The upper bound in
+correction. The example in \eqref{fr:middle-first-cell} uses
+\(Z=520/128\), \(Y=1952/128\) and \(U=210\). The upper bound in
 \eqref{early:ref45} exceeds the directed bound in that example by
 \[
  \left(\frac{153199167509+2500000000}{10^{12}}+\frac{d_N}2\right)
@@ -1407,4 +1401,3 @@ The S02 certificates cover \(14\le L<21\). For \(21\le L<5411/128\), the certifi
 \]
 throughout \eqref{early:range}. This is the statement of
 \ChenCode{Second.}\allowbreak\ChenCode{short_spectral_of_prices}. The next section treats \(L\ge56\) with the same actual representation count and the corresponding higher spectral cells.
-

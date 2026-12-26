@@ -88,7 +88,7 @@
 由乘法 Parseval，模 $m$ 完整群上的短能量恰等于单位余数类信号的平方和。对于奇短素数，同一余数类相邻两项至少相隔 $2m$。在递增列表 $q_i$ 中于是有 $m/\sqrt{q_i}\le\sqrt{q_i}-\sqrt{q_{i-1}}$。作望远镜求和并计入两种次序，证明
 
 \begin{equation}
- \sigma_0=\sum_{q\in\mathcal Q}\frac1q,qquad
+ \sigma_0=\sum_{q\in\mathcal Q}\frac1q,\qquad
  \Sigma_0=2\sum_{q\in\mathcal Q}\left(\sqrt{Q_0/q}-1\right).
  \label{fr:spacing-def}
 \end{equation}
@@ -150,12 +150,11 @@
 \]
 这里用早段分箱的标量倒数偏差，对长窗斜坡乘以四。对 $D\in\{d,d-2,d-4,d-6\}$，记 $k_0=D-z-2y$，第二长坐标与短坐标给出
 \begin{equation}\label{fr:short-principal}
- \begin{split}
- P_D={}&\sum_{i<a_0,\ j<b_0}q_i r_j f((k_0-i-j)_+)\\
-   &+4\cdot18000000\left(\sum_{i<(b_0-J_0)_+}q_i\right)
-             \operatorname{Var}_+(f,(b_0-J_0)_+) ,
- \end{split}
+ P_D=\sum_{i<a_0}\sum_{j<b_0}q_i r_j f((k_0-i-j)_+)
+       +72\,000\,000\Bigl(\sum_{i<m_0}q_i\Bigr)
+                   \operatorname{Var}_+(f,m_0),
 \end{equation}
+此处 \(m_0=(b_0-J_0)_+\)。
 其中 $\operatorname{Var}_+(f,m)=\sum_{i<m}(f(i+1)-f(i))_+$。
 两次卷积使用精确打包整数乘积，并分别核验基 $2^{88}$ 和 $2^{144}$ 上无进位。
 由 $W_b(qrs/N)=N(qrs/N)W_b(qrs/N)/(qrs)$，归一化之前的主质量至多为 $bNP_D/(64E^4)$。证书在四个有向端点上均核验 $6h_1 P_D2^{52}\le64\cdot400 E^4m$，给出整个单元上的 $A_0=m/2^{52}$。内部倒数和窗尺度为 $E$，质量界包含两个窗肩的分母 $16$。
@@ -337,7 +336,7 @@
 
 由 $I_1(g)\le2$ 和调和和界，$\sum_{d,e}xS_{de}^2\le4(1+\log U)$。故误差平方和至多为 $216L^7e^{-0.03L}$，在 $L\ge4600$ 时递减，并且至多 $216(4600)^7/(2.7)^{138}<10^{-28}$。这给出整个半线的一致误差 $10^{-14}$。
 
-对角估计来自 RH 多项式矩：支持于 $p\le T$ 的 $\mathcal T_T(p)=\log p(p/T+1/6000)(1-p/T)$ 的和至多 $1.00052T/6$。对称框架中，$\log r+\log s=L-\log q+\log x$，其中 $x=qrs/N$。因 $\log r,\log s\ge1500$，$-x\log x\le1/2$ 的额外损失由 $(\log r+\log s)/6000$ 吸收。因此
+对角估计来自 RH 多项式矩：在 $e^{400}\le p\le T$ 上， $\mathcal T_T(p)=\log p(p/T+1/6000)(1-p/T)$ 之和至多 $1.00052T/6$。对称框架中，$\log r+\log s=L-\log q+\log x$，其中 $x=qrs/N$。因 $\log r,\log s\ge1500$，$-x\log x\le1/2$ 的额外损失由 $(\log r+\log s)/6000$ 吸收。因此
 
 \begin{equation}
  B G(r)G(s)W_L(x)\le
@@ -345,7 +344,7 @@
  \label{fr:halfprincipal-sym}
 \end{equation}
 
-其中 $G$ 为公共长窗，$B=L-\log q$、$A=L/3-1$。利用对称性及 $r\le N/(qe^A)$ 对双长变量求和；未选中主质量除以 $X$ 后的上界为 $(1.00052/2)$ 乘以权 $(L/B)(\log((B-A)/A)+10^{-9})$ 下的素数倒数质量。在等距网格 $i/42000$（$3738\le i<14000$）上，以左端点控制对数因子，以右端点控制 $L/B$。小区间的素数倒数质量至多 $1/i+10^{-12}$。有向对数及有限有理和给出加权质量的上界 $0.56247$，故主系数至多 $0.2814$。对于非对称框架，将多项式矩只用于高变量，并除以 $\log s\ge L/3-1$。其余两个倒数质量分别由 $0.694,0.696$ 控制。因密度系数为 $L/6$，除以 $X$ 后得 $A_0\le(1.00052/6)(0.694)(0.696)(3.003)<0.245$。
+其中 $G$ 为公共长窗，$B=L-\log q$、$A=L/3-1$。利用对称性及 $r\le N/(qe^A)$ 对双长变量求和；未选中主质量除以 $X$ 后的上界为 $(1.00052/2)$ 乘以权 $(L/B)(\log((B-A)/A)+10^{-9})$ 下的素数倒数质量。在等距网格 $i/42000$（$3738\le i<14000$）上，以左端点控制对数因子，以右端点控制 $L/B$。小区间的素数倒数质量至多 $1/i+10^{-12}$。有向对数及有限有理和给出加权质量的上界 $0.562467465328<0.56247$，故主系数至多 $0.2814$。对于非对称框架，将多项式矩只用于高变量，并除以 $\log s\ge L/3-1$。其余两个倒数质量分别由 $0.694,0.696$ 控制。因密度系数为 $L/6$，除以 $X$ 后得 $A_0\le(1.00052/6)(0.694)(0.696)(3.003)<0.245$。
 
 与 \eqref{fr:compact-fee} 相同的欧拉因子约消，使用粗列迹 $\mathfrak G\ge\rho E_P(\log U-1)$ 和 $\log U-1\ge0.242L$，给出 $\alpha/(V_N(z)\mathfrak G)\le1.80(0.089)/0.242$。此处 $z\ge12000$ 且 $\varepsilon\le0.001$。根据 \eqref{fr:uniformread}，大反射素数的归一化质量上界分别至多 $0.187$、$0.163$。由 $zV_N(z)\ge1$，端点 $bU/B_*\le6Le^{-0.6685L}<0.001$。故
 
@@ -356,4 +355,3 @@
 \end{equation}
 
 由 \eqref{fr:cover}，这些上界适用于区间内每个偶数 $N$ 的真实互异因子 $F_3,G_3$ 行，形式化证明见 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{halfF_row_bound}\allowbreak{} 和 \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{halfG_row_bound}\allowbreak{}。
-

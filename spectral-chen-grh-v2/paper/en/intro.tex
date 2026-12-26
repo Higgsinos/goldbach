@@ -1,29 +1,40 @@
-
 \begin{abstract}
-Assume the Riemann hypothesis for the zeta function and the generalised
-Riemann hypothesis for primitive nonprincipal Dirichlet characters. Every
-even integer \(N\ge4\) is the sum of a prime and an integer having one or
-two prime factors, counted with multiplicity. We associate to \(m=N-p\)
-a symmetric operator on pairs of its prime divisors. The relative trace
-of a resolvent distinguishes two-factor configurations from four
-families of triples. We estimate the trace by tensor Fourier expansion
-on the original prime sample and estimate the triples by character
-projection on the reflected sample. The two estimates have a common
-normalisation and give a strict inequality at each \(N\).
-The proof includes a finite binary certificate, rational interval
-calculations and a uniform estimate on an infinite interval.
-The theorem is formalised in Lean~4 with both zero hypotheses explicit.
+We prove that every even integer \(N\ge4\) has a representation
+\(N=p+q\) or \(N=p+qr\) with \(p,q,r\) prime, allowing \(q=r\).
+We assume the Riemann hypothesis for \(\zeta(s)\) and the generalised
+Riemann hypothesis for primitive nonprincipal Dirichlet characters.
+A relative resolvent trace on pairs of prime factors of \(N-p\)
+enters a weight that is positive on certain semiprimes. Outside
+the two desired layers, only four types of triples can have positive
+weight. A tensor Fourier expansion gives a lower bound for the
+weighted prime sum. Character projection on the full unit groups
+of the progression moduli bounds the contribution of the triples.
+Both estimates hold at the same \(N\). The proof is formalised in
+Lean~4, including the finite calculations and the uniform estimate
+for \(\log N\ge4600\).
 \end{abstract}
 
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\textit{Formalisation.} The project contains \(233\,508\)
+lines of Lean source in \(1\,177\) modules. A large language model
+in Codex contributed substantially to the Lean formalisation and
+the generation of numerical certificates.\par\nobreak
+\noindent\mbox{\url{https://github.com/Higgsinos/goldbach/tree/main/spectral-chen-grh-v2}}.}
+\endgroup
+
 \section{The two layers}\label{sec:intro}
-For a fixed even integer \(N\), put
+Chen \cite{Chen} proved the sufficiently large case unconditionally.
+For the all-even assertion under GRH, see also Liu \cite{Liu}.
+We compare two spectral estimates at a fixed even integer \(N\).
+Write
 \[
  R_j(N)=\#\{p<N:p\text{ prime},\ N-p\ge2,\ \Omega(N-p)=j\},
  \qquad j=1,2 .
 \]
 Here \(\Omega\) counts prime factors with multiplicity. The layers are
 disjoint. In particular \(p+q^2=N\) contributes once to \(R_2(N)\).
-We shall use the sum of the layers throughout.
+The proof of the theorem is completed in Section~\ref{sec:conclusion}.
 
 \begin{theorem}\label{thm:main}
 Suppose that every zero \(s\) in \(0<\Re s<1\) of \(\zeta(s)\) or of
@@ -37,30 +48,27 @@ Equivalently \(N=p+q\) or \(N=p+qr\) with primes \(p,q,r\), allowing \(q=r\).
 \end{theorem}
 
 \subsection{Where the second layer enters}
-A useful statistic for this problem may take the same value on a prime
-and on two large primes. This freedom changes the range of a local
-operator inequality. In our construction it is particularly easy to
-see the change. Write \(L=\log N\). Split the prime factors of \(m=N-p\)
-by logarithmic size. Call the last two bands \(B,H\). If \(m\) is the
-product of distinct primes in \(HH\), the statistic is \(1\). On \(BH\)
-it is \(1/2+\theta\). The part of the estimate assigned to triples
-vanishes in both cases. A bound restricted to the first layer would
-already fail on either of these rows.
+The useful feature of the second layer is that a prime and a product
+of two large primes can receive the same weight. To see this, write
+\(L=\log N\) and group the prime factors of \(m=N-p\) by logarithmic
+size. Denote the two highest bands by \(B,H\).
+The response \(\mathcal R\) defined in \eqref{eq:response} equals
+\(1\) on a product of two distinct primes in \(H\) and
+\(1/2+\theta\) on a product with one factor in each band.
+Neither product contributes to the triple sums. Thus a comparison
+with \(R_1(N)\) alone would fail on these very integers.
 
-We seek a statistic whose remaining positive values can be estimated by
-reflection. Let \(\mathcal R\) be the response in \eqref{eq:response}
-and let \(\langle\cdot\rangle\) denote a logarithmically weighted prime
-sum divided by \(B_*>0\). A classification of the positive values at
-\(\Omega(m)\ge3\) leaves only four triple configurations. Their
-contributions are bounded by two sums \(F_3,G_3\) over genuine prime
-reflections. The proof rests on the strict sign in
+For \(\Omega(m)\ge3\) only four types of triples can have positive
+response. On writing \(p=N-qrs\), their contribution is bounded
+by two sums \(F_3,G_3\). With \(\langle\cdot\rangle\) denoting
+the normalised prime sum in \eqref{eq:sample}, the central estimate
+for \(L\ge14\) is
 \begin{equation}\label{eq:core}
  \underbrace{\langle\mathcal R\rangle}_{\text{prime sample}}
    -\underbrace{\big((1+2\theta)F_3+6\theta G_3\big)}_{\text{reflected triples}}
    >0 ,
 \end{equation}
-and the comparison
-\eqref{eq:comparison} gives \eqref{eq:goal}.
+which gives \eqref{eq:goal} by \eqref{eq:comparison}. A finite calculation covers \(L<14\).
 
 \subsection{Two spectral calculations at a fixed integer}
 The original sample and the reflected sample require different
@@ -71,8 +79,8 @@ prime variable in progressions. On the reflected sample one has
 \(p+qrs=N\). After fixing a modulus, the characters of its full unit
 group form the orthogonal basis used to measure simultaneous
 correlations. A primitive character enters only after this projection,
-when a zero sum has to be estimated. In general its conductor is
-strictly smaller than the modulus. This order of operations keeps both
+when a zero sum has to be estimated. Its conductor can be much
+smaller than the modulus. This order of operations keeps both
 the size of the ambient space and the smaller analytic cost.
 
 \BriefOnly{Chen's switching principle \cite{Chen} motivates the use of

@@ -136,13 +136,11 @@ S03 中 \(a=l/400,b=h_1/400,Z=z/16,Y=y/16\)，\(k=\lfloor2l/25\rfloor,i=4z,j=4y,
 \end{equation}
 利用对称性，两个长箱中至少一个低于 \(834\)。对另一个在 \(834\) 以下取 \(r_j=B^0_{\rm raw}(y+j)\)，在其上取 \(2\lceil E/(y+j)\rceil\)。刻度 \(E\) 上的 RH 标量倒数误差在尾部任意区间上至多为 \(2\cdot18000000\)，分部求和利用 \(f\) 的正变差控制该误差。置 \(q_i=B^0_{\rm raw}(z+i)\)、\(a_0=d-z-2y-2\)、\(b_0=d-z-2y\)、\(J_0=834-y\)，完整上界为
 \[
- \begin{split}
- P_D={}&\sum_{i<a_0,j<b_0}q_i r_j f((D-z-2y-i-j)_+)\\
- &+2\cdot18000000\sum_{i<(b_0-J_0)_+}q_i
-                          \operatorname{Var}_+(f,(b_0-J_0)_+).
- \end{split}
+ P_D=\sum_{i<a_0}\sum_{j<b_0}q_i r_j f((D-z-2y-i-j)_+)
+       +36\,000\,000\Bigl(\sum_{i<m_0}q_i\Bigr)
+                     \operatorname{Var}_+(f,m_0),
 \]
-这些公式的和及卷积系数均为精确整数，并核验无进位。倒数归一化给出 \({\cal H}\le (b/4)(N/E^3)(s(N)/15)P_D\)。由于 \(v\ge(m_v/E)s(N)/15,\ N\ge N_0\)，对两个 \(D\) 经核验的行条件均为
+其中 \(m_0=(b_0-J_0)_+\)。这些公式的和及卷积系数均为精确整数，并核验无进位。倒数归一化给出 \({\cal H}\le (b/4)(N/E^3)(s(N)/15)P_D\)。由于 \(v\ge(m_v/E)s(N)/15,\ N\ge N_0\)，对两个 \(D\) 经核验的行条件均为
 \begin{equation}\label{early:check105}
               6h_1(28E^3+P_DN_0)\le1600 N_0 E m_v\rho .
 \end{equation}
@@ -275,8 +273,7 @@ S45 中令 \(k=\lfloor l/8\rfloor,\allowbreak{}\ j=y/4,\allowbreak{}\ J=\min(416
   1-.00230-\frac{18856952482+2\cdot597054772}{2\cdot10^{10}}
                              =-.0048531013<0 .
 \end{equation}
-两个符号均在原始整数区间数据上成立，对应
-\allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Early.}\allowbreak{}\ChenCode{LowAblation.}\allowbreak{}\ChenCode{cell_}\allowbreak{}\ChenCode{margin_}\allowbreak{}\ChenCode{sign_}\allowbreak{}\ChenCode{change_}\allowbreak{}\ChenCode{with_}\allowbreak{}\ChenCode{packet}\allowbreak{}。这定量说明带符号聚合在该特定上界比较中的作用。
+在同一组原始整数区间数据上，\ChenCode{Second.Early.LowAblation} 中的
+\ChenCode{cell_margin_sign_change_with_packet} 验证了上述两个符号。这定量说明带符号聚合在该特定上界比较中的作用。
 
 全部 \(112,195,146\) 个普通行均用同一组参数的反射项上界满足严格比较。前 \(112+89\) 个反射行使用 \eqref{early:check105}，随后 \(106\) 个使用 \eqref{early:shortfee}，最后 \(146\) 个使用分组框架与无效素数相消项。于是 \eqref{early:sufficient} 及其联合上界形式给出整个 \(14\le L<56\) 上 \(R_1(N)+R_2(N)>0\)。
-

@@ -1,24 +1,30 @@
-
 \begin{abstract}
-假设黎曼 $\zeta$ 函数满足黎曼猜想，且一切本原非主 Dirichlet 特征的
-$L$ 函数满足广义黎曼猜想。我们证明，每个偶数 \(N\ge4\) 都可分解为一个素数
-与一个恰有一或两个素因子的整数之和，素因子按重数计。
-对 \(m=N-p\)，在其素因子对张成的空间上构造对称算子。
-预解式的相对迹将双因子构型同四类三因子构型区分开来。
-原素数样本上的迹由张量 Fourier 展开估计，反射样本上的三因子项由特征正交投影估计。
-两侧采用同一归一化，逐个 \(N\) 得到严格正的差额。
-证明包括小范围的二素数证书、有限区间的有理数计算和无穷区间上的一致估计。
-定理已在 Lean~4 中形式化，两条零点假设均显式列出。
+假设黎曼 \(\zeta\) 函数满足黎曼猜想，所有本原非主 Dirichlet 特征的
+\(L\) 函数满足广义黎曼猜想。本文用谱方法证明，对每个偶数 \(N\ge4\)，
+都有 \(N=p+q\) 或 \(N=p+qr\)，其中 \(p,q,r\) 为素数，允许 \(q=r\)。
+证明在同一个 \(N\) 上比较两个和。我们在 \(N-p\) 的素因子对上构造算子，
+其预解式的相对迹使部分半素数保留正权，并把两层以外的正贡献限制在
+四类三因子构型上。原素数和用张量 Fourier 展开估计，三因子项则在
+等差进程实际模数的完整单位群上用特征正交性估计。证明已在 Lean~4 中
+形式化，涵盖有限计算及 \(\log N\ge4600\) 时的一致估计。
 \end{abstract}
 
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\small 形式化说明。项目共 \(1\,177\) 个 Lean 模块，含 \(233\,508\) 行 Lean 源码。
+Codex 中的大语言模型对 Lean 形式化和数值证书的生成作出了重要贡献。
+代码、证书和重放日志见\par\nobreak
+\noindent\mbox{\url{https://github.com/Higgsinos/goldbach/tree/main/spectral-chen-grh-v2}}。}
+\endgroup
+
 \section{两层表示}\label{sec:intro}
-固定偶数 \(N\)，令
+陈景润~\cite{Chen} 无条件证明了充分大偶数的情形。关于广义黎曼猜想下的全偶数情形，亦见 Liu~\cite{Liu}。本文在同一个偶数上比较两项谱估计。对给定的偶数 \(N\)，记
 \[
  R_j(N)=\#\{p<N:p\text{ 为素数},\ N-p\ge2,\ \Omega(N-p)=j\},
  \qquad j=1,2 .
 \]
 函数 \(\Omega\) 按重数计算素因子。两层互不相交，
-尤其是 \(p+q^2=N\) 在 \(R_2(N)\) 中计一次。下文始终保留两层之和。
+尤其是 \(p+q^2=N\) 在 \(R_2(N)\) 中计一次。证明见第~\ref{sec:conclusion} 节。
 
 \begin{theorem}\label{thm:main}
 设在 \(0<\Re s<1\) 内，\(\zeta(s)\) 以及任一正模数的本原非主
@@ -43,13 +49,13 @@ Dirichlet 特征 \(\chi\) 所对应的 \(L(s,\chi)\) 的零点均满足
 表示按对数加权再除以 \(B_*>0\) 的素数和。分类后发现，
 \(\Omega(m)\ge3\) 时能给出正值的只有四类三因子构型。
 它们的贡献由真实素数反射上的两个和 \(F_3,G_3\) 控制。
-证明的关键是下式的严格正号
+当 \(L\ge14\) 时，关键在于证明
 \begin{equation}\label{eq:core}
  \underbrace{\langle\mathcal R\rangle}_{\text{原素数样本}}
    -\underbrace{\big((1+2\theta)F_3+6\theta G_3\big)}_{\text{反射三因子项}}
    >0 .
 \end{equation}
-将此式代入~\eqref{eq:comparison}，即得~\eqref{eq:goal}。
+将此式代入~\eqref{eq:comparison}，即得~\eqref{eq:goal}。当 \(L<14\) 时，有限计算直接给出 \(R_1(N)>0\)。
 
 \subsection{固定一个整数的两种谱计算}
 原样本和反射样本分别采用不同的正交关系。原样本中，\(q\mid m\)

@@ -18,11 +18,16 @@
 \else
   \geometry{left=27mm,right=27mm,top=27mm,bottom=29mm,headheight=14pt,headsep=7mm}
 \fi
-\usepackage[unicode,hypertexnames=false,bookmarksnumbered,bookmarksopen=false]{hyperref}
+\usepackage[unicode,hyperfootnotes=false,hypertexnames=false,bookmarksnumbered,bookmarksopen=false]{hyperref}
 \definecolor{Ink}{RGB}{22,47,78}
 \definecolor{Sea}{RGB}{0,98,100}
 \hypersetup{pdfauthor={Zhe Wei},colorlinks=true,linkcolor=Ink,citecolor=Sea,urlcolor=Sea}
-\allowdisplaybreaks[2]
+\allowdisplaybreaks[1]
+\clubpenalty=9500
+\widowpenalty=9500
+\displaywidowpenalty=9500
+\postdisplaypenalty=120
+\interfootnotelinepenalty=10000
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{1.3em}
 \raggedbottom
@@ -65,8 +70,12 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\manuscripttitle}[1]{%
   \begin{center}
-  {\fontsize{21}{25}\selectfont\color{Ink}#1\par}
-  \vspace{11pt}
+  \ifdefined\ChenChinese
+    {\fontsize{21}{25}\selectfont\color{Ink}#1\par}
+  \else
+    {\fontsize{18}{22}\selectfont\color{Ink}#1\par}
+  \fi
+  \vspace{9pt}
   {\large Zhe Wei\par}
   \end{center}}
 \newcommand{\edition}[2]{\ifdefined\ChenChinese #2\else #1\fi}
@@ -76,4 +85,11 @@
 \setcounter{tocdepth}{1}
 \providecommand{\texorpdfstring}[2]{#1}
 \hypersetup{pdfsubject={Analytic number theory, Dirichlet characters and the two-layer Chen problem},pdfkeywords={Chen's theorem, resolvent, Fourier transform, Mellin transform, GRH, Lean 4}}
+\newcommand{\roomfor}[1]{%
+  \par\penalty-100\relax
+  \ifdim\pagetotal<\pagegoal
+    \ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\baselineskip\relax
+      \newpage
+    \fi
+  \fi}
 \pagestyle{plain}

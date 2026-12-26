@@ -1,6 +1,10 @@
+\FullOnly{\clearpage}
 \section{形式化证明及核验}\label{sec:lean}
 
-定理~\ref{thm:main} 的两种表述分别收录于 \ChenCode{Second.Statement}。
+首页脚注所列的\href{https://github.com/Higgsinos/goldbach/tree/main/spectral-chen-grh-v2}{项目仓库}
+收录了 Lean 源码与数值证书。本文引用的形式化证明和重放日志对应
+\href{https://github.com/Higgsinos/goldbach/tree/703156dfeb188208565562c46b77f446c3f0462a/spectral-chen-grh-v2}{版本 \texttt{703156df}}。
+定理~\ref{thm:main} 的两种表述收录于 \ChenCode{Second.Statement}。
 其中 \ChenCode{Second.all_even_omega} 使用 Mathlib \cite{Mathlib} 的算术函数 \(\Omega\)。两个计数都是集合 \(\{0,\ldots,N-1\}\) 的子集的基数，两个谓词均包含 \(2\le N-p\)。
 另一条定理 \ChenCode{Second.all_even_chen} 直接给出两类表示的析取。
 两条定理都把关于临界线的两个命题作为显式参数。有限区间的证书、真实素数上的估计、各区间表的计算和无限区间上的界均在 Lean~4 \cite{Lean} 中证明。
@@ -22,7 +26,7 @@
 公开定理将这两个参数按 \ChenCode{riemannZeta} 和
 \ChenCode{DirichletCharacter.LFunction} 的全称量词展开。在证明中，它们的合取分别用于显式公式的两种情形。对主特征先用导子一的估计，再扣除底数整除实际模数的素数幂。对其他特征先用诱导它的本原特征估计扭和，再单独计算相应的 Euler 因子。这解释了第~\ref{sec:quadratic} 节和第~\ref{sec:frames} 节中两个模数的分工。
 
-解析部分有九个源文件来自 Change of Basis Project \cite{CoB}，其中五个源自 Goldbach Proofs \cite{GoldbachProofs}。这些文件提供零点计数、显式公式与主特征估计。随文清单记录了各文件的来源版本和摘要值。式 \eqref{eq:bits} 的整数计算在本证明中由内核直接求值。
+解析部分有九个源文件来自 Change of Basis Project \cite{CoB}，其中五个源自 Goldbach Proofs \cite{GoldbachProofs}。九个文件中有七个出现在主定理 \ChenCode{Second.all_even_chen} 的依赖图中，提供零点计数、显式公式和主特征估计。项目仓库中的源码清单记录了各文件的来源版本和摘要值。式 \eqref{eq:bits} 的整数计算在本证明中由内核直接求值。
 
 \subsection{从算子恒等式到实际样本}
 从算子到有限计算分两步。先由 \(S_u^3=DS_u\) 与
@@ -68,10 +72,10 @@ Hilbert--Schmidt 估计 & \ChenCode{Frames.hilbertSchmidt_gram}\\
 \]
 另一条路径从紧区间高段的正性定理，经 \(F_3\) 的实际质量界到达
 \ChenCode{hilbertSchmidt_gram}。在低段则经真实反射行到达
-\ChenCode{tensorCancellation105}。单根依赖表列出了每个声明的两种出边，随附索引给出 \(86\) 条证明体路径。由此可以区分主证明所用的引理和补充验证，例如第~\ref{early:sign} 节与第~\ref{sec:finish} 节中削弱一项估计后的数值对照。
+\ChenCode{tensorCancellation105}。单根依赖表列出了每个声明的两种出边，仓库中的\href{https://github.com/Higgsinos/goldbach/blob/main/spectral-chen-grh-v2/verification/main-summary.json}{路径索引}给出 \(86\) 条证明体路径。由此可以区分主证明所用的引理和补充验证，例如第~\ref{early:sign} 节与第~\ref{sec:finish} 节中削弱一项估计后的数值对照。
 
 项目有 \(1\,177\) 个 Lean 模块、\(233\,508\) 行源代码，其中
-\ChenCode{Second} 下有 \(789\) 个模块、\(138\,614\) 行。沿主定理依赖进入项目的公共引理库，其内核闭包涉及 \(279\) 个公共模块中的 \(7\,924\) 个声明，其中 \(7\,915\) 个可沿证明体路径到达。随附各表列出具体声明、直接调用关系与相应模块的数学用途。
+\ChenCode{Second} 下有 \(789\) 个模块、\(138\,614\) 行。沿主定理依赖进入项目的公共引理库，其内核闭包涉及 \(279\) 个公共模块中的 \(7\,924\) 个声明，其中 \(7\,915\) 个可沿证明体路径到达。\href{https://github.com/Higgsinos/goldbach/tree/main/spectral-chen-grh-v2/verification}{仓库中的核验表}列出具体声明、直接调用关系与相应模块的数学用途。
 
 \subsection{空环境重放}
 }
@@ -93,7 +97,7 @@ Hilbert--Schmidt 估计 & \ChenCode{Frames.hilbertSchmidt_gram}\\
 \end{center}
 表中的来源模块包括 Lean 和 Mathlib 的依赖。单取主定理为根，沿证明体依赖可到达 \(152\,455\) 个声明。较大的验证集合还包括算子的具体实现、实际模数上界及两项比较中的弱化计算。商类型声明在重放时生成另三个商类型原语，这些原语也分别与原声明比较。
 
-安装锁定的依赖后，执行\nopagebreak[4]
+安装指定版本的依赖后，在项目仓库的 \texttt{spectral-chen-grh-v2} 目录下执行\nopagebreak[4]
 \begin{center}
 \texttt{lake env python -B scripts/replay.py --kernel}
 \end{center}

@@ -105,7 +105,7 @@ logarithmic scales. More precisely,
  \sum_{e^u<p\le e^v}\frac1p-\log(v/u)\le
  \begin{cases}
  0.0018 & (v\ge u\ge\log439999),\\
- 0.002 & (v\ge u\ge9.875).
+ 0.002 & (v\ge u\ge\log18999).
  \end{cases}
 \end{equation}
 For the first line use \(te^{-t/2}\le13/660\) and
@@ -118,7 +118,7 @@ The certificate maintains the largest excess among intervals
 ending at each successive odd integer, subtracting the increase of
 \(\log\log t\) and adding the possible prime weight. See
 \code{State.next\_prefix} in \code{GlobalOrderedGridState.lean}
-and \code{finish}, \code{tail}, \code{T15} in
+and \code{finish}, \code{tail}, \code{cap} in
 \code{GlobalOrderedGridTail.lean}. Splitting a crossing interval
 at \(439999\) gives the second line.
 \ifdefined\ChenCompact%
@@ -221,12 +221,9 @@ after division by \(2^{52}\), with \(2E_J\) included at
 \(j=J\) before division. For \(0\le q_{i+1}\le\cdots\le q_J\),
 partial summation gives
 \[
- \begin{aligned}
  \sum_{j=i+1}^J q_j(B_j-\mu_j)
- &=q_{i+1}\sum_{j=i+1}^J(B_j-\mu_j)\\
- &\quad+\sum_{k=i+2}^J(q_k-q_{k-1})
-                    \sum_{j=k}^J(B_j-\mu_j)\ge0 .
- \end{aligned}
+ =q_{i+1}\sum_{j=i+1}^J(B_j-\mu_j)
+  +\sum_{k=i+2}^J(q_k-q_{k-1})\sum_{j=k}^J(B_j-\mu_j)\ge0 .
 \]
 This argument makes no assumption about the sign of an
 individual difference \(B_j-\mu_j\). It charges the upper
@@ -239,26 +236,30 @@ The denominator shifts used here follow from the exact tails
 \]
 \fi%
 
-For a set of odd primes \(S\) put
-\(D(S)=\prod_{p\in S}(1-1/(p-1))\).
-Then \(-\log D(S)\le\sum_{p\in S}1/(p-2)\).
-Two consequences use the more precise lower-end error in
-\eqref{eq:prime-envelope}. First,
+For a finite set \(S\) of odd primes set \(D(S)=\prod_{p\in S}(1-1/(p-1))\).
+Since \(\log(1+x)\le x\) for \(x\ge0\), we have
+\mbox{\(-\log D(S)\le\sum_{p\in S}1/(p-2)\)}. We use this twice. First,
 \begin{equation}\label{eq:prime-product}
- V_N(e^v)\ge0.738/v\qquad(v\ge15).
+ V_N(e^v)\ge0.738/v\qquad(v\ge9.875).
 \end{equation}
-Indeed the product through \(32767\) is at least \(0.07125\).
-Set \(u=\log32768\). For the remaining primes the excess over
-\(\log(v/u)\) in the shifted reciprocal sum is at most
+Put \(u=\log18999\), so \(9.85<u<9.855\).
+The product over the odd primes through \(18999\) is at least
+\(0.0752\). For the remaining factors, \eqref{eq:prime-interval}
+and the denominator shift give
 \[
- 0.003+0.04(0.01)+1/32768+2/32766<0.0035.
+ \sum_{18999<p\le e^v}\frac1{p-2}-\log(v/u)
+ \le0.002+\frac2{18997}<0.0022 .
 \]
-Here \(10.397\le u\le10.398\), \(e^{u/2}\ge181\) and
-\(ve^{-v/2}\le0.01\). Thus \(vV_N(e^v)\) is at least
-\(0.07125\cdot0.9965\cdot10.397>0.738\). Omitting divisors of
-\(N\) can only increase this product. The finite lower bound and the
-combination are \code{finite\_lower} and \code{V\_lower} in
-\code{ReciprocalProduct.lean}.
+Deleting the primes dividing \(N\) can only increase the product.
+Using \(e^{-0.0022}\ge0.9978\), we obtain
+\[
+ vV_N(e^v)\ge0.0752\,u e^{-0.0022}
+ \ge0.0752\cdot9.85\cdot0.9978=0.739090416>0.738 .
+\]
+\BriefOnly{For the finite factor, start at \(752000000\) and replace
+\(r\) by \(\lceil r(p-1)/(p-2)\rceil\) for each odd prime
+\(p\le18999\) in descending order. The final value
+\(9998332200<10^{10}\) proves the stated lower bound.}
 
 Second, let \(v\ge200\), and let \(t=19\) or let \(t\ge21\)
 be prime, with \(\log t\le v\). For every set \(S\) of primes
@@ -267,7 +268,7 @@ be prime, with \(\log t\le v\). For every set \(S\) of primes
  \begin{cases}3 & (t=19),\\ \log t & (t\ge21)\end{cases}
  \quad < 1.005\,vD(S).
 \end{equation}
-For \(u\ge\log16384\) the excess in the shifted sum is at most
+By \eqref{eq:prime-envelope}, for \(u\ge\log16384\) the excess in the shifted sum is at most
 \(0.5082/128+0.04\cdot10^{-26}+1/16384+2/16382<0.00417\).
 Hence the product on \([e^u,e^v]\) is at least \(0.99583u/v\).
 For \(t\le16383\) the finite certificate \code{small\_clock} in
@@ -282,20 +283,19 @@ over the indicated subset. Now
 
 
 \paragraph{Finite products in integer arithmetic.}
-For the lower bound through \(32767\), start with
-\(r=712500000\), visit the odd integers from \(32767\) down
-to \(3\), and skip those with an integer divisor in
-\([2,\lfloor\sqrt n\rfloor]\). At each remaining \(n\) update
+For \eqref{eq:prime-product} start at \(r=752000000\).
+Visit the odd integers from \(18999\) down to \(3\), skipping
+each \(n\) with a divisor in \([2,\lfloor\sqrt n\rfloor]\).
+At each remaining \(n\) update
 \[
  r\longleftarrow\left\lceil r\frac{n-1}{n-2}\right\rceil .
 \]
-After \(3511\) updates the value is \(9996959404<10^{10}\).
-The running value majorizes \(712500000\) divided by the
-product over the primes visited so far. Hence this verifies
-\(712500000/10^{10}=0.07125\) as a lower bound. Any composite
-mistakenly included would only increase the running value,
-so each skipped integer needs just one proper divisor as a
-witness.
+After \(2157\) updates \(r=9998332200<10^{10}\).
+At every stage \(r\) bounds \(752000000\) divided by the product
+over the primes visited so far. This proves the lower bound
+\(752000000/10^{10}=0.0752\). An additional composite factor
+could only raise \(r\), so one proper divisor for each skipped
+integer suffices for the check (\code{GlobalOrderedGridProduct.lean}).
 
 For the finite part of \eqref{eq:clock} start with \(r=10^8\)
 and apply the same update from \(16383\) down to \(21\).
@@ -512,11 +512,12 @@ For \(s\ge0\), let \(z=(A+s)/(A+t)\). Direct subtraction gives
  (2A+s)\bigl(k+d(s-t)-K_A(s)\bigr)
  =2(z-1-\log z)+d(s-t)^2\ge0 .
 \]
-In applying this identity \(t=k(v)=v-0.7c\). Write
-\(y=1-x\) and \(s=\max(0,v+\log x)\). Then
-\(v-s=\min(v,-\log x)\ge c\,m_0(y)\), since
+Take \(t=k(v)=v-0.7c\), \(y=1-x\) and \(s=\max(0,v+\log x)\).
+Then \(v-s=\min(v,-\log x)\ge c\,m_0(y)\) since
 \(c\,m_0(y)\le(3/2)c\le v\) and
-\(c\,m_0(y)\le m_0(y)\le-\log x\). The slope therefore
+\(c\,m_0(y)\le m_0(y)\le-\log x\).
+
+The slope therefore
 multiplies at most \(c(0.7-m_0(y))\), a quantity of variable
 sign. The polynomial integration retaining that sign gives
 \[

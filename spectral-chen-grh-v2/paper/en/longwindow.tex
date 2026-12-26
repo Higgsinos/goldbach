@@ -49,13 +49,9 @@ Set \(\phi(x)=G(x)/x\) on \([u,v]\), zero elsewhere, and put
 Apply \eqref{eq:quadratic-formula} with
 \(H(x)=\phi(x)e^{-(1/2+i\tau)x}\). This gives
 \begin{equation}\label{eq:long-explicit}
- \begin{aligned}
- \sum_{n\ge2}\frac{\Lambda(n)\chi(n)G(\log n)}
-                      {n^{1/2+i\tau}\log n}
-   &=-\sum_\rho\Phi(\gamma-\tau)\\
-   &\quad-\sum_{j\ge0}\int_u^v
-        \phi(x)e^{-(1/2+\kappa+2j+i\tau)x}\dd x .
- \end{aligned}
+\sum_{n\ge2}\frac{\Lambda(n)\chi(n)G(\log n)}{n^{1/2+i\tau}\log n}
+ =-\sum_\rho\Phi(\gamma-\tau)
+   -\sum_{j\ge0}\int_u^v\phi(x)e^{-(1/2+\kappa+2j+i\tau)x}\dd x .
 \end{equation}
 Each \(\rho=1/2+i\gamma\) occurs with its multiplicity.
 For \(r=|t|\) and \(w=|\Phi(t)|\),
@@ -143,11 +139,9 @@ use the difference of exponentials from
 with the second real part \(B+2\). Writing \(T=|t|\),
 \(g(x)=x/(x^2+T^2)\) and \(a_0=\sigma+\kappa\), one obtains
 \[
- \begin{aligned}
  M_{\sigma-1/2}(t)-M_{B+3/2}(t)
- &=\Re(E_{B+2}(t)-E_\sigma(t))\\
- &\quad-\sum_{j\ge0}\bigl(g(a_0+2j)-g(B+2+\kappa+2j)\bigr).
- \end{aligned}
+ =\Re(E_{B+2}(t)-E_\sigma(t))
+ -\sum_{j\ge0}\bigl(g(a_0+2j)-g(B+2+\kappa+2j)\bigr).
 \]
 The cutoff and limiting steps are in
 \code{GlobalOrderedPoisson.lean} and \code{GlobalOrderedLimit.lean}.
@@ -205,12 +199,8 @@ It is legitimate to let \(n\to\infty\) on the left because
 With \(B\) still fixed the difference at \(j\) is
 \(O_{\sigma,B}((1+j)^{-2})\). Hence
 \[
- \begin{aligned}
- M_{\sigma-1/2}(t)
- &\le M_{B+3/2}(t)-\tfrac12\log B
-       +\tfrac12\log(a_0+1+T)\\
- &\qquad+\Re E_{B+2}(t)-\Re E_\sigma(t).
- \end{aligned}
+ M_{\sigma-1/2}(t)\le M_{B+3/2}(t)
+ +\frac12\log\frac{a_0+1+T}{B}+\Re\bigl(E_{B+2}(t)-E_\sigma(t)\bigr).
 \]
 The first two terms together tend to \(\tfrac12\log(f/(2\pi))\),
 while \(E_{B+2}(t)\to0\) by dominated convergence.
@@ -382,13 +372,13 @@ Take
 Within the group take the last entry satisfying
 \(\rho_0d_*\le c\), then set
 \(\beta=[\max(0,Dd_*-c)/m]_6\).
-Existence and the bounds on \(\alpha,\beta\) are checked by
-\code{verified\_price} in the two files
-\code{GlobalOrderedMicroTable.lean} and
-\code{GlobalOrderedLowerTable.lean}, applied to the current lists
-in \code{GlobalOrderedMicroRows.lean} and
-\code{GlobalOrderedLowerPacket.lean}.
-In the fixed rows use the displayed coefficients directly.
+Use the given coefficients on the fixed rows.
+
+For each of the two variable groups, the lemma \code{verified\_price}
+establishes existence and verifies the bounds on \(\alpha,\beta\).
+The module names start with \code{GlobalOrdered}. The two instances
+in \code{MicroTable} and \code{LowerTable} use the lists in
+\code{MicroRows} and \code{LowerPacket}, respectively.
 
 \ifdefined\ChenCompact%
 \else%
@@ -417,10 +407,10 @@ In both cases first compute
 In the first group replace \(m_1\) by \(\max(m_1,455000)\).
 The integer \(10^6\alpha\) is the ceiling of
 \((133000000m_1+166h_0^2)/10^8\) or
-\((140000000m_1+175h_0^2)/10^8\), respectively. Select the width
-by the comparisons above in descending order and take the ceiling
-for \(10^6\beta\) only after subtraction. In particular,
-\(c\) itself is left unrounded. The active cells give the
+\((140000000m_1+175h_0^2)/10^8\), respectively.
+
+Test the widths in descending order, keeping \(c\) exact.
+Round \(10^6\beta\) up only after subtraction. The active cells give the
 following extrema and counts, with the counts in order of
 increasing \(\ell\) within each group.
 \[
@@ -500,19 +490,16 @@ check in each line. For \(r\ge H\) the first inequality gives
 \(r^2w\le c+\beta\ell r^2/(\ell^2+r^2)\) immediately.
 For \(R\le r\le H\) use \(r^2w\le dr\) and
 \[
- \begin{aligned}
- &(c-dr)(\ell^2+r^2)+\beta\ell r^2\\
- &\quad\ge (H-r)
- \left(dr^2+\frac{(c-Hd)\ell^2}{H^2}r+\frac{c\ell^2}{H}\right)
- \ge0.
- \end{aligned}
+ (c-dr)(\ell^2+r^2)+\beta\ell r^2
+ \ge (H-r)\left(dr^2+\frac{(c-Hd)\ell^2}{H^2}r+\frac{c\ell^2}{H}\right)\ge0.
 \]
 For the last sign replace \(c\) by \(\rho_0d\) in the parentheses
 and use the discriminant bound. This proves the required domination
-at every frequency. The same comparisons are formalized in the
-three \code{GlobalOrdered} files ending in \code{MicroKernel.lean},
-\code{LowerKernel.lean}, \code{MiddleKernel.lean}, and in
-\code{GlobalOrderedDualKernel.lean} for the final finite range.
+at every frequency. 
+\roomfor{4}
+The corresponding modules have the prefix \code{GlobalOrdered}
+and the suffixes \code{MicroKernel}, \code{LowerKernel},
+\code{MiddleKernel} and, for the last finite range, \code{DualKernel}.
 \ifdefined\ChenCompact%
 \else%
 
@@ -592,10 +579,11 @@ the following finite calculation suffices. For \(i<k\le j\) put
  & M_{ij}&=\left\lceil\frac{10^9}{2^{52}}\sum_{i<k\le j}T_k\right\rceil .
 \end{aligned}
 \]
-Indeed \(e^{1/32}\le1.03175\) implies \(p\le c_k\), whence
-\(1/p\le(c_k-2)/(c_k(p-2))\). Rounding up preserves this direction
-at each step. For the first cell \(M_{164,257}=435426263\),
-giving \(B_1=0.943532718\) in the formula below.
+Since \(e^{1/32}\le1.03175\), we have \(p\le c_k\) and hence
+\(1/p\le(c_k-2)/(c_k(p-2))\). Each ceiling preserves the upper bound.
+
+In the first cell \(M_{164,257}=435426263\), giving
+\mbox{\(B_1=0.943532718\)} below.
 \fi
 For \(p\le1024\) the sum over \(k\ge3\) before division by \(k\)
 is bounded by the geometric sum with first term
@@ -687,12 +675,11 @@ against the local zero count
 \]
 Zeros are counted with multiplicity. The lemma
 \code{spectrum\_window\_sum\_le} in \code{BetaSharp.lean}
-uses the centered counts at the upper and lower heights of the
-interval in \(|\gamma|\). It gives \(\log(f(4+|\tau|+t))\)
-in place of the logarithmic factor above. The larger factor
-follows from \(4+|\tau|+t\le(4+|\tau|)(1+t/4)\).
-Counting both signs of the ordinate is permitted in this upper
-bound.
+uses the counts at the two ends of the interval in \(|\gamma|\).
+
+The logarithmic factor there is \mbox{\(\log(f(4+|\tau|+t))\)}.
+The stated bound follows from \(4+|\tau|+t\le(4+|\tau|)(1+t/4)\)
+and includes both signs of the ordinate.
 
 \ifdefined\ChenCompact%
 \else%

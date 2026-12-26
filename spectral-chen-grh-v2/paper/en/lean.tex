@@ -1,5 +1,10 @@
+\FullOnly{\clearpage}
 \section{Formal proof and verification}\label{sec:lean}
 
+The Lean sources and the numerical certificates are maintained in the
+\href{https://github.com/Higgsinos/goldbach/tree/main/spectral-chen-grh-v2}{project repository}
+listed on the first page. The proofs and the verification log cited here
+are fixed by \href{https://github.com/Higgsinos/goldbach/tree/703156dfeb188208565562c46b77f446c3f0462a/spectral-chen-grh-v2}{revision \texttt{703156df}}.
 The module \ChenCode{Second.Statement} gives two forms of
 Theorem~\ref{thm:main}. The first, \ChenCode{Second.all_even_omega},
 uses Mathlib's arithmetic function \(\Omega\) \cite{Mathlib}.
@@ -36,9 +41,10 @@ and~\ref{sec:frames}.
 
 The analytic library includes nine files from the Change of Basis
 Project \cite{CoB}, including five from Goldbach Proofs
-\cite{GoldbachProofs}. They supply the zero counts, explicit formulae
-and principal-character results. The release records the source
-revision and digest of each of the nine files. The calculation
+\cite{GoldbachProofs}. Seven of the nine occur in the dependency graph
+of \ChenCode{Second.all_even_chen}. They provide the zero counts,
+explicit formulae and principal-character estimates. The source manifest in the repository records
+the version and digest of each file. The calculation
 \eqref{eq:bits} in the present proof is made locally by natural-number
 evaluation in the kernel.
 
@@ -117,8 +123,9 @@ edges reads as follows, with namespace prefixes suppressed.
 A second path runs from the compact high theorem through the actual
 mass bound for \(F_3\) to \ChenCode{hilbertSchmidt_gram}. In the
 lower range a path runs through the true reflected row to
-\ChenCode{tensorCancellation105}. The single-root table contains
-the two edge sets for each declaration. The accompanying index
+\ChenCode{tensorCancellation105}. The repository contains a table of both sets of
+edges for each declaration reachable from this one root. Its
+\href{https://github.com/Higgsinos/goldbach/blob/main/spectral-chen-grh-v2/verification/main-summary.json}{path index}
 gives \(86\) paths of the second kind. They distinguish the lemmas
 used to prove the result from supplementary identities, such as
 the numerical comparisons of Sections~\ref{early:sign}
@@ -129,14 +136,14 @@ lines, of which \(789\) modules and \(138\,614\) lines are in
 \ChenCode{Second}. When the dependencies of the main theorem are
 followed into the shared project library, \(7\,924\) declarations
 from \(279\) modules occur in its kernel closure. Of these,
-\(7\,915\) occur on body paths. The supporting tables list the
-declaration names, the incoming calls and the mathematical role
-of each source module.
+\(7\,915\) occur on body paths. The \href{https://github.com/Higgsinos/goldbach/tree/main/spectral-chen-grh-v2/verification}{verification tables}
+list the declarations, the calls into the shared library and the
+mathematical roles of the modules.
 
 \subsection{The replay}
 }
-The verification uses Lean \(4.36.0\) and the Mathlib revision
-\texttt{fc4f59e5}. The closure of
+With Lean 4.36.0 and Mathlib at revision \texttt{fc4f59e5},
+the closure of
 \ChenCode{Second.all_even_chen} comprises \(153\,339\)
 declarations including \(119\,406\) theorems. The four public
 conclusions and seventeen companion results together have
@@ -166,7 +173,8 @@ weakened estimates. The three additional quotient primitives
 are produced when the quotient declaration is replayed and
 are compared with the corresponding original declarations.
 
-With the pinned dependencies installed, the command\nopagebreak[4]
+From the \texttt{spectral-chen-grh-v2} directory of the repository,
+with the specified dependencies installed, the command\nopagebreak[4]
 \begin{center}
 \texttt{lake env python -B scripts/replay.py --kernel}
 \end{center}

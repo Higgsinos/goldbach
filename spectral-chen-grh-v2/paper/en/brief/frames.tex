@@ -88,7 +88,7 @@ The coefficients follow from $\log(4+|\tau|)\le2$ for $|\tau|\le3$ and $\le2+\lo
 The short energy on a complete group modulo $m$ is exactly the sum of the squares of unit-residue signals by multiplicative Parseval. For odd short primes any two consecutive terms of a common residue class are at distance at least $2m$. In the ordered increasing list $q_i$ this gives $m/\sqrt{q_i}\le\sqrt{q_i}-\sqrt{q_{i-1}}$. Telescoping and counting both orders proves
 
 \begin{equation}
- \sigma_0=\sum_{q\in\mathcal Q}\frac1q,qquad
+ \sigma_0=\sum_{q\in\mathcal Q}\frac1q,\qquad
  \Sigma_0=2\sum_{q\in\mathcal Q}\left(\sqrt{Q_0/q}-1\right).
  \label{fr:spacing-def}
 \end{equation}
@@ -133,7 +133,9 @@ The factor $\gamma b$ and the normalization $1/X$ apply to the actual product-de
 
 \subsection{Bounds for the reflected terms on finite intervals}\label{fr:finite}
 
-The principal mass $A_0$ is evaluated separately on the unselected ordered product. For a short cell, use reciprocal-prime bins of width $1/64$ with upward numerators $\operatorname{raw}(i)$ at scale $E=10^{10}$. For the cell keys $(h_1,z_i,y_i)$ of Section~\ref{sec:early} set $z=4z_i$, $y=4y_i-4$, $d=4h_1/25$, $a_0=d-2y-8-z$, $b_0=d-z-2y$, $J_0=(834-y)_+$. The short and long bin upper bounds are
+The principal mass $A_0$ is evaluated separately on the unselected ordered product. For a short cell, use reciprocal-prime bins of width $1/64$ with upward numerators $\operatorname{raw}(i)$ at scale $E=10^{10}$. 
+\roomfor{5}
+For the keys $(h_1,z_i,y_i)$ in Section~\ref{sec:early} set $z=4z_i$, $y=4y_i-4$, $d=4h_1/25$, $a_0=d-2y-8-z$, $b_0=d-z-2y$, $J_0=(834-y)_+$. The short and long bin upper bounds are
 $q_i=\operatorname{raw}(z+i)$ for $i<a_0$ (zero otherwise) and
 \[
  r_j=\begin{cases}
@@ -148,13 +150,11 @@ The long shoulder has actual weight at most the integer ramp divided by $4$. Let
 \]
 This uses the scalar reciprocal discrepancy of the earlier bins, multiplied by four for the long ramp. For $D\in\{d,d-2,d-4,d-6\}$, $k_0=D-z-2y$, the second long coordinate and short coordinate give
 \begin{equation}\label{fr:short-principal}
- \begin{split}
- P_D={}&\sum_{i<a_0,\ j<b_0}q_i r_j f((k_0-i-j)_+)\\
-   &+4\cdot18000000\left(\sum_{i<(b_0-J_0)_+}q_i\right)
-           \operatorname{Var}_+(f,(b_0-J_0)_+) ,
- \end{split}
+ P_D=\sum_{i<a_0}\sum_{j<b_0}q_i r_j f((k_0-i-j)_+)
+       +72\,000\,000\Bigl(\sum_{i<m_0}q_i\Bigr)
+                   \operatorname{Var}_+(f,m_0),
 \end{equation}
-where $\operatorname{Var}_+(f,m)=\sum_{i<m}(f(i+1)-f(i))_+$. Both convolutions use exact packed integer products, checked without carry in bases $2^{88}$ and $2^{144}$. From $W_b(qrs/N)=N(qrs/N)W_b(qrs/N)/(qrs)$, the principal mass before normalization is at most $bNP_D/(64E^4)$. The certificate verifies $6h_1 P_D2^{52}\le64\cdot400 E^4m$ at all four directed endpoints, giving $A_0=m/2^{52}$ on the whole cell. The internal reciprocal and window scales are $E$; the denominator $16$ for the two shoulders is included in the mass bound.
+where $m_0=(b_0-J_0)_+$ and $\operatorname{Var}_+(f,m)=\sum_{i<m}(f(i+1)-f(i))_+$. Both convolutions use exact packed integer products, checked without carry in bases $2^{88}$ and $2^{144}$. From $W_b(qrs/N)=N(qrs/N)W_b(qrs/N)/(qrs)$, the principal mass before normalization is at most $bNP_D/(64E^4)$. The certificate verifies $6h_1 P_D2^{52}\le64\cdot400 E^4m$ at all four directed endpoints, giving $A_0=m/2^{52}$ on the whole cell. The internal reciprocal and window scales are $E$; the denominator $16$ for the two shoulders is included in the mass bound.
 
 For middle and high cells let $A=Y-1/64$, $w=b-2Y$. The one-prime RH comparison on the enlarged long support gives an upper error at most $1.32R/(Ae^{A/2})$ for the weighted sum $\sum_{r\le R}A_1(\log r)W_b(r/R)$ relative to its principal integral. Here the shoulder is dominated by the linear ramp of slope $64e^{-A}$, truncated at its meeting point with 1. Iterating the comparison and integrating the reciprocal-prime variable gives the diagonal two-long mass. The principal double integral has slice kernel $K_A(v)=0$ for $v\le0$ and $A^{-1}\log(1+v/A)/(1+v/(2A))$ on the requisite positive interval. In high cells its kernel argument after the integrated displacement is bounded by $\max(v-0.7,8v/15)$, and concavity permits the panel estimate; nine panels use the tangent integral at the logarithmic mean. The residual contribution uses the short reciprocal mass bound. In every case this step is a positive prime-window integral, prior to imposing reflected primality.
 
@@ -195,7 +195,10 @@ The explicit cell checks of this bound are described in Section~\ref{sec:early}.
 \label{fr:mid-inputs}
 \end{equation}
 
-The conductor multiplicities of $1,3$ are $1,1$; those of $1,3,5,15$ are $1,1,3,3$. This verifies the moments by explicit logarithmic bounds. Put $Q_0=(4/3)P_3+(8/3)P_{15}$ and $Q_1=4P_3/(3\sqrt3)+8P_{15}/(3\sqrt{15})$. Split a label pair into its intersection $g$ and private parts $j,k$. Since $\varphi(\ell)h_dh_e S_{de}=E(g)E(j)E(k)$, where $E(d)=\prod_{p\in d}(p-1)/(p-2)$, the sum of the errors times $h_dh_e$ is bounded by
+The conductor multiplicities of $1,3$ are $1,1$; those of $1,3,5,15$ are $1,1,3,3$. This verifies the moments by explicit logarithmic bounds. Put $Q_0=(4/3)P_3+(8/3)P_{15}$ and $Q_1=4P_3/(3\sqrt3)+8P_{15}/(3\sqrt{15})$. 
+
+\roomfor{4}
+Split a label pair into its intersection $g$ and private parts $j,k$. Since $\varphi(\ell)h_dh_e S_{de}=E(g)E(j)E(k)$, where $E(d)=\prod_{p\in d}(p-1)/(p-2)$, the sum of the errors times $h_dh_e$ is bounded by
 
 \[
  \Delta=\tfrac32 b\big(\sqrt{\sigma}e^{-a/2}C_0+
@@ -259,7 +262,9 @@ From 76 to 106 the 120 cells use analytic column moments. To summarize the commo
  E'_P=\prod_{p\in P}(1+1/[\sqrt p(p-2)]).
 \]
 
-Here the logarithmic moment is at most $0.17$. In the full middle label set (before deletion) $E_P\ge1.0645$, $E'_P\le1.36$. Expand $E(j)=\sum_{r\subset j}H(r)$ and use the mod-30 estimates for the integer count and reciprocal square-root sum. The inner sums up to $x$ of $E(j)$ and $E(j)/\sqrt{|j|}$ are bounded by $Ax+B\sqrt x$ and $2A\sqrt x+B$, with $A=0.285,B=1.632$. The Euler upper bounds for the outer moments are $C_2=1.06$, $C_{3/2}=1.336$, $C_1=A(\log U+2.3)$, for the sums of $E(g)/|g|^j$ in these three powers. These give $C_0\le U^2Q_0(2\log U)m_0$, $C_1^{\rm triple}\le UQ_1(2\log U)m_1$ with
+Here the logarithmic moment is at most $0.17$. In the full middle label set (before deletion) $E_P\ge1.0645$, $E'_P\le1.36$. Expand $E(j)=\sum_{r\subset j}H(r)$ and use the mod-30 estimates for the integer count and reciprocal square-root sum. The inner sums up to $x$ of $E(j)$ and $E(j)/\sqrt{|j|}$ are bounded by $Ax+B\sqrt x$ and $2A\sqrt x+B$, with $A=0.285,B=1.632$. The Euler upper bounds for the outer moments are $C_2=1.06$, $C_{3/2}=1.336$, $C_1=A(\log U+2.3)$, for the sums of $E(g)/|g|^j$ in these three powers. 
+\roomfor{7}
+Thus $C_0\le U^2Q_0(2\log U)m_0$, $C_1^{\rm triple}\le UQ_1(2\log U)m_1$ with
 
 \begin{align}
  m_0&= A^2 C_2+2AB C_{3/2}U^{-1/2}+B^2 C_1/U,\\
@@ -310,9 +315,10 @@ Thus $\Lambda$ is an operator-norm error bound. The trace convolution on the act
  \label{fr:compact-fee}
 \end{equation}
 
-For all 1283 refined cells, $H$ is an integer divided by $10^6$, $\sigma,A_0$ are directed principal bounds of scale $2^{52}$, and the negative exponentials and square root are rounded upwards at scale $10^{12}$. The verified gap $b^3e^{H-a/2}\le0.368$ and floor bound $\log U+2.03\ge H/2+2.0299999$ reduce \eqref{fr:compact-fee} to a single rational upper calculation per cell. The bound is a verified integer divided by $10^9$. These bounds are the bounds for the actual arithmetic rows established by \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{CompactPrincipal.}\allowbreak{}\ChenCode{NumericRow.}\allowbreak{}\ChenCode{reflected_F3}\allowbreak{}.
+For all 1283 refined cells, $H$ is an integer divided by $10^6$, $\sigma,A_0$ are directed principal bounds of scale $2^{52}$, and the negative exponentials and square root are rounded upwards at scale $10^{12}$. The verified gap $b^3e^{H-a/2}\le0.368$ and floor bound $\log U+2.03\ge H/2+2.0299999$ reduce \eqref{fr:compact-fee} to a single rational upper calculation per cell. The bound is a verified integer divided by $10^9$. The estimate for the actual rows is proved in \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{CompactPrincipal.}\allowbreak{}\ChenCode{NumericRow.}\allowbreak{}\ChenCode{reflected_F3}\allowbreak{}.
 
-Finally, for $L\ge4600$, use
+\roomfor{6}
+For $L\ge4600$ take
 
 \begin{gather}
  Z=0.089L,\qquad M=L/6,\qquad Y=L/3,\qquad b=L,\\
@@ -330,7 +336,7 @@ with all shoulders of width one. The symmetric short window is $(Z,Y]$, and the 
 
 Using $I_1(g)\le2$ and the harmonic sum bound, $\sum_{d,e}xS_{de}^2\le4(1+\log U)$. Hence the squared error sum is at most $216L^7e^{-0.03L}$, decreasing for $L\ge4600$ and at most $216(4600)^7/(2.7)^{138}<10^{-28}$. This gives the uniform error $10^{-14}$ on the whole half-line.
 
-The diagonal estimates follow from the RH polynomial moment for $\mathcal T_T(p)=\log p(p/T+1/6000)(1-p/T)$ supported on $p\le T$, which is at most $1.00052T/6$. For the symmetric frame $\log r+\log s=L-\log q+\log x$, where $x=qrs/N$. The extra loss from $-x\log x\le1/2$ is absorbed by $(\log r+\log s)/6000$ because $\log r,\log s\ge1500$. Consequently
+The diagonal estimates follow from the RH polynomial moment for $\mathcal T_T(p)=\log p(p/T+1/6000)(1-p/T)$ whose sum over primes $e^{400}\le p\le T$ is at most $1.00052T/6$. For the symmetric frame $\log r+\log s=L-\log q+\log x$, where $x=qrs/N$. The extra loss from $-x\log x\le1/2$ is absorbed by $(\log r+\log s)/6000$ because $\log r,\log s\ge1500$. Consequently
 
 \begin{equation}
  B G(r)G(s)W_L(x)\le
@@ -338,7 +344,7 @@ The diagonal estimates follow from the RH polynomial moment for $\mathcal T_T(p)
  \label{fr:halfprincipal-sym}
 \end{equation}
 
-Here $G$ is the common long shoulder, $B=L-\log q$ and $A=L/3-1$. Sum over both long variables using symmetry and $r\le N/(qe^A)$; the unselected principal mass divided by $X$ is bounded by $(1.00052/2)$ times the reciprocal mass weighted by $(L/B)(\log((B-A)/A)+10^{-9})$. On the equidistant grid $i/42000$, $3738\le i<14000$, use the upper value of the logarithmic factor at the left endpoint and the upper value of $L/B$ at the right endpoint. The reciprocal-prime mass of a panel is at most $1/i+10^{-12}$. The directed logarithms and the finite rational sum give $0.56247$ for this weighted mass, so the principal coefficient is at most $0.2814$. For the asymmetric frame the polynomial moment is applied to the high variable alone, dividing by $\log s\ge L/3-1$. The other two reciprocal masses are bounded by $0.694,0.696$. Since the density coefficient is $L/6$, division by $X$ gives $A_0\le(1.00052/6)(0.694)(0.696)(3.003)<0.245$.
+Here $G$ is the common long shoulder, $B=L-\log q$ and $A=L/3-1$. Sum over both long variables using symmetry and $r\le N/(qe^A)$; the unselected principal mass divided by $X$ is bounded by $(1.00052/2)$ times the reciprocal mass weighted by $(L/B)(\log((B-A)/A)+10^{-9})$. On the equidistant grid $i/42000$, $3738\le i<14000$, use the upper value of the logarithmic factor at the left endpoint and the upper value of $L/B$ at the right endpoint. The reciprocal-prime mass of a panel is at most $1/i+10^{-12}$. The directed grid sum gives the upper bound $0.562467465328<0.56247$, so the principal coefficient is at most $0.2814$. For the asymmetric frame the polynomial moment is applied to the high variable alone, dividing by $\log s\ge L/3-1$. The other two reciprocal masses are bounded by $0.694,0.696$. Since the density coefficient is $L/6$, division by $X$ gives $A_0\le(1.00052/6)(0.694)(0.696)(3.003)<0.245$.
 
 The same Euler factor cancellation as in \eqref{fr:compact-fee} gives $\alpha/(V_N(z)\mathfrak G)\le1.80(0.089)/0.242$ using the coarse trace $\mathfrak G\ge\rho E_P(\log U-1)$ and $\log U-1\ge0.242L$. Here $z\ge12000$ and $\varepsilon\le0.001$. By \eqref{fr:uniformread} the normalized bounds for large reflected primes are at most $0.187$ and $0.163$. The endpoint $bU/B_*\le6Le^{-0.6685L}<0.001$, by $zV_N(z)\ge1$. Therefore
 
@@ -349,4 +355,3 @@ The same Euler factor cancellation as in \eqref{fr:compact-fee} gives $\alpha/(V
 \end{equation}
 
 These bounds apply to the true distinct-factor $F_3,G_3$ rows of every even $N$ in the range by \eqref{fr:cover}, as formalized in \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{halfF_row_bound}\allowbreak{} and \allowbreak{}\ChenCode{Second.}\allowbreak{}\ChenCode{Frames.}\allowbreak{}\ChenCode{halfG_row_bound}\allowbreak{}.
-
